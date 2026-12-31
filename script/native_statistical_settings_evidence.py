@@ -191,6 +191,21 @@ def check_controls(observation, expected):
             require(raw == expected_value, 'The actual statistical Picker selection differs')
 
 
+SUMMARY_TITLES = {
+    'kind': '类型', 'count': '观测值', 'binCount': '分组数', 'binWidth': '组距',
+    'scale': '纵轴', 'position': '横坐标', 'q1': '第一四分位数', 'median': '中位数',
+    'q3': '第三四分位数', 'lowerWhisker': '下须', 'upperWhisker': '上须', 'outlierCount': '离群值',
+}
+
+
+def check_summary_field(field, key, expected):
+    require(key in SUMMARY_TITLES and isinstance(field, dict)
+            and field.get('identifier') == 'workspace.analysis.statistical.' + key
+            and field.get('label') == SUMMARY_TITLES[key] and field.get('value') == expected
+            and field.get('enabled') is True and field.get('hittable') is True,
+            'The named statistical value is missing, wrong or inaccessible at ' + key)
+
+
 def check_summaries(observations, fixed):
     require(isinstance(observations, list) and len(observations) == 3, 'Missing a configured inspector summary')
     for summary, graph in zip(observations, fixed['graphs']):
@@ -198,10 +213,7 @@ def check_summaries(observations, fixed):
                 and isinstance(summary.get('fields'), dict)
                 and set(summary['fields']) == set(graph['inspector']), 'Incomplete configured inspector fields')
         for key, expected in graph['inspector'].items():
-            field = summary['fields'][key]
-            require(isinstance(field, dict) and field.get('identifier') == 'workspace.analysis.statistical.' + key
-                    and field.get('label') == expected and field.get('hittable') is True
-                    and isinstance(field.get('value'), str), 'Configured statistical summary differs at ' + key)
+            check_summary_field(summary['fields'][key], key, expected)
 
 
 def check_ui(ui, raw_receipt, parent, directory, original_path, original_raw, configured_path, configured_raw,

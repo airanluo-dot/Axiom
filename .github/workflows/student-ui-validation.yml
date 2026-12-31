@@ -90,12 +90,13 @@ jobs:
           mkdir -p artifacts/native-source artifacts/rendering
           export AXIOM_NATIVE_APP_BUNDLE="$PWD/dist/Axiom.app"
           export AXIOM_RENDER_FIXTURE_OUTPUT="$PWD/artifacts/rendering"
-          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'longStatisticalSourcePreservesEveryCommitDuringRapidInput|sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation|nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'nativeStatisticNameAndSelectableValueUpdateIndependently|longStatisticalSourcePreservesEveryCommitDuringRapidInput|sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation|nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
           python3 - <<'PY'
           from xml.etree import ElementTree as ET
           root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
           items = root.findall('.//testcase')
           expected = {
+              'nativeStatisticNameAndSelectableValueUpdateIndependently()',
               'longStatisticalSourcePreservesEveryCommitDuringRapidInput()',
               'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
               'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
@@ -105,7 +106,7 @@ jobs:
               'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
           }
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
-              raise ValueError('Expected seven native source, guide, accessibility and display tests without skips')
+              raise ValueError('Expected eight native source, guide, accessibility and display tests without skips')
           import sys
           from pathlib import Path
           sys.path.insert(0, 'script')

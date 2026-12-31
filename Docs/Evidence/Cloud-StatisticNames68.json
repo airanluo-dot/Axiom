@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:16:23.343962+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "435b3e1678ec68ed646d153bb47b3f59fe19478d",
+  "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'GraphExampleRequestTests|NativeStudentPlotWorkflowTests|StatisticalPlot.*Tests|StatisticalFormTests|NativeStatisticalPlotTests|NativeStatisticalSettingsTests|Statistical.*Tests' --xunit-output artifacts/statTitles68.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_statistical_plot_expressions_reference.py",
+    "python3 script/test_statistical_bin_edges_reference.py",
+    "python3 script/test_statistical_bin_projection_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/statTitles68",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 <changed inspector and test files>",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_statistical_settings_controls.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_student_artifact_replay.py --output <fresh-directory>"
+  ],
+  "summary": "The Mac typed the original histogram and displayed five bins, including two empty ones. Its numeric field had value 5 and no name, but the test read the label for the count. Replaced those cells with selectable native static text. Every default and configured inspection now requires a named, enabled, hittable field with its own exact formatted value. Added controls for swapped or missing names, disabled elements and wrong numbers. Kept the fixed math and screen probes. Linux passed 94 XCTest, 6 Swift Testing, 8 and 11 UI verifier controls, 17 and 27 statistical cases, 36 edge and 48 projection cases per helper and both student document directions.",
+  "details": {
+    "earlierNativeReport": "Docs/Evidence/Cloud-Native-15dd39b.json",
+    "actualPriorState": "StaticText, 0x7a8f989900, {{996.0, 163.0}, {8.0, 16.0}}, identifier: 'workspace.analysis.statistical.binCount', value: 5, Disabled",
+    "priorPRPortable": {
+      "sourceCommit": "dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c",
+      "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
+      "archive": "Docs/Evidence/Cloud-Portable-dfcf04b.zip",
+      "sha256": "1cdc6dd5cb39e0a0b1325033b65c500bb9c999fc6ef46cd2840ff7f59003a1ae",
+      "referenceLogsVerified": 69,
+      "actualTests": [
+        1478,
+        75
+      ]
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-017": "A named statistical inspector separates quantity and formatted count. New native execution pending.",
+    "NATIVE-011": "Prior 15dd39b failure preserved. Original count required as the string value, with a separate required localized quantity title. No physical VoiceOver pass inferred."
+  },
+  "files": [
+    {
+      "path": "logs/statTitles68-first.log",
+      "bytes": 16272,
+      "sha256": "acf8521845b89772984e99cd52b57f634b9a872469d9586d10ea652daaf1699f"
+    },
+    {
+      "path": "artifacts/statTitles68.xml",
+      "bytes": 15817,
+      "sha256": "c5f7426c4b2856e8b7b58f1d40306d7f913bb663782fa2ca4beac5fd8dc153d8"
+    },
+    {
+      "path": "artifacts/statTitles68-swift-testing.xml",
+      "bytes": 954,
+      "sha256": "cef33d728aef057e35f12ba1ec7394c17e42c96d0da671ab29acb5ea1feccdc0"
+    },
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 491301,
+      "sha256": "c308db08061d66704addccb956b6fbf710e92b55cad378d7696ec062dc82f381"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ReferenceResults.json",
+      "bytes": 397067,
+      "sha256": "3db2a7c601032d4fffc4a059dbe7cd7a9fdcc55d602dcbfad6ea0fc79e09dcf8"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/BinEdgeResults.json",
+      "bytes": 352460,
+      "sha256": "294121ddacfce5f933477ffaac3f4305d86d57bfbc0b78366bcb01b27604d335"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ProjectionResults.json",
+      "bytes": 979240,
+      "sha256": "9e30ec14f5b6d7c92673c064a9d70d424e31c79447102a3a4511dce9db1d9af7"
+    },
+    {
+      "path": "artifacts/student-workflow/statTitles68/Results.json",
+      "bytes": 587464,
+      "sha256": "788f61c25361a021d2a7d96765916e888ea5de46b0472bf80854c0a864d7cc62"
+    },
+    {
+      "path": "artifacts/native-statistical-ui-controls/Source.json",
+      "bytes": 798,
+      "sha256": "beb41f7f602d634d42854b4ec3c5282afddfd0f667f759cf4a86a134a8e10b5e"
+    },
+    {
+      "path": "logs/parse.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/test_native_statistical_settings_controls.log",
+      "bytes": 3297,
+      "sha256": "04731ba8d328b4144b69dbf1642e11532261c9c26b47f6e2649822ae32259850"
+    },
+    {
+      "path": "logs/test_native_statistical_ui_controls.log",
+      "bytes": 2505,
+      "sha256": "14a954d1c3ea0dc1adc492a4d294fd008bb925357e26e2cf2e3fa0b168fa390c"
+    },
+    {
+      "path": "logs/test_native_student_artifact_replay.log",
+      "bytes": 3989,
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "path": "logs/test_native_student_evidence.log",
+      "bytes": 2314,
+      "sha256": "f57949aca3af6add7dfabce7442848a4af27fcaea318e64f3fdfcc6d387c2d57"
+    },
+    {
+      "path": "logs/test_student_attachments.log",
+      "bytes": 76,
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "path": "logs/test_student_canvas_archive.log",
+      "bytes": 100,
+      "sha256": "40afceb65e60ee3d0ae4da407bc52cc44fa919e721fe47f95dd04906317638a1"
+    },
+    {
+      "path": "logs/autosave.json",
+      "bytes": 1116,
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    },
+    {
+      "path": "logs/configuration.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StatisticNames68.zip",
+    "sha256": "11034677b1f9ba6382efad9a5c5182b069de2515a088e5e1f2a805689c886be8",
+    "bytes": 179556
+  }
+}

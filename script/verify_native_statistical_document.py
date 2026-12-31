@@ -139,10 +139,7 @@ def check_ui(ui, directory, document, document_bytes, fixed):
             fields = summary.get('fields')
             require(isinstance(fields, dict) and set(fields) == set(graph['inspector']), 'Statistical inspector value set changed')
             for key, expected in graph['inspector'].items():
-                value = fields[key]
-                require(isinstance(value, dict) and value.get('identifier') == 'workspace.analysis.statistical.' + key
-                        and value.get('label') == expected and value.get('hittable') is True
-                        and isinstance(value.get('value'), str), 'Visible statistical summary changed at ' + key)
+                settings_evidence.check_summary_field(fields[key], key, expected)
     before = check_canvas(ui.get('beforeSaveCanvas'), 'stat02-canvas-before-save.png', directory, fixed)
     after = check_canvas(ui.get('afterReopenCanvas'), 'stat06-canvas-after-reopen.png', directory, fixed)
     require((before['width'], before['height']) == (after['width'], after['height']),

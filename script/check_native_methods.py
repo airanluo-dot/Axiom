@@ -70,6 +70,7 @@ SWIFT_TESTS = {
     'AxiomAppTests': [
         'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
         'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
+        'nativeStatisticNameAndSelectableValueUpdateIndependently()',
         'longStatisticalSourcePreservesEveryCommitDuringRapidInput()',
         'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
         'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',

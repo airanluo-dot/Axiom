@@ -3253,6 +3253,12 @@
           "sourceFingerprint": "1b882e139ed02ad9801a7624161674c1ac5a034f327021fa1f836dc4ee4e914b",
           "record": "Docs/Evidence/Cloud-PlotContext67.json",
           "scope": "Counting callback detects changes between histogram heights and colors. Lazy data branch remains uncalled."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+          "record": "Docs/Evidence/Cloud-StatisticNames68.json",
+          "scope": "A named statistical inspector separates quantity and formatted count. New native execution pending."
         }
       ]
     },
@@ -8066,6 +8072,12 @@
           "sourceFingerprint": "ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c",
           "record": "Docs/Evidence/Cloud-HostAndLogs67.json",
           "scope": "Verified real Mac Xcode receipt separately and checked recoverability of prior failed native test output. No physical result granted."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+          "record": "Docs/Evidence/Cloud-StatisticNames68.json",
+          "scope": "Prior 15dd39b failure preserved. Original count required as the string value, with a separate required localized quantity title. No physical VoiceOver pass inferred."
         }
       ]
     },
@@ -10344,11 +10356,11 @@
     "build": 68,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+    "implementationParent": "435b3e1678ec68ed646d153bb47b3f59fe19478d",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
-    "validation": "Clean Linux debug build passed all 40 commands, 1478 XCTest, 75 Swift Testing and 69 reference suites. Repeated helper workloads recorded separately.",
-    "ciStatus": "See the separate PR 1 workflow on 861d4dd, not established by local verification.",
+    "validation": "The Mac typed the original histogram and displayed five bins, including two empty ones. Its numeric field had value 5 and no name, but the test read the label for the count. Replaced those cells with selectable native static text. Every default and configured inspection now requires a named, enabled, hittable field with its own exact formatted value. Added controls for swapped or missing names, disabled elements and wrong numbers. Kept the fixed math and screen probes. Linux passed 94 XCTest, 6 Swift Testing, 8 and 11 UI verifier controls, 17 and 27 statistical cases, 36 edge and 48 projection cases per helper and both student document directions.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10472,8 +10484,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-TrashRecord67.json",
+    "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticNames68.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
@@ -10495,7 +10507,7 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-Early-15dd39b.json",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-15dd39b.json",
     "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",

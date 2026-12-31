@@ -73,3 +73,15 @@ python3 script/test_native_statistical_settings_controls.py --output artifacts/n
 Build 67 的原生 point readout 组件测试已有真实失败，主线程正在专门诊断；原学生实际 UI 测试结果与组件失败分开记录。本增量不删改组件断言。Finder 实际选中 URL 仍 not-run；全部 358 项最终验收及用户物理体验仍 pending。
 
 原 Save As / Picker 路径依据来自 Build 66 `0b8c184` 的真实 AX 附件，原件见 [NativePointAccessibility.md](NativePointAccessibility.md)。Apple [NSDocument.saveAs(_:)](https://developer.apple.com/documentation/appkit/nsdocument/saveas(_:)) 仅支持系统面板与文档位置接口选择，不能替代这次实际 UI 执行。
+
+## 数值名称与实际结果
+
+[15dd39b 的原生结果](Evidence/Cloud-Native-15dd39b.json)显示，长公式已经完整输入，
+实际直方图绘制了三个非空组，两个空组也计入总数。该次检查从标签查询字符“5”，
+截图与辅助功能树中的值是 5，标签为空，节点显示为禁用。原失败保留在
+[原始记录归档](Evidence/Cloud-Native-15dd39b.zip) 中。
+
+检查器现在采用可选取的只读文本。每个字段将数量名称放在辅助功能标签中，
+将实际格式化结果放在辅助功能值中，例如“分组数”和“5”。默认、配置后和重开后的
+检查都验证标识、名称、数值、启用状态和可操作性。交换名称和值、缺少任一项、
+将数字直接当作标签或禁用文本均不能通过。原始曲线、画布探针、计算期望和精度不变。

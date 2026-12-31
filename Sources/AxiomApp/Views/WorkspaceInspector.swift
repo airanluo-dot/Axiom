@@ -282,10 +282,10 @@ struct WorkspaceInspector: View {
     }
 
     private func statisticRow(_ title: String, value: String, id: String) -> some View {
-        LabeledContent {
-            Text(value).accessibilityIdentifier("workspace.analysis.statistical." + id)
-        } label: {
-            Text(title)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title).fixedSize().accessibilityHidden(true)
+            NativeStatisticReadout(title: title, value: value, key: id)
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
 

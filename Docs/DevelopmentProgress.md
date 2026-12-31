@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## StatisticNames68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `435b3e1678ec68ed646d153bb47b3f59fe19478d`. The source fingerprint is
+`68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c`. [Results and commands](Evidence/Cloud-StatisticNames68.json)
+and [raw outputs](Evidence/Cloud-StatisticNames68.zip) are from Linux before the push.
+
+The Mac typed the original histogram and displayed five bins, including two empty ones. Its numeric field had value 5 and no name, but the test read the label for the count. Replaced those cells with selectable native static text. Every default and configured inspection now requires a named, enabled, hittable field with its own exact formatted value. Added controls for swapped or missing names, disabled elements and wrong numbers. Kept the fixed math and screen probes. Linux passed 94 XCTest, 6 Swift Testing, 8 and 11 UI verifier controls, 17 and 27 statistical cases, 36 edge and 48 projection cases per helper and both student document directions.
+
+The [PR 1 Linux archive](Evidence/Cloud-Portable-dfcf04b.zip) matched the actual published digest, clean local Build 68 fingerprint and 69 individual log hashes. It predates this change. The [earlier native UI job](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388/job/163990760288) passed the original student workflow, then stopped at the first statistical field. The [separate full report](Evidence/Cloud-Native-15dd39b.json) preserves the failure and the known earlier AX traversal. Run the scoped Mac checks before claiming success on the revised fields.
+
 ## Build 68 共享环境完整复验
 
 [861d4dd](https://github.com/airanluo-dot/Axiom/commit/861d4dd51c7971f2a048a3c1a595f844d291171a) 与
