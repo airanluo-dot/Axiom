@@ -26,11 +26,16 @@
     280.0,
     545.0
   ],
-  "minimumCanvasHeight": 300,
+  "minimumCanvasHeight": 350,
   "finderExecution": "not-run",
   "finderIssues": [
     "[Errno 2] No such file or directory: '/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/ReadbackResults.json'"
   ],
   "scope": "Original Build 80 failure. The student case stopped before saving its file, so Finder could not run. No claim of a new Finder routing failure or a successful statistical UI measurement.",
-  "selectedArchiveSHA256": "4fedf221077bc3e8378a7d1e1ba4d21e739332bc187bccae88da5189ac87046b"
+  "selectedArchiveSHA256": "4fedf221077bc3e8378a7d1e1ba4d21e739332bc187bccae88da5189ac87046b",
+  "correction": "The initial readback used the separate statistical-canvas threshold of 300. The original student-curve assertion at line 1731 requires 350. The actual measured frame and raw files are unchanged.",
+  "minimumCanvasWidth": 180,
+  "gatePath": "Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+  "gateSourceSHA256": "dc25aefc4e9e4f2577f8580de3d70118d5e93e9bc54424df4b10cbf369f088a1",
+  "gateLine": 1731
 }

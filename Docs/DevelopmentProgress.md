@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## Build 81 · 实际画布复核与读数更正
+
+[原始屏幕和辅助功能记录](Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json)
+对应 `00f82d1` 的第二次 Mac 作业。学生画布高 322 点，原生用例仍在保存前停止。
+第一个读数说明误用了统计设置页的 300 点要求。学生场景同时绘制抛物线与直线，
+[原断言](../Tests/AxiomStudentUITests/StudentWorkflowUITests.swift#L1731)为宽度至少 180、高度至少 350。
+两处 Build 80 的摘要已更正，原始日志、截图和断言都没有改动。
+
+Build 80 和 81 的窗口高度分别为 609 和 621，编辑器与诊断条以外的画布分别为 299 和 322。
+第二个测试需要空白窗口，Finder 需要首次保存的真实文件。本次均未获得所需前置输入，
+不能据此推断文件关联再次失效。主发布包及其下载校验保持原状。
+
 ## Build 81 · 已提交源码的复核
 
 [PR 7](https://github.com/airanluo-dot/Axiom/pull/7) 使用 `37af388`。
@@ -32,7 +44,7 @@ Build 81 只用于验证修复。[公开 Beta 1](Evidence/Release-0.1.0-beta.1/R
 
 [PR 6 的原始记录](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)
 显示首次输入的窗口高度为 609 点。检查器高度已降至 545 点，
-曲线画布只有 532 × 299 点，原要求至少 480 × 300 点。
+曲线画布只有 532 × 299 点，两条学生曲线所在画布的原要求至少 180 × 350 点。
 学生用例在保存前停止，第二个统计测试没有取得全新空白文档。
 Finder 步骤因缺少原始学生文档回执而未运行，未据此认定文件关联回归。
 

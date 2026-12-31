@@ -3190,6 +3190,11 @@
           "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
           "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
           "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
+        },
+        {
+          "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+          "record": "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json",
+          "scope": "Actual first canvas 532 x 322. The unchanged student requirement is 180 x 350. There was no saved UI document for Finder."
         }
       ]
     },
@@ -3448,6 +3453,11 @@
           "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
           "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
           "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
+        },
+        {
+          "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+          "record": "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json",
+          "scope": "Actual first canvas 532 x 322. The unchanged student requirement is 180 x 350. There was no saved UI document for Finder."
         }
       ]
     },
@@ -9360,6 +9370,11 @@
           "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
           "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
           "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
+        },
+        {
+          "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+          "record": "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json",
+          "scope": "Actual first canvas 532 x 322. The unchanged student requirement is 180 x 350. There was no saved UI document for Finder."
         }
       ]
     },
@@ -11403,7 +11418,7 @@
     "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
     "verificationRecord": "Docs/Evidence/MacWindow81/LocalChecks.json",
     "validation": "Linux before commit: two new sizing tests failed with the old cap. 62 focused XCTest and 5 Swift Testing checks then passed, followed by 1626 XCTest and 75 Swift Testing and live student and statistical checks.",
-    "ciStatus": "Full portable run and reference logs verified. First Mac job did not acquire a hosted runner, retried on the original SHA. Await the actual Mac artifacts.",
+    "ciStatus": "The hosted Mac retry passed packaging, math, offline and helper checks. Actual student canvas measured 532 by 322, below the original height of 350. No student document was saved. Finder did not run.",
     "releaseStatus": "The public beta is Build 79. Build 81 is a later unreleased workspace correction, with no change to the release or tag.",
     "previousSource": {
       "implementationCommit": "ae44107f60e14a139e5fc8095d6b86904bcb4c93",
@@ -11478,6 +11493,10 @@
     "prMerge": "00f82d10216970bef3ad3b631899f4506657f202",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/7",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065",
-    "verificationBranch": "codex/mac-verified-20270101"
+    "verificationBranch": "codex/mac-verified-20270101",
+    "nativeRecords": [
+      "Docs/Evidence/MacWindow81/Integrated/PR7/SourceIndex.json",
+      "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json"
+    ]
   }
 }
