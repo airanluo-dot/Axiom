@@ -1,0 +1,54 @@
+name: Retain Build 63 native test diagnostics
+on:
+  push:
+    branches: [codex/cloud-native-evidence-20261231]
+    paths: ['.github/workflows/retain-build63-diagnostics.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the original archive and retain logs without Xcode result databases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18307872708/zip" > original.zip
+          echo "7302d9c72f952ccf334f88a56a21620c30e8fbe53421cc745c25841cc60f58ff  original.zip" | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import zipfile, hashlib, json
+          folder = Path("receipts")
+          folder.mkdir()
+          ledger = []
+          with zipfile.ZipFile("original.zip") as archive:
+              for entry in archive.infolist():
+                  path = PurePosixPath(entry.filename)
+                  if path.is_absolute() or ".." in path.parts or entry.is_dir():
+                      raise ValueError("Unexpected diagnostic entry")
+                  keep = (not any(p.endswith(".xcresult") for p in path.parts)
+                          and path.suffix.lower() in {".json", ".xml", ".log", ".txt", ".ips", ".png", ".axiom", ".jpg"}
+                          and entry.file_size <= 50000000)
+                  item = dict(path=entry.filename, bytes=entry.file_size, compressed=entry.compress_size, retained=keep)
+                  if keep:
+                      target = folder/path
+                      target.parent.mkdir(exist_ok=True, parents=True)
+                      data = archive.read(entry)
+                      item["sha256"] = hashlib.sha256(data).hexdigest()
+                      with target.open("xb") as stream:
+                          stream.write(data)
+                  ledger.append(item)
+          (folder/"ArchiveIndex.json").write_text(json.dumps(ledger, indent=2)+"\n")
+          print("Retained", sum(row["retained"] for row in ledger), "of", len(ledger), "original files")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-18307872708-verified-diagnostics
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+          compression-level: 9

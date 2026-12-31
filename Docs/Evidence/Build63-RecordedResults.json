@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "head": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+    "checkedMerge": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+    "tree": "fead7d85eea83ad5be7dece94be6a3da319fc778",
+    "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+    "version": {
+      "major": 0,
+      "minor": 1,
+      "patch": 0,
+      "prerelease": [
+        "beta",
+        "1"
+      ],
+      "build": 63,
+      "product": "Axiom",
+      "marketing": "0.1.0",
+      "semver": "0.1.0-beta.1",
+      "tag": "v0.1.0-beta.1",
+      "title": "Axiom 0.1.0 Beta 1",
+      "channel": "beta"
+    },
+    "worktreeChanges": []
+  },
+  "run": {
+    "id": 52910621638,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+    "conclusion": "failure",
+    "portableJob": 163806930489,
+    "nativeJob": 163806929825
+  },
+  "readback": {
+    "run": 52914318058,
+    "job": 163819016016,
+    "sourceCommit": "2ed813ac3b5f88b463e3e3df18c797ad259c7c39",
+    "status": "success",
+    "scope": "The reader independently downloaded and hashed existing ZIP bytes. It did not run product tests."
+  },
+  "archives": [
+    {
+      "id": 18307264086,
+      "name": "Axiom-core-evidence-bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+      "bytes": 949441,
+      "SHA256": "19b013ccbbadbd95abaea499434273edddd95a61642a12e59d2e43501e567dbe",
+      "publishedDigest": "sha256:19b013ccbbadbd95abaea499434273edddd95a61642a12e59d2e43501e567dbe"
+    },
+    {
+      "id": 18307872708,
+      "name": "Axiom-native-evidence-bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+      "bytes": 62794724,
+      "SHA256": "7302d9c72f952ccf334f88a56a21620c30e8fbe53421cc745c25841cc60f58ff",
+      "publishedDigest": "sha256:7302d9c72f952ccf334f88a56a21620c30e8fbe53421cc745c25841cc60f58ff"
+    }
+  ],
+  "portable": {
+    "status": "success",
+    "xunit": [
+      {
+        "artifact": 18307264086,
+        "path": "artifacts/portable-tests.xml",
+        "bytes": 167120,
+        "SHA256": "0e22eb18746f43d6c1723e8b0dd3047d2a17e83245194c05d0351e73044618aa",
+        "savedPath": "artifacts/ci-evidence-readback/18307264086/selected-0-portable-tests.xml",
+        "root": "testsuites",
+        "attributes": {},
+        "caseCount": 1042,
+        "failures": [],
+        "skipped": 0
+      },
+      {
+        "artifact": 18307264086,
+        "path": "artifacts/portable-tests-swift-testing.xml",
+        "bytes": 9688,
+        "SHA256": "13a31a042c8131f1bad1ab35149cc8ec6d7a8da42e61ec4f3bd3b1e056c8f513",
+        "savedPath": "artifacts/ci-evidence-readback/18307264086/selected-1-portable-tests-swift-testing.xml",
+        "root": "testsuites",
+        "attributes": {},
+        "caseCount": 69,
+        "failures": [],
+        "skipped": 0
+      }
+    ],
+    "referenceSuites": [
+      {
+        "script": "test_interfaces.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_precision_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_rational_projection_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_scientific_functions_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_linear_algebra_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_matrix_operations_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_distribution_moments_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_distribution_density_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_normal_tail_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_normal_interval_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_formula_context_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_recognized_latex_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_handwriting_diagnostics.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_scope_boundary_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_exact_geometry_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_complex_hyperbolic_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_complex_elementary_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_complex_arithmetic_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_polynomial_factor_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_native_polynomial_solve_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_polynomial_exclusions_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_quadratic_projection_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_list_control_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_conditional_component_shapes.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_nested_control_shapes.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_collection_control_shapes.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_arc_intersections_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_conic_precision_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_factored_conic_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_centered_rank_one_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_small_eigen_reference.py",
+        "exitCode": 0
+      },
+      {
+        "script": "test_student_workflow.py",
+        "exitCode": 0
+      }
+    ]
+  },
+  "native": {
+    "status": "failure",
+    "system": "Darwin",
+    "osVersion": "27.0.1",
+    "architecture": "arm64",
+    "nativeTests": {
+      "executed": false,
+      "reason": "Swift Testing macro expansion failed to compile NativeGraphAnalysisIntentTests.swift:26. Do not count any native Swift test as passed for this source."
+    },
+    "isolatedRaster": {
+      "executed": false,
+      "reason": "--skip-build discovery attempted to load the absent AxiomAppTests.xctest executable. No independent PNG was produced."
+    },
+    "ui": {
+      "receiptPath": "artifacts/native-student-ui/NativeStudentUIResults.json",
+      "receiptSHA256": "b83ae44e5abde7fd94c03553d51a0e996a5984422bd947ca79b4e8656a6ae71b",
+      "details": {
+        "schemaVersion": 1,
+        "startedUTC": "2026-12-31T06:02:07.378039+00:00",
+        "scope": "native typed student workflow; not full 358-requirement acceptance",
+        "appPath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+        "environment": {
+          "system": "Darwin",
+          "machine": "arm64",
+          "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+          "macos": "27.0.1",
+          "xcode": "Xcode 27.1\nBuild version 27A9275",
+          "sdk": "27.0",
+          "hw.model": "VirtualMac2,1",
+          "hw.memsize": "7516192768"
+        },
+        "commands": [
+          {
+            "argv": [
+              "sw_vers",
+              "-productVersion"
+            ],
+            "log": "Logs/macos-version.log",
+            "processID": 40300,
+            "exitCode": 0,
+            "elapsedSeconds": 0.016863667000052374
+          },
+          {
+            "argv": [
+              "xcodebuild",
+              "-version"
+            ],
+            "log": "Logs/xcode-version.log",
+            "processID": 40301,
+            "exitCode": 0,
+            "elapsedSeconds": 0.2675752499999362
+          },
+          {
+            "argv": [
+              "xcrun",
+              "--sdk",
+              "macosx",
+              "--show-sdk-version"
+            ],
+            "log": "Logs/sdk-version.log",
+            "processID": 40303,
+            "exitCode": 0,
+            "elapsedSeconds": 0.013945165999984965
+          },
+          {
+            "argv": [
+              "sysctl",
+              "-n",
+              "hw.model"
+            ],
+            "log": "Logs/hw-model.log",
+            "processID": 40304,
+            "exitCode": 0,
+            "elapsedSeconds": 0.011991249999937281
+          },
+          {
+            "argv": [
+              "sysctl",
+              "-n",
+              "hw.memsize"
+            ],
+            "log": "Logs/hw-memsize.log",
+            "processID": 40305,
+            "exitCode": 0,
+            "elapsedSeconds": 0.007207291999975496
+          },
+          {
+            "argv": [
+              "pgrep",
+              "-x",
+              "Axiom"
+            ],
+            "log": "Logs/existing-app-processes.log",
+            "processID": 40306,
+            "exitCode": 1,
+            "elapsedSeconds": 0.051776917000097455
+          },
+          {
+            "argv": [
+              "codesign",
+              "--verify",
+              "--deep",
+              "--strict",
+              "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+            ],
+            "log": "Logs/app-signature-verification.log",
+            "processID": 40307,
+            "exitCode": 0,
+            "elapsedSeconds": 0.30990204200020344
+          },
+          {
+            "argv": [
+              "xcodebuild",
+              "-project",
+              "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+              "-scheme",
+              "AxiomStudentUITests",
+              "-configuration",
+              "Debug",
+              "-destination",
+              "platform=macOS,arch=arm64",
+              "-derivedDataPath",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData",
+              "-resultBundlePath",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Build.xcresult",
+              "build-for-testing"
+            ],
+            "log": "Logs/build-for-testing.log",
+            "processID": 40308,
+            "exitCode": 0,
+            "elapsedSeconds": 202.12937587500005
+          },
+          {
+            "argv": [
+              "xcodebuild",
+              "test-without-building",
+              "-xctestrun",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun",
+              "-destination",
+              "platform=macOS,arch=arm64",
+              "-parallel-testing-enabled",
+              "NO",
+              "-resultBundlePath",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult"
+            ],
+            "log": "Logs/test-without-building.log",
+            "processID": 48279,
+            "exitCode": 65,
+            "elapsedSeconds": 25.116441375000022
+          },
+          {
+            "argv": [
+              "xcrun",
+              "xcresulttool",
+              "get",
+              "test-results",
+              "summary",
+              "--path",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult"
+            ],
+            "log": "Logs/xcresult-summary.log",
+            "processID": 49147,
+            "exitCode": 0,
+            "elapsedSeconds": 3.516509666000047
+          },
+          {
+            "argv": [
+              "xcrun",
+              "xcresulttool",
+              "export",
+              "attachments",
+              "--path",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult",
+              "--output-path",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Attachments"
+            ],
+            "log": "Logs/xcresult-attachments.log",
+            "processID": 49511,
+            "exitCode": 0,
+            "elapsedSeconds": 0.08374895799988735
+          }
+        ],
+        "verificationIssues": [
+          "Actual XCUITest execution failed",
+          "No UI test receipt; an empty/aborted test run is not a pass",
+          "No UI-saved document; helpers were not allowed to create one"
+        ],
+        "uiTestExecution": "failed",
+        "physicalMacAcceptance": "pending",
+        "fullVisualReview": "pending",
+        "passed": false,
+        "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+        "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+        "sourceWorktreeChanges": [],
+        "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+        "configurationChecks": {
+          "passed": true,
+          "checks": [
+            "unique-PBX-object-identifiers",
+            "UI-product-and-source-group",
+            "shared-serial-active-scheme",
+            "Xcode-only-test-target"
+          ],
+          "xcodeProjectParse": "not-run",
+          "macOSCompile": "not-run",
+          "nativeUI": "not-run"
+        },
+        "lastCommand": "xcresult-attachments",
+        "appInfo": {
+          "CFBundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "CFBundleVersion": "63",
+          "CFBundleShortVersionString": "0.1.0",
+          "AxiomReleaseVersion": "0.1.0-beta.1",
+          "AxiomReleaseChannel": "beta"
+        },
+        "configuredVersion": {
+          "major": 0,
+          "minor": 1,
+          "patch": 0,
+          "prerelease": [
+            "beta",
+            "1"
+          ],
+          "build": 63,
+          "product": "Axiom"
+        },
+        "binarySHA256": {
+          "Axiom": "e0e22eb7b201affda14c8df5496a994d064f70343eb026cec47981ccd3aef8fe",
+          "axiom": "3ea31fa9763ddf8ecca478fb23bc39f5587be84ef45b652b46b9eca4bb94538f",
+          "axiom-mcp": "2ddca8423347decaeb6ad9a67b773410500622d3b3c5da63e839ec1b4a9ed88a"
+        },
+        "generatedTestRun": {
+          "path": "DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun",
+          "sha256": "9834298c04cde0fea8ba29927a50dabc57e4dc82babbaa56b6239f074ff7d6c9"
+        },
+        "xcresultPath": "StudentUI.xcresult",
+        "xcresultSummary": {
+          "devicesAndConfigurations": [
+            {
+              "device": {
+                "architecture": "arm64",
+                "deviceId": "5a352131d6d9b429c7f05360fa473467691878c9",
+                "deviceName": "My Mac",
+                "modelName": "Virtual Machine",
+                "osBuildNumber": "26A434",
+                "osVersion": "27.0.1",
+                "platform": "macOS"
+              },
+              "expectedFailures": 0,
+              "failedTests": 1,
+              "passedTests": 0,
+              "skippedTests": 0,
+              "testPlanConfiguration": {
+                "configurationId": "1",
+                "configurationName": "Test Scheme Action"
+              }
+            }
+          ],
+          "environmentDescription": "AxiomStudentUITests · Built with macOS 27.0.1",
+          "expectedFailures": 0,
+          "failedTests": 1,
+          "finishTime": 1798697153.577,
+          "passedTests": 0,
+          "result": "Failed",
+          "runtimeWarnings": [],
+          "skippedTests": 0,
+          "startTime": 1798697133.272,
+          "statistics": [],
+          "testFailures": [
+            {
+              "failureText": "-[XCUIElementMacOSEventTarget clickWithError:]_block_invoke cannot be called with Touch Bar elements, not valid for \"Cancel\" Button.",
+              "targetName": "AxiomStudentUITests",
+              "testIdentifier": 1,
+              "testIdentifierString": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+              "testIdentifierURL": "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen",
+              "testName": "testTypedCurvesIntersectionsSaveAndReopen()"
+            }
+          ],
+          "title": "Test - AxiomStudentUITests",
+          "topInsights": [],
+          "totalTestCount": 1
+        },
+        "finishedUTC": "2026-12-31T06:05:59.585728+00:00"
+      }
+    },
+    "recognition": {
+      "receiptPath": "artifacts/formula-recognition-bundle/Results.json",
+      "receiptSHA256": "12d7a9fbb8b35862bba61674764e99c2a51023948e99292dee07a2e26447212c",
+      "status": "passed",
+      "uniqueImages": 6,
+      "uniqueArchivedDrawings": 1,
+      "printedRecognition": {
+        "count": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      "printedMathematics": {
+        "count": 20,
+        "passed": 20,
+        "failed": 0
+      },
+      "boundedIncompleteRequests": {
+        "count": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "drawingRecognition": {
+        "count": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "drawingMathematics": {
+        "count": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "defaultStrokeRecognition": {
+        "count": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "defaultStrokeMathematics": {
+        "count": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "simulatedCorrection": {
+        "count": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "scope": "Actual relocated packaged CLI/MCP, six unchanged original images, one original archived pen drawing, one bounded incomplete image request, and the default shared stroke path per protocol. Four single-formula candidates receive independent AST/value checks; plain text and separated formulas are never sent to parse/evaluate. The drawing mathematical reference is used only after real inference. No installation artifact is published.",
+      "fullHandwritingAcceptance": "not-established",
+      "physicalAcceptance": "not-established",
+      "generalAccuracy": "not-established"
+    },
+    "independentHandwriting": {
+      "receiptPath": "artifacts/handwriting-diagnostics/Results.json",
+      "receiptSHA256": "376607583445d7e9ba6f3f878dc6193e87f6f6d17cad152f62d87927d55360e4",
+      "status": "diagnostic-failures",
+      "strokeTextChecks": [
+        {
+          "protocol": "CLI",
+          "name": "stroke-text-cli",
+          "passed": true,
+          "observation": {
+            "source": "pencilkit-strokes",
+            "textReturned": false,
+            "candidateCount": 1,
+            "fractionCandidateCount": 1,
+            "formulaComplete": null,
+            "formulaTermination": null,
+            "candidateSources": [
+              "coreml-formula-drawing"
+            ],
+            "pencilKitWholeTextReturned": false,
+            "pencilKitGroupTexts": [
+              null,
+              null,
+              null
+            ],
+            "supplementSource": "coreml-formula-drawing",
+            "supplementStatus": "candidate",
+            "supplementFormulaComplete": true,
+            "supplementFormulaTermination": "end-token",
+            "supplementFailure": null
+          },
+          "candidateID": "formula-drawing-cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+          "candidateSource": "coreml-formula-drawing",
+          "recognizedExpression": "\\frac { 2 } { 3 }",
+          "mathematicalChecks": [
+            {
+              "stage": "recognized",
+              "requests": {
+                "parse": {
+                  "operation": "parse",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 3 }"
+                  }
+                },
+                "evaluate": {
+                  "operation": "evaluate",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 3 }"
+                  }
+                }
+              },
+              "results": {
+                "parse": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "2"
+                    }
+                  },
+                  "operation": "/",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "3"
+                    }
+                  }
+                },
+                "evaluate": {
+                  "exact": true,
+                  "text": "2/3",
+                  "value": {
+                    "exact": {
+                      "_0": {
+                        "denominator": "3",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                }
+              },
+              "expectedAST": {
+                "kind": "binary",
+                "operation": "/",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "2",
+                    "denominator": "1"
+                  }
+                },
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "3",
+                    "denominator": "1"
+                  }
+                }
+              },
+              "expectedValue": "2/3",
+              "issues": [],
+              "passed": true
+            },
+            {
+              "stage": "edited",
+              "requests": {
+                "parse": {
+                  "operation": "parse",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 4 }"
+                  }
+                },
+                "evaluate": {
+                  "operation": "evaluate",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 4 }"
+                  }
+                }
+              },
+              "results": {
+                "parse": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "2"
+                    }
+                  },
+                  "operation": "/",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "4"
+                    }
+                  }
+                },
+                "evaluate": {
+                  "exact": true,
+                  "text": "1/2",
+                  "value": {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "1"
+                      }
+                    }
+                  }
+                }
+              },
+              "expectedAST": {
+                "kind": "binary",
+                "operation": "/",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "2",
+                    "denominator": "1"
+                  }
+                },
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "4",
+                    "denominator": "1"
+                  }
+                }
+              },
+              "expectedValue": "1/2",
+              "issues": [],
+              "passed": true
+            }
+          ],
+          "simulatedUserEdit": "\\frac { 2 } { 4 }"
+        },
+        {
+          "protocol": "MCP",
+          "name": "stroke-text-mcp",
+          "passed": true,
+          "observation": {
+            "source": "pencilkit-strokes",
+            "textReturned": false,
+            "candidateCount": 1,
+            "fractionCandidateCount": 1,
+            "formulaComplete": null,
+            "formulaTermination": null,
+            "candidateSources": [
+              "coreml-formula-drawing"
+            ],
+            "pencilKitWholeTextReturned": false,
+            "pencilKitGroupTexts": [
+              null,
+              null,
+              null
+            ],
+            "supplementSource": "coreml-formula-drawing",
+            "supplementStatus": "candidate",
+            "supplementFormulaComplete": true,
+            "supplementFormulaTermination": "end-token",
+            "supplementFailure": null
+          },
+          "candidateID": "formula-drawing-cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+          "candidateSource": "coreml-formula-drawing",
+          "recognizedExpression": "\\frac { 2 } { 3 }",
+          "mathematicalChecks": [
+            {
+              "stage": "recognized",
+              "requests": {
+                "parse": {
+                  "operation": "parse",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 3 }"
+                  }
+                },
+                "evaluate": {
+                  "operation": "evaluate",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 3 }"
+                  }
+                }
+              },
+              "results": {
+                "parse": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "2"
+                    }
+                  },
+                  "operation": "/",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "3"
+                    }
+                  }
+                },
+                "evaluate": {
+                  "exact": true,
+                  "text": "2/3",
+                  "value": {
+                    "exact": {
+                      "_0": {
+                        "denominator": "3",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                }
+              },
+              "expectedAST": {
+                "kind": "binary",
+                "operation": "/",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "2",
+                    "denominator": "1"
+                  }
+                },
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "3",
+                    "denominator": "1"
+                  }
+                }
+              },
+              "expectedValue": "2/3",
+              "issues": [],
+              "passed": true
+            },
+            {
+              "stage": "edited",
+              "requests": {
+                "parse": {
+                  "operation": "parse",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 4 }"
+                  }
+                },
+                "evaluate": {
+                  "operation": "evaluate",
+                  "arguments": {
+                    "expression": "\\frac { 2 } { 4 }"
+                  }
+                }
+              },
+              "results": {
+                "parse": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "2"
+                    }
+                  },
+                  "operation": "/",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "4"
+                    }
+                  }
+                },
+                "evaluate": {
+                  "exact": true,
+                  "text": "1/2",
+                  "value": {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "1"
+                      }
+                    }
+                  }
+                }
+              },
+              "expectedAST": {
+                "kind": "binary",
+                "operation": "/",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "2",
+                    "denominator": "1"
+                  }
+                },
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "4",
+                    "denominator": "1"
+                  }
+                }
+              },
+              "expectedValue": "1/2",
+              "issues": [],
+              "passed": true
+            }
+          ],
+          "simulatedUserEdit": "\\frac { 2 } { 4 }"
+        }
+      ],
+      "failures": [
+        "The isolated native raster PNG is unavailable"
+      ],
+      "derivedImage": {
+        "path": "/Users/runner/work/Axiom/Axiom/artifacts/formula-recognition/handwriting-raster-isolated.png",
+        "status": "not-produced",
+        "reason": "The isolated native raster test must produce this PNG; no replacement image generated"
+      }
+    },
+    "relocation": {
+      "receiptPath": "artifacts/native-bundle/RelocationResults.json",
+      "receiptSHA256": "63ce7d31d6472668b0088f8071f559e5494a15734f0530834ea0ce6cda92b9d7",
+      "status": "passed",
+      "mathChecks": {
+        "count": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "referenceSuites": [
+        {
+          "name": "normal-tail",
+          "expectedCaseCount": 50,
+          "result": "/Users/runner/work/Axiom/Axiom/artifacts/native-bundle/normal-tail-RelocatedResults.json",
+          "passed": true,
+          "exitCode": 0,
+          "sha256": "c38c2d60e69146e89f3593a73ef1d7afb5adc015c80f3f51a2eab7af709cd916",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "binarySHA256": {
+            "axiom": "3ea31fa9763ddf8ecca478fb23bc39f5587be84ef45b652b46b9eca4bb94538f",
+            "axiom-mcp": "2ddca8423347decaeb6ad9a67b773410500622d3b3c5da63e839ec1b4a9ed88a"
+          },
+          "cliPassed": 50,
+          "mcpPassed": 50,
+          "verificationIssues": []
+        },
+        {
+          "name": "normal-interval",
+          "expectedCaseCount": 35,
+          "result": "/Users/runner/work/Axiom/Axiom/artifacts/native-bundle/normal-interval-RelocatedResults.json",
+          "passed": true,
+          "exitCode": 0,
+          "sha256": "8cf780f42353b01cff5d23e80c51035e364483ac6d3ae8d51cca8ec796b2150f",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "binarySHA256": {
+            "axiom": "3ea31fa9763ddf8ecca478fb23bc39f5587be84ef45b652b46b9eca4bb94538f",
+            "axiom-mcp": "2ddca8423347decaeb6ad9a67b773410500622d3b3c5da63e839ec1b4a9ed88a"
+          },
+          "cliPassed": 35,
+          "mcpPassed": 35,
+          "verificationIssues": []
+        },
+        {
+          "name": "factored-conic",
+          "expectedCaseCount": 25,
+          "result": "/Users/runner/work/Axiom/Axiom/artifacts/native-bundle/factored-conic-RelocatedResults.json",
+          "passed": true,
+          "exitCode": 0,
+          "sha256": "1f304c80bf67a24f5f5e82fa40905ab52c51a06a252d49e301a94a48062fdc51",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "binarySHA256": {
+            "axiom": "3ea31fa9763ddf8ecca478fb23bc39f5587be84ef45b652b46b9eca4bb94538f",
+            "axiom-mcp": "2ddca8423347decaeb6ad9a67b773410500622d3b3c5da63e839ec1b4a9ed88a"
+          },
+          "cliPassed": 25,
+          "mcpPassed": 25,
+          "verificationIssues": []
+        },
+        {
+          "name": "rational-projection",
+          "expectedCaseCount": 45,
+          "result": "/Users/runner/work/Axiom/Axiom/artifacts/native-bundle/rational-projection-RelocatedResults.json",
+          "passed": true,
+          "exitCode": 0,
+          "sha256": "91397b1cf7c4a53676071e3f5772a94076e10e1547d3b27c3f3cbcfc6d7ab503",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "binarySHA256": {
+            "axiom": "3ea31fa9763ddf8ecca478fb23bc39f5587be84ef45b652b46b9eca4bb94538f",
+            "axiom-mcp": "2ddca8423347decaeb6ad9a67b773410500622d3b3c5da63e839ec1b4a9ed88a"
+          },
+          "cliPassed": 45,
+          "mcpPassed": 45,
+          "verificationIssues": []
+        },
+        {
+          "name": "scientific-functions",
+          "expectedCaseCount": 156,
+          "result": "/Users/runner/work/Axiom/Axiom/artifacts/native-bundle/scientific-functions-RelocatedResults.json",
+          "passed": true,
+          "exitCode": 0,
+          "sha256": "dd68df44736afcad26ee9b25b20d2bb395236972f4c058284a648b661a472a10",
+          "sourceFingerprint": null,
+          "binarySHA256": null,
+          "cliPassed": 156,
+          "mcpPassed": 156,
+          "verificationIssues": []
+        }
+      ],
+      "physicalMacAcceptance": "not-established-by-this-script"
+    },
+    "flint": {
+      "receiptPath": "artifacts/native-flint-functions/Results.json",
+      "receiptSHA256": "b6f6d700f6b5fa1920b02a057f2cf84f214b2b8f75bb17ad4de8261ae2a0663d",
+      "passed": true,
+      "verificationIssues": [],
+      "installationCheck": {
+        "buildSHA256": "0538d4e733beb3d24891c173449f3235d0c1577685645a7254326aac05ea6dda",
+        "installedSHA256": "d40b77b1328179d07c3ebc5881ef44251bf7188a90061e14047ec44209ab03b5",
+        "method": "byte equality after replaying FLINT install_name_tool -id on a private copy",
+        "verified": true,
+        "commands": [
+          {
+            "argv": [
+              "/usr/bin/xcrun",
+              "otool",
+              "-D",
+              "/Users/runner/work/Axiom/Axiom/.native-math/build/flint/libflint.24.0.dylib"
+            ],
+            "exitCode": 0,
+            "stdout": "/Users/runner/work/Axiom/Axiom/.native-math/build/flint/libflint.24.0.dylib:\n/Users/runner/work/Axiom/Axiom/.native-math/build/flint/libflint.24.0.dylib\n",
+            "stderr": ""
+          },
+          {
+            "argv": [
+              "/usr/bin/xcrun",
+              "otool",
+              "-D",
+              "/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib"
+            ],
+            "exitCode": 0,
+            "stdout": "/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib:\n/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib\n",
+            "stderr": ""
+          },
+          {
+            "argv": [
+              "/usr/bin/xcrun",
+              "install_name_tool",
+              "-id",
+              "/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-flint-functions/replay-vdps17pe/libflint.dylib"
+            ],
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "argv": [
+              "/usr/bin/xcrun",
+              "otool",
+              "-D",
+              "/Users/runner/work/Axiom/Axiom/artifacts/native-flint-functions/replay-vdps17pe/libflint.24.0.dylib"
+            ],
+            "exitCode": 0,
+            "stdout": "/Users/runner/work/Axiom/Axiom/artifacts/native-flint-functions/replay-vdps17pe/libflint.24.0.dylib:\n/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib\n",
+            "stderr": ""
+          }
+        ],
+        "builtID": "/Users/runner/work/Axiom/Axiom/.native-math/build/flint/libflint.24.0.dylib",
+        "installedID": "/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib",
+        "replayedID": "/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib",
+        "replayedSHA256": "d40b77b1328179d07c3ebc5881ef44251bf7188a90061e14047ec44209ab03b5"
+      },
+      "upstreamFunctions": [
+        {
+          "testFunctions": [
+            "fmpz_poly_is_squarefree",
+            "fmpz_poly_num_real_roots_sturm"
+          ],
+          "passedFunctions": [
+            "fmpz_poly_is_squarefree",
+            "fmpz_poly_num_real_roots_sturm"
+          ],
+          "exitCode": 0,
+          "logSHA256": "79b84d953bc1545612d51d2f0357c765624e3c8984204365acb328013e6608c6"
+        },
+        {
+          "testFunctions": [
+            "arb_hypgeom_erfinv"
+          ],
+          "passedFunctions": [
+            "arb_hypgeom_erfinv"
+          ],
+          "exitCode": 0,
+          "logSHA256": "3ab7ccdb68c5adc2df1426277b5e6a4b025e46921ca64da17a8696e2ad0434b5"
+        }
+      ]
+    }
+  },
+  "knownAdditionalNumericalFailures": {
+    "baselineRun": 52912879255,
+    "receipt": "Docs/Evidence/NumericalRisk-Build63-Before.json",
+    "failuresPerProtocol": [
+      "large-radian-real",
+      "inverse-extreme-units",
+      "solve-extreme-units"
+    ],
+    "harnessVerificationIssues": []
+  },
+  "acceptance": {
+    "originalRequirements": 358,
+    "allRequireFinalAcceptance": true,
+    "releaseAllowed": false,
+    "scope": "Selected automated evidence only. Neither complete functionality nor physical Mac acceptance is established."
+  }
+}

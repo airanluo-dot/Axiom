@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## HistoricalReadback65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `8980bdb5b900d43412d2314ad1396a660608581e`. The source fingerprint is
+`0941b011819b7ad3c05f457add18ff1d259c39fe920e454402f432792978801f`. [Results and commands](Evidence/Cloud-HistoricalReadback65.json)
+and [raw outputs](Evidence/Cloud-HistoricalReadback65.zip) are from Linux before the push.
+
+Merged the original Build 63 diagnostics and subsequent angle, discrete and format evidence branches with no changes to product source. Checked the Git object identity and SHA256 of eleven archived files. The historical-only runner refused this newer product as expected. A separate run passed all four original numerical inputs through both current helpers, including exact/real large angles and the two extreme matrix identities. The workspace angle check also passed both directions.
+
+Historical scripts remain scoped to their named branches. Next integrate the
+SVG and bilingual controls, keep developer-only archives out of packaged
+application resources and validate the distribution. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735)
+uses 92d1709. No replay is counted as actual Apple execution.
+
 ## NaturalHistory65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `6f48bda038c554bf85d50863301400a28de3a7c6`. The source fingerprint is

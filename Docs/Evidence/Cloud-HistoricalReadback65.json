@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:19:54.815987+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8980bdb5b900d43412d2314ad1396a660608581e",
+  "sourceFingerprint": "0941b011819b7ad3c05f457add18ff1d259c39fe920e454402f432792978801f",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/reproduce_numerical_risks.py",
+    "python3 /workspace/scratch/rerun-risk-inputs.py",
+    "python3 script/test_workspace_radians.py --output artifacts/workspace-radians/HistoryBatchResults.json",
+    "python3 script/test_native_format_roundtrip.py --self-test"
+  ],
+  "summary": "Merged the original Build 63 diagnostics and subsequent angle, discrete and format evidence branches with no changes to product source. Checked the Git object identity and SHA256 of eleven archived files. The historical-only runner refused this newer product as expected. A separate run passed all four original numerical inputs through both current helpers, including exact/real large angles and the two extreme matrix identities. The workspace angle check also passed both directions.",
+  "details": {
+    "merged": [
+      "506848b79510812e7fb6790d4a03a2b7dfabf748",
+      "62c89bbff9f1813d0536efd450adcf3a2224db47",
+      "ff17516541930d1c6a36748d5093f0d285a62c95",
+      "8868f796dc5b8dbf5c04e02640478e6214d2840e",
+      "10f268950ba511ef7c254ace93654665c65f0c2e"
+    ],
+    "files": {
+      "Docs/Evidence/Build63-ArtifactReadback.json": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "e71aa84d24552234d6ca9ebb9d6d61450ff1b122",
+        "sha256": "714d813a5413a0f6841a2d2f58ec22afd93066a103ae1f1573f6a81d358725c5"
+      },
+      "Docs/Evidence/Build63-Native-CI.log": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "c38299dbdd42b9dfeea1c1902c9b86bbda0a6630",
+        "sha256": "d3c7ae1bcd00a6a56c53bd3b0c416480e4046e3b32eaec6df207b405c657e2b4"
+      },
+      "Docs/Evidence/Build63-Portable-CI.log": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "523af74bc9493f1a2f36f69720059f76172acf2f",
+        "sha256": "9346c73d10a58bf31974aa54e868641771887a82d4e9cdf25fcb3b2062327b86"
+      },
+      "Docs/Evidence/Build63-RecordedResults.json": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "a4c3afb45eaffcdacc016da4c9f46617bd310ad5",
+        "sha256": "bef1b46a01cc14567947cb7fff491376d9ea2e1108971b77e5e5e6dc6d6f5d06"
+      },
+      "Docs/Evidence/NativeFormatVerifier-95be0a2f.json": {
+        "sources": [
+          "62c89bbff9f1813d0536efd450adcf3a2224db47"
+        ],
+        "object": "090a677dd809d5768ecd87efd24a4f4ae65bd7da",
+        "sha256": "03f9cbd1293184f47028b339b1c8ff3a3912164a7e9453f10a58e723c845566f"
+      },
+      "Docs/Evidence/NativeFormatVerifier-95be0a2f.log": {
+        "sources": [
+          "62c89bbff9f1813d0536efd450adcf3a2224db47"
+        ],
+        "object": "ea111526fe62097f48e94d7a32acf406f6239f9d",
+        "sha256": "856cb71dfa8c4fe8084dfdd2b8020b63293bcac03fe7b70e1d11cdb2121415cd"
+      },
+      "Docs/Evidence/NumericalRisk-Build63-Before.json": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "4cb41796de3f9c953b358a2ab78782a7d790f626",
+        "sha256": "e2f22ae4008c2935ea72d51004119de8aa1f803e8b01398890b1c37a5cf0fe1b"
+      },
+      "Docs/Evidence/NumericalRisk-Reproduction-SetupFailure.json": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "9478ddf1f9266e02ae9470d5343df1aa094e77f3",
+        "sha256": "c32a7d0ec7940ad0d0f54c8d0bdd46f71aa2d0f47bb11278197479c2bd187890"
+      },
+      "Docs/Evidence/NumericalRisk-Reproduction-SetupFailure.log": {
+        "sources": [
+          "ff17516541930d1c6a36748d5093f0d285a62c95"
+        ],
+        "object": "e46fdbbc048dc74020e6ed3806337f733726297b",
+        "sha256": "7c5f3f394012b5d7a1d85cc1a726243710a25808c71bfd80f0de66369b32f45d"
+      },
+      "Docs/Evidence/WorkspaceRadianSources-87dabc8.json": {
+        "sources": [
+          "506848b79510812e7fb6790d4a03a2b7dfabf748"
+        ],
+        "object": "6acfd7baabfe8dd993c950c932128e9072594f63",
+        "sha256": "2d027561e27b4070ca0c0ed97a9a6261f6dd4acd0a6d9dd273c648387b1604c6"
+      },
+      "Docs/Evidence/WorkspaceRadianSources-87dabc8.log": {
+        "sources": [
+          "506848b79510812e7fb6790d4a03a2b7dfabf748"
+        ],
+        "object": "40b7d9e789e8c1622dd9ac7c274d4a4be7417c1e",
+        "sha256": "816ba640de4dab817f865ad12a2fc722d7eb7c09b93468b2d17cabdf8f08694e"
+      }
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "SCI-010": "Replayed the original large integer sine with both real and exact inputs and an independent libm reference.",
+    "AGENT-019": "Current executable replies match for the four original numerical risks."
+  },
+  "files": [
+    {
+      "path": "logs/archival-sources.json",
+      "bytes": 3418,
+      "sha256": "8799b0ff6a38ea180bc9b0bb2c0f986a8feb11611fccaeb982db3d941f978e62"
+    },
+    {
+      "path": "logs/original-source-only-rejection.json",
+      "bytes": 2002,
+      "sha256": "79c97c1563ad266384adbe6495307696ec56dc9f5c36a859256f89bc151c4d29"
+    },
+    {
+      "path": "logs/rerun-risk-inputs.py",
+      "bytes": 1587,
+      "sha256": "9d470b2673bb81e63cc502693164f00b7c89e0d2ec6225336e758dc44511c153"
+    },
+    {
+      "path": "artifacts/numerical-risk-reproduction/CurrentResults.json",
+      "bytes": 21071,
+      "sha256": "98b21b091044fcf0baeff9ee7e052ba59d2b5f371b14f3c213caadb7ec6b359b"
+    },
+    {
+      "path": "artifacts/workspace-radians/HistoryBatchResults.json",
+      "bytes": 225117,
+      "sha256": "fdde3fd5e0b6b8d8a1dcf6d412b56435c3bd31df88a20312ff7fed5e61127a58"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-HistoricalReadback65.zip",
+    "sha256": "5331f1b037355e7b5a053b885047aed68507dbb9a5605973207221cae6de05c2",
+    "bytes": 16573
+  }
+}
