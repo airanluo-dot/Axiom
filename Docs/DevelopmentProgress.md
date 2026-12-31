@@ -26,6 +26,21 @@
   发行历史在版本发布后会拒绝再次使用同一标签。不要通过重跑发布作业验证已发布版本。
   [原始 358 项](Coverage.json)仍作为功能目标和参考，实体机体验和完整功能验收均未宣称完成。
 
+### 发布后原生结果
+
+[发布源码的 Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/job/164139939035)
+与 [相同文件树的 PR 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53009236364/job/164134591074)
+最终均为失败。发布作业和公开校验仍为成功。两台托管 Mac 的原始附件分别见
+[main](Evidence/Main-8b0f7b6/NativeUISelection.json) 和
+[PR](Evidence/Cloud-Verification79/NativeUISelection.json)。
+
+- 两次学生文档流程均完成，原式、两个交点、57 个画布采样、拖动和 CLI/MCP 读回通过。
+- 两次 Finder 真双击均进入正确的 `dist/Axiom.app`。Build 75 的 Debug 路由问题已在这两次检查中消失，
+  未更改系统文件关联。两次 CI 的打包 helper 摘要均与公开 ZIP 相同，独立构建的应用树与安装包摘要不同。
+- 两次统计流程都在第一幅直方图中止。可见区域下缘 705、实际检查器下缘 708，
+  仍超出 3 点。Build 79 的恢复框计算通过单元测试，尚不足以保证首次新建文档的实际布局。
+  需要修正初始窗口尺寸和检查器底部空间后，保留原生 UI 断言完整复验。
+
 ## Build 79 · 试用候选验证
 
 [源码 804d843](https://github.com/airanluo-dot/Axiom/commit/804d8437025c112efbe56769d28cafc4aaa5615f)

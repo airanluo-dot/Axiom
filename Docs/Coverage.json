@@ -3173,6 +3173,18 @@
           "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
           "record": "Docs/Evidence/Release-0.1.0-beta.1/CheckedRelease.json",
           "scope": "Actual prerelease ARM64 archive inspections, two student file directions, relocated offline math and correction checks for fixed original images and strokes. No general recognition accuracy or complete feature sign-off inferred."
+        },
+        {
+          "sourceCommit": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Cloud-Verification79/HostedUI.json",
+          "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
+        },
+        {
+          "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
+          "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
         }
       ]
     },
@@ -3340,7 +3352,7 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3408,6 +3420,18 @@
           "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
           "record": "Docs/Evidence/Cloud-Native-a69bcfd.json",
           "scope": "Both native UI methods passed. Verified the three named statistical inspectors and the original and configured files, 246 statistical and 57 curve pixel probes, controls, undo/redo and both helper protocols."
+        },
+        {
+          "sourceCommit": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Cloud-Verification79/HostedUI.json",
+          "scope": "The first histogram inspector extended 3 points outside the actual display. This failed the native UI path before the statistical settings checks."
+        },
+        {
+          "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
+          "scope": "The first histogram inspector extended 3 points outside the actual display. This failed the native UI path before the statistical settings checks."
         }
       ]
     },
@@ -6978,6 +7002,18 @@
           "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
           "record": "Docs/Evidence/Cloud-Verification76/Cloud-Trial76.json",
           "scope": "Both real live adapters and configurations replayed the trial sample, editing the line, checking both intersections, undo, redo, save and peer reopen. No physical UI automation here."
+        },
+        {
+          "sourceCommit": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Cloud-Verification79/HostedUI.json",
+          "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
+        },
+        {
+          "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
+          "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
         }
       ]
     },
@@ -8694,6 +8730,18 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52971447946",
           "record": "Docs/Evidence/NativeStatisticalUI-a69bcfd/Readback.json",
           "scope": "The original native student method retained the actual multiwindow, independent document identity and reopened-workspace checks and passed on the recorded a69 source. The strict integration and physical acceptance remain pending; all prior failures are retained."
+        },
+        {
+          "sourceCommit": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Cloud-Verification79/HostedUI.json",
+          "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
+        },
+        {
+          "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
+          "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
         }
       ]
     },
@@ -9212,7 +9260,7 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -9279,6 +9327,18 @@
           "record": "Docs/Evidence/HostedWindow75/HandlerChecks.json",
           "worktreeParent": "2cf09eb5f40c9342b8c9471ad969efe968828578",
           "scope": "Metadata generation, staging and rank controls. The original Mac double-click failure remains recorded until an actual new successful run."
+        },
+        {
+          "sourceCommit": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Cloud-Verification79/HostedUI.json",
+          "scope": "Actual macOS Finder selection, unchanged original document and double-click to the packaged app passed. User association unchanged."
+        },
+        {
+          "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+          "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+          "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
+          "scope": "Actual macOS Finder selection, unchanged original document and double-click to the packaged app passed. User association unchanged."
         }
       ]
     },
@@ -11323,7 +11383,7 @@
     "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
     "verificationRecord": "Docs/Evidence/Release-0.1.0-beta.1/README.md",
     "validation": "Linux 61 local commands, 1622 XCTest, 75 Swift Testing, 78 protocol suites, 24 optimized groups. Actual helper copies also passed 560 requests per adapter and configuration.",
-    "ciStatus": "Release job succeeded. Independent Linux, Mac mathematics, app host, recognition and installer checks are recorded separately from the ongoing UI jobs.",
+    "ciStatus": "The official workflow succeeded. Both hosted integration runs failed the first histogram inspector containment check by 3 points. Both independently passed Finder double-click and the student save/reopen checks. No physical Mac acceptance claimed.",
     "releaseStatus": "Published v0.1.0-beta.1 as a public prerelease. Feature acceptance and manual physical Mac review are separate.",
     "previousSource": {
       "implementationCommit": "8e368e2f7bf914c292c30f2f424485433f94f33a",
@@ -11393,6 +11453,10 @@
     "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
     "verificationBranch": "codex/cloud-trial-evidence-20261231",
     "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778"
+    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
+    "nativeRecords": [
+      "Docs/Evidence/Cloud-Verification79/NativeUISelection.json",
+      "Docs/Evidence/Main-8b0f7b6/NativeUISelection.json"
+    ]
   }
 }

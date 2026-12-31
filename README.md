@@ -22,13 +22,15 @@ macOS 可能会阻止首次启动。请核对文件摘要并参考 [Apple 的安
 按 ⌘Z 撤销，再按 ⌘S 保存。重开文档后仍可编辑两条曲线。
 [示例文档](Examples/ParabolaAndLine.axiom)和[入门手册](Docs/OfflineGuide.md)都随应用安装。
 
-下图来自 [Build 68 的原生界面测试](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)，
-展示重开已保存的学生文档后，图形和交点如何同时显示。
+下图来自 [Build 79 的原生界面测试](https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/job/164139939035)。
+学生示例保存重开和 Finder 双击都已通过。在测试机的 1024 × 768 屏幕上，
+统计检查器底边超出可用区域 3 点，统计设置的后续步骤未完成。
+若读数显示不全，请适当降低窗口高度。
 
-![公理中的抛物线和直线，右侧检查器列出两个已证明的交点](Docs/Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)
+![公理中的抛物线和直线，右侧检查器列出两个已证明的交点](Docs/Evidence/Main-8b0f7b6/StudentReopened.png)
 
 <details>
-<summary>查看同一次运行的空白工作区和统计图</summary>
+<summary>查看此前 Build 68 的空白工作区和统计图</summary>
 
 可以直接输入公式，也可以载入示例。
 

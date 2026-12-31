@@ -42,5 +42,6 @@ ccc91fa882821ac44559900ff0f6a4a3397ee82f6d8c053d1241e20e5249067d  Axiom-0.1.0-be
   下载脚本接收提交 SHA 和输出目录，资源脚本接收同一输出目录和已构建的 helper 目录。
   Python 仅供开发验证使用。原始工作流归档与各复核文件的摘要见 [Readback.json](Readback.json)。
 
-[后续界面及验收记录](../../DevelopmentProgress.md)单独保留。
+[后续界面及验收记录](../../DevelopmentProgress.md)包含两次实际 Mac 学生文档和 Finder 通过的记录。
+统计图检查器底边在测试屏幕上超出可用区域 3 点，两次综合作业均未完全通过。
 发布试用版不会把 358 项功能标记为已验收，也没有代替实体 Mac 人工体验检查。
