@@ -1,4 +1,4 @@
-name: Student-t interval probability checks
+name: Student-t interval remaining native ABI checks
 on:
   push:
     branches: [codex/student-interval-20261231]
@@ -19,8 +19,8 @@ jobs:
     container: swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c
     timeout-minutes: 30
     env:
-      AXIOM_STUDENT_INTERVAL_PHASE: after
-      AXIOM_STUDENT_INTERVAL_BASE: 2806df84f4e310ca1812f36e0b350550067ad2f0
+      AXIOM_STUDENT_INTERVAL_PHASE: native-only
+      AXIOM_STUDENT_INTERVAL_BASE: c6b647da7c874e363a241bd8b4f80d0afe310198
     defaults:
       run:
         shell: bash
@@ -33,7 +33,7 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
-      - name: Identify actual source and unchanged-product baseline
+      - name: Identify unchanged already-tested product source
         id: identity
         run: |
           mkdir -p artifacts/student-interval
@@ -54,84 +54,47 @@ jobs:
                         system=platform.system(), architecture=platform.machine(), nativeExecuted=False)
           pathlib.Path('artifacts/student-interval/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
           print(json.dumps(record))
-          if os.environ['AXIOM_STUDENT_INTERVAL_PHASE'] == 'before' and paths:
-              raise SystemExit('The before run must retain the actual baseline product source')
+          if paths:
+              raise SystemExit('The native-only continuation must retain the already-tested product source')
           PY
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         id: native-cache
         with:
           path: .native-math
           key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
-      - name: Verify actual dependencies and independent fixed reference
+      - name: Verify actual native dependencies and checker syntax
         id: dependencies
         run: |
           set -o pipefail
           python3 script/build_native_math.py --check 2>&1 | tee artifacts/student-interval/native-math-check.log
           python3 script/verify_swiftmath.py 2>&1 | tee artifacts/student-interval/swiftmath-check.log
           python3 script/version.py
-          python3 -m py_compile script/test_student_interval_reference.py script/collect_student_interval_evidence.py script/test_student_interval_native.py
-          python3 script/test_student_interval_reference.py --check-reference 2>&1 | tee artifacts/student-interval/independent-reference.log
+          python3 -m py_compile script/test_student_interval_native.py script/collect_student_interval_native_evidence.py
       - name: Preserve verified native dependencies
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .native-math
           key: ${{ steps.native-cache.outputs.cache-primary-key }}
-      - name: Build both actual helpers
-        id: helpers
+      - name: Run only the previously unexecuted direct C ABI checks
+        id: native
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/student-interval/cli-build.log
-          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/student-interval/mcp-build.log
-      - name: Exercise actual bounded Student interval native ABI
-        id: native
-        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
-        run: |
-          set -o pipefail
           python3 script/test_student_interval_native.py 2>&1 | tee artifacts/student-interval/native.log
-      - name: Run interval and all retained tail XCTest methods
-        id: tests
-        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
-        run: |
-          set -o pipefail
-          swift test --parallel --jobs 2 --filter 'StudentIntervalProbabilityTests|DistributionTailTests|NormalIntervalAccuracyTests|NativeInferenceTailTests|NativeInferenceCancellationTests' --xunit-output artifacts/student-interval/Tests.xml 2>&1 | tee artifacts/student-interval/tests.log
-      - name: Exercise every fixed interval through actual CLI and MCP
-        id: reference
-        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
-        run: |
-          set -o pipefail
-          python3 script/test_student_interval_reference.py 2>&1 | tee artifacts/student-interval/reference.log
-      - name: Retain original 104 inference requests on each interface
-        id: inference
-        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
-        run: |
-          set -o pipefail
-          python3 script/test_inference_reference.py --output artifacts/student-interval/InferenceResults.json 2>&1 | tee artifacts/student-interval/inference.log
-      - name: Retain original 35 normal interval requests on each interface
-        id: normal
-        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
-        run: |
-          set -o pipefail
-          python3 script/test_normal_interval_reference.py --output artifacts/student-interval/NormalResults.json 2>&1 | tee artifacts/student-interval/normal.log
-      - name: Preserve original outcomes and complete source-bound evidence
+      - name: Preserve native-only outcomes with original shared-source attribution
         if: ${{ !cancelled() }}
         env:
           STUDENT_INTERVAL_IDENTITY: ${{ steps.identity.outcome }}
           STUDENT_INTERVAL_DEPENDENCIES: ${{ steps.dependencies.outcome }}
-          STUDENT_INTERVAL_HELPERS: ${{ steps.helpers.outcome }}
           STUDENT_INTERVAL_NATIVE: ${{ steps.native.outcome }}
-          STUDENT_INTERVAL_TESTS: ${{ steps.tests.outcome }}
-          STUDENT_INTERVAL_REFERENCE: ${{ steps.reference.outcome }}
-          STUDENT_INTERVAL_INFERENCE: ${{ steps.inference.outcome }}
-          STUDENT_INTERVAL_NORMAL: ${{ steps.normal.outcome }}
-        run: python3 -u script/collect_student_interval_evidence.py
+        run: python3 -u script/collect_student_interval_native_evidence.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
-          name: StudentInterval-${{ github.sha }}
+          name: StudentIntervalNative-${{ github.sha }}
           path: |
             artifacts/student-interval
-            .native-math/receipt.json
+            .native-math/BuildReceipt.json
           retention-days: 14
           if-no-files-found: error

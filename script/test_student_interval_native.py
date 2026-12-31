@@ -38,7 +38,7 @@ def main():
         'architecture': platform.machine(), 'sources': {str(p.relative_to(ROOT)): digest(p) for p in (source, header)},
         'fixtureSHA256': digest(FIXTURE), 'nativePrefix': str(prefix),
         'lockSHA256': digest(ROOT / 'ThirdParty/native-math.lock.json'),
-        'buildReceiptSHA256': digest(prefix / 'receipt.json'),
+        'buildReceiptPath': str(prefix / 'BuildReceipt.json'),
         'library': str(library_path), 'results': [], 'boundaries': [], 'concurrent': [],
         'verificationIssues': [], 'scope': 'Actual C ABI and loaded FLINT/MPFR images; no native UI or physical acceptance.'}
 
@@ -47,6 +47,13 @@ def main():
 
     retain()
     try:
+        build_receipt_path = prefix / 'BuildReceipt.json'
+        receipt['buildReceiptSHA256'] = digest(build_receipt_path)
+        installed = json.loads(build_receipt_path.read_text())
+        receipt['dependencySources'] = installed['sources']
+        receipt['upstreamTestScopes'] = installed.get('upstreamTestScopes', {})
+        shutil.copyfile(build_receipt_path, output.parent / 'BuildReceipt.json')
+        retain()
         compiler = shutil.which('clang++' if platform.system() == 'Darwin' else 'g++')
         if not compiler:
             raise ValueError('No native C++ compiler is available')
@@ -63,6 +70,11 @@ def main():
         receipt['librarySHA256'] = digest(library_path)
         library = c.CDLL(str(library_path))
         receipt['loadedImages'] = origins(library, prefix, suffix)
+        installed_hashes = {str((prefix / item['path']).resolve()): item['sha256']
+                            for item in installed['artifacts']}
+        for image in receipt['loadedImages'].values():
+            if installed_hashes.get(image['path']) != image['sha256']:
+                raise ValueError('Loaded native image does not match the verified BuildReceipt')
         call = library.axiom_student_interval_binary64
         call.argtypes = [c.c_double] * 5 + [c.POINTER(c.c_double), c.POINTER(c.c_uint32)]
         call.restype = c.c_int

@@ -76,3 +76,17 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 - 原件在 `Docs/Evidence/StudentInterval-After-C6/`，完整原 ZIP、XML、全部 helper 回执、编译/测试日志和原失败 `native.log` 均保留，17 个 member 的 bytes/SHA 已核验。
 
 后续仅修正检查器的确切收据路径，并对四个产品文件保持字节不变，独立运行尚未执行的 C ABI 检查，不因收集器错误重跑已通过的共享产品测试。下一份回执须明确它未执行 Swift/XCTest/CLI/MCP；不能把 c6 成绩改署新的工具源码 SHA。原生 Mac 及完整候选仍待主线程统一。
+
+## 收据修正后的独立 ABI 接续入口（待执行）
+
+检查器已对照真实 builder 改用 `.native-math/BuildReceipt.json`，并在读取收据前先创建原始回执；加载的 FLINT/MPFR image hash 还须逐一匹配该收据的实际 installed artifact。不能以任意相似文件名静默 fallback。
+
+本分支下一次 focused job 只运行缺失的直接 C ABI 检查。它强制当前 Sources/Package/Schema/ThirdParty 与 `c6b647da` 一致，输出 `swiftTestsExecuted=false`、`cliMcpExecuted=false`，保留之前共享测试的真实来源；它不重新执行或代签 c6 的 21/78/104/35 成绩。
+
+```sh
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+python3 script/test_student_interval_native.py
+```
+
+`script/collect_student_interval_evidence.py` 保留完整组件收集入口，`script/collect_student_interval_native_evidence.py` 只用于本次缺失 ABI 的接续证据。主线程的全库组合仍需重新构建并执行原完整门槛。
