@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:01:29.443925+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 63,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "280312120778bf8faffed1f6fb0e36e71fdd11a5",
+  "sourceFingerprint": "8c9c04f3ee8917ccde3917e04f5b150d75f88477c15c5c28ead7504a720973e7",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_math.py",
+    "python3 script/test_inference_native.py",
+    "python3 script/test_inference_quantile_native.py",
+    "swift test --parallel --filter 'NativeInference|InferenceQuantile|InferenceIntegrity|InferenceBoundary|Distribution|StatisticalValueBridge|RegressionSlope|Hypothesis' --xunit-output artifacts/quantile.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_inference_quantile_reference.py",
+    "python3 script/test_inference_reference.py",
+    "python3 script/test_distribution_moments_reference.py",
+    "python3 script/test_distribution_density_reference.py",
+    "python3 script/test_normal_tail_reference.py",
+    "python3 script/test_normal_interval_reference.py"
+  ],
+  "summary": "The t and chi-squared quantiles compare enclosures before rounding, including at adjacent tail probabilities. Each helper passed 82/82 strict checks, up from 9/82 on 7e947ee. Some original misses were one rounding step. Direct ABI checks passed 67 references, 15 boundaries and 67 concurrent calls. Linux also passed 48 focused XCTest plus all earlier inference, moments, density and normal probability regressions.",
+  "details": {
+    "negativeBaseline": "Docs/Evidence/InferenceQuantiles-Build62-Before.zip",
+    "priorInferenceChecks": 104
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "DIST-002": "Student t quantile, including scale and shift, near the median and extreme tails.",
+    "DIST-003": "Chi-squared quantiles and legal endpoints for the tested degrees of freedom.",
+    "DIST-011": "82 structured and formula inverse CDF cases passed in CLI and MCP. See the methods and precision limits."
+  },
+  "files": [
+    {
+      "path": "artifacts/inference-quantiles/ReferenceResults.json",
+      "bytes": 102370,
+      "sha256": "748451e1fa5f7b98be07c93999d04afb35b2e68fffd31b8e8e419f2874c361bb"
+    },
+    {
+      "path": "artifacts/inference/ReferenceResults.json",
+      "bytes": 649672,
+      "sha256": "2c59cd899a6fb492f54b981df34109ce92354515317a5ae955aefaf7ba956ab7"
+    },
+    {
+      "path": "artifacts/distribution-density/ReferenceResults.json",
+      "bytes": 119200,
+      "sha256": "04ec5bed3d16fd1e3b0692d332a3445b1dc8715bf5f0caaa4aa6b828aff33edc"
+    },
+    {
+      "path": "artifacts/normal-tail/ReferenceResults.json",
+      "bytes": 132995,
+      "sha256": "5aeed389e78a464d7156b37956ce782bc6eaf4b03441956830afe2c6e6ca5890"
+    },
+    {
+      "path": "artifacts/normal-interval/ReferenceResults.json",
+      "bytes": 81018,
+      "sha256": "c752a9c43677e0d3d9110fe1959021bdc4c19889c34cbff78b1453f0dff49bcc"
+    },
+    {
+      "path": "artifacts/inference-quantiles/NativeResults.json",
+      "bytes": 54993,
+      "sha256": "6baea48614fbba42a7e1621cb2b5d3771d3c0c482cb891401c088a94a3921787"
+    },
+    {
+      "path": "artifacts/inference/NativeResults.json",
+      "bytes": 32404,
+      "sha256": "fa7257b703cdbae362799926d0d13d647cb3eab3c009ff40cad8f9e5235d7406"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 758,
+      "sha256": "6235c48c3ee47c6d26d21e00b5df9fbd0dc2e30b7afae42054cf25ad27cdee21"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "d82c335a107c1f942922d16e3902d6349273b4952cd17c382fcdc7deaf3e9291"
+    },
+    {
+      "path": "artifacts/quantile.xml",
+      "bytes": 7962,
+      "sha256": "64c6dd18170f5c9f75166f4c234a776418d81a3fc53d67dc3fde6a58ad161f31"
+    },
+    {
+      "path": "logs/quantile-first.log",
+      "bytes": 39901,
+      "sha256": "fc7ece4671e1c2831fcfad161b6506a93db1996543ffbb7c791505ee290923db"
+    },
+    {
+      "path": "logs/quantile-abi.log",
+      "bytes": 946,
+      "sha256": "dd27e966e96f87824ed36c24caa76d251269d1ab0eb3ca3fe5599723b37dda4b"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-InferenceQuantiles.zip",
+    "sha256": "1e76dbd4a93ae4257a225ed23699dbaaa9bd28735fde62d3a1ad6c70f5ba7f71",
+    "bytes": 137304
+  }
+}

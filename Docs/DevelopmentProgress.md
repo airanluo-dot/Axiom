@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## InferenceQuantiles on `codex/cloud-computation-20261231`, build 63
+
+Parent `280312120778bf8faffed1f6fb0e36e71fdd11a5`. The source fingerprint is
+`8c9c04f3ee8917ccde3917e04f5b150d75f88477c15c5c28ead7504a720973e7`. [Results and commands](Evidence/Cloud-InferenceQuantiles.json)
+and [raw outputs](Evidence/Cloud-InferenceQuantiles.zip) are from Linux before the push.
+
+The t and chi-squared quantiles compare enclosures before rounding, including at adjacent tail probabilities. Each helper passed 82/82 strict checks, up from 9/82 on 7e947ee. Some original misses were one rounding step. Direct ABI checks passed 67 references, 15 boundaries and 67 concurrent calls. Linux also passed 48 focused XCTest plus all earlier inference, moments, density and normal probability regressions.
+
+[Quantile methods, precision limits and original failures](InferenceQuantiles.md)
+cover the bounded native comparisons and the separate fallback. Large repeated
+samples still need profiling. On [the earlier native job](https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/job/163806929825)
+the math test step and isolated pen step have both failed. Read the complete
+log and archive before attributing either failure to the recognizer. The
+separate Linux numerical probes found incorrect scalar and matrix values
+on 2803121. Reproduce with both helpers before the next native submission.
+
 ## MatrixQuadrature on `codex/cloud-computation-20261231`, build 63
 
 Parent `8709a6ce991d2e4276b2945f5df0bdbbdc96ed00`. The source fingerprint is

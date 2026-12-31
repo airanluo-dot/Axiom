@@ -22,3 +22,46 @@ public enum NativeInferenceTails {
         }
     }
 }
+
+public extension NativeInferenceTails {
+    /// Exact-law inverse for Student t and chi-square with one or two
+    /// degrees of freedom. Student location and scale precede projection.
+    static func closedQuantile(_ family: Family, probability: Double, degrees: Double,
+                               location: Double = 0, scale: Double = 1) throws -> Double {
+        try Task.checkCancellation()
+        var value = 0.0, precision: UInt32 = 0
+        let status = axiom_inference_special_quantile(family.rawValue, probability, degrees, location, scale,
+                                                       &value, &precision)
+        try Task.checkCancellation()
+        try checkQuantile(status, bits: precision)
+        return value
+    }
+
+    /// Compare the exact midpoint of two IEEE values to the mathematical
+    /// quantile. Equal arguments compare a single representable point.
+    static func quantileOrder(_ family: Family, probability: Double, degrees: Double,
+                              location: Double = 0, scale: Double = 1,
+                              first: Double, second: Double) throws -> Int {
+        try Task.checkCancellation()
+        var order: Int32 = 0, precision: UInt32 = 0
+        let status = axiom_inference_quantile_order(family.rawValue, probability, degrees, location, scale,
+                                                     first, second, &order, &precision)
+        try Task.checkCancellation()
+        try checkQuantile(status, bits: precision)
+        return Int(order)
+    }
+
+    private static func checkQuantile(_ status: AxiomNativeStatus, bits: UInt32) throws {
+        switch status {
+        case AXIOM_NATIVE_SUCCESS: return
+        case AXIOM_NATIVE_DOMAIN, AXIOM_NATIVE_INVALID_ARGUMENT:
+            throw MathError.domain("Invalid distribution quantile arguments or unbounded endpoint")
+        case AXIOM_NATIVE_RESOURCE_LIMIT, AXIOM_NATIVE_ALLOCATION_FAILURE:
+            throw MathError.resourceLimit("Native distribution inversion exceeded its working budget")
+        case AXIOM_NATIVE_UNSUPPORTED:
+            throw MathError.unsupported("No closed quantile formula at the supplied degrees of freedom")
+        default:
+            throw MathError.nonConvergence("Quantile comparison remained unresolved at \(bits) bits")
+        }
+    }
+}

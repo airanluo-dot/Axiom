@@ -405,7 +405,8 @@ public enum Distribution: Codable, Sendable, Equatable {
             }
             while lo < hi { let mid = lo + (hi - lo) / 2; if try cdf(Double(mid)) >= p { hi = mid } else { lo = mid + 1 } }
             return Double(lo)
-        case .chiSquared(let degrees): return try Distribution.gamma(shape: degrees / 2, scale: 2).quantile(p)
+        case .chiSquared(let degrees):
+            return try inferenceQuantile(p, family: .chiSquare, degrees: degrees)
         case .gamma(let shape, let scale):
             if p == 0 { return 0 }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
@@ -414,7 +415,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             if p == 0 { return 0 }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
         case .studentTLocationScale(let degrees, let location, let scale):
-            return try finiteQuantile(location + scale * Distribution.studentT(degreesOfFreedom: degrees).quantile(p))
+            return try inferenceQuantile(p, family: .studentT, degrees: degrees, location: location, scale: scale)
         case .normal(let mean, let deviation):
             if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
             if p == 0.5 { return mean }
@@ -423,9 +424,8 @@ public enum Distribution: Codable, Sendable, Equatable {
             // Apply location/scale to the enclosure, not an already rounded
             // standard quantile; the final finite-range policy is unchanged.
             return try finiteQuantile(NativeNormal.quantile(p, mean: mean, standardDeviation: deviation))
-        case .studentT:
-            if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
-            if p == 0.5 { return 0 }
+        case .studentT(let degrees):
+            return try inferenceQuantile(p, family: .studentT, degrees: degrees)
         }
         var lower = -1.0, upper = 1.0
         if case .beta = self { lower = 0; upper = 1 }

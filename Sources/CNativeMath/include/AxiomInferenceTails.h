@@ -14,6 +14,23 @@ extern "C" {
 AxiomNativeStatus axiom_inference_probability_binary64(int32_t family, double statistic,
     double degrees, int32_t side, double *output, uint32_t *working_precision)
     AXIOM_NATIVE_NOEXCEPT;
+
+/* Direct quantiles of Student t and chi-square with one or two degrees.
+ * The location and positive scale are applied to Student t before projection.
+ * Chi-square uses location=0 and scale=1. Accepts only interior probabilities.
+ * IEEE underflow and overflow are returned for the caller's range policy. */
+AxiomNativeStatus axiom_inference_special_quantile(int32_t family, double probability,
+    double degrees, double location, double scale, double *output, uint32_t *working_precision)
+    AXIOM_NATIVE_NOEXCEPT;
+
+/* Compare an exact midpoint (first+second)/2 against a real quantile without
+ * rounding either the CDF or the midpoint. Returns -1,0,+1 in order; a zero
+ * order on success requires exact equality. The caller controls bisection,
+ * cancellation and nearest-even selection. Student df <= 2^64, chi df <= 1024. */
+AxiomNativeStatus axiom_inference_quantile_order(int32_t family, double probability,
+    double degrees, double location, double scale, double first, double second,
+    int32_t *order, uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
+
 #ifdef __cplusplus
 }
 #endif

@@ -56,6 +56,7 @@ SUITES = (
     'test_small_eigen_reference.py',
     'test_planar_geometry_reference.py',
     'test_matrix_quadrature_reference.py',
+    'test_inference_quantile_reference.py',
     'test_student_workflow.py',
 )
 
