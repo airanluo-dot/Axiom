@@ -13,31 +13,51 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor private final class EvidenceState {
         var testDocumentIsOpen = false
+        var files: [String: Data] = [:]
+
+        // The runner can attach evidence to its own Xcode result. It does
+        // not need write permission for the checkout or artifact folder.
+        func export() throws {
+            let contents = files.keys.sorted().compactMap { name -> [String: String]? in
+                guard let data = files[name] else { return nil }
+                return ["name": name, "base64": data.base64EncodedString(),
+                        "sha256": SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()]
+            }
+            let envelope: [String: Any] = ["format": "io.github.airanluo-dot.Axiom.student-evidence",
+                                            "version": 1, "files": contents]
+            let bytes = try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys])
+            XCTContext.runActivity(named: "Export student UI evidence") { activity in
+                let payload = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+                payload.name = "AxiomStudentEvidence"
+                payload.lifetime = .keepAlways
+                activity.add(payload)
+            }
+        }
     }
 
     @MainActor
     func testTypedCurvesIntersectionsSaveAndReopen() throws {
         continueAfterFailure = false
         let environment = ProcessInfo.processInfo.environment
-        let output = try directory(environment["AXIOM_UI_OUTPUT_PATH"], name: "AXIOM_UI_OUTPUT_PATH")
+        let outputURL = try directory(environment["AXIOM_UI_OUTPUT_PATH"], name: "AXIOM_UI_OUTPUT_PATH")
         let appURL = try directory(environment["AXIOM_UI_APP_PATH"], name: "AXIOM_UI_APP_PATH")
-        let document = output.appendingPathComponent("Documents/StudentWorkflow.axiom")
+        let document = outputURL.appendingPathComponent("Documents/StudentWorkflow.axiom")
         try require(!FileManager.default.fileExists(atPath: document.path), "Refusing to replace an existing test document")
         try require(FileManager.default.fileExists(atPath: document.deletingLastPathComponent().path), "The runner must prepare an empty Documents directory")
         let app = XCUIApplication(url: appURL)
-        let evidence = EvidenceState()
+        let output = EvidenceState()
         // Argument-domain preferences do not rewrite the user's defaults. The
         // product strings remain Chinese; system Open/Save buttons use English.
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
                                "-appearance", "light", "-localAIEnabled", "NO"]
         // XCTest also runs teardown after framework-level interaction failures
         // that do not arrive as a Swift Error in the catch below.
-        let retainFinalState: @Sendable () async throws -> Void = { @MainActor [app, output, evidence] in
+        let retainFinalState: @Sendable () async throws -> Void = { @MainActor [app, output] in
             if app.state != .notRunning {
-                if evidence.testDocumentIsOpen && app.windows.count > 0 {
+                if output.testDocumentIsOpen && app.windows.count > 0 {
                     let screenshot = app.screenshot()
-                    try? screenshot.pngRepresentation.write(to: output.appendingPathComponent("99-final-ui-state.png"), options: .atomic)
-                    try? app.debugDescription.write(to: output.appendingPathComponent("99-final-ui-state-accessibility.txt"), atomically: true, encoding: .utf8)
+                    output.files["99-final-ui-state.png"] = screenshot.pngRepresentation
+                    output.files["99-final-ui-state-accessibility.txt"] = Data(app.debugDescription.utf8)
                     XCTContext.runActivity(named: "Retain final actual UI state") { activity in
                         let attachment = XCTAttachment(screenshot: screenshot)
                         attachment.name = "99-final-ui-state"; attachment.lifetime = .keepAlways
@@ -46,6 +66,7 @@ final class StudentWorkflowUITests: XCTestCase {
                 }
                 app.terminate()
             }
+            try output.export()
         }
         addTeardownBlock(retainFinalState)
         var receipt: [String: Any] = [
@@ -56,18 +77,18 @@ final class StudentWorkflowUITests: XCTestCase {
             "nativeUIExecuted": false, "status": "running",
             "physicalMacAcceptance": "pending", "fullVisualReview": "pending"
         ]
-        let receiptURL = output.appendingPathComponent("UIResults.json")
         do {
             app.launch()
             try require(app.wait(for: .runningForeground, timeout: 30), "Packaged app did not become foreground")
             receipt["nativeUIExecuted"] = true
             receipt["currentStep"] = "new"
-            try write(receipt, to: receiptURL)
+            try write(receipt, to: output)
             // NSOpenPanel also publishes a Touch Bar containing buttons with
             // the same titles. Query the actual window and control identifiers.
             let panel = app.windows["open-panel"].firstMatch
             let workspace = element("workspace.insert", app)
             if panel.waitForExistence(timeout: 4) {
+                output.files["00-open-panel-accessibility.txt"] = Data(app.debugDescription.utf8)
                 let newDocument = panel.buttons["NewDocumentButton"].firstMatch
                 try require(newDocument.waitForExistence(timeout: 10) && newDocument.isHittable,
                             "The opening NSOpenPanel has no visible New Document control")
@@ -85,9 +106,9 @@ final class StudentWorkflowUITests: XCTestCase {
             try require(workspace.waitForExistence(timeout: 20), "The native New command did not create a workspace")
             try require(app.windows.buttons["新建表达式"].firstMatch.waitForExistence(timeout: 10),
                         "The test requires a new, empty workspace")
-            evidence.testDocumentIsOpen = true
+            output.testDocumentIsOpen = true
             receipt["currentStep"] = "input"
-            try write(receipt, to: receiptURL)
+            try write(receipt, to: output)
             try capture("00-empty-workspace", app: app, output: output)
             try addPlot(title: "学生抛物线", source: "y=(x²−4)/2", app: app)
             try addPlot(title: "学生直线", source: "y=x+2", app: app)
@@ -97,17 +118,17 @@ final class StudentWorkflowUITests: XCTestCase {
             let before = try inspectCanvas("02-canvas-before-save", app: app, output: output)
             receipt["beforeSaveCanvas"] = before
             receipt["intersectionLabelsBeforeSave"] = intersectionLabels(app)
-            try write(receipt, to: receiptURL)
+            try write(receipt, to: output)
 
             receipt["currentStep"] = "save"
-            try write(receipt, to: receiptURL)
+            try write(receipt, to: output)
             try save(document, app: app, output: output)
             let savedBytes = try Data(contentsOf: document)
             receipt["savedDocumentSHA256"] = digest(savedBytes)
             app.typeKey("w", modifierFlags: .command)
             try wait(element("workspace.plot2d.canvas", app), predicate: "exists == false", message: "Close did not dismiss the saved document")
             receipt["currentStep"] = "reopen"
-            try write(receipt, to: receiptURL)
+            try write(receipt, to: output)
             try open(document, app: app, output: output)
             try show2D(app)
             try selectBlock("学生直线", source: "y=x+2", app: app)
@@ -131,13 +152,13 @@ final class StudentWorkflowUITests: XCTestCase {
             receipt["completedSteps"] = ["new", "type-two-formulas", "draw-two-curves", "show-exact-intersections",
                                           "system-save-panel", "close", "system-open-panel", "read-both-editors",
                                           "recheck-intersections-and-canvas", "preserve-file-bytes"]
-            try write(receipt, to: receiptURL)
+            try write(receipt, to: output)
             app.typeKey("w", modifierFlags: .command)
         } catch {
             receipt["status"] = "failed"
             receipt["error"] = String(describing: error)
-            if evidence.testDocumentIsOpen && app.state != .notRunning { try? capture("failure", app: app, output: output) }
-            try? write(receipt, to: receiptURL)
+            if output.testDocumentIsOpen && app.state != .notRunning { try? capture("failure", app: app, output: output) }
+            try? write(receipt, to: output)
             throw error
         }
     }
@@ -159,7 +180,9 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor
     private func selectBlock(_ title: String, source: String, app: XCUIApplication) throws {
-        let row = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@", "workspace.block.row.", title)).firstMatch
+        let row = app.windows.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND (label == %@ OR value == %@)",
+            "workspace.block.row.", title, title)).firstMatch
         try require(row.waitForExistence(timeout: 10), "Saved sidebar block is missing: \(title)")
         row.click()
         let editor = try sourceEditor(app)
@@ -216,7 +239,7 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func save(_ document: URL, app: XCUIApplication, output: URL) throws {
+    private func save(_ document: URL, app: XCUIApplication, output: EvidenceState) throws {
         app.typeKey("s", modifierFlags: .command)
         let save = app.windows.buttons["Save"].firstMatch
         try require(save.waitForExistence(timeout: 15), "The real NSSavePanel did not appear")
@@ -233,7 +256,7 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func open(_ document: URL, app: XCUIApplication, output: URL) throws {
+    private func open(_ document: URL, app: XCUIApplication, output: EvidenceState) throws {
         app.typeKey("o", modifierFlags: .command)
         let open = app.windows["open-panel"].buttons["OKButton"].firstMatch
         try require(open.waitForExistence(timeout: 15), "The real NSOpenPanel did not appear")
@@ -259,13 +282,15 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func inspectCanvas(_ name: String, app: XCUIApplication, output: URL) throws -> [String: Any] {
+    private func inspectCanvas(_ name: String, app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
         let canvas = element("workspace.plot2d.canvas", app)
         try require(canvas.waitForExistence(timeout: 30), "The actual 2D Canvas is absent")
         try wait(canvas, predicate: "label == %@", argument: "二维数学图像，2 个图形分量", message: "The plot renderer did not produce both curves")
         try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false", message: "The plot renderer did not finish")
         let samplingDisclaimer = "Finite adaptive samples cannot prove continuity or resolve all narrow features."
-        let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map(\.label).sorted()
+        let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map {
+            $0.label.isEmpty ? ($0.value as? String ?? "") : $0.label
+        }.sorted()
         try require(diagnostics == ["学生抛物线：" + samplingDisclaimer, "学生直线：" + samplingDisclaimer].sorted(),
                     "The renderer's actual diagnostics differ from the two fixed sampling limitations")
         try require(!element("workspace.plot2d.interaction-error", app).exists, "The plot interaction reported an error")
@@ -273,7 +298,7 @@ final class StudentWorkflowUITests: XCTestCase {
                     "The visible Canvas is too small to inspect both curves above its retained diagnostic overlay")
         let screenshot = canvas.screenshot()
         let bytes = screenshot.pngRepresentation
-        try bytes.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
+        output.files[name + ".png"] = bytes
         let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
         guard let bitmap = NSBitmapImageRep(data: bytes) else { throw WorkflowFailure(message: "Canvas screenshot is not a decodable bitmap") }
@@ -314,13 +339,13 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func capture(_ name: String, app: XCUIApplication, output: URL) throws {
+    private func capture(_ name: String, app: XCUIApplication, output: EvidenceState) throws {
         let screenshot = app.screenshot()
-        try screenshot.pngRepresentation.write(to: output.appendingPathComponent(name + ".png"), options: .atomic)
+        output.files[name + ".png"] = screenshot.pngRepresentation
         let shot = XCTAttachment(screenshot: screenshot)
         shot.name = name; shot.lifetime = .keepAlways; add(shot)
         let tree = app.debugDescription
-        try tree.write(to: output.appendingPathComponent(name + "-accessibility.txt"), atomically: true, encoding: .utf8)
+        output.files[name + "-accessibility.txt"] = Data(tree.utf8)
         let accessibility = XCTAttachment(string: tree)
         accessibility.name = name + "-accessibility"; accessibility.lifetime = .keepAlways; add(accessibility)
     }
@@ -357,7 +382,8 @@ final class StudentWorkflowUITests: XCTestCase {
 
     private func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
 
-    private func write(_ receipt: [String: Any], to url: URL) throws {
-        try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys]).write(to: url, options: .atomic)
+    @MainActor
+    private func write(_ receipt: [String: Any], to output: EvidenceState) throws {
+        output.files["UIResults.json"] = try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
     }
 }

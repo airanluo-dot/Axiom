@@ -14,6 +14,9 @@ struct FormulaEditor: View {
     @State private var lastRenderedSource = ""
     @State private var lastAcceptedSource = ""
     @State private var sourceDraft = ""
+    // Only a document/structure replacement can push text back into the
+    // source field. AppKit owns the selection during a local typing burst.
+    @State private var sourceRevision: UInt64 = 0
     @State private var sourceIsComposing = false
     @State private var pendingExternalSource: String?
     @State private var pendingContextRefresh = false
@@ -70,7 +73,8 @@ struct FormulaEditor: View {
             }
             .accessibilityLabel("结构化公式编辑器")
             if isSourceVisible {
-                NativeFormulaSourceEditor(text: Binding(get: { sourceDraft }, set: editSource), undoManager: activeUndoManager,
+                NativeFormulaSourceEditor(text: Binding(get: { sourceDraft }, set: editSource), revision: sourceRevision,
+                                          undoManager: activeUndoManager,
                                           composing: { sourceIsComposing = $0 }, knownFunctions: knownFunctions,
                                           customFunctions: effectiveCustomFunctions, reportError: { editingError = $0 })
                     .frame(minHeight: 64, idealHeight: 90, maxHeight: 160)
@@ -117,7 +121,7 @@ struct FormulaEditor: View {
             keyboard.configure(value)
             guard value.source != lastRenderedSource else { return }
             lastRenderedSource = value.source
-            sourceDraft = value.source
+            replaceSourceFromModel(value.source)
             publish(value.source)
         }
         .onDisappear {
@@ -168,7 +172,7 @@ struct FormulaEditor: View {
             editingError = nil
             keyboard.clearStructuralSelection()
             lastRenderedSource = replacement.source
-            sourceDraft = replacement.source
+            replaceSourceFromModel(replacement.source)
             tree = replacement
             keyboard.configure(replacement)
             publish(replacement.source)
@@ -190,12 +194,18 @@ struct FormulaEditor: View {
         // Loading a layout must not rewrite a saved document or create an undo entry.
         lastRenderedSource = presentation.source
         lastAcceptedSource = source
-        sourceDraft = source
+        replaceSourceFromModel(source)
         editingError = nil
         pendingContextRefresh = false
         tree = presentation
         keyboard.clearStructuralSelection()
         keyboard.configure(presentation)
+    }
+
+    private func replaceSourceFromModel(_ replacement: String) {
+        guard sourceDraft != replacement else { return }
+        sourceDraft = replacement
+        sourceRevision &+= 1
     }
 
     private func editSource(_ value: String) {

@@ -1,0 +1,106 @@
+name: Exercise the packaged student UI and document readback
+on:
+  push:
+    branches: [codex/cloud-student-20261231]
+    paths:
+      - '.github/workflows/student-ui-validation.yml'
+      - 'Tests/AxiomStudentUITests/**'
+      - 'Sources/AxiomApp/**'
+      - 'script/test_native_student_ui.py'
+      - 'script/student_attachments.py'
+      - 'script/verify_native_student_document.py'
+permissions:
+  contents: read
+jobs:
+  student:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: math
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: model
+        with:
+          path: artifacts/formula-model-probe/model
+          key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Check the actual CLI, MCP, app and UI test build inputs
+        id: inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 script/version.py
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/check_repository.py
+          python3 script/test_student_attachments.py
+          python3 script/test_native_student_ui.py --check-configuration
+      - name: Save the verified native dependency cache
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.math.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.math.outputs.cache-primary-key }}
+      - name: Build the real debug app and native helpers
+        id: package
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python3 script/prepare_formula_model_probe.py
+          ./script/package_app.sh debug 2>&1 | tee artifacts/student-application-build.log
+      - name: Preserve the verified model sources
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.model.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        continue-on-error: true
+        with:
+          path: artifacts/formula-model-probe/model
+          key: ${{ steps.model.outputs.cache-primary-key }}
+      - name: Check the source editor against stale updates and composition
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-source
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+          root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
+          items = root.findall('.//testcase')
+          if len(items) != 1 or items[0].get('name') != 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()' or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
+              raise ValueError('Expected one completed native source test')
+          PY
+      - name: Use visible controls, save and reopen, then read the actual file through both helpers
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-student-evidence-${{ github.sha }}
+          path: |
+            artifacts/native-student-ui/*.json
+            artifacts/native-student-ui/*.png
+            artifacts/native-student-ui/*-accessibility.txt
+            artifacts/native-student-ui/Logs/
+            artifacts/native-student-ui/Documents/
+            artifacts/native-student-ui/Attachments/manifest.json
+            artifacts/native-student-ui/Attachments/*.txt
+            artifacts/student-application-build.log
+            artifacts/native-source/
+            artifacts/native-test-host/
+            .native-math/BuildReceipt.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-student-xcresults-${{ github.sha }}
+          path: |
+            artifacts/native-student-ui/Attachments/
+            artifacts/native-student-ui/Build.xcresult/
+            artifacts/native-student-ui/StudentUI.xcresult/
+          if-no-files-found: warn
+          retention-days: 14

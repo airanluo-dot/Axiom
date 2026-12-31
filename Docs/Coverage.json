@@ -2924,6 +2924,14 @@
           "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
           "record": "Docs/Evidence/Cloud-Native64.json",
           "scope": "Both executable writers and opposite readers verified the two exact student intersections. Native execution pending."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Shared and App Intent checks passed. XCUITest failed writing its first progress receipt before entering formulas."
         }
       ]
     },
@@ -5621,7 +5629,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5642,6 +5650,21 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "sourceCommit": "82ec37b2ab8b79b96a5eb77e156158d9b0a36f31",
+          "sourceFingerprint": "93cc621e5b9f400807814f259cefbbe13a80df87871cf5f8930c542a51ab5d35",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637",
+          "record": "Docs/Evidence/Cloud-Student-82ec37b.zip",
+          "sha256": "98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3",
+          "scope": "The native editor retained the Unicode glyphs but reordered the initial y during real UI input. Corrections require a fresh Mac run."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "208a85687e923710c5a2f6b90c6ac8ea57663c9ede77d2b6dfc1de5457f409d0",
+          "record": "Docs/Evidence/Cloud-IntegratedStudentEditor.json",
+          "scope": "The entered text was reordered in 82ec37b. Test the integrated source to establish the correction."
         }
       ]
     },
@@ -5758,6 +5781,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "Six distinct images, 12 recognition and 20 mathematical checks on relocated helpers."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Six image sources and 12 recognition checks. 20 structural and mathematical checks on the four original single formulas."
         }
       ]
     },
@@ -5767,7 +5798,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5897,6 +5928,20 @@
           "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
           "record": "Docs/Evidence/Cloud-ScopedVerification.json",
           "scope": "Offline archive verification. See the separate bb3dc58 source-specific Mac receipt."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "One archived drawing. The identified ARM64 test host passed the original fraction, isolated raster and explicit formula tests. Both relocated helpers returned a real model candidate. General handwriting still needs acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "208a85687e923710c5a2f6b90c6ac8ea57663c9ede77d2b6dfc1de5457f409d0",
+          "record": "Docs/Evidence/Cloud-IntegratedStudentEditor.json",
+          "scope": "See the distinct Build 64 Swift Testing, packaged recognition, original pen and isolated raster receipts. No human session."
         }
       ]
     },
@@ -5959,6 +6004,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "One simulated edit per helper, from 2/3 to 2/4, evaluated to 1/2. Interactive correction unverified."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Each helper checked an explicit simulated edit from 2/3 to 2/4. No human correction session was certified."
         }
       ]
     },
@@ -6211,6 +6264,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "macOS 27.0.1 VM packaged and launched. Test compilation failed."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "macOS 27.0.1 VM native tests completed. UI recording failed at file write."
         }
       ]
     },
@@ -6244,6 +6305,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "Arm64 macOS virtual machine. Relocated helpers passed, UI failed."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Packaged ARM64 app, relocated helpers, model and 40 executable suites."
         }
       ]
     },
@@ -6283,9 +6352,25 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "82ec37b2ab8b79b96a5eb77e156158d9b0a36f31",
+          "sourceFingerprint": "93cc621e5b9f400807814f259cefbbe13a80df87871cf5f8930c542a51ab5d35",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637",
+          "record": "Docs/Evidence/Cloud-Student-82ec37b.zip",
+          "sha256": "98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3",
+          "scope": "The actual GUI created a document, inserted a graph and edited its title. Full expression keyboard input failed."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "208a85687e923710c5a2f6b90c6ac8ea57663c9ede77d2b6dfc1de5457f409d0",
+          "record": "Docs/Evidence/Cloud-IntegratedStudentEditor.json",
+          "scope": "The application was focused and the first formula was typed. Its order must be reverified."
+        }
+      ]
     },
     {
       "id": "NATIVE-007",
@@ -7200,6 +7285,14 @@
           "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
           "record": "Docs/Evidence/Cloud-Native64.json",
           "scope": "Graph-analysis intent source parses. Native compilation still needed."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Graph intent loaded a real student document and verified the two proved crossings."
         }
       ]
     },
@@ -7785,22 +7878,22 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The merged twelve-case propagation suite exposed a missing component product path. The earlier one-term product rounded sin(pi) to a nonzero value. Product reduction now starts with one and preserves affine source information without promoting nonlinear products to exact turns. Linux passed 75 focused XCTest including all twelve methods, and the 138, 57, 32, 6 and 19 reference sets on both interfaces.",
+    "validation": "Included d6e714e and the original Build 64 Mac report. On the earlier 3e569da tree all native tests and both real handwriting paths passed, with simulated review. The UI step failed before typing. The 82ec37b debug run then reached the editor and exposed reordered Unicode input. Both failures and the original screenshots are retained. On this integrated Linux tree 63 XCTest, 16 Swift Testing and both student cross-read workflows passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "0b87b2b4d0a22e13d533a9bcdbc35fcc1321db3e",
+    "implementationParent": "d6e21d44090d10983ccc90792bac2a009dc67e0b",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
-    "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
+    "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1",
-    "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+    "sourceFingerprint": "208a85687e923710c5a2f6b90c6ac8ea57663c9ede77d2b6dfc1de5457f409d0",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-AngleProducts.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-IntegratedStudentEditor.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
-    "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+    "mergedSource": "d6e714eaa8f24fd885739676983462035d8bfae5",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
     "implementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
