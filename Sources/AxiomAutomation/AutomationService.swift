@@ -176,6 +176,7 @@ public struct AutomationService: Sendable {
         case "plot3d": return try plot3DOperation(a)
         case "geometry": return try geometryOperation(a)
         case "convert": return try UnitConversions.convert(a)
+        case "document.move", "document.copy", "document.trash", "directory.create", "directory.list": return try fileOperation(request)
         case "document.create", "document.open", "document.save", "document.edit", "document.evaluate", "document.search", "document.list", "document.action": return try documentOperation(request)
         case "import": return try importOperation(a)
         case "export": return try exportOperation(a)
@@ -241,10 +242,10 @@ public struct AutomationService: Sendable {
         return lower...upper
     }
     func symbolic(_ expression: MathExpression) throws -> JSONValue { .object(["expression": .string(expression.description), "ast": try .from(expression)]) }
-    func resolvedURL(_ path: String) throws -> URL {
+    func resolvedURL(_ path: String, preserveDestinationName: Bool = false) throws -> URL {
         let baseURL = try Self.resolveSymbolicComponents(rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true))
         let candidate = (path as NSString).isAbsolutePath ? URL(fileURLWithPath: path) : baseURL.appendingPathComponent(path)
-        let url = try Self.resolveSymbolicComponents(candidate)
+        let url = try Self.resolveSymbolicComponents(candidate, preserveDestinationName: preserveDestinationName)
         if rootURL != nil {
             let base = baseURL.path
             guard url.path == base || url.path.hasPrefix(base == "/" ? "/" : base + "/") else { throw AutomationError.pathOutsideRoot(path) }
@@ -254,7 +255,7 @@ public struct AutomationService: Sendable {
 
     /// Resolve existing symlink components even when the final file does not
     /// exist yet. Foundation's whole-path resolver can leave that prefix intact.
-    private static func resolveSymbolicComponents(_ input: URL) throws -> URL {
+    private static func resolveSymbolicComponents(_ input: URL, preserveDestinationName: Bool = false) throws -> URL {
         var remaining = input.pathComponents.filter { $0 != "/" }
         var result = URL(fileURLWithPath: "/", isDirectory: true)
         var links = 0
@@ -263,6 +264,10 @@ public struct AutomationService: Sendable {
             if component == "." || component.isEmpty { continue }
             if component == ".." { result.deleteLastPathComponent(); continue }
             let next = result.appendingPathComponent(component)
+            // A new file or directory must claim this exact directory entry.
+            // Resolve its parent for root validation, but let the writer see
+            // an occupied final name even when its link target is missing.
+            if preserveDestinationName && remaining.isEmpty { return next }
             if let destination = try? FileManager.default.destinationOfSymbolicLink(atPath: next.path) {
                 links += 1
                 guard links <= 64 else { throw AutomationError.invalidArgument("Too many symbolic links in file path") }

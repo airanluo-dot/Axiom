@@ -241,6 +241,36 @@ def verify_protocol(binary, protocol, fixture):
                 'nativeTrashExecuted': any(record['observed'].get('nativeTrashExecuted') for record in records)}
 
 
+def check_destination_links(binary, protocol):
+    with tempfile.TemporaryDirectory(prefix='axiom-names-') as temp:
+        root = Path(temp).resolve()
+        cases = []
+        original = (ROOT / 'Examples/PreCalculus.axiom').read_bytes()
+        revision = json.loads(original)['revision']
+        for index, operation in enumerate(['document.copy', 'document.move', 'directory.create']):
+            source = root / f'{index}-source.axiom'
+            source.write_bytes(original)
+            alias = root / f'{index}-destination.axiom'
+            alias.symlink_to(f'{index}-absent.axiom')
+            args = {'path': alias.name} if operation == 'directory.create' else {
+                'path': source.name, 'destination': alias.name, 'expectedRevision': revision}
+            cases.append({'id': operation, 'request': {'operation': operation, 'arguments': args}})
+        before = inventory(root)
+        results, execution, issues = invoke(binary, protocol, cases, root)
+        for case in cases:
+            _, output, error, problems = results[case['id']]
+            issues.extend(problems)
+            try:
+                require_error(error, output, ['already exists'])
+            except ValueError as exc:
+                issues.append(case['id'] + ': ' + str(exc))
+        after = inventory(root)
+        if before != after:
+            issues.append('An existing or dangling destination changed the directory')
+        return dict(protocol=protocol, passed=not issues, execution=execution,
+                    before=before, after=after, verificationIssues=issues)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary-dir', type=Path, default=ROOT / '.build/debug')
@@ -262,9 +292,11 @@ def main():
         receipt['results'].append(verify_protocol(binary, protocol, fixture))
     receipt['cliPassed'], receipt['mcpPassed'] = [result['passedCount'] for result in receipt['results']]
     receipt['passed'] = all(result['passed'] for result in receipt['results'])
+    aliases = receipt['destinationLinks'] = [check_destination_links(binary, name) for name in ('CLI', 'MCP')]
+    receipt['passed'] = receipt['passed'] and all(item['passed'] for item in aliases)
     receipt['nativeTrashExecuted'] = all(result['nativeTrashExecuted'] for result in receipt['results'])
     receipt['verificationIssues'] = [result['protocol'] + ': ' + issue
-                                    for result in receipt['results'] for issue in result['verificationIssues']]
+                                    for result in receipt['results'] + aliases for issue in result['verificationIssues']]
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({key: receipt[key] for key in ('sourceCommit', 'caseCount', 'cliPassed', 'mcpPassed',

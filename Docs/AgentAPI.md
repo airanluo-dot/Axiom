@@ -1006,3 +1006,26 @@ then belong to the same centered bin. Use an exact expression when the exact
 decimal boundary matters. A saved graph keeps its expression and settings
 separately. A rendered SVG preserves visible shapes, while the editable
 workspace is required to change observations and grouping later.
+
+## Organizing files
+
+All operations respect the configured root for both source and destination.
+A copy preserves the exact bytes and internal document identity. For a new
+independent document, use `document.create` with the intended contents.
+A move or rename needs the revision last read from the original file.
+A changed source or occupied destination, including a dangling symbolic link,
+causes an error. Existing source links resolve to their targets.
+
+| Operation | Required fields | Result |
+| --- | --- | --- |
+| `directory.create` | path | Newly created directory under an existing parent |
+| `directory.list` | path | Typed entries sorted by path. Optional recursive defaults to false, maximumItems defaults to 10,000 |
+| `document.copy` | path, destination | Original document with source and destination paths. Optional expectedRevision |
+| `document.move` | path, destination, expectedRevision | Moved document and actual paths |
+| `document.trash` | path, expectedRevision | System Trash destination when returned by macOS. Unsupported platforms leave the document untouched |
+
+Directory enumeration distinguishes files, directories and links. It skips
+hidden files, does not descend through directory links and rejects a listing
+above the requested limit instead of silently truncating it. There is no
+permanent-delete fallback. A batch reports individual outcomes and cannot
+roll back a completed move.
