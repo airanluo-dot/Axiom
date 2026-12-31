@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ComplexRREF73 on `codex/cloud-computation-20261231`, build 73
+
+Parent `e295924ce906c6a009cf00039463c8396dc9bf62`. The source fingerprint is
+`72bd42e85f0cdaebe77feea247d52f6e7848ce9d252ad015b636631a8101a3d6`. [Results and commands](Evidence/Cloud-ComplexRREF73.json)
+and [raw outputs](Evidence/Cloud-ComplexRREF73.zip) are from Linux before the push.
+
+The combined calculation engine now reduces nonreal rectangular matrices through FLINT Gaussian elimination, checks exact pivots and reconstruction and verifies projection tolerance. The 31 fixed requests improved from 6/31 to 31/31 through each helper. All 62 selected XCTest including the 15 new RREF methods, 26 direct RREF ABI checks, 42 rational inverse ABI checks and all previous determinant and inverse requests passed.
+
+General nonreal eigenpairs remain unsupported. The 35 original conic-area controls and 20 rational integration inputs at 303 requests per helper still pass. Rebuild the integrated product and test its package independently on macOS.
+
 ## EllipseArea73 on `codex/cloud-computation-20261231`, build 73
 
 Parent `6991494bae9436f19ec3521953e1084077b88843`. The source fingerprint is

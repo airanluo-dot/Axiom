@@ -330,3 +330,12 @@ library supplies `fmpq_mat_inv` and `fmpq_mat_mul`. See the
 [block representation](ComplexMatrixInverse.md). The direct checker
 `python3 script/test_complex_matrix_inverse_native.py` compares 42
 numeric and failure controls and verifies loaded library paths and hashes.
+
+For rectangular complex row reduction, the same pinned FLINT library
+provides `gr_mat_rref_den_fflu`. Its native result is checked for canonical
+pivot structure and exact reconstruction. Run
+`python3 script/test_complex_matrix_rref_native.py` and
+`python3 script/test_complex_matrix_rref_reference.py` after building the
+two helpers. The conic area operation uses Arb to enclose π times a
+square root in one final projection. Run `python3 script/test_conic_area_native.py`
+and `python3 script/test_conic_area_reference.py` for that boundary.

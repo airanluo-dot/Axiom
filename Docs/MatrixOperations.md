@@ -101,7 +101,7 @@ The numerical references do not cover the native editor. The initial probe
 also records gaps in bare `matrix` and `#24` input, semicolon-separated
 matrix comprehensions and matrix-valued integration from the
 [public matrix requirements](https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices).
-The complex determinant and inverse extensions are described below. General
+The complex determinant, inverse and row reduction extensions are described below. General
 complex decompositions and conditioning estimates remain separate work.
 
 For dimension literals, row and column comprehensions, and editable grid shortcuts, see [matrix input](MatrixInput.md).
@@ -153,3 +153,18 @@ residuals when the entrywise bound is inconclusive. It has separate
 rounding residuals. It never determines the rank of the complex input. Exact real
 matrix inversion and approximate real tolerances retain their existing paths.
 Complex eigendecomposition is still unsupported.
+
+## Reduced row echelon form of a complex matrix
+
+Use `rref(matrix([[1,i,2],[0,0,0]]))` to keep the imaginary component in
+the leading row. Rectangular and rank-deficient matrices are supported.
+The computation clears exact row denominators, including the original
+binary64 component values of inexact inputs, and obtains a common-denominator
+reduction using FLINT. Increasing pivots, unit pivot columns, zero trailing
+rows, independent pivot columns and reconstruction are checked before output.
+
+The original input determines the pivots. Tolerance governs reconstruction
+after projection and cannot discard a small nonzero pivot. Approximate
+outputs retain their provenance. The work bound is
+`8 × rows × columns × min(rows, columns) ≤ 5,000,000`, with separate encoding
+and coefficient limits. See [the direct checks](ComplexMatrixRREF.md).

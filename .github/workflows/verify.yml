@@ -78,6 +78,9 @@ jobs:
       - name: Check the conic area interval projection on the native ABI
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_conic_area_native.py
+      - name: Verify exact nonreal row reduction and reconstruction
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_rref_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -198,6 +201,8 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
             artifacts/conic-area/ReferenceResults.json
             artifacts/conic-area/NativeResults.json
             artifacts/centered-affine/ReferenceResults.json
@@ -321,6 +326,9 @@ jobs:
       - name: Check the conic area interval projection on the native ABI
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_conic_area_native.py
+      - name: Verify exact nonreal row reduction and reconstruction
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_rref_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -624,6 +632,8 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
             artifacts/conic-area/ReferenceResults.json
             artifacts/conic-area/NativeResults.json
             artifacts/centered-affine/ReferenceResults.json
