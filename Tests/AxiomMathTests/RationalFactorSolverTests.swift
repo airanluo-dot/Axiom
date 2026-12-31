@@ -238,14 +238,19 @@ final class RationalFactorSolverTests: XCTestCase {
         }
     }
 
-    func testExistingBoundedSearchDoesNotBecomeAnIrreducibilityProof() throws {
+    func testBoundedSearchMissUsesVerifiedNativeFactors() throws {
         // This cubic is square-free: its real linear factor has no zero in
         // common with x²+1. Its leading coefficient remains beyond the existing
         // search bound, so repeated-factor reduction cannot bypass that bound.
-        let result = try MathEngine().solve("(1000001*x+333333)*(x^2+1)=0", interval: -1...1, tolerance: 1e-12)
+        // The separate mature backend now supplies the actual exact factors;
+        // absence from the bounded search itself still proves nothing.
+        let engine = MathEngine()
+        let polynomial = try XCTUnwrap(engine.polynomial(engine.parse("(1000001*x+333333)*(x^2+1)"), variable: "x"))
+        XCTAssertNil(try engine.rationalRoot(polynomial))
+        let result = try engine.solve("(1000001*x+333333)*(x^2+1)=0", interval: -1...1, tolerance: 1e-12)
         XCTAssertEqual(result.status, .finite)
-        XCTAssertFalse(result.isComplete)
-        XCTAssertTrue(result.exactRoots.isEmpty)
+        XCTAssertTrue(result.isComplete)
+        XCTAssertEqual(result.exactRoots, ["-333333/1000001"])
         XCTAssertEqual(result.roots.count, 1)
         XCTAssertEqual(result.roots[0], -333333.0 / 1000001.0, accuracy: 1e-12)
     }

@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixed ordinary polynomial identities and exact/Decimal real-root references. Numerical cubic candidates must remain incomplete.",
+  "cases": [
+    {
+      "id": "original-large-linear-missing",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1000001*x^3+2*x^2+1000001*x+2=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-2/1000001"
+        ],
+        "exactRoots": [
+          "-2/1000001"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "original-quartic-incomplete",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^4-5*x^2+6=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "exactRoots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "no-real-quadratic-factors",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^4+4=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "old-linear-branch-plus-native-quadratics",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(3*x+1)*(x^4-5*x^2+6)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "-1/3",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "exactRoots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "-1/3",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "repeated-native-factor-branches",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((1000001*x+2)*(x^2-2)*(x^2-3))^2=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "-2/1000001",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "exactRoots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "-2/1000001",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "exact-rational-outside-rounded-endpoint",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(1000001*x-2)*(x^2+1)=0",
+          "lower": 1.999998000002e-06,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "exact-rational-inside-narrow-interval",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(1000001*x-2)*(x^2+1)=0",
+          "lower": 1.9999980000019997e-06,
+          "upper": 1.999998000002e-06
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "2/1000001"
+        ],
+        "exactRoots": [
+          "2/1000001"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "exact-radical-outside-rounded-endpoint",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^4-5*x^2+6=0",
+          "lower": 0,
+          "upper": 1.414213562373095
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "exact-radical-inside-narrow-interval",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^4-5*x^2+6=0",
+          "lower": 1.414213562373095,
+          "upper": 1.4142135623730951
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "sqrt(2)"
+        ],
+        "exactRoots": [
+          "sqrt(2)"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "distinct-exact-same-display",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-1)*(x-1.00000000000000000001)*(x^2+1)=0",
+          "lower": 0.5,
+          "upper": 1.5
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "1",
+          "100000000000000000001/100000000000000000000"
+        ],
+        "exactRoots": [
+          "1",
+          "100000000000000000001/100000000000000000000"
+        ],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "cancelled-original-denominator",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(1000001*x+2)*(x^2-2)*(x^2-3)/(1000001*x+2)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "exactRoots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "-2/1000001"
+        ]
+      }
+    },
+    {
+      "id": "original-zero-power-exclusions",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^2-2)*(x^2-3)*(x^2-5)*(x^2-2)^0=0",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(5)",
+          "-sqrt(3)",
+          "sqrt(3)",
+          "sqrt(5)"
+        ],
+        "exactRoots": [
+          "-sqrt(5)",
+          "-sqrt(3)",
+          "sqrt(3)",
+          "sqrt(5)"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ]
+      }
+    },
+    {
+      "id": "unverified-pole-near-radical-branches",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x^2-1-2e-40)*(x^2-2))/(x^2-1-2e-40+1e-60)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "roots": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "exactRoots": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "-sqrt(1000000000000000000000000000000000000000199999999999999999999/1000000000000000000000000000000000000000000000000000000000000)",
+          "sqrt(1000000000000000000000000000000000000000199999999999999999999/1000000000000000000000000000000000000000000000000000000000000)"
+        ]
+      }
+    },
+    {
+      "id": "known-subset-and-unresolved-cubic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(1000001*x+2)*(x^2-2)*(x^3-x-1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "roots": [
+          "-sqrt(2)",
+          "-2/1000001",
+          "plastic",
+          "sqrt(2)"
+        ],
+        "exactRoots": [
+          "-sqrt(2)",
+          "-2/1000001",
+          "sqrt(2)"
+        ],
+        "maximumULPs": 8,
+        "numericalCoordinateAbsoluteTolerance": "1e-8"
+      }
+    },
+    {
+      "id": "empty-numerical-subset-stays-undetermined",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(1000001*x+2)*(x^2-2)*(x^3-x-1)=0",
+          "lower": 2,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "status": "undetermined",
+        "isComplete": false,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8
+      }
+    },
+    {
+      "id": "exact-rational-near-distinct-pole",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(1000001*x+2)*(x^2+1)/(1000001*x+2+1e-60)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-2/1000001"
+        ],
+        "exactRoots": [
+          "-2/1000001"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "-2000000000000000000000000000000000000000000000000000000000001/1000001000000000000000000000000000000000000000000000000000000000000"
+        ]
+      }
+    },
+    {
+      "id": "canonical-unicode-variable",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "\u03b8^4-5*\u03b8^2+6=0",
+          "lower": -2,
+          "upper": 2,
+          "variable": "\u03b8"
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "exactRoots": [
+          "-sqrt(3)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(3)"
+        ],
+        "maximumULPs": 8
+      }
+    }
+  ]
+}

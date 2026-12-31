@@ -24,13 +24,16 @@ extension MathEngine {
         var steps: [DerivationStep] = []
         var rationalBranches: [Rational] = []
         var multiplicities: [Rational: Int] = [:]
-        var remaining: Polynomial?
+        var remaining: [Polynomial] = []
+        var completedBranches: [String] = []
+        var pendingBranches: [String] = []
         func step(_ before: String, _ after: String, _ rule: String, _ english: String, _ chinese: String) {
             steps.append(.init(expression: before, result: after, rule: rule, explanationEnglish: english, explanationChinese: chinese, path: []))
         }
         func branches(_ remainderEquation: String?) -> String {
-            var expressions = rationalBranches.map { "\(variable) = \($0)" }
+            var expressions = rationalBranches.map { "\(variable) = \($0)" } + completedBranches
             if let remainderEquation { expressions.append("(" + remainderEquation + ")") }
+            expressions += pendingBranches.map { "(" + $0 + ")" }
             return expressions.isEmpty ? "No real candidates" : expressions.joined(separator: " or ")
         }
         for event in events {
@@ -85,11 +88,26 @@ extension MathEngine {
                      branches(after.expression(variable: variable).description + " = 0"), "square-free-distinct-roots",
                      "The shared solver computed G = gcd(P,P′) = \(repeated.expression(variable: variable)) and divided P by G exactly. For a nonzero polynomial over the rationals, P = 0 and P/G = 0 have the same distinct real roots, with repeated multiplicities removed. This is equivalence of zero sets, not the polynomial identity P = P/G. Keep the original domain and all earlier candidate branches.",
                      "共享求解器实际计算 G = gcd(P,P′) = \(repeated.expression(variable: variable))，并将 P 精确除以 G。有理系数非零多项式的 P = 0 与 P/G = 0 具有相同的不同实根，只去掉重复重数。这是零点集合等价，不是多项式恒等式 P = P/G。原定义域及此前所有候选分支仍保留。")
-            case .remainder(let polynomial): remaining = polynomial
+            case .nativeFactorization(let before, let content, let factors):
+                let terms = factors.map { factor -> MathExpression in
+                    let polynomial = factor.polynomial.expression(variable: variable)
+                    return factor.multiplicity == 1 ? polynomial
+                        : .binary("^", polynomial, .number(Rational(Int64(factor.multiplicity))))
+                }
+                let product = terms.reduce(MathExpression.number(content)) { .binary("*", $0, $1) }
+                step(before.expression(variable: variable).description, product.description, "native-exact-polynomial-factorization",
+                     "The native exact polynomial backend returned these factors and multiplicities. The bridge verified their complete coefficientwise product against this polynomial. This step records that verified identity; it does not present the backend's internal factor-finding steps.",
+                     "原生精确多项式后端返回这些因式与重数，桥接层已逐系数验证完整乘积等于此多项式。本步记录这个经过验证的恒等式，不展示或编造后端内部寻找因式的步骤。")
+                let alternatives = factors.map { $0.polynomial.expression(variable: variable).description + " = 0" }.joined(separator: " or ")
+                step(branches(before.expression(variable: variable).description + " = 0"), branches(alternatives), "zero-product-factor-branches",
+                     "The content \(content) is nonzero. A product is zero exactly when at least one factor is zero; a repeated factor adds no distinct root. Keep every factor branch and all earlier rational candidates, then apply the original-domain and exact interval checks.",
+                     "常数因子 \(content) 非零。乘积为零当且仅当至少一个因式为零，重复因式不增加不同的根。保留每个因式分支及此前的有理候选，再检验原定义域与精确区间。")
+            case .remainder(let polynomial): remaining.append(polynomial)
             }
         }
-        if let polynomial = remaining {
+        for (index, polynomial) in remaining.enumerated() {
             try Task.checkCancellation()
+            pendingBranches = remaining.dropFirst(index + 1).map { $0.expression(variable: variable).description + " = 0" }
             let standard = polynomial.expression(variable: variable).description + " = 0"
             if polynomial.degree == 0 {
                 if polynomial.coefficients[0].isZero {
@@ -107,6 +125,7 @@ extension MathEngine {
                 step(branches(standard), branches(isolated), "isolate-linear-term", "Subtract the constant term on the remaining linear branch.", "在剩余一次方程分支的两边同时减去常数项。")
                 let answer = try (-b).divided(by: a)
                 step(branches(isolated), branches("\(variable) = \(answer)"), "divide-nonzero-coefficient", "Divide this branch by its nonzero coefficient \(a); retain earlier root branches.", "该分支的系数 \(a) 非零，两边同时除以该系数，并保留此前的根分支。")
+                completedBranches.append("\(variable) = \(answer)")
             } else if polynomial.degree == 2 {
                 let c = polynomial.coefficients[0], b = polynomial.coefficients[1], a = polynomial.coefficients[2]
                 let half = try b.divided(by: Rational(2) * a)
@@ -127,11 +146,13 @@ extension MathEngine {
                     step(branches(completed), branches(candidates), discriminant.isZero ? "double-root" : "both-square-root-signs",
                          discriminant.isZero ? "The square root is zero, giving one repeated root on this branch." : "Retain both signs of the mathematical square root, then subtract b/(2a). These remain candidates until the original-domain and exact interval checks.",
                          discriminant.isZero ? "平方根为零，此分支的两种符号得到同一个重根。" : "对数学平方根保留正负两种符号，再移去 b/(2a)。这些仍是候选根，须接受原式与精确区间检验。")
+                    completedBranches.append(candidates)
                 }
             } else {
                 step(branches(standard), branches(standard) + "; the remaining polynomial branch is unresolved", "unresolved-polynomial-remainder",
-                     "The existing bounded rational-factor search leaves degree \(polynomial.degree). Earlier exact root branches remain retained. This proves neither irreducibility nor absence of real roots. The shared solver may report checked numerical candidates, but completeness is not established.",
-                     "既有的有界有理因子搜索仍留下 \(polynomial.degree) 次余式，此前的精确根分支仍保留。这不能证明不可约，也不能证明没有实根。共享求解器可报告经过检验的数值候选，但未证明解集完整。")
+                     "A degree \(polynomial.degree) factor branch remains beyond the implemented exact linear and quadratic root methods. Keep every other branch and earlier candidate. Rational factorization alone does not solve this real-root problem; checked numerical candidates do not establish completeness of the equation.",
+                     "此 \(polynomial.degree) 次因式分支仍超出已实现的精确一次与二次求根方法。保留其他所有分支及此前的候选；有理因式分解本身不能解出这个实根问题，经过检验的数值候选也不能证明整个方程的解集完整。")
+                completedBranches.append(standard)
             }
         }
         let final: String
