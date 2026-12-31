@@ -1,5 +1,10 @@
 # Axiom development continuation
 
+## Native point interaction validation prepared
+
+Base `bea175ace144468caf79644541923420165edfca`; adds a real third-window UI flow for literal point drag, pointer/keyboard trace, keyboard movement, document Undo/Redo and native save/reopen. Both packaged readers inspect the actual edited file through read-only document.open and plot.interaction. Original student curve assertions are unchanged. Code is committed for the next combined native run; no macOS, physical trackpad or coverage acceptance pass is claimed. See Docs/NativePointInteractionValidation.md.
+
+
 ## NaturalContext65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `fc76c4fc33af21a9a10b9ab6585b6baf78641554`. The source fingerprint is

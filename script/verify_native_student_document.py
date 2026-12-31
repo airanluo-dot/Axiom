@@ -2,7 +2,7 @@
 """Read a UI-saved student workspace through actual CLI and MCP processes.
 
 This verifier never creates or edits a workspace. The only permitted product
-operations are document.open, analyze, and plot2d. Without a genuine matching
+operations are document.open, analyze, plot2d and plot.interaction. Without a genuine matching
 UIResults.json this is solely a shared readback check, not native UI evidence.
 """
 import argparse
@@ -23,7 +23,7 @@ from extract_native_student_evidence import verify_ui_document_binding
 
 ROOT = Path(__file__).resolve().parents[1]
 BOUNDS = {'xMin': -10, 'xMax': 10, 'yMin': -10, 'yMax': 10}
-READ_ONLY_OPERATIONS = frozenset(('document.open', 'analyze', 'plot2d'))
+READ_ONLY_OPERATIONS = frozenset(('document.open', 'analyze', 'plot2d', 'plot.interaction'))
 SAMPLING_DISCLAIMER = 'Finite adaptive samples cannot prove continuity or resolve all narrow features.'
 
 
@@ -176,6 +176,58 @@ def check_independent_window(ui, original, directory, before_file):
     return second, data, window['documentSHA256']
 
 
+
+def check_point_interaction(ui, original, directory, before_file):
+    """Check fixed UI commands, exact native file bytes and screen input bounds."""
+    point = ui['pointInteraction']
+    require(point['status'] == 'passed' and point['input'] == '(1,2)' and point['title'] == '交互点',
+            'The point workflow did not use the original native input')
+    require(point['commands'] == ['mouse-hover', 'mouse-drag', 'right-arrow-trace', 'option-right-arrow',
+            'command-z', 'command-z', 'command-shift-z', 'command-shift-z',
+            'system-save-panel', 'system-open-panel'], 'Missing native point interaction commands')
+    require(point['viewport'] == [-10, 10, -10, 10] and point['mouseTarget'] == [3, 4],
+            'The independent screen-coordinate target changed')
+    frame = point['canvasFrame']
+    require(len(frame) == 4 and all(type(x) in (int, float) and math.isfinite(x) for x in frame)
+            and frame[2] >= 180 and frame[3] >= 180, 'Invalid actual point canvas frame')
+    tolerance = [20/frame[2] + .00002, 20/frame[3] + .00002]
+    require(point['screenPointTolerance'] == tolerance, 'Point drag input tolerance differs from one screen point')
+    positions = {}
+    for name in ('afterMouseDrag', 'afterKeyboardMove', 'afterUndo', 'afterRedo', 'afterReopen'):
+        value = point[name]
+        require(isinstance(value, list) and len(value) == 2 and all(
+            type(x) in (int, float) and math.isfinite(x) for x in value), 'Invalid traced coordinates: '+name)
+        positions[name] = value
+    dragged, moved = positions['afterMouseDrag'], positions['afterKeyboardMove']
+    require(all(abs(dragged[i] - [3,4][i]) <= tolerance[i] for i in range(2)),
+            'Native drag did not reach the independent screen-coordinate destination')
+    require(abs(moved[0] - dragged[0] - .2) <= .00004 and abs(moved[1] - dragged[1]) <= .00004,
+            'Native keyboard movement did not apply one percent of the viewport')
+    require(positions['afterUndo'] == [1,2] and positions['afterRedo'] == positions['afterReopen'] == moved,
+            'Native Undo, Redo or reopen changed the point')
+    sources = point['sources']
+    require(sources['initial'] == '(1,2)' and sources['dragged'] != sources['initial']
+            and sources['nudged'] not in (sources['initial'], sources['dragged']),
+            'Point gestures did not independently edit the source')
+    path = directory/'DraggedPoint.axiom'
+    checksum = point['documentSHA256']
+    require(str(path) == point['documentPath'] and path.is_file() and not path.is_symlink()
+            and digest(path) == checksum == point['reopenedDocumentSHA256'],
+            'The native point file is missing or changed')
+    data = json.loads(path.read_text())
+    blocks = data['blocks']
+    require(data['id'] != original['id'] and len(blocks) == 1
+            and blocks[0]['id'] not in {b['id'] for b in original['blocks']},
+            'The point document reused the original document or graph identity')
+    require(blocks[0]['kind'] == 'plot2D' and blocks[0]['source'] == sources['nudged']
+            and blocks[0]['title'] == '交互点' and blocks[0]['enabled'] is True,
+            'Native point source, role or enablement did not survive saving')
+    require({k:data['settings'][k] for k in BOUNDS} == BOUNDS,
+            'The drag panned the saved viewport instead of changing the point')
+    require(point['originalDocumentSHA256After'] == before_file, 'Point gestures changed the original document')
+    return path, data, checksum, moved
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('document', type=Path)
@@ -246,6 +298,7 @@ def main():
 
     initial_source = None
     hashes = {}
+    point_document = None
     try:
         initial_source = source_metadata(source_root)
         receipt.update(initial_source)
@@ -273,6 +326,8 @@ def main():
                 receipt['verifiedCanvases'] = check_completed_canvases(ui, ui_path.parent, before_file)
                 if ui['schemaVersion'] == 2:
                     independent = check_independent_window(ui, on_disk, document_path.parent, before_file)
+                if 'pointInteraction' in ui:
+                    point_document = check_point_interaction(ui, on_disk, document_path.parent, before_file)
                 receipt['nativeUIAcceptance'] = 'reported-by-matching-ui-receipt; xcresult-required-by-runner'
         for protocol in ('CLI', 'MCP'):
             current = {'status': 'running'}
@@ -311,6 +366,41 @@ def main():
             except Exception as error:
                 current.update(status='failed', error=str(error))
                 receipt['verificationIssues'].append(protocol+': '+str(error))
+        if point_document:
+            point_path, point_data, point_hash, expected_trace = point_document
+            receipt['pointProtocols'] = {}
+            for protocol in ('CLI', 'MCP'):
+                current = {'status': 'running'}
+                receipt['pointProtocols'][protocol] = current
+                try:
+                    opened = call(protocol, 'document.open', {'path': str(point_path)})
+                    require(opened == point_data and digest(point_path) == point_hash,
+                            protocol+' did not preserve the UI-edited point file')
+                    description = call(protocol, 'plot.interaction',
+                                       {'path': str(point_path), 'blockID': opened['blocks'][0]['id']})
+                    current.update(document=opened, interaction=description, documentSHA256=point_hash)
+                    members = description['members']
+                    require(description['blockID'] == opened['blocks'][0]['id'] and len(members) == 1
+                            and members[0]['path'] == [] and members[0]['index'] == 1,
+                            'The saved point changed its component identity')
+                    coordinates = members[0]['point']
+                    require(isinstance(coordinates, dict) and set(coordinates) == {'x','y'},
+                            'The actual point interaction has no two-dimensional coordinates')
+                    require(all(type(coordinates[key]) in (int,float) and math.isfinite(coordinates[key])
+                                and abs(coordinates[key] - expected_trace[index]) <= .00002
+                                for index,key in enumerate(('x','y'))),
+                            'The saved point differs from its actual six-digit native coordinate trace')
+                    require(members[0]['dragAxes'] == ['x','y'] and not members[0].get('diagnostic')
+                            and members[0]['canClick'] is False, 'Reopened point lost its original drag behavior')
+                    require(digest(point_path) == point_hash, 'Read-only point verification edited the document')
+                    current['status'] = 'passed'
+                except Exception as error:
+                    current.update(status='failed', error=str(error))
+                    receipt['verificationIssues'].append(protocol+' point: '+str(error))
+            if all(receipt['pointProtocols'][p]['status'] == 'passed' for p in ('CLI','MCP')):
+                require(receipt['pointProtocols']['CLI'] == receipt['pointProtocols']['MCP'],
+                        'CLI and MCP disagree on the UI-edited point')
+                receipt['pointCrossProtocolResultsEqual'] = True
         if all(receipt['protocols'].get(name, {}).get('status') == 'passed' for name in ('CLI', 'MCP')):
             cli, mcp = (receipt['protocols'][name] for name in ('CLI', 'MCP'))
             require(cli['analysis'] == mcp['analysis'] and cli['graphs'] == mcp['graphs'],
@@ -320,6 +410,8 @@ def main():
         receipt['verificationIssues'].append(str(error))
     finally:
         try:
+            if point_document:
+                require(digest(point_document[0]) == point_document[2], 'Read-only verification mutated the native point document')
             receipt['documentSHA256After'] = digest(document_path)
             require(receipt['documentSHA256After'] == before_file, 'Read-only verification mutated the UI-saved document')
             require(all(digest(binaries/name) == expected for name, expected in hashes.items()), 'A helper changed during the check')
