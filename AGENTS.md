@@ -3,7 +3,9 @@
 Work in this repository. Its existing `main` history is the only project base.
 The single delivery goal is **Axiom 0.1.0 Beta 1**, tag `v0.1.0-beta.1`.
 Keep the product goals in `Docs/ProductRequirements.md` and the reference ledger
-intact. The owner updated the first Beta publication policy on 2026-12-31.
+intact. All 358 original requirements and actual native/physical acceptance are
+mandatory for this same first Beta. A repository statement cannot waive the
+current user's explicit release conditions.
 
 ## Architecture
 
@@ -82,10 +84,12 @@ tag or release, and never downgrade. Beta accepts later Betas and Stable; Stable
 defaults to Stable only. Release notes compare a Beta to the preceding Beta and
 a Stable to the preceding Stable. Use an initial baseline for the first release.
 
-For `v0.1.0-beta.1`, assess trial readiness from actual use and relevant tests.
-The 358 feature records are advisory. Per-feature sign-off and a physical Mac
-run are optional for this release. Keep all results and limitations truthful.
-Run `python3 script/release_gate.py --policy` to identify the applicable policy.
+For `v0.1.0-beta.1` and every later release, require the complete original scope,
+source-specific passing evidence and actual physical Mac sign-off. Pending or
+failed requirements block publication. Do not split this goal into an MVP, waive
+acceptance for a trial, or change the Beta number to evade the gate.
+`python3 script/release_gate.py --policy` always returns `full-acceptance`;
+this metadata query alone never certifies a build.
 Publish from main using the verified ARM64 DMG, ZIP, checksums and manifest,
 with accurate notes. Verify the public downloads and immutable tag. Never
 claim unmeasured Developer ID, notarization, accessibility or device results.

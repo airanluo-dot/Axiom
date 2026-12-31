@@ -1,16 +1,19 @@
 # 发布检查与版本历史
 
-## 0.1.0 Beta 1 试用标准
+## 0.1.0 Beta 1 完整验收要求
 
-2026-12-31 更新了首次预发行的发布条件。功能目标保持不变，358 项清单用于跟踪开发进度。
-`v0.1.0-beta.1` 允许依据实际使用结果和风险判断何时发布，逐条验收和实体 Mac 测试均为可选。
-发布不会将任何一项标为已验收。版本仍只从 `Sources/AxiomVersion/Resources/Version.json` 生成。
-`python3 script/release_gate.py --policy` 会显示当前策略。只有这个预发行版本使用 `beta-trial`。
+本次用户指令要求原始 358 项完整目标、原生测试和实体 Apple Silicon Mac 验收全部通过，
+才可发布 `v0.1.0-beta.1` 的真实安装包、校验值、标签与准确发行说明。首次 Beta 没有试用豁免。
+仓库并行记录曾把逐项与实体 Mac 验收改为可选；该记录不构成本次用户授权，相关绕过已撤销。
+所有未通过项目继续保留，不能通过降低范围或更换 Beta 序号绕开。
 
-PR 与 main 上的完整测试继续保留原始结果。首次试用版的发布作业在 main 上构建 ARM64 安装包，
-核对原生数学库、模型、实际签名及两种安装包中的应用文件。用打包的 CLI 和 MCP 各自创建学生文档，
-交叉读回并核对交点与图形。禁止联网的独立测试继续检查移动后的助手、印刷公式和手写输入。
-工作流会重新检查当前 main、版本历史和资产。失败的打包检查不能生成发行版。
+`python3 script/release_gate.py --policy` 保留兼容接口，只返回 `full-acceptance`。
+该查询不执行验收，也不证明可发布。实际门禁逐项验证原始需求、当前源码对应的附件与摘要，
+以及原生构建、数学、接口、实体 Mac、辅助功能、性能、快捷指令发现和离线八类验收。
+
+发布作业保留 main/源码身份校验、依赖缓存、实际安装包与签名检查、打包学生文档往返、
+受控断网下的助手和识别验证及失败原件。全部原生/参考/UI 检查必须执行并通过。
+只有完整门禁通过后才允许创建发行版，之后再核对不带凭据的公开下载。
 
 ## 发布前实际读取
 
@@ -52,9 +55,10 @@ python3 script/release_history.py --capture-from airanluo-dot/Axiom --releases a
 python3 script/release_gate.py --release-history artifacts/release-history.json
 ```
 
-首次试用版检查通过时，`ReleaseHistoryValidation.json` 会记录 `releaseGatePassed=true`、
-`policy=beta-trial` 和 `fullReleaseGatePassed=false`。后者表示未作完整验收声明。发布前再次
-防止标签或 Release 冲突。
+完整验收与发行物检查全部通过时，`ReleaseHistoryValidation.json` 才能记录
+`releaseGatePassed=true`、`policy=full-acceptance`、`fullReleaseGatePassed=true`
+及 `featureAndPhysicalAcceptanceRequired=true`。版本历史测试本身不产生这份验收。
+发布前仍须再次防止标签或 Release 冲突。
 
 ## 本次合并后的检查
 

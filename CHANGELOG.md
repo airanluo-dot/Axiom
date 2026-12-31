@@ -1,8 +1,10 @@
 # Changelog
 
-## Axiom 0.1.0 Beta 1
+## Axiom 0.1.0 Beta 1 — UNRELEASED
 
-First public trial for Apple Silicon and macOS 27. The initial baseline includes
+Development target for Apple Silicon and macOS 27. Publication remains blocked
+until all 358 original requirements and native/physical acceptance pass.
+The initial implementation baseline includes
 offline exact and numerical mathematics, structured formula editing, 2D and
 3D graphing, geometric constructions, statistical plots, local document
 management, printed and handwritten formula suggestions with correction, and
@@ -14,7 +16,7 @@ retain coordinates even when the intermediate offset is outside binary64 range.
 Area evaluation also handles real ellipses in implicit quadratic form.
 
 See the [release notes](Docs/ReleaseNotes/v0.1.0-beta.1.md) for installation,
-signature status, supported workflows and trial limitations.
+draft signature requirements, implemented workflows and remaining acceptance.
 
 ## Internal development history
 

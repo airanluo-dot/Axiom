@@ -1,4 +1,4 @@
-name: Publish Axiom from verified ARM64 installers
+name: Publish accepted Axiom from verified ARM64 installers
 on:
   workflow_dispatch:
 permissions:
@@ -23,13 +23,12 @@ jobs:
           test "$(git ls-remote --exit-code --heads origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           python3 script/version.py
           policy="$(python3 script/release_gate.py --policy)"
-          case "$policy" in beta-trial|full-acceptance) ;; *) exit 1 ;; esac
+          test "$policy" = full-acceptance
           echo "policy=$policy" >> "$GITHUB_OUTPUT"
           python3 script/sync_schemas.py --check
           python3 script/verify_swiftmath.py
           python3 script/test_installed_docs.py
-      - name: Check the reference ledger for versions requiring full sign-off
-        if: steps.candidate.outputs.policy == 'full-acceptance'
+      - name: Check the complete reference ledger
         run: |
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
@@ -54,7 +53,6 @@ jobs:
       - name: Reopen, evaluate and replot two documents with the packaged CLI and MCP
         run: python3 script/test_student_workflow.py --binary-dir dist/Axiom.app/Contents/Helpers --output artifacts/release-student
       - run: python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml
-        if: steps.candidate.outputs.policy == 'full-acceptance'
         env:
           AXIOM_NATIVE_APP_BUNDLE: dist/Axiom.app
           AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
@@ -63,15 +61,10 @@ jobs:
           AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
       - run: python3 script/check_native_methods.py
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/run_reference_checks.py
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - name: Verify both real helper interfaces under calibrated network denial
         run: >-
           python3 script/run_native_offline.py --output artifacts/native-offline/relocation/NetworkPolicy.json --
@@ -81,9 +74,7 @@ jobs:
           python3 script/run_native_offline.py --output artifacts/native-offline/recognition/NetworkPolicy.json --
           python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/native-offline/recognition/Results.json
       - run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
-        if: steps.candidate.outputs.policy == 'full-acceptance'
       - name: Read published version history without changing tags or releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,7 +82,7 @@ jobs:
           mkdir -p artifacts
           git fetch --tags --no-recurse-submodules origin
           python3 script/release_history.py --capture-from "$GITHUB_REPOSITORY" --releases artifacts/release-history.json
-      - name: Match the source, the inspected installers and the release notes to the selected policy
+      - name: Require complete acceptance, matching installers and release notes
         run: python3 script/release_gate.py --release-history artifacts/release-history.json
       - name: Publish new version and real assets
         env:

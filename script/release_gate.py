@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the publication policy, source-bound installers and version history."""
+"""Require complete source-specific acceptance before any release publication."""
 import argparse
 import hashlib
 import json
@@ -95,30 +95,26 @@ def check_distribution(directory, receipt_path, candidate, commit, fingerprint):
     return manifest
 
 
-TRIAL_TAG = 'v0.1.0-beta.1'
-
 
 def release_policy(candidate):
-    """Only the first public trial has advisory feature and physical sign-off."""
+    """All versions, including the first Beta, require the same full acceptance."""
     tag = canonical_tag(candidate)
     require(candidate['tag'] == tag and candidate['semver'] == tag[1:]
             and candidate['channel'] == ('beta' if candidate['prerelease'] else 'stable'),
             'Release identity does not match the canonical version')
-    return 'beta-trial' if tag == TRIAL_TAG else 'full-acceptance'
+    return 'full-acceptance'
 
 
 def check_scope(candidate, fingerprint, root):
     policy = release_policy(candidate)
-    if policy == 'beta-trial':
-        return policy
     coverage = json.loads((root / 'Docs/Coverage.json').read_text())
     try:
         validate_coverage(coverage, json.loads((root / 'Docs/CoverageBaseline.json').read_text()))
     except CoverageValidationError as error:
-        raise ValueError('Invalid coverage: ' + str(error)) from error
+        raise ValueError('invalid coverage: ' + str(error)) from error
     incomplete = [row['id'] for row in coverage['requirements']
                   if row['implementation'] != 'complete' or row['acceptance'] != 'passed' or not row['evidence']]
-    require(not incomplete, 'Full scope lacks acceptance evidence: ' + ', '.join(incomplete))
+    require(not incomplete, 'full scope lacks acceptance evidence: ' + ', '.join(incomplete))
     evidence = root / 'Docs/AcceptanceEvidence.json'
     require(evidence.is_file(), 'No native/physical acceptance evidence')
     check_acceptance(read_json(evidence), candidate, fingerprint, root)
@@ -162,13 +158,12 @@ def main():
     except (ReleaseHistoryError, OSError, ValueError) as error:
         raise SystemExit('Release blocked: invalid version history or note baseline: ' + str(error))
     history.update(releaseGatePassed=True, policy=policy,
-                   fullReleaseGatePassed=policy == 'full-acceptance',
-                   featureAndPhysicalAcceptanceRequired=policy == 'full-acceptance',
+                   fullReleaseGatePassed=True,
+                   featureAndPhysicalAcceptanceRequired=True,
                    releaseNotes=str(notes.relative_to(ROOT)), releaseNotesSHA256=checksum(notes),
                    sourceFingerprint=fingerprint, manifestSHA256=checksum(ROOT / 'dist' / MANIFEST),
-                   scope=('Version history, source-bound ARM64 installers, checksums, signing disclosures and notes. '
-                          + ('Feature and physical acceptance remain separate from the trial.'
-                             if policy == 'beta-trial' else 'Full source-specific acceptance records checked.')))
+                   scope='Full source-specific feature and physical acceptance, version history, '
+                         'inspected ARM64 installers, checksums, signing disclosures and notes.')
     (ROOT / 'artifacts').mkdir(exist_ok=True)
     (ROOT / 'artifacts/ReleaseHistoryValidation.json').write_text(json.dumps(history, indent=2) + '\n')
     print('Publication checks passed for ' + v['tag'] + ' (' + policy + ')')

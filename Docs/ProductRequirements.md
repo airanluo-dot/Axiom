@@ -1,14 +1,15 @@
 # Axiom product goals and Beta 1 delivery
 
-Original scope dated 2026-12-30, with the Beta 1 publication policy updated on
-2026-12-31. Repository
+Original complete scope dated 2026-12-30, reaffirmed by the current user's
+2026-12-31 delivery instruction. Repository
 https://github.com/airanluo-dot/Axiom, existing `main` history. First delivery:
 **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, GitHub prerelease.
 
-The product goals below remain in force. The owner authorized publishing this
-first Beta for trial when the build is useful and ready to test. The 358-item
-ledger guides development. Neither individual sign-off nor a physical Mac test
-is a prerequisite for this prerelease. See [release checks](ReleaseValidation.md).
+The complete goals below belong to this single delivery. All 358 original
+requirements need genuine final acceptance, including the native tests and
+physical Mac checks. A useful development build or trial designation cannot
+waive these prerequisites. No tag, installer release or publication is authorized
+while the complete gate fails. See [release checks](ReleaseValidation.md).
 
 ## Product
 
@@ -87,8 +88,10 @@ Version metadata has one source; numeric platform version/build fields remain
 legal. Build numbers increase; no automatic downgrade. Beta channel accepts
 Beta/Stable, Stable defaults to Stable only. Notes compare Beta-to-Beta and
 Stable-to-Stable. Release actual native installation artifacts, SHA256, source,
-build instructions and accurate notes. State trial limitations and the measured
-signature and ticket status. Preserve all original goals in the reference ledger.
+build instructions and accurate notes only after complete original-scope,
+native and physical acceptance. Record known limitations and measured signature
+and ticket status without treating them as permission to omit requirements.
+Preserve every original requirement and its genuine source-specific evidence.
 Never publish empty releases or present placeholders, simulated user data,
 unperformed tests, signing or notarization as real results.
 

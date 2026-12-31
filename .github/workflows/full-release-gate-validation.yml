@@ -1,0 +1,176 @@
+name: Verify complete release gate without publishing
+on:
+  push:
+    branches: [codex/restore-full-release-gate-20261231]
+    paths:
+      - '.github/workflows/full-release-gate-validation.yml'
+      - '.github/workflows/release.yml'
+      - 'script/release_gate.py'
+      - 'script/test_coverage_gate.py'
+permissions:
+  contents: read
+jobs:
+  complete-release-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Prepare unchanged generated metadata and installed guides
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/full-release-gate
+          python3 script/version.py 2>&1 | tee artifacts/full-release-gate/VersionGeneration.log
+          python3 script/check_repository.py 2>&1 | tee artifacts/full-release-gate/Metadata.log
+      - name: Record source identity, the original bypass and the actual repaired refusal
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib, importlib.util, json, os
+          from pathlib import Path
+          import subprocess, sys, tempfile
+          root = Path.cwd()
+          sys.path.insert(0, str(root/'script'))
+          import release_gate
+          from version import version
+          out = root/'artifacts/full-release-gate'
+          base = 'a500c36399d3317f949e3eb70e35623646c2ba52'
+          def git(*args):
+              return subprocess.check_output(['git', '-c', f'safe.directory={root}', *args], cwd=root)
+          head = git('rev-parse', 'HEAD').decode().strip()
+          if not head or head != os.environ['GITHUB_SHA']:
+              raise RuntimeError('Checkout does not match the workflow source')
+          sources = git('rev-parse', 'HEAD:Sources').decode().strip()
+          before_sources = git('rev-parse', base + ':Sources').decode().strip()
+          if sources != before_sources:
+              raise RuntimeError('The policy repair changed product Sources')
+          immutable = {}
+          for path in ['Sources/AxiomVersion/Resources/Version.json',
+                       'Docs/Coverage.json', 'Docs/CoverageBaseline.json']:
+              raw = (root/path).read_bytes()
+              if raw != git('show', base + ':' + path):
+                  raise RuntimeError('Immutable policy input changed: ' + path)
+              immutable[path] = hashlib.sha256(raw).hexdigest()
+          fingerprint = release_gate.source_fingerprint()
+          v = version()
+          coverage = json.loads((root/'Docs/Coverage.json').read_text())
+          incomplete = [r['id'] for r in coverage['requirements']
+                        if r['implementation'] != 'complete' or r['acceptance'] != 'passed' or not r['evidence']]
+          old_source = git('show', base + ':script/release_gate.py')
+          with tempfile.TemporaryDirectory(prefix='axiom-policy-source-') as temp:
+              old_path = Path(temp)/'original_release_gate.py'
+              old_path.write_bytes(old_source)
+              spec = importlib.util.spec_from_file_location('original_release_gate', old_path)
+              old_gate = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(old_gate)
+              old_policy = old_gate.release_policy(v)
+              old_scope = old_gate.check_scope(v, fingerprint, root)
+          if old_policy != 'beta-trial' or old_scope != 'beta-trial' or len(incomplete) != 358:
+              raise RuntimeError('The observed original first-Beta bypass did not reproduce')
+          baseline = dict(schemaVersion=1, originalSourceCommit=base,
+                          originalScriptSHA256=hashlib.sha256(old_source).hexdigest(),
+                          originalPolicy=old_policy, originalScopeReturn=old_scope,
+                          originalIncompleteRequirementCount=len(incomplete),
+                          originalInputsSHA256=immutable,
+                          scope='Actual original release_policy/check_scope functions, loaded from the immutable Git blob, with unchanged Version/Coverage/Baseline bytes. No artifact check or publication function was called.')
+          (out/'BaselinePolicy.json').write_text(json.dumps(baseline, indent=2) + '\n')
+          commands = []
+          for args, expected_exit, expected_prefix in [
+              (['script/release_gate.py', '--policy'], 0, 'full-acceptance'),
+              (['script/release_gate.py', '--fingerprint'], 0, fingerprint),
+              (['script/release_gate.py'], 1, 'Release blocked: full scope lacks acceptance evidence: ')]:
+              result = subprocess.run([sys.executable, '-B', *args], cwd=root,
+                                      text=True, capture_output=True, timeout=90)
+              observed = result.stdout.strip() if expected_exit == 0 else result.stderr
+              if result.returncode != expected_exit or (observed != expected_prefix if expected_exit == 0 else not observed.startswith(expected_prefix)):
+                  raise RuntimeError(f'Unexpected actual gate result for {args}: {result}')
+              commands.append(dict(command=[sys.executable, '-B', *args], exitCode=result.returncode,
+                                   stdout=result.stdout, stderr=result.stderr))
+          fields = {}
+          for field in ['marketing', 'semver', 'tag', 'title', 'build', 'channel']:
+              result = subprocess.run([sys.executable, '-B', 'script/version.py', '--field', field],
+                                      cwd=root, text=True, capture_output=True, timeout=30)
+              if result.returncode != 0 or result.stdout.strip() != str(v[field]):
+                  raise RuntimeError('Canonical version CLI changed: ' + field)
+              fields[field] = dict(value=result.stdout.strip(), exitCode=result.returncode)
+          if release_gate.source_fingerprint() != fingerprint:
+              raise RuntimeError('Source changed during policy checks')
+          identity = dict(schemaVersion=1, sourceCommit=head, baseCommit=base,
+                          sourceFingerprint=fingerprint, productSourcesTree=sources,
+                          baseProductSourcesTree=before_sources, inputSHA256=immutable,
+                          recordedAtUTC=datetime.now(timezone.utc).isoformat(),
+                          runURL=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                          pythonVersion=sys.version, nativeExecution=False, published=False)
+          (out/'SourceIdentity.json').write_text(json.dumps(identity, indent=2) + '\n')
+          (out/'PolicyCompatibility.json').write_text(json.dumps(dict(
+              schemaVersion=1, sourceCommit=head, sourceFingerprint=fingerprint,
+              policy=release_gate.release_policy(v), actualCommands=commands,
+              version=v, canonicalFields=fields, passed=True,
+              scope='Python-only actual release refusal and canonical version compatibility. No native/product acceptance or publication.'), indent=2) + '\n')
+          print(json.dumps(dict(sourceCommit=head, originalPolicy=old_policy,
+                                repairedPolicy=release_gate.release_policy(v),
+                                incompleteRequirements=len(incomplete), actualGateExit=1)))
+          PY
+      - name: Keep the original sixteen controls and verify first-Beta rejection
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 script/test_coverage_gate.py --output artifacts/full-release-gate/CoverageGateResults.json 2>&1 | tee artifacts/full-release-gate/Coverage.log
+      - name: Verify the same gate when Python assertions are disabled
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -O script/test_coverage_gate.py --output artifacts/full-release-gate/OptimizedCoverageGateResults.json 2>&1 | tee artifacts/full-release-gate/Coverage-optimized.log
+      - name: Verify unchanged version-history compatibility
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 script/test_release_history.py 2>&1 | tee artifacts/full-release-gate/History.log
+      - name: Verify original installer controls without building installers
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -O script/test_distribution.py 2>&1 | tee artifacts/full-release-gate/Distribution.log
+      - name: Verify installed guidance after correcting current contracts
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 script/test_installed_docs.py 2>&1 | tee artifacts/full-release-gate/InstalledDocs.log
+      - name: Preserve original Python evidence including failures
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd()/'script'))
+          from emit_native_test_evidence import capture, emit_file, source_identity
+          root = Path('artifacts/full-release-gate')
+          root.mkdir(parents=True, exist_ok=True)
+          identity = source_identity()
+          records = []
+          for name in ['SourceIdentity.json', 'BaselinePolicy.json', 'PolicyCompatibility.json',
+                       'CoverageGateResults.json', 'OptimizedCoverageGateResults.json',
+                       'VersionGeneration.log', 'Metadata.log', 'Coverage.log',
+                       'Coverage-optimized.log', 'History.log', 'Distribution.log', 'InstalledDocs.log']:
+              entry, raw = capture(root/name)
+              entry['path'] = name
+              entry['logEnvelope'] = emit_file(entry, raw, identity)
+              records.append(entry)
+          receipt = dict(schemaVersion=1, **identity, files=records, nativeExecution=False,
+                         scope='Original byte transport only; missing or failed Python checks stay visible.')
+          (root/'EvidenceEmission.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(dict(sourceCommit=identity['sourceCommit'],
+                                files=[dict(path=r['path'], status=r['status'], bytes=r['bytes'],
+                                            sha256=r['sha256']) for r in records])))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Strict-release-gate-${{ github.sha }}
+          path: artifacts/full-release-gate/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,17 +1,18 @@
 # Axiom · 公理
 
 A native macOS 27 mathematical computing, graphing and Agent workspace for Apple
-Silicon. **Axiom 0.1.0 Beta 1** (`v0.1.0-beta.1`) is intended for early
-testing. See [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases)
-for published binaries and [release checks](Docs/ReleaseValidation.md) for
-the artifact and signing policy. Use a copy of important work during testing.
+Silicon. **Axiom 0.1.0 Beta 1** (`v0.1.0-beta.1`) remains a development target.
+All 358 original requirements and genuine native/physical acceptance must pass
+before publication. See [release checks](Docs/ReleaseValidation.md) for the
+complete gate and artifact/signing requirements. Use synthetic documents or
+copies when testing a development build.
 
-## 开始试用
+## 验证开发构建
 
 公理运行在搭载 Apple Silicon 的 macOS 27 电脑上。请先阅读
-[Beta 1 安装说明、签名状态和试用限制](Docs/ReleaseNotes/v0.1.0-beta.1.md)，
-在 [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases) 查看可用的下载和校验文件。
-试用时请使用重要文档的副本。
+[Beta 1 发行说明草稿与待验收事项](Docs/ReleaseNotes/v0.1.0-beta.1.md)。
+当前完整验收未通过，不能把开发构建或 CI 产物当作已交付的 Beta 安装包。
+以下操作用于验证按源码构建的应用，请使用合成文档或重要文档的副本。
 
 新建空白工作区，点击「试试抛物线与直线」。选中图线，右侧会列出交点
 **(−2, 0)** 和 **(4, 6)**。把 `y=x+2` 改为 `y=x+3` 观察变化，
@@ -107,9 +108,9 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Contributor/Agent instructions](AGENTS.md)
 
 The 358 reference entries track the full product goals, implemented portions,
-automated checks and actual acceptance separately. Individual sign-off and
-physical Mac testing are optional for this trial. Generic OCR is not claimed to recognize arbitrary 2D handwritten
-math. Numerical candidates are not advertised as global symbolic proofs.
+automated checks and actual acceptance separately. Individual final acceptance
+and physical Mac testing are mandatory for this first Beta. Generic OCR is not
+claimed to recognize arbitrary 2D handwritten math. Numerical candidates are not advertised as global symbolic proofs.
 
 ## Versions
 
