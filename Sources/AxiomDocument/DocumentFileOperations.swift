@@ -185,16 +185,18 @@ extension DocumentStore {
 
     /// A bounded, complete listing. Links are reported as links and never traversed.
     public func directoryEntries(in directory: URL, recursive: Bool = false, maximumItems: Int = 10_000) throws -> [DocumentDirectoryEntry] {
+        try directoryEntries(in: DirectoryListingRoot(directory), recursive: recursive, maximumItems: maximumItems)
+    }
+
+    package func directoryEntries(in root: DirectoryListingRoot, recursive: Bool, maximumItems: Int) throws -> [DocumentDirectoryEntry] {
         try Task.checkCancellation()
         guard (1...100_000).contains(maximumItems) else {
             throw DocumentError.invalid("maximumItems must be an integer in 1...100000")
         }
-        let directory = directory.standardizedFileURL.resolvingSymlinksInPath()
-        try requireDirectory(directory)
+        try requireDirectory(root.directory)
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .isDirectoryKey, .isSymbolicLinkKey]
         var result: [DocumentDirectoryEntry] = []
-        func append(_ url: URL) throws {
-            try Task.checkCancellation()
+        try root.enumerate(recursive: recursive, keys: keys) { url, depth in
             guard result.count < maximumItems else {
                 throw DocumentError.invalid("Directory listing exceeds maximumItems (\(maximumItems))")
             }
@@ -204,25 +206,8 @@ extension DocumentStore {
             else if values.isDirectory == true { kind = .directory }
             else if values.isRegularFile == true { kind = .file }
             else { kind = .other }
-            result.append(.init(path: url.path, name: url.lastPathComponent, kind: kind))
-        }
-        if recursive {
-            var enumerationError: Error?
-            guard let iterator = FileManager.default.enumerator(at: directory,
-                    includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles],
-                    errorHandler: { _, error in enumerationError = error; return false }) else {
-                throw DocumentError.missing(directory.path)
-            }
-            while let item = iterator.nextObject() {
-                guard let url = item as? URL else { throw DocumentError.invalid("Unexpected directory enumeration item") }
-                try append(url)
-            }
-            if let enumerationError { throw enumerationError }
-        } else {
-            for url in try FileManager.default.contentsOfDirectory(at: directory,
-                    includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles]) {
-                try append(url)
-            }
+            let reported = try root.reportedURL(for: url, depth: depth)
+            result.append(.init(path: reported.path, name: url.lastPathComponent, kind: kind))
         }
         return result.sorted { $0.path < $1.path }
     }

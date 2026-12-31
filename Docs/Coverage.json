@@ -7853,6 +7853,12 @@
           "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
           "record": "Docs/Evidence/Cloud-FileOperations67.json",
           "scope": "Local operations share file coordination and ordered writer locks across saves, moves and copies. Scope tested on Linux."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "2ec8e4648aa6164f1dd4c99211d2ea8284244f4fbd98a6bf80b3139bbad98c8b",
+          "record": "Docs/Evidence/Cloud-ListedPath67.json",
+          "scope": "A selected root spelling is preserved for documents and typed entry responses. A directory link redirected after authorization is rejected."
         }
       ]
     },
@@ -9105,6 +9111,12 @@
           "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
           "record": "Docs/Evidence/Cloud-FileOperations67.json",
           "scope": "Real temporary files, noncanonical JSON bytes, Unicode moves, stale revisions and existing destinations in both adapters. Actual macOS Trash still requires a Mac run."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "2ec8e4648aa6164f1dd4c99211d2ea8284244f4fbd98a6bf80b3139bbad98c8b",
+          "record": "Docs/Evidence/Cloud-ListedPath67.json",
+          "scope": "Alias enumeration with Unicode, percent and hash, nested paths, excluded links, retained target bytes, and unchanged original comparisons. Awaiting the Darwin rerun."
         }
       ]
     },
@@ -9830,10 +9842,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "7680368587f69c32b69ad42ac3074a2f9e2616f1",
+    "implementationParent": "fd5fcb95a1f61116b4661362f935dc4b5a61c20c",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "All seven original production geometry preparation methods failed before correction. The combined export captures graph definitions only when the first graph is needed, shares those values across 2D and spatial blocks and creates a new snapshot on the next export. All 66 selected XCTest and five Swift Testing methods passed. Running the same seven original methods serially retained 14 observation records, one definition and one color callback each. Also verified 99 spatial, 17 statistical, 60 interchange, 32 lazy-list and 19 collection cases plus actual interface checks.",
+    "validation": "Build 67 on the Mac returned /private/var entries for a /var request in six test methods. Two assertions in one new Linux test reproduced the selected-root rewrite with a real directory link. Enumeration now keeps the selected path and every file alias using the actual depth. Authorization and metadata checks continue to use the resolved location. Both listings reject a retargeted root. All 81 focused XCTest and one Swift Testing case passed. Each helper passed 14 listing and 36 file cases, the original scope controls, two selected-root probes and 11 offline examples.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9958,8 +9970,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SpatialExport67.json",
+    "sourceFingerprint": "2ec8e4648aa6164f1dd4c99211d2ea8284244f4fbd98a6bf80b3139bbad98c8b",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ListedPath67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

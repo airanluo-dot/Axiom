@@ -45,9 +45,9 @@ extension AutomationService {
                 recursive = value
             } else { recursive = false }
             let maximumItems = try a.integer("maximumItems", default: 10_000, range: 1...100_000)
-            let directory = try resolvedURL(a.string("path"))
+            let directory = try listingRoot(a.string("path"))
             let entries = try store.directoryEntries(in: directory, recursive: recursive, maximumItems: maximumItems)
-            return .object(["path": .string(directory.path), "recursive": .bool(recursive), "entries": try .from(entries)])
+            return .object(["path": .string(directory.requested.path), "recursive": .bool(recursive), "entries": try .from(entries)])
         default:
             throw AutomationError.unknownOperation(request.operation)
         }

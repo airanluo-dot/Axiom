@@ -16,12 +16,14 @@ public struct AutomationRequest: Codable, Sendable {
 /// All external adapters call this dispatcher; no UI-only mathematics exists.
 public struct AutomationService: Sendable {
     public let rootURL: URL?
+    private let selectedRoot: URL?
     private let modules: [String: any AlgorithmModule]
     private let plotModules: [String: any PlotAlgorithmModule]
     let importers: [String: any DataImporterModule]
     let mathModules: [any MathFunctionModule]
     let sessions: WorkspaceSessionRegistry?
     public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = [], plotModules: [any PlotAlgorithmModule] = [], importers: [any DataImporterModule] = [], sessions: WorkspaceSessionRegistry? = nil) {
+        self.selectedRoot = rootURL?.absoluteURL
         self.rootURL = rootURL?.standardizedFileURL.resolvingSymlinksInPath()
         self.modules = Dictionary(modules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
         self.mathModules = mathModules
@@ -243,6 +245,31 @@ public struct AutomationService: Sendable {
         return lower...upper
     }
     func symbolic(_ expression: MathExpression) throws -> JSONValue { .object(["expression": .string(expression.description), "ast": try .from(expression)]) }
+    /// Never use the displayed name as authorization. A path containing ".."
+    /// depends on link expansion order, so report its resolved location.
+    func listingRoot(_ path: String) throws -> DirectoryListingRoot {
+        let directory = try resolvedURL(path)
+        let components = (path as NSString).pathComponents
+        if components.contains("..") {
+            return DirectoryListingRoot(directory: directory, requested: directory)
+        }
+        var requested: URL
+        if (path as NSString).isAbsolutePath {
+            requested = URL(fileURLWithPath: "/", isDirectory: true)
+        } else {
+            requested = selectedRoot ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+        }
+        for part in components where part != "/" && part != "." && !part.isEmpty {
+            requested.appendPathComponent(part, isDirectory: true)
+        }
+        // A selected directory link may have been retargeted since this
+        // service was initialized. Never return paths below a different root.
+        guard try resolvedURL(requested.path).path == directory.path else {
+            throw AutomationError.invalidArgument("The selected directory changed during listing")
+        }
+        return DirectoryListingRoot(directory: directory, requested: requested)
+    }
+
     func resolvedURL(_ path: String, preserveDestinationName: Bool = false) throws -> URL {
         let baseURL = try Self.resolveSymbolicComponents(rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true))
         let candidate = (path as NSString).isAbsolutePath ? URL(fileURLWithPath: path) : baseURL.appendingPathComponent(path)

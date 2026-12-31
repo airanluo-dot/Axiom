@@ -165,7 +165,7 @@ def verify_protocol(binary, protocol, fixture):
                 'fixtureRoot': str(root), 'filesystemBeforeReads': before, 'filesystemAfterReads': after}
 
 
-def check_scoped_aliases(binary, protocol):
+def check_scoped_aliases(binary, protocol, *, select_link=False):
     """Real links in a private temporary tree, never a user's directory."""
     with tempfile.TemporaryDirectory(prefix='axiom-scope-') as folder:
         parent = Path(folder).resolve()
@@ -179,13 +179,17 @@ def check_scoped_aliases(binary, protocol):
         (root/'broken.axiom').symlink_to('missing.axiom')
         (root/'external.axiom').symlink_to('../outside.axiom')
         (root/'directory.axiom').symlink_to('Unit', target_is_directory=True)
+        selected = root
+        if select_link:
+            selected = parent / '课程 #1 %'
+            selected.symlink_to(root.name, target_is_directory=True)
         before = inventory(parent)
-        top = [root/'alias.axiom', root/'inline.axiom', root/'inside.axiom']
-        expected = {'recursive': sorted(str(p) for p in top + [child/'lesson.axiom']),
+        top = [selected/'alias.axiom', selected/'inline.axiom', selected/'inside.axiom']
+        expected = {'recursive': sorted(str(p) for p in top + [selected/'Unit/lesson.axiom']),
                     'direct': sorted(str(p) for p in top)}
         queries = [{'id': name, 'request': {'operation': 'document.list', 'arguments': {
             'path': '.', 'recursive': name == 'recursive'}}} for name in expected]
-        rows, execution, issues = invoke(binary, protocol, queries, root)
+        rows, execution, issues = invoke(binary, protocol, queries, selected)
         after = inventory(parent)
         if after != before:
             issues.append('Listing changed a document or link')
@@ -222,12 +226,17 @@ def main():
     receipt['cliPassed'] = receipt['results'][0]['passedCount']
     receipt['mcpPassed'] = receipt['results'][1]['passedCount']
     receipt['scopedAliases'] = {name: check_scoped_aliases(binary, name) for name in ('CLI', 'MCP')}
+    receipt['selectedRootAliases'] = {
+        name: check_scoped_aliases(binary, name, select_link=True) for name in ('CLI', 'MCP')}
     receipt['passed'] = (all(result['passed'] for result in receipt['results']) and
-                         all(result['passed'] for result in receipt['scopedAliases'].values()))
+                         all(result['passed'] for result in receipt['scopedAliases'].values()) and
+                         all(result['passed'] for result in receipt['selectedRootAliases'].values()))
     receipt['verificationIssues'] = [
         protocol['protocol'] + ': ' + issue
         for protocol in receipt['results'] for issue in protocol['verificationIssues']]
     receipt['verificationIssues'].extend(name + ': ' + item for name, group in receipt['scopedAliases'].items()
+                                         for item in group['verificationIssues'])
+    receipt['verificationIssues'].extend(name + ': ' + item for name, group in receipt['selectedRootAliases'].items()
                                          for item in group['verificationIssues'])
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')

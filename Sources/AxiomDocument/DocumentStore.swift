@@ -123,10 +123,14 @@ public struct DocumentStore: Sendable {
     /// their type. A denied or broken alias is omitted, not followed.
     public func list(in directory: URL, recursive: Bool = true,
                      resolveAlias: ((URL) -> URL?)? = nil) throws -> [URL] {
+        try list(in: DirectoryListingRoot(directory), recursive: recursive, resolveAlias: resolveAlias)
+    }
+
+    package func list(in root: DirectoryListingRoot, recursive: Bool,
+                      resolveAlias: ((URL) -> URL?)?) throws -> [URL] {
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
         var result: [URL] = []
-        func consider(_ entry: URL) throws {
-            try Task.checkCancellation()
+        try root.enumerate(recursive: recursive, keys: keys) { entry, depth in
             guard entry.pathExtension.lowercased() == "axiom" else { return }
             let type = try entry.resourceValues(forKeys: keys)
             if type.isSymbolicLink == true {
@@ -142,20 +146,7 @@ public struct DocumentStore: Sendable {
             } else if type.isRegularFile != true {
                 return
             }
-            result.append(entry)
-        }
-        try Task.checkCancellation()
-        if recursive {
-            guard let entries = FileManager.default.enumerator(at: directory,
-                includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles]) else {
-                throw DocumentError.missing(directory.path)
-            }
-            for case let url as URL in entries { try consider(url) }
-        } else {
-            for url in try FileManager.default.contentsOfDirectory(at: directory,
-                includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles]) {
-                try consider(url)
-            }
+            result.append(try root.reportedURL(for: entry, depth: depth))
         }
         return result.sorted { $0.path < $1.path }
     }

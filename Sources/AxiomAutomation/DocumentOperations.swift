@@ -25,7 +25,7 @@ extension AutomationService {
             if let flag = a["recursive"], flag.boolValue == nil {
                 throw AutomationError.invalidArgument("recursive must be a Boolean")
             }
-            let entries = try store.list(in: resolvedURL(a.string("path", default: ".")),
+            let entries = try store.list(in: listingRoot(a.string("path", default: ".")),
                                          recursive: a["recursive"]?.boolValue ?? true) { alias in
                 try? self.resolvedURL(alias.path)
             }

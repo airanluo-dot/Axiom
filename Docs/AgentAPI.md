@@ -971,6 +971,12 @@ configured workspace root are omitted. The reader does not decode each
 document or change its contents. Use `document.open` to check an individual
 file and retrieve its current revision before editing.
 
+Both listing tools preserve the selected directory name in returned paths,
+including an authorized directory alias. Relative requests use the directory
+selected with `--root`, or the current directory if unscoped. A path containing
+`..` uses its resolved location. Authorization always checks the resolved
+location, including when reopening a listed file.
+
 ## Statistical graphs in the expression list
 
 `histogram(list[, width])`, `dotplot(list[, width])` and `boxplot(list)` keep

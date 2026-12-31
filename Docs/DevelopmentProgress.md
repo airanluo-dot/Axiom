@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ListedPath67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `fd5fcb95a1f61116b4661362f935dc4b5a61c20c`. The source fingerprint is
+`2ec8e4648aa6164f1dd4c99211d2ea8284244f4fbd98a6bf80b3139bbad98c8b`. [Results and commands](Evidence/Cloud-ListedPath67.json)
+and [raw outputs](Evidence/Cloud-ListedPath67.zip) are from Linux before the push.
+
+Build 67 on the Mac returned /private/var entries for a /var request in six test methods. Two assertions in one new Linux test reproduced the selected-root rewrite with a real directory link. Enumeration now keeps the selected path and every file alias using the actual depth. Authorization and metadata checks continue to use the resolved location. Both listings reject a retargeted root. All 81 focused XCTest and one Swift Testing case passed. Each helper passed 14 listing and 36 file cases, the original scope controls, two selected-root probes and 11 offline examples.
+
+Repeat the six original [Mac failures](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) with the new directory, file and helper tests. The revised Beta 1 release policy keeps the full feature list for reference. It does not require sign-off on every item or completion of physical Mac testing.
+
 ## SpatialExport67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `7680368587f69c32b69ad42ac3074a2f9e2616f1`. The source fingerprint is
