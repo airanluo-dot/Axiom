@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+  "sourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d",
+  "run": 52986161482,
+  "job": 164057117809,
+  "overallJobConclusion": "failure",
+  "originalRecord": "Docs/Evidence/NativeBuild72-a9ec8d0/Readback.json",
+  "originalArchive": "Docs/Evidence/NativeBuild72-a9ec8d0/Originals.zip",
+  "observedMethods": [
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testArcCancellationIsNotConvertedToEmptyOrFullSupport",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testArcTopologySurvivesSmallLargeAndSubnormalRadii",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testCoincidentSupportDistinguishesEmptyOneAndTwoEndpointsFromOverlap",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testDifferentCircleSupportFiltersTheLowerRootAndKeepsTangency",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testNativeArcCodableAndReflectionPreserveOriginalEndpoints",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testNativeArcSimilarityIsValidatedBeforeOverflowingDoubleProducts",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testNativeDocumentArcAndDiagonalReflectionConsumeTheirConstruction",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testPointLineSegmentAndRayUseOriginalClosedEndpoints",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testRawRadianArcsShareActualEndpointsAndReturnSingletonCoordinates",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testRawRadianBoundsNeverSnapToSymbolicPi",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomGeometryTests.ArcIntersectionTests",
+      "name": "testZeroSweepAndZeroRadiusKeepTheirPointDimension",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testArcBudgetAndCancellationStayExplicit",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testArcEndpointDerivationRetainsOriginalArgumentDomainsAndUserOverrides",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testCenteredArcRetainsExactSupportAndClosedEndpoints",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testArcSourceAndSimilaritySurviveCodableAndReadableConstructors",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testForgedPresentationAndUnequalRadiiAreRejected",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testThreePointArcUsesTheMiddlePointToSelectTheLongDirection",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomMathTests.ArcSourceTests",
+      "name": "testRawRadianInputsRetainTheirActualValuesAndLegacyJSON",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testActualBinary64TauAndNextUpHaveDifferentCoverage",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testRationalUnitCircleTinyGapAndTinyOverlapAreNotAngularTolerances",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testSharedWorkspaceGeometryKeepsArcEndpointsAfterReopening",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testArcLiteralAndDocumentActionRetainBuiltinConstructionUnderOverrides",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testSourceMidpointProvesZeroCoordinatesBeforeTrigonometricProjection",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testTypedArcCoordinatesStayDistinctAcrossOneDisplayCoordinate",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testTypedArcGliderLengthTransformsAndLiteralRoundTrip",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testUnequalApproximateEndpointsAndOriginalDomainFailuresAreExplicit",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests.xml",
+      "suite": "AxiomAutomationTests.ArcGeometryOperationTests",
+      "name": "testTypedArcPointAndExactSquaredRadiusAuditRegressions",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests-swift-testing.xml",
+      "suite": "AxiomRecognitionTests",
+      "name": "nativeMissingFormulaModelPreservesCorrectablePencilKitEvidence()",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests-swift-testing.xml",
+      "suite": "AxiomRecognitionTests",
+      "name": "nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance()",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests-swift-testing.xml",
+      "suite": "AxiomRecognitionTests",
+      "name": "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()",
+      "status": "passed"
+    },
+    {
+      "originalXML": "native-tests-swift-testing.xml",
+      "suite": "AxiomRecognitionTests",
+      "name": "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()",
+      "status": "passed"
+    }
+  ],
+  "recognitionMethodCount": 4,
+  "arcMethodCount": 27,
+  "nativeReferenceExitCodes": {
+    "test_complex_hyperbolic_reference": 0,
+    "test_arc_intersections_reference": 0,
+    "test_planar_geometry_reference": 0
+  },
+  "strokeTestBlob": "f7c5d5026a76f3df017e2d1f835aed034ff4bc5a",
+  "scope": "Named actual original native test execution only. Fraction fixture is one drawing of 3 strokes/27 points; explicit correction is simulated in the test, not handwriting UI acceptance. Earlier failures and all pending acceptance remain unchanged.",
+  "newProductExecution": false,
+  "physicalMacAcceptance": "pending",
+  "currentBuild76Acceptance": "not_run"
+}

@@ -1,5 +1,9 @@
 # Axiom development continuation
 
+## 原生接续文档已按原件补正
+
+RecognitionVerification、HandwritingFormulaSupplement 和 ArcIntersections 的旧“尚无原生执行”描述已更新：逐字核对 Build 72 原 XML，确认原手写分数等 4 个具名识别方法与 27 个圆弧方法实际通过。手写源测试 blob 与 Build 75 相同；只覆盖一个 3 笔/27 点样本及测试内显式纠错，不代表通用 OCR、物理输入体验或新 Build 76 验收。完整方法名、原 XML 位置和原整轮失败状态保留于 `Docs/Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json`。本记录没有重跑产品，也未升级任何最终验收。
+
 ## 已保存：严格发布改进与 Build 75 原始失败
 
 严格门槛改进选用 `7279dc31`（实际测试源 `ef953096`）：保留新版发布工作流的缓存、源码 SHA、真实安装包检查、离线检查和失败取证，`--policy` 对 Beta 1 及所有版本仅返回 full-acceptance；原 16 项范围控制原样保留，加 3 项 Beta 必须完整验收的拒绝控制。真实 Python 运行普通/优化模式各 19 项范围控制、19 项分发控制、16 项历史控制、9 项离线文档控制通过；在真实未完成仓库运行 release_gate 仍返回 1。原先两项要求 trial 豁免的失败、原文件及后续严格拒绝修正全部保存。该结果不代表当前 Build 76 已运行。
