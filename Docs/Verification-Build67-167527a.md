@@ -1,21 +1,84 @@
-# Build 67 原始运行接续记录
+# Build 67 原始运行核验记录
 
-运行：[52951897364](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364)，PR #1，head `7eb6bee628b1bf4382f511b72743296cc3e4f353`，版本 0.1.0 Beta 1 / Build 67。
+## 归档后补充
 
-实际检出 PR merge `167527a95b0ff98939e7d5c4b440c1e97d31e1d1`。该 merge 和 head 的整棵 Git tree 均为 `23085132393f66832729efee08b3b72f9c79e4a5`；本次证据没有混用不同源码。
+[完整 Mac 复核记录](Evidence/Cloud-Native-167527a.json)已核对三份 Mac 原始 ZIP 的长度与 SHA-256。
+[保留的原件](Evidence/Cloud-Native-167527a.zip)含原生 XML、识别结果和学生 UI 附件。
+XML 给出 1,410 项 XCTest 中 8 个方法失败，135 项 Swift Testing 均通过。三份 Linux 原件
+已与 [原始压缩包](Evidence/Cloud-Portable-167527a.zip) 内的文件逐字节核对。
+下文保留独立日志复核时的观察和当时尚未取得的资料。当前发布条件见
+[Beta 1 试用标准](ReleaseValidation.md)，不以任何旧成绩认证新版本。
 
-## 已产生的事实
+## 早期独立日志复核
 
-- Linux job 163943342659 已完成，结论 success。原日志已经保存到 `Evidence/Build67-167527a/Linux/Job.log`。
-- Linux 日志记录 Swift Testing 75 项通过，XCTest 计数到 1371；原 XML 尚待本次原件读取任务解析，暂不把日志计数当作最终 XML 核验。
-- Linux 日志中的 64 个参考脚本顺序与当前源码注册顺序一致，退出码全部为 0。原聚合 JSON 尚待原件读取。
-- Linux 日志中的旧 UI 产物回放明确写着未执行本次原生 UI，不计入当前 Mac 验收。
-- Mac job 163943342003 已完成调试应用构建与启动、真实分发构建及 DMG/ZIP 检查步骤。
-- Mac 的 Mathematical and document correctness 步骤于 2026-12-31T11:23:32Z 结束，结论 failure。此时原生任务继续独立诊断，尚未结束。
-- 当时的完整 jobs API 原件保存在 `Evidence/Build67-167527a/Mac/JobSteps-at-first-failure.json`。具体失败测试、错误文本、XCTest/Swift Testing 数量及跳过情况仍待原日志和 XML，不能据此推断根因。
+本次运行 [52951897364](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364) 已结束，整体 **failure**。Linux job [163943342659](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342659) 为 success；Mac job [163943342003](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) 为 failure。此前“Mac 仍在运行”的中途记录由本页更新，原始 API 快照保留。
 
-## 证据范围
+## 源码与证据身份
 
-当前 head 7eb6bee 不包含文件组织产品提交 `846bccc54b91521402d7b5e6a746bdad00cb0829`。文件组织的 37 项 XCTest 和 CLI/MCP 各 36 项请求来自另一个已保存的针对性运行，不记到此处。
+- PR #1 head：`7eb6bee628b1bf4382f511b72743296cc3e4f353`，版本 0.1.0 Beta 1 / Build 67。
+- 实际检出 PR merge：`167527a95b0ff98939e7d5c4b440c1e97d31e1d1`。
+- 两者整棵 Git tree 均为 `23085132393f66832729efee08b3b72f9c79e4a5`，Sources tree 为 `cee5476ef13fdcf0c907822540fb4ae4b39269a2`。身份原件见 [SourceIdentity.json](Evidence/Build67-167527a/SourceIdentity.json)。
+- 原 Linux 聚合回执的 sourceFingerprint 为 `f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b`，worktreeChanges 为空。
+- 当前运行不包含文件组织产品 `846bccc54b91521402d7b5e6a746bdad00cb0829`。其 37 项 XCTest、CLI/MCP 各 36 项请求来自另一已保存运行，不计入 Build 67。
 
-此文档目前是可恢复的中途证据。下一步在当前 Mac 结束后，只运行一次 Ubuntu 原件读取任务，核验原 ZIP 的 API 摘要、字节数和 SHA256，读取原 XML、64 项参考回执、两项 AppKit 点坐标读出测试、手写/Core ML、复数、分发和原生学生保存重开证据。该读取任务不构建、不运行产品测试。最终仍需记录失败和未执行项，不能据此发布 Beta。
+## Linux：已核验原 XML 和聚合回执
+
+[原始完整日志](Evidence/Build67-167527a/Linux/Job.log) 记录 Swift 6.2.4、x86_64、实际依赖缓存命中、固定原生数学依赖检查，以及 SwiftMath 1.8.1 的固定源文件/资源和两处可逆补丁核验。以下数量来自原 XML 的 testcase、failure、error、skipped 元素及唯一方法身份，与 suite header 逐项一致：
+
+| 原件 | testcase / 唯一身份 | failure | error | skipped |
+| --- | ---: | ---: | ---: | ---: |
+| [portable-tests.xml](Evidence/Build67-167527a/Linux/portable-tests.xml) | 1371 / 1371 | 0 | 0 | 0 |
+| [portable-tests-swift-testing.xml](Evidence/Build67-167527a/Linux/portable-tests-swift-testing.xml) | 75 / 75 | 0 | 0 | 0 |
+
+[ReferenceSuiteResults.json](Evidence/Build67-167527a/Linux/protocol/ReferenceSuiteResults.json) 保存 64 个互不重复的实际参考脚本，全部 exitCode=0、passed=true。脚本名称及顺序与本次源码 `script/run_reference_checks.py` 完全一致；其中包含复数双曲/初等/四则、列表控制、圆弧、圆锥变换、几何测量/约束/线性投影、文档列举和学生贯通脚本。详见 [VerifiedSummary.json](Evidence/Build67-167527a/Linux/VerifiedSummary.json)。这里没有把 64 个脚本当作 64 项需求验收。
+
+日志中对历史 UI 产物的回放明确标明未执行本次原生 UI；它及模拟传输校验均不算当前 Mac 的 UI 运行。
+
+## Mac：保留全部实际失败，独立步骤继续执行
+
+[完整 Mac 原日志](Evidence/Build67-167527a/Mac/Job.log) 为 2,108,995 UTF-8 bytes，SHA256 为 `80bf8f57af28af51fe3a22c894971965fb40bc98361547072a17366a58fd6a33`。Git blob 为 `98041524e1f323d3dca13f7d9be2daa16f5ad7ca`。[最终 job/step API](Evidence/Build67-167527a/Jobs.final.json) 中唯一失败步骤为 22「Mathematical and document correctness」。
+
+完整日志明确包含 **8 个失败 Test Case、110 条断言失败**。这两个数字分别指测试方法与断言，不能互换。原生 XML 尚未取得，不能用日志进度 1410 或各 test-product 的 Swift Testing 输出推断最终总数、通过数或跳过数。
+
+| 失败范围 | 失败方法 | 断言失败 |
+| --- | ---: | ---: |
+| NativePointReadoutTests | 2 | 99 |
+| DocumentListingTests | 5 | 9 |
+| DocumentListScopeTests | 1 | 2 |
+
+两项点坐标测试为 `testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates` 与 `testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision`。32 次原始 `AXIOM_NATIVE_POINT_READOUT_AX` 记录均为 `readouts=[]`、`visited=1`。第 16 行失败一次，第 23/24/25 和 58/59/60 行各失败 16 次；第 33 行原生选择复制返回 false，第 34 行剪贴板文本为 nil。不能据此声称 AX 标签、值或更新后的读出已通过。此前只观察末尾片段所得的较窄摘要由完整日志纠正，原失败未删减。
+
+五项 DocumentListingTests 分别涉及非递归、递归、隐藏项、文件符号链接、正在写入而不解码的普通文档；DocumentListScopeTests 的 `testOnlyUsableAliasesAreReturnedAndDepthIsExplicit` 也失败。日志中路径差异为实际 `/private/var/...` 与期望 `/var/...`。完整方法名、原日志行号和断言分组见 [FinalLogSummary.json](Evidence/Build67-167527a/Mac/FinalLogSummary.json) 与 [LogObservations.json](Evidence/Build67-167527a/Mac/LogObservations.json)。该差异需要按路径契约处理，不能仅替换字符串或放宽断言。
+
+同一 Mac 运行的其余独立步骤没有被该失败阻断：
+
+- 调试应用构建/启动、ARM64 分发构建、只读挂载 DMG 并检查实际 ZIP/app/helpers 的步骤结论均为 success。
+- 隔离原生笔转换/栅格化步骤为 success；原日志明确记录栅格方向测试通过。识别负向控制中预期的 missing-file/model 失败诊断不能另算为进程崩溃或验收失败。
+- 64 个真实 CLI/MCP 参考脚本在 Mac 原日志中全部 exit 0，名称及顺序与本次注册一致，包括三个复数参考脚本。逐项原始数学回执未从 Mac ZIP 取出，不能套用旧 run 的案例数量。
+- 原生 PNG/PDF 双向交换在日志中报告 12/12，sourceCommit 明确为本次 merge，nativeRenderingExecuted=true。
+- 移动后辅助程序检查通过；校准后的断网 relocation 与 formula recognition 运行均报告 passed=true、networkPolicyCalibrated=true、commandExecuted=true。
+- 打包公式识别步骤报告 passed；具体候选/数学检查原件仍待读取，不能据此扩展成通用 OCR 或手写验收。
+- 手写隔离诊断记录 11 个命令完成、failures=[]，同时明确写出 `fullRecognitionAcceptance: not-established`。
+- 原始学生输入、保存、重开及只读 CLI/MCP 的原生 UI 步骤报告 passed=true、uiTestExecution=passed、verificationIssues=[]。这证明该步骤报告成功；本次核验尚未取得原 UI 回执、附件及 xcresult，不能将其扩展为完整 UI/实机验收。
+- 被跳过的步骤仅是两个依赖/公式源缓存保存步骤；该信息不等同于 XML 的测试 skipped 统计。
+
+## 原产物身份与读取方式
+
+以下为原运行 API 提供的四个产物，最终元数据见 [Artifacts.final.json](Evidence/Build67-167527a/Artifacts.final.json)：
+
+| Artifact ID | bytes | SHA256 |
+| --- | ---: | --- |
+| 18324827190（Linux） | 3424721 | `e1e032eab4d962801a46762beeb8d240f3e2f0c2ded3a51d472c65f2fe19d7db` |
+| 18327076082（native evidence） | 20089599 | `91c522e616e3c45a17401c2fc4ba5aa8b3a7655a0e44f992df7b3f43098ea9f6` |
+| 18327240804（native format） | 7474556 | `3de9e3dd43eededc0f02111ee5d429fc4577c5f51806a0507a86e4f838ba70ab` |
+| 18326536982（native xcresults） | 18526245 | `e97c27b7367be7caa9e46f97487759101b3bf116206f02e8a02beec4ebb3b65a` |
+
+Linux 的 [仓库原 ZIP](https://github.com/airanluo-dot/Axiom/blob/6f5ea70c63a34dd51fd46c1065042375c881d0fa/Docs/Evidence/Cloud-Portable-167527a.zip)（blob `ae641d7de0a2b2a2d4f7f2e32a49677b67a048cb`）通过 GitHub 文件工具按 base64 读取。在内存中独立计算得到完全相同的字节数和 SHA256，随后从 320 个成员中只解出上述两份 XML 和一份参考 JSON。成员长度和原 ZIP CRC32 全部一致；保存的原内容没有重排或清除失败。
+
+只读解压使用官方 [pako 2.1.0 固定提交](https://github.com/nodeca/pako/tree/3c06216518c259b569a5168dee867e6dabbe5160) 的未修改 `inflateRaw` 与 CRC32；SHA256 使用官方 [js-sha256 0.11.0 固定提交](https://github.com/emn178/js-sha256/tree/dbb7a10027ee30304116a9ff8d8b810e0d1e6c7f)。固定源文件、Git blob、源码 SHA256、许可证及实际控制结果保存在 [EvidenceReadback.json](Evidence/Build67-167527a/EvidenceReadback.json)。这些库只用于本次内存读证据，没有引入产品依赖、网络运行时或自制 DEFLATE 实现。
+
+此前仅一次 [Ubuntu 只读运输运行 52958162708](https://github.com/airanluo-dot/Axiom/actions/runs/52958162708) 的实际结论为 cancelled，没有产物；日志工具返回 Transport closed，取消原因未知。详见 [ReaderOutcome.json](Evidence/Build67-167527a/ReaderOutcome.json)。它没有完成原件运输，之后没有再启动 reader、产品测试或 Mac。Mac 三份 ZIP 当前没有可读的仓库原件，因此本页明确保留 XML、逐项 JSON 与 UI 附件缺口。
+
+## 接续边界
+
+后续云端 `829ca2c6d487a34510810de74d649a7f116d7e5d` 已改变列举契约：先按解析后的目录验证作用域，再以用户选择的目录名返回条目；`DirectoryListingRoot` 同时服务文档与目录列举。该产品更改及新增别名控制应保留，不能以旧的 realpath fixture 方案覆盖。本页只保存 Build 67 原失败，不声称新契约已通过 Darwin。
