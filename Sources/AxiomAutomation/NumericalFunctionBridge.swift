@@ -32,12 +32,6 @@ public enum NumericalFunctionBridge {
         guard tolerance.isFinite, tolerance > 0, tolerance < 1 else {
             throw NumericsError.invalidArgument("Numerical matrix tolerance must be finite and between zero and one.")
         }
-        if operation == .inverse, input.values.joined().contains(where: { value in
-            if case .complex(let number) = value { return number.imaginary != 0 }
-            return false
-        }) {
-            return .matrix(try NativeComplexMatrixInverse.inverted(input, tolerance: tolerance))
-        }
         let matrix = try realMatrix(input)
         switch operation {
         case .determinant:

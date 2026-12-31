@@ -4,22 +4,10 @@ import CNativeMath
 /// Exact stored coefficients enter the existing FLINT rational-matrix inverse.
 /// MPFR rounds only the verified inverse; this returns approximate components,
 /// never an exactness claim about the original approximate input expression.
-package enum NativeComplexMatrixInverse {
-    private static let zero: Rational = 0
+enum NativeComplexMatrixInverse {
     private static let maximumInputBytes = 64 * 1024 * 1024
 
-    private static func components(_ value: MathValue) throws -> (Rational, Rational) {
-        switch value {
-        case .exact(let number): return (number, zero)
-        case .complex(let number):
-            return (try Rational(exactBinary64: number.real),
-                    try Rational(exactBinary64: number.imaginary))
-        default:
-            return (try Rational(exactBinary64: value.requireReal()), zero)
-        }
-    }
-
-    package static func inverted(_ matrix: MathMatrix, tolerance: Double) throws -> MathMatrix {
+    static func inverted(_ matrix: MathMatrix, tolerance: Double) throws -> MathMatrix {
         try Task.checkCancellation()
         guard matrix.isSquare else { throw MathError.dimensionMismatch("Matrix inversion requires a square matrix") }
         let size = matrix.rowCount
@@ -43,7 +31,7 @@ package enum NativeComplexMatrixInverse {
         for row in 0..<size {
             try Task.checkCancellation()
             for column in 0..<size {
-                let (real, imaginary) = try components(matrix[row, column])
+                let (real, imaginary) = try MathMatrix.gaussianComponents(matrix[row, column])
                 if row != column, !real.isZero || !imaginary.isZero { diagonal = false }
                 try append(real)
                 try append(imaginary)

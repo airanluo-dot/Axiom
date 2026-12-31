@@ -41,6 +41,78 @@ python3 script/test_complex_matrix_inverse_native.py
 This branch runs focused Linux verification only. No Mac run or complete
 matrix acceptance is implied.
 
+
+## Selected combined implementation
+
+The product implementation is selected from parallel source
+14d86be7ee8f677a071106665881c7dc239b7566. Its effective math changes supersede
+the initially proposed second wrapper; no new independent Gaussian solver
+is written here. The seven selected product files retain their original
+blob contents. The rational C inverse/header remain byte-identical to 9306.
+
+The performMatrixOperation function in MathMatrix.swift owns the nonreal inverse
+route before an
+optional numerical backend. Bare MathEngine, installed engines, powers,
+structured operations and the native workspace therefore reach the same
+tolerance-aware function. Named user functions retain their existing override
+semantics. The Automation-only duplicate inverse dispatch is removed.
+
+The Gaussian backend uses FLINT gr_mat_nonsingular_solve_den_fflu at original
+order, restores each exact row denominator on the inverse columns, and verifies
+both exact products. Gaussian determinant and inverse share the same
+GaussianMatrix.cpp translation unit and one initialized fmpzi context. There
+is no simultaneously compiled GaussianDeterminant.cpp and no second fmpzi
+method-table initializer.
+
+An entrywise exact projection certificate
+|B - A^-1| <= tolerance * |B| in the real-block representation is sufficient
+for BOTH actual infinity-norm product bounds, by submultiplicativity.
+The normal nearest-even error bound is at most 2^-53 relative to the rounded
+normal component. Smaller tolerances and subnormals use exact stored-bit
+rational comparisons. This sufficient certificate does not loosen tolerance.
+When inconclusive, the bounded rational inverse checks the actual products;
+an inability to fit that proof remains an explicit resource error, not a
+numerical pass. A Gaussian resource limit likewise permits only the separate
+bounded rational algorithm, never an unchecked result. Other errors and
+cancellation are not caught by that path.
+
+Monomial inputs preserve the public 1...1024 range and transpose the actual
+scalar reciprocal positions, including oriented zeros. Their products reduce
+to exact scalar-block residuals. Dense Gaussian work remains 8*n^3 <= 5,000,000
+(maximum n=85), with the pre-existing coefficient and native memory limits.
+The rational route keeps its own 2n work, 256 MiB expanded reservation and
+100000-digit input bounds; it does not inherit the Gaussian 2467-digit
+encoding limit. This is not a promise that every input up to all independent
+maxima fits a combined work budget.
+
+The retained native workspace call chain is:
+WorkspaceView.evaluate -> WorkspaceCalculationInput.evaluate in
+LocalExplanationService.swift -> WorkspaceEvaluator.evaluate/build ->
+NumericalFunctionBridge.install. Native math tools use
+NativeMathToolRequests -> AutomationService -> matrixExpressionOperation ->
+engine(args). CLI and MCP call that same AutomationService, and document
+contexts use WorkspaceEvaluator.makeEngine. Bare MathEngine now shares the
+core route directly. This source inspection is not a new native UI run.
+
+Five original Gaussian determinant tests, three original tolerance tests,
+the unchanged 27-case determinant reference and its 20 determinant / 10
+inverse native ABI controls accompany the combined candidate. The 42 original
+rational C ABI controls and 32 original inverse protocol cases remain intact.
+The new after run must execute 47 Swift methods plus the separate seven
+unification cases and all retained reference sets. The actual combined-source
+result is still pending; prior cloud local receipts and 9306 CI are historical
+evidence, not proof for this new checkout.
+
+The shared full-reference registrar is owned by the integrating thread.
+Keep both commands, with 32 and 7 cases respectively:
+python3 script/test_complex_matrix_inverse_reference.py --binary-dir .build/debug
+python3 script/test_complex_matrix_inverse_unified_reference.py --binary-dir .build/debug
+The 27-case determinant checker remains:
+python3 script/test_complex_determinant_reference.py --binary-dir .build/debug
+Native ABI commands remain test_complex_matrix_inverse_native.py and
+test_native_math.py. No public registry, version, Coverage or release policy
+is changed by this isolated checkpoint.
+
 ## Actual unchanged-product before
 
 Source `dced80795f3bbf2ba897a2986172ccd7cf856bb4`, fingerprint `3a503a92eac78ffa87085e53f9594efd72ef7bfd14de1f22c0237946789514a0`.
