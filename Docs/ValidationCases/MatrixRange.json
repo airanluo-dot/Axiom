@@ -3631,6 +3631,127 @@
           1
         ]
       }
+    },
+    {
+      "id": "restored-least-nonzero-solution",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            4.440892098500626e-16
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          1.99584030953472e+292,
+          -5e-324
+        ]
+      },
+      "reference": "From the original two equations, x=2^971 and y=-2^-1074. Fraction products over these exact binary64 values recover the RHS with zero residual."
+    },
+    {
+      "id": "restored-below-least-nonzero-solution",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            2.220446049250313e-16
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "unsupported_operation"
+      },
+      "reference": "The exact second coordinate is -2^-1075, below the least nonzero binary64. A successful zero would lose a nonzero result."
+    },
+    {
+      "id": "restored-above-greatest-finite-solution",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            4
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "unsupported_operation"
+      },
+      "reference": "The exact first coordinate is 2^1024. Return an explicit range error rather than a successful infinity."
+    },
+    {
+      "id": "inconsistency-before-coordinate-projection",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            8.98846567431158e+307,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "kind": "none",
+        "rank": 2
+      },
+      "reference": "The second and third coefficient rows coincide, but their right sides are 2^1023 and 1. The inconsistency must be decided before any partial solution is projected to binary64."
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Axiom development continuation
 
+## Pending boundary and native diagnostic checks
+
+Branch `codex/native-diagnostics-20261231`, parent `3e569da64e28916365fac703b844c4c2f2bc3aef` (Build 64). Added two matrix projection-boundary XCTest methods and four CLI/MCP references while preserving the existing 120 cases and the proven replay implementation. These changes are saved before execution because the root execution environment is offline; no test pass is claimed. See [exact references and commands](MatrixRangeBoundaryValidation.md). The independent Build 64 CI does not include these additions. All original 358 requirements remain pending.
+
 ## Native64 on `codex/cloud-computation-20261231`, build 64
 
 Parent `cd9e00a8bcbfb90c0081e6a713f5e81defefe560`. The source fingerprint is

@@ -14,9 +14,14 @@ def product(a, b):
 
 
 def check(case, output, error):
+    expected = case['expected']
+    if 'error' in expected:
+        if output is not None or not isinstance(error, dict) or error.get('code') != expected['error']:
+            return ['Expected an explicit range error for the unrepresentable exact coordinate']
+        return []
     if error is not None:
         return ['Unexpected failure: '+str(error)]
-    request, expected = case['request']['arguments'], case['expected']
+    request = case['request']['arguments']
     a = request['values']
     identity = [[1, 0], [0, 1]]
     issues = []
@@ -28,11 +33,16 @@ def check(case, output, error):
             if product(a, b) != identity or product(b, a) != identity:
                 issues.append('Original left or right identity failed')
         elif request['op'] == 'solve':
-            x = output['particular']
-            if output['kind'] != 'unique' or output['rank'] != len(a) or x != expected['answer']:
-                issues.append('Lost rank or a representable coordinate')
-            if output['maximumResidual'] != 0 or product(a, [[v] for v in x]) != [[v] for v in request['rhs']]:
-                issues.append('The original equations must have exactly zero residual')
+            if expected.get('kind') == 'none':
+                if (output.get('kind') != 'none' or output.get('rank') != expected['rank']
+                        or output.get('particular') is not None):
+                    issues.append('Original inconsistent rows must be rejected before coordinate projection')
+            else:
+                x = output['particular']
+                if output['kind'] != 'unique' or output['rank'] != len(a) or x != expected['answer']:
+                    issues.append('Lost rank or a representable coordinate')
+                if output['maximumResidual'] != 0 or product(a, [[v] for v in x]) != [[v] for v in request['rhs']]:
+                    issues.append('The original equations must have exactly zero residual')
         elif request['op'] == 'determinant':
             if output != expected['determinant']:
                 issues.append('Determinant differs from exact signed area')
