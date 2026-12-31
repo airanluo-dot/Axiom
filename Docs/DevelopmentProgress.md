@@ -7,8 +7,17 @@
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
 - Current implementation: **Build 52, shared verification passed**, based on
-  committed Build51 below. The publishing commit and native CI follow this
-  checkpoint; resolve its exact source with `git log -1 --format='%H %s'`.
+  committed Build51 below; implementation commit
+  `a90901d7b712b1b3b7fb3938f50460946772ffd8` on `main`.
+  [CI 52871509460](https://github.com/airanluo-dot/Axiom/actions/runs/52871509460)
+  portable job `163677845935` passed 826 XCTest/58 Swift Testing and all references.
+  Its original 15-member archive is `Evidence/Build52-Portable-CI.zip`. Native job
+  `163677845487` is actually running on an assigned Mac and has completed
+  environment/library/model preparation and the actual distribution build; native
+  mathematical/document tests are in progress.
+  Additional [recognition CI 52871509485](https://github.com/airanluo-dot/Axiom/actions/runs/52871509485),
+  job `163677845895`, remains queued. `Evidence/Build52-CIResults.json` retains
+  exact metadata; final native outcomes must be recorded after completion.
   **826 XCTest +58 Swift Testing passed**, with zero failures/errors and stable
   source fingerprint `d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0`.
   Actual CLI/MCP passed 68 cross-module boundary cases, 12 executable domain

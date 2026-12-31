@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "build": 52,
+  "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+  "verificationRun": 52871509460,
+  "verificationURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460",
+  "jobs": [
+    {
+      "id": 163677845487,
+      "run_id": 52871509460,
+      "workflow_name": "Verify native Axiom",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52871509460",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWnxiKM8AAAAmG_W37w",
+      "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163677845487",
+      "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-31T00:34:34Z",
+      "started_at": "2026-12-31T00:34:37Z",
+      "completed_at": null,
+      "name": "native",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-31T00:34:38Z",
+          "completed_at": "2026-12-31T00:34:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-31T00:34:40Z",
+          "completed_at": "2026-12-31T00:34:43Z"
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-31T00:34:43Z",
+          "completed_at": "2026-12-31T00:34:47Z"
+        },
+        {
+          "name": "Confirm native SDK and version metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-31T00:34:47Z",
+          "completed_at": "2026-12-31T00:35:03Z"
+        },
+        {
+          "name": "Save verified native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-31T00:35:03Z",
+          "completed_at": "2026-12-31T00:35:03Z"
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-31T00:35:03Z",
+          "completed_at": "2026-12-31T00:35:04Z"
+        },
+        {
+          "name": "Prepare verified offline formula model",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-31T00:35:04Z",
+          "completed_at": "2026-12-31T00:35:10Z"
+        },
+        {
+          "name": "Save verified formula sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-31T00:35:10Z",
+          "completed_at": "2026-12-31T00:35:14Z"
+        },
+        {
+          "name": "Build actual Apple Silicon distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-31T00:35:14Z",
+          "completed_at": "2026-12-31T00:46:46Z"
+        },
+        {
+          "name": "Mathematical and document correctness",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 10,
+          "started_at": "2026-12-31T00:46:46Z",
+          "completed_at": null
+        },
+        {
+          "name": "CLI and MCP interoperability",
+          "status": "pending",
+          "conclusion": null,
+          "number": 11,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify relocated native helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 12,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Launch app process",
+          "status": "pending",
+          "conclusion": null,
+          "number": 13,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify relocated offline formula recognition",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "pending",
+          "conclusion": null,
+          "number": 15,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "pending",
+          "conclusion": null,
+          "number": 30,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163677845487",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": 1000007877,
+      "runner_name": "GitHub Actions 1000007877",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 163677845935,
+      "run_id": 52871509460,
+      "workflow_name": "Verify native Axiom",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52871509460",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWnxiKM8AAAAmG_W5rw",
+      "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163677845935",
+      "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845935",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-31T00:34:34Z",
+      "started_at": "2026-12-31T00:34:36Z",
+      "completed_at": "2026-12-31T00:37:26Z",
+      "name": "Shared engine and protocol portability",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-31T00:34:37Z",
+          "completed_at": "2026-12-31T00:34:38Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-31T00:34:38Z",
+          "completed_at": "2026-12-31T00:35:15Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-31T00:35:15Z",
+          "completed_at": "2026-12-31T00:35:18Z"
+        },
+        {
+          "name": "Install protocol test runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-31T00:35:18Z",
+          "completed_at": "2026-12-31T00:35:35Z"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-31T00:35:35Z",
+          "completed_at": "2026-12-31T00:35:38Z"
+        },
+        {
+          "name": "Build and independently verify locked native arithmetic",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-31T00:35:38Z",
+          "completed_at": "2026-12-31T00:35:41Z"
+        },
+        {
+          "name": "Compile and exercise shared offline modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-31T00:35:41Z",
+          "completed_at": "2026-12-31T00:37:05Z"
+        },
+        {
+          "name": "Exercise actual CLI and MCP binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-31T00:37:05Z",
+          "completed_at": "2026-12-31T00:37:21Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-31T00:37:21Z",
+          "completed_at": "2026-12-31T00:37:22Z"
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-31T00:37:22Z",
+          "completed_at": "2026-12-31T00:37:22Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-31T00:37:22Z",
+          "completed_at": "2026-12-31T00:37:23Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-31T00:37:23Z",
+          "completed_at": "2026-12-31T00:37:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-31T00:37:24Z",
+          "completed_at": "2026-12-31T00:37:24Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163677845935",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000007878,
+      "runner_name": "GitHub Actions 1000007878",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "portable": {
+    "XCTest": 826,
+    "failures": 0,
+    "errors": 0,
+    "SwiftTesting": 58,
+    "logExcerpts": [
+      "2026-12-31T00:35:42.1770043Z 16 focused scope/status checks passed; repository metadata valid; actual release still blocked.",
+      "2026-12-31T00:37:05.3986601Z ✔ Test run with 58 tests in 0 suites passed after 0.063 seconds.",
+      "2026-12-31T00:37:13.8818380Z CLI/MCP interoperability passed: linked libraries, precision, 8 solver cases, 7 shared derivations, typed unsupported derivation, documents/sliders, plotting and cancellation. Receipt: artifacts/protocol/InterfaceResults.json",
+      "2026-12-31T00:37:15.4294198Z 95 independent precision cases passed through CLI and MCP; exact values/error codes and text/structured output agree.",
+      "2026-12-31T00:37:16.6183957Z 16 independent matrix cases passed through CLI and MCP; Decimal100 residuals and protocol shapes agree.",
+      "2026-12-31T00:37:17.8582601Z 30 independent distribution moment cases passed through CLI/MCP; nearest binary64 values and genuine omission/zero states agree.",
+      "2026-12-31T00:37:19.9255787Z 4 unchanged single-formula outputs and 10 parse/value requests passed through each CLI/MCP.",
+      "2026-12-31T00:37:20.8537330Z 68 independent scope-boundary cases, 12 serialized domain guards and 14 imported-scope evaluations passed through actual CLI/MCP.",
+      "2026-12-31T00:37:21.1969759Z 21 independent exact geometry/ordering cases passed through actual CLI and MCP. Receipt: /__w/Axiom/Axiom/artifacts/exact-geometry/ReferenceResults.json"
+    ]
+  },
+  "portableArchive": {
+    "path": "Docs/Evidence/Build52-Portable-CI.zip",
+    "id": 18291705293,
+    "bytes": 272146,
+    "sha256": "e2f9231055b5b359c061f637f1cb6b39cc97dd8136aa45330e9612e4ca5e9146",
+    "memberCount": 15,
+    "originalAPIArtifact": {
+      "id": 18291705293,
+      "node_id": "MDg6QXJ0aWZhY3QxODI5MTcwNTI5Mw==",
+      "name": "Axiom-core-evidence-a90901d7b712b1b3b7fb3938f50460946772ffd8",
+      "size_in_bytes": 272146,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18291705293",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18291705293/zip",
+      "expired": false,
+      "digest": "sha256:e2f9231055b5b359c061f637f1cb6b39cc97dd8136aa45330e9612e4ca5e9146",
+      "created_at": "2026-12-31T00:37:22Z",
+      "updated_at": "2026-12-31T00:37:22Z",
+      "expires_at": "2027-01-14T00:37:21Z",
+      "workflow_run": {
+        "id": 52871509460,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "main",
+        "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8"
+      }
+    }
+  },
+  "nativeStatus": "In progress on assigned macOS runner; environment, native math and model preparation completed, actual App distribution build running at this snapshot. No final product acceptance inferred.",
+  "focusedRecognitionRun": 52871509485,
+  "focusedRecognitionURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509485",
+  "focusedRecognitionJobs": [
+    {
+      "id": 163677845895,
+      "run_id": 52871509485,
+      "workflow_name": "Verify native recognition modules",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52871509485",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWnxiKM8AAAAmG_W5hw",
+      "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163677845895",
+      "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509485/job/163677845895",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-31T00:34:34Z",
+      "started_at": "2026-12-31T00:34:34Z",
+      "completed_at": null,
+      "name": "native-recognition",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163677845895",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ],
+  "physicalAcceptance": "not-performed",
+  "release": "unreleased",
+  "observedAtUTC": "2026-12-31 00:48:47 UTC"
+}
