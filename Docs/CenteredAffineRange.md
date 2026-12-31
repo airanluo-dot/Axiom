@@ -243,4 +243,30 @@ and checked MPFR projection. The entire a8 coordinate projection and its
 public-only `preservingZeroSignsOf` source remain unchanged. The original
 three external methods and all existing 163 methods are selected together,
 and the unchanged 14-request interface fixture and existing conic/planar/arc
-controls return. This combined source awaits its own actual result.
+controls return.
+
+The combined product `1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf` passed
+[run 52984693791](https://github.com/airanluo-dot/Axiom/actions/runs/52984693791):
+166 distinct XCTest methods, no failures, errors or skips; all 14 fixed requests
+passed through each actual CLI/MCP. The original conic 14, planar 152 and arc
+24 requests plus 14 arc round trips also passed through each helper. All 11
+independent Fraction controls passed. Source fingerprint before and after each
+reference is `116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f`.
+The immutable Sources tree is `34de496e70b0b6f119c54cca65b9bd98dba45c0e`.
+
+Final raw originals are in `Docs/Evidence/CenteredAffine-ZeroRadius/After/`.
+The XML is 27275 bytes, SHA-256
+`ebc02acb56720c4e843aebd13035ca1dc907d3361601011005892ca78eb6a58b`.
+Every exported member was verified by complete frame, bytes and SHA-256 checks.
+All original 163 method identities and the three new unchanged external methods
+are present. The final GeometryDocument blob is
+`6c27da2e01b43a36872948600547c9d88cdecfbc`; the other two geometry product
+blobs remain unchanged. The earlier a8 success and the zero-radius baseline
+remain separately attributed; neither is relabeled as this combined run.
+
+This last verification is Linux x86_64 / Swift 6.2.4, with the dependency checks
+completed and an actual cache restoration recorded. It does not establish
+Darwin, native UI, physical-device or release acceptance. The same 14-request
+reference registration above applies unchanged; no new reference suite or
+request is added for the three Swift methods. The main integration thread will
+include this final source and its controls in the unified native batch.

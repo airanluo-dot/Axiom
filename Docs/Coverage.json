@@ -4161,6 +4161,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
           "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
           "scope": "163 XCTest and CLI/MCP each 14 centered point/circle/conic requests passed on the recorded Linux source. Centered intermediate translations remain exact through final representability checks; direct Double coordinate zero signs preserved only for individually zero terms. Original 152 planar, 14 conic and 24 arc/14 document controls retained. A further -0 radius control is being integrated separately; this record does not establish its result or current native acceptance."
+        },
+        {
+          "sourceCommit": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
+          "evidenceCommit": "75738fcf83ba7189e8910e5e4c4716a6962ff778",
+          "sourceFingerprint": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52984693791",
+          "record": "Docs/Evidence/CenteredAffine-ZeroRadius/After/Summary.json",
+          "scope": "Actual unchanged original 163 plus 3 added zero-orientation XCTest methods all passed (166 unique, no failure/error/skip) on Linux Swift 6.2.4. CLI/MCP each 14 centered cases and all original 14 conic/152 planar/24 arc plus 14 arc roundtrips passed. The preceding unchanged-a8 baseline failed only the -0 radius method. Final radius-zero preservation retains the public-only coordinate sign provenance and nonzero range checks. Full strict integration, Darwin and final acceptance are still pending."
         }
       ]
     },
@@ -4947,6 +4955,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
           "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
           "scope": "163 XCTest and CLI/MCP each 14 centered point/circle/conic requests passed on the recorded Linux source. Centered intermediate translations remain exact through final representability checks; direct Double coordinate zero signs preserved only for individually zero terms. Original 152 planar, 14 conic and 24 arc/14 document controls retained. A further -0 radius control is being integrated separately; this record does not establish its result or current native acceptance."
+        },
+        {
+          "sourceCommit": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
+          "evidenceCommit": "75738fcf83ba7189e8910e5e4c4716a6962ff778",
+          "sourceFingerprint": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52984693791",
+          "record": "Docs/Evidence/CenteredAffine-ZeroRadius/After/Summary.json",
+          "scope": "Actual unchanged original 163 plus 3 added zero-orientation XCTest methods all passed (166 unique, no failure/error/skip) on Linux Swift 6.2.4. CLI/MCP each 14 centered cases and all original 14 conic/152 planar/24 arc plus 14 arc roundtrips passed. The preceding unchanged-a8 baseline failed only the -0 radius method. Final radius-zero preservation retains the public-only coordinate sign provenance and nonzero range checks. Full strict integration, Darwin and final acceptance are still pending."
         }
       ]
     },
@@ -10362,7 +10378,7 @@
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Strict-Build72-Integration.md",
     "validation": "Integrate the independently exercised shared complex matrix entry and exact centered affine projection, plus the source-bound Swift 6.2.0 Release optimizer repair. Preserve all original failures, UI assertions and original 358 requirements. This saved strict integration has not executed the complete new-source CI.",
-    "ciStatus": "Full source-specific integrated validation not yet started. Earlier parallel Build 69/70 runs and focused branch results are attributed only to their actual checkout/fingerprint. The new signed-zero radius control remains separately in progress.",
+    "ciStatus": "Full source-specific strict integrated validation not yet started. All selected focused product repairs now have their own actual before/after evidence. Earlier parallel Build 69/70/71 runs are attributed only to their actual checkout/fingerprint; they do not validate this strict source.",
     "sourceIdentity": "The next executing pipeline must record its actual sourceCommit and sourceFingerprint; older fingerprints only describe their original runs.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10693,7 +10709,11 @@
           "baselineRecord": "Docs/Evidence/CenteredAffine-ZeroRadius/Before/Summary.json",
           "candidateSource": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
           "candidateRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52984693791",
-          "candidateResult": "in progress; not yet verified"
+          "candidateResult": "passed on its own recorded source; full integrated verification not run",
+          "evidenceCommit": "75738fcf83ba7189e8910e5e4c4716a6962ff778",
+          "afterRecord": "Docs/Evidence/CenteredAffine-ZeroRadius/After/Summary.json",
+          "sourceFingerprint": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+          "afterXCTest": 166
         },
         "integratedSelectedSource": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf"
       },
