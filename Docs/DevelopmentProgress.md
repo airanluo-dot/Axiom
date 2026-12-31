@@ -1,5 +1,23 @@
 # Axiom development continuation
 
+## Build 80 · Mac 发布后统计检查器修复
+
+已发布的 [Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)
+仍为 Build 79。以下为发布后源码，未重新发布，无新标签。
+分支 `codex/mac-inspector-20270101`，接续 `6f99a8b582b44e4882aaff1cc8179e46ddf423d8`。
+
+- [Build 79 原始布局](Evidence/Main-8b0f7b6/HostedUI.json)在首次显示已经越界。
+  新文档按可用高度预留空间，检查器底部与窗口边缘留出间距。保留恢复窗口、手动调整和跨屏保护。
+  原有两套原生用例、12 处统计读回及 Finder 身份校验均未改动。
+- [本地记录](Evidence/MacWindow80/LocalChecks.json)保留旧布局的两个失败。
+  本地共享的 1,624 个 XCTest、75 个 Swift Testing 和学生文件互读通过。
+  统计文件检查首轮输出在 MCP 工作区外，原始拒绝未删除。将输出放回
+  `artifacts/mac80-plot-persistence/ReferenceResults.json`，不改程序或输入，CLI 和 MCP 分别通过 17/17。
+- 用 `swift test --parallel --filter WorkspaceWindowSizingTests` 验证布局计算。
+  在装有 macOS 27 与 Xcode 27 的 Apple Silicon 环境，按完整 Verify native Axiom 工作流
+  运行 `script/test_native_student_ui.py` 和 `script/test_native_finder_ui.py`。
+  续接时按本次源码 SHA 和实际产物区分自动检查与人工验收。
+
 ## Axiom 0.1.0 Beta 1 已发布 · Build 79
 
 [下载与发行说明](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1) · [正式发行记录](Evidence/Release-0.1.0-beta.1/README.md) ·

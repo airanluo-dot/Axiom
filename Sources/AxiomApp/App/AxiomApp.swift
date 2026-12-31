@@ -17,8 +17,7 @@ struct AxiomApp: App {
             // Start inside the active display's usable area. The system
             // still owns restoration, zoom, and user-resized documents.
             let available = context.defaultDisplay.visibleRect
-            return WindowPlacement(size: CGSize(width: min(1280, available.width),
-                                                height: min(820, available.height)))
+            return WindowPlacement(size: WorkspaceWindowSizing.initialDocumentSize(in: available.size))
         }
         .commands {
             AxiomCommands()

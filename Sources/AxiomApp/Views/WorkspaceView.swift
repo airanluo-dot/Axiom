@@ -63,8 +63,11 @@ struct WorkspaceView: View {
             detail
                 .inspector(isPresented: $inspectorVisible) {
                     WorkspaceInspector(workspace: workspaceBinding, selectedID: selectedID, evaluation: evaluation)
-                        .inspectorColumnWidth(min: 280, ideal: 280, max: 440)
                         .accessibilityIdentifier("workspace.inspector")
+                        // Keep the bottom of the scrollable form clear of the
+                        // window corner, including in restored document windows.
+                        .padding(.bottom, 12)
+                        .inspectorColumnWidth(min: 280, ideal: 280, max: 440)
                 }
         }
         .background {

@@ -3432,6 +3432,12 @@
           "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
           "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
           "scope": "The first histogram inspector extended 3 points outside the actual display. This failed the native UI path before the statistical settings checks."
+        },
+        {
+          "worktreeParent": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+          "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
+          "record": "Docs/Evidence/MacWindow80/LocalChecks.json",
+          "scope": "Initial placement now leaves vertical clearance. Statistical persistence passed 17/17 per adapter in-root. The actual macOS inspector requires a new original UI run."
         }
       ]
     },
@@ -11376,21 +11382,30 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 79,
-    "branch": "main",
-    "implementationParent": "2cf09eb5f40c9342b8c9471ad969efe968828578",
-    "integrationParent": "ef9aa6e688705ef4a53deb358ec73a446b48d269",
-    "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
-    "verificationRecord": "Docs/Evidence/Release-0.1.0-beta.1/README.md",
-    "validation": "Linux 61 local commands, 1622 XCTest, 75 Swift Testing, 78 protocol suites, 24 optimized groups. Actual helper copies also passed 560 requests per adapter and configuration.",
-    "ciStatus": "The official workflow succeeded. Both hosted integration runs failed the first histogram inspector containment check by 3 points. Both independently passed Finder double-click and the student save/reopen checks. No physical Mac acceptance claimed.",
-    "releaseStatus": "Published v0.1.0-beta.1 as a public prerelease. Feature acceptance and manual physical Mac review are separate.",
+    "build": 80,
+    "branch": "codex/mac-inspector-20270101",
+    "implementationParent": "6f99a8b582b44e4882aaff1cc8179e46ddf423d8",
+    "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
+    "verificationRecord": "Docs/Evidence/MacWindow80/LocalChecks.json",
+    "validation": "Linux worktree: 1624 XCTest, 75 Swift Testing, student readback both directions, statistical persistence 17/17 per helper inside the required workspace. Before/after and out-of-root refusal preserved.",
+    "ciStatus": "Source correction is pending the unmodified hosted Mac UI workflow.",
+    "releaseStatus": "Beta 1 remains the immutable Build 79 prerelease. Build 80 is a later unreleased workspace fix. No tag or installer update.",
     "previousSource": {
-      "implementationCommit": "8e368e2f7bf914c292c30f2f424485433f94f33a",
-      "sourceTree": "a94d8561794be7da77f9edfb2821122898375a6b",
-      "sourceFingerprint": "4839878e67aa9bfd73bf78e9571233c45c02e44f93a2f8e72429a8e13fb7c389",
-      "validation": "Linux clean: 59 commands, 1617 XCTest, 75 Swift Testing, 78 suites. Independent optimized: 24 groups. Each adapter and configuration passed 335 constructed tests and 560 references after copying.",
-      "localReceipt": "Docs/Evidence/Cloud-Verification78/Cloud-clean78-Results.json"
+      "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+      "releaseTag": "v0.1.0-beta.1",
+      "sourceTree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
+      "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+      "releasePublishedAt": "2026-12-31T18:15:55Z",
+      "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772",
+      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53009236364",
+      "ciStatus": "The official workflow succeeded. Both hosted integration runs failed the first histogram inspector containment check by 3 points. Both independently passed Finder double-click and the student save/reopen checks. No physical Mac acceptance claimed.",
+      "validation": "Linux 61 local commands, 1622 XCTest, 75 Swift Testing, 78 protocol suites, 24 optimized groups. Actual helper copies also passed 560 requests per adapter and configuration.",
+      "localReceipt": "Docs/Evidence/Cloud-Verification79/Cloud-clean79-Results.json",
+      "verificationRecord": "Docs/Evidence/Release-0.1.0-beta.1/README.md",
+      "nativeRecords": [
+        "Docs/Evidence/Cloud-Verification79/NativeUISelection.json",
+        "Docs/Evidence/Main-8b0f7b6/NativeUISelection.json"
+      ]
     },
     "continuation": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
@@ -11436,14 +11451,8 @@
     },
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "featureAndPhysicalAcceptanceRequired": false,
-    "implementationCommit": "804d8437025c112efbe56769d28cafc4aaa5615f",
-    "sourceTree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
-    "prMerge": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
-    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/4",
-    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53009236364",
-    "localReceipt": "Docs/Evidence/Cloud-Verification79/Cloud-clean79-Results.json",
+    "localReceipt": "Docs/Evidence/MacWindow80/LocalChecks.json",
     "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
-    "mergedSource": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
     "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
     "releaseID": 505694341,
     "releaseTag": "v0.1.0-beta.1",
@@ -11452,11 +11461,6 @@
     "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
     "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
     "verificationBranch": "codex/cloud-trial-evidence-20261231",
-    "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
-    "nativeRecords": [
-      "Docs/Evidence/Cloud-Verification79/NativeUISelection.json",
-      "Docs/Evidence/Main-8b0f7b6/NativeUISelection.json"
-    ]
+    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778"
   }
 }
