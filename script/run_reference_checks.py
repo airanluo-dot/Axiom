@@ -35,6 +35,8 @@ SUITES = (
     'test_descriptive_reference.py',
     'test_statistical_plot_fences_reference.py',
     'test_statistical_plot_expressions_reference.py',
+    'test_statistical_bin_edges_reference.py',
+    'test_statistical_bin_projection_reference.py',
     'test_formula_context_reference.py',
     'test_recognized_latex_reference.py',
     'test_handwriting_diagnostics.py',

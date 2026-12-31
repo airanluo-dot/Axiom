@@ -95,7 +95,7 @@ extension StatisticalPlots {
     }
 }
 
-private struct ExactStatisticalBinGrid {
+struct ExactStatisticalBinGrid {
     let width: Rational
     let projectedWidth: Double
     let alignment: StatisticalBinAlignment
