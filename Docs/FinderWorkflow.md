@@ -71,3 +71,15 @@ python3 script/test_coverage_gate.py
 该轮原 35 个 Python controls 全部通过，0 failure/error/skip；原 16 项 scope/status 检查也通过，实际发布仍被完整门禁阻止。配置步骤失败与这些独立通过分别保留；这不是 Xcode 编译失败，也不是 Finder 运行结果。完整原日志、原 stdout JSON 与元数据在 [FinderControls-017cbf](Evidence/FinderControls-017cbf/Metadata.json)。
 
 同次只读审查确认原 Student teardown 会终止 App，而统计场景已有处理 restored point 的真实分支。Finder 旧候选的全 App workspace 查询因此存在恢复窗口误选风险。本次将新窗口创建、保存文档的块 ID、所有读取及关闭等待都绑定到本场景窗口。该原生行为仍待统一 Mac 执行；Linux 配置和证据 controls 无法证明它已通过。
+
+## 第二轮实际 Linux 复核
+
+稳定代码提交 `37b49bc02699a1c4b95d693e5811d14fd4e06ce7` 的 [run 52974171092](https://github.com/airanluo-dot/Axiom/actions/runs/52974171092) 已完成，实际结论 success；[job 164017189492](https://github.com/airanluo-dot/Axiom/actions/runs/52974171092/job/164017189492) 原日志与 stdout 记录已保存在 [FinderControls-37b49bc](Evidence/FinderControls-37b49bc/Metadata.json)。
+
+- 配置检查通过，包括独立 D target、明确 App build、唯一串行 Finder 方法及原两个 Student 方法。
+- 原 35 个 controls 全部通过，0 failure/error/skip；测试文件 SHA256 `ff5d6543461bd75f8cc9fbe0349757f419c15ef736afe0d355d93b8b06afce18` 与验证器 SHA256 `e7b463c1d40c22d51636d1c28ff52d8bc795eaeec59f09c61d72e24e81c5caa3` 均与第一轮相同。
+- 原 16 项 scope/status gate 通过；实际发布仍阻止。
+- 实际 checkout SHA 为上述 `37b49bc`，Sources tree 为 `1a4179900a44866544a92a886bcf6d79ff77a740`；本分支没有产品 Sources 改动。
+- 原 artifact ID `18333367254`，API 大小 6,642 bytes，digest `7023e6aed2fb061ee0afea4c63fabcb98df4008866ebde73d3b523b99f692ac6`。当前归档的是完整原 job-log 与其中原 stdout JSON；未声称下载或解开这个 ZIP。
+
+这轮没有执行 Xcode parser、Swift/macOS 编译或任何 Finder 动作。窗口绑定、原生菜单、系统 Copy、真正双击和原文件读回仍须上述统一原生命令实际执行；不能凭 Linux success 把 FILES-005 或实体机验收标为完成。

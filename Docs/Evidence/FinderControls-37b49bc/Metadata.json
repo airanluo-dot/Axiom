@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "37b49bc02699a1c4b95d693e5811d14fd4e06ce7",
+  "sourceFingerprint": "2cd4aafd8481349db48e1a4b57d91bcdb0590b9077ffd53995154ff19eb908b8",
+  "runID": 52974171092,
+  "jobID": 164017189492,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52974171092",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52974171092/job/164017189492",
+  "conclusion": "success",
+  "runAttempt": 1,
+  "headSHA": "37b49bc02699a1c4b95d693e5811d14fd4e06ce7",
+  "headBranch": "codex/finder-ui-independent-20261231",
+  "actualCheckout": {
+    "nativeUIExecuted": false,
+    "sourceCommit": "37b49bc02699a1c4b95d693e5811d14fd4e06ce7",
+    "sourcesTree": "1a4179900a44866544a92a886bcf6d79ff77a740",
+    "tree": "00fed3010483143fff8400e57a74eefaafdd01c4",
+    "xcodeCompilationExecuted": false
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "runnerOS": "ubuntu-24.04"
+  },
+  "log": {
+    "path": "Job.log",
+    "utf8Bytes": 28128,
+    "sha256": "f8467c4cf6547c1ec9cc0ebb6aa3e6eff2e3969beb7e8af154de03bab60c31a0",
+    "origin": "Complete decoded original GitHub job-log endpoint; archived as UTF-8, not a claimed artifact ZIP"
+  },
+  "controls": {
+    "testsRun": 35,
+    "passed": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "origin": "Exact original JSON stdout line in Job.log",
+    "record": "Results.stdout.json",
+    "testsSHA256": "ff5d6543461bd75f8cc9fbe0349757f419c15ef736afe0d355d93b8b06afce18",
+    "verifierSHA256": "e7b463c1d40c22d51636d1c28ff52d8bc795eaeec59f09c61d72e24e81c5caa3",
+    "original35Unchanged": true
+  },
+  "configuration": {
+    "passed": true,
+    "record": "Configuration.stdout.json",
+    "scope": "PBX/scheme reference and original two-student-method static checks only",
+    "macOSCompile": "not-run",
+    "xcodeProjectParse": "not-run"
+  },
+  "fullScopeGate": {
+    "status": "passed",
+    "focusedChecks": 16,
+    "releaseStillBlocked": true
+  },
+  "nativeUIExecuted": false,
+  "xcodeCompilationExecuted": false,
+  "finderExecuted": false,
+  "artifacts": [
+    {
+      "id": 18333367254,
+      "name": "Axiom-independent-finder-evidence-controls",
+      "size_in_bytes": 6642,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333367254",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333367254/zip",
+      "expired": false,
+      "created_at": "2026-12-31T13:35:46Z",
+      "expires_at": "2027-01-14T13:35:46Z",
+      "updated_at": "2026-12-31T13:35:46Z",
+      "digest": "sha256:7023e6aed2fb061ee0afea4c63fabcb98df4008866ebde73d3b523b99f692ac6",
+      "workflow_run": {
+        "id": 52974171092,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/finder-ui-independent-20261231",
+        "head_sha": "37b49bc02699a1c4b95d693e5811d14fd4e06ce7"
+      }
+    }
+  ],
+  "artifactZIPDownloaded": false,
+  "jobs": [
+    {
+      "id": 164017189492,
+      "name": "evidence-controls",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52974171092,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record actual checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check separate target references and unchanged original student cases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run in-memory and temporary diagnostic-envelope controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Retain unchanged full-scope regression gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "nextNativeCommand": "python3 script/test_native_finder_ui.py --app dist/Axiom.app --student-output artifacts/native-student-ui --output artifacts/native-finder-ui",
+  "nativePending": [
+    "Xcode 27 D-target build",
+    "actual unsaved-window menu state",
+    "actual Finder Cmd-C public.file-url supply",
+    "actual Finder doubleClick launch and same-file readback",
+    "restored-window isolation",
+    "physicalMacAcceptance",
+    "fullVisualReview"
+  ]
+}
