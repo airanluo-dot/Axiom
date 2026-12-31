@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T02:54:20.766136+00:00",
+  "sourceCommit": "f3ce3858215469badc19b7a9c426f4aafaf6c072",
+  "sourceFingerprint": "b3bc7b92830515e36025b327ee180b6604fd1afcbbf7b4fe0bc6b9dc026e6657",
+  "worktreeChanges": [
+    "?? Docs/ValidationCases/ConditionalComponentShapes.json",
+    "?? script/test_conditional_component_shapes.py"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "baselineOnly": true,
+  "fixtureSHA256": "c01aed81cd42f2b85296cd7ec145031972620cb2aec8ccecf56c8816c811797f",
+  "binaryDirectory": "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "transcripts": {
+    "cli": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"version\", \"arguments\": {}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],[[x,2*x],[3*x,4*x]],0)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([[true,false],[false]],[[[x,2*x],missing],[missing]],[[missing,3*x],[[4*x,5*x]]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],[[],missing],x)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],reverse([0,[x,2*x]]),0)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],[with([t,2*t],t,x),missing],[0,[3*x,4*x]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],[[]],missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}\n",
+      "startedAt": "2026-12-31T02:54:20.970552+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"build\":55,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T02:54:21.035494+00:00",
+      "elapsedMilliseconds": 64.94172599923331
+    },
+    "mcp": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-list-shape-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"version\", \"method\": \"tools/call\", \"params\": {\"name\": \"version\", \"arguments\": {}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"literal-selected-rank\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],[[x,2*x],[3*x,4*x]],0)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"varying-condition-same-rank\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-control-nested-results\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([[true,false],[false]],[[[x,2*x],missing],[missing]],[[missing,3*x],[[4*x,5*x]]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"empty-selected-branch\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],[[],missing],x)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"reversed-ragged-source\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],reverse([0,[x,2*x]]),0)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"scoped-selected-rank\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true,false],[with([t,2*t],t,x),missing],[0,[3*x,4*x]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"entirely-empty-literal-result\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],[[]],missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -10, \"yMax\": 10, \"samples\": 16}}}\n",
+      "startedAt": "2026-12-31T02:54:21.035620+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"version\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"build\\\":55,\\\"major\\\":0,\\\"minor\\\":1,\\\"patch\\\":0,\\\"prerelease\\\":[\\\"beta\\\",\\\"1\\\"],\\\"product\\\":\\\"Axiom\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"build\":55,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}}\n{\"id\":\"nested-control-nested-results\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"varying-condition-same-rank\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"reversed-ragged-source\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"empty-selected-branch\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"entirely-empty-literal-result\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"scoped-selected-rank\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"literal-selected-rank\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T02:54:21.067753+00:00",
+      "elapsedMilliseconds": 32.14482399926055
+    }
+  },
+  "results": [
+    {
+      "id": "literal-selected-rank",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],[[x,2*x],[3*x,4*x]],0)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              2
+            ],
+            "negativeSlope": 0,
+            "nonnegativeSlope": 0
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "literal-selected-rank",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "varying-condition-same-rank",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 6
+          },
+          {
+            "path": [
+              2,
+              1
+            ],
+            "negativeSlope": 7,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              2
+            ],
+            "negativeSlope": 8,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "varying-condition-same-rank",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "nested-control-nested-results",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([[true,false],[false]],[[[x,2*x],missing],[missing]],[[missing,3*x],[[4*x,5*x]]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              1,
+              1
+            ],
+            "negativeSlope": 4,
+            "nonnegativeSlope": 4
+          },
+          {
+            "path": [
+              2,
+              1,
+              2
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-control-nested-results",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "empty-selected-branch",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],[[],missing],x)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              2
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "empty-selected-branch",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "reversed-ragged-source",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],reverse([0,[x,2*x]]),0)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              2
+            ],
+            "negativeSlope": 0,
+            "nonnegativeSlope": 0
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "reversed-ragged-source",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "scoped-selected-rank",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],[with([t,2*t],t,x),missing],[0,[3*x,4*x]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              2,
+              1
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              2
+            ],
+            "negativeSlope": 4,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "scoped-selected-rank",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "entirely-empty-literal-result",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[]],missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [],
+        "members": []
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "entirely-empty-literal-result",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Fixed source-derived component paths and independent binary64 line coordinates; not full plotting, native UI or release acceptance.",
+  "caseCount": 7,
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+  },
+  "executableVersion": {
+    "build": 55,
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "product": "Axiom"
+  },
+  "sourceFingerprintAfter": "b3bc7b92830515e36025b327ee180b6604fd1afcbbf7b4fe0bc6b9dc026e6657",
+  "binarySHA256After": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "failedCases": [
+    "literal-selected-rank",
+    "varying-condition-same-rank",
+    "nested-control-nested-results",
+    "empty-selected-branch",
+    "reversed-ragged-source",
+    "scoped-selected-rank",
+    "entirely-empty-literal-result"
+  ],
+  "passed": false,
+  "finishedAt": "2026-12-31T02:54:21.164611+00:00",
+  "binarySourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "sourceIdentityRole": "sourceCommit/sourceFingerprint identify the verifier checkout; binarySourceCommit is the separately inspected clean retained main checkout. Actual executable hashes and version are preserved. No source-build attestation is inferred from a version alone."
+}

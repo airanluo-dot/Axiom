@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent closed-form line families with structural component paths; only requests go to Axiom, reference formulas remain in this verifier.",
+  "cases": [
+    {
+      "id": "literal-selected-rank",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],[[x,2*x],[3*x,4*x]],0)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              2
+            ],
+            "negativeSlope": 0,
+            "nonnegativeSlope": 0
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    },
+    {
+      "id": "varying-condition-same-rank",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 6
+          },
+          {
+            "path": [
+              2,
+              1
+            ],
+            "negativeSlope": 7,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              2
+            ],
+            "negativeSlope": 8,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    },
+    {
+      "id": "nested-control-nested-results",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([[true,false],[false]],[[[x,2*x],missing],[missing]],[[missing,3*x],[[4*x,5*x]]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              1,
+              1
+            ],
+            "negativeSlope": 4,
+            "nonnegativeSlope": 4
+          },
+          {
+            "path": [
+              2,
+              1,
+              2
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    },
+    {
+      "id": "empty-selected-branch",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],[[],missing],x)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              2
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    },
+    {
+      "id": "reversed-ragged-source",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],reverse([0,[x,2*x]]),0)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              2
+            ],
+            "negativeSlope": 0,
+            "nonnegativeSlope": 0
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    },
+    {
+      "id": "scoped-selected-rank",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true,false],[with([t,2*t],t,x),missing],[0,[3*x,4*x]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              2,
+              1
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              2
+            ],
+            "negativeSlope": 4,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    },
+    {
+      "id": "entirely-empty-literal-result",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[]],missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -10,
+          "yMax": 10,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [],
+        "members": []
+      },
+      "analyticReference": "Each literal condition selects its matching one-based branch position; a scalar broadcasts at the control axis. Additional nested list axes remain separate. For x<0 and x>=0 each resulting coordinate is the stated integer slope times x, rounded directly from an independent exact Fraction. No coordinate is used to choose a component path."
+    }
+  ]
+}

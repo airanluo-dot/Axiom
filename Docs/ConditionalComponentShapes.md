@@ -16,9 +16,19 @@ has three mathematical components at `[1,1]`, `[1,2]`, `[2]`; the second has
 four at `[1,1]`, `[1,2]`, `[2,1]`, `[2,2]`. Their path counts follow the source
 structure and require no sample coordinate.
 
-This change is a local source checkpoint prepared for the coordinated build.
-The new Swift tests have **not yet run at this checkpoint**. No native UI,
-complete list-plotting acceptance or first-Beta acceptance is claimed.
+The first coordinated Linux target run exposed 22 failed assertions across
+66 tests: the parser represents `true` and `false` as fallback bindings, which
+the initial immutable-control check did not recognize. Those failures were
+retained. The follow-up source fix records and validates the fallback Boolean
+values on which a structural proof depends. Its coordinated rerun passed all
+34 `ConditionalComponentShapeTests`, `LazyListComponentTests` and
+`LazyListControlTests`; the previously failing assertions were retained.
+The source checkpoints are `a360d261bc350e1077dae5836ea5da101c6a9b34` and
+`f3ce3858215469badc19b7a9c426f4aafaf6c072`. These are local branch commit IDs;
+the integration branch uses cherry-picked commits and records its own evidence.
+The new CLI/MCP reference suite below has a real failing Build 55 baseline;
+its post-fix run is still pending at this checkpoint. No native UI, complete
+list-plotting acceptance or first-Beta acceptance is claimed.
 
 ## Implementation
 
@@ -29,6 +39,13 @@ callback or a mathematical value branch to discover a dimension. An immutable
 Boolean control selects the appropriate source shape. An input-dependent
 control can retain extra axes only where its branches agree structurally.
 Opaque returned shapes keep their runtime checks.
+
+Builtin Boolean spellings are shadowable bindings, not unconditional parser
+literals. A proof using an unshadowed `true` or `false` records its value in the
+component plan. A later evaluation override that changes that value requires
+recreating the plan. A preexisting user binding with that spelling remains
+dynamic; compatible branch shapes can still be planned without freezing its
+value. This guards the mathematical assumption used to choose a result rank.
 
 The resulting leaves still use `listControlProjection` and the existing
 `ListControlRuntime`. The change does not flatten a mathematical result, choose
@@ -60,6 +77,41 @@ The coordinated test command is:
 ```sh
 swift test --jobs 2 --filter 'ConditionalComponentShapeTests|LazyListComponentTests|LazyListControlTests|ComponentEvaluationTests|ComponentCancellationTests|ListSemanticsTests|PlotSeriesIntegrationTests'
 ```
+
+`script/test_conditional_component_shapes.py` sends seven actual `plot2d`
+requests from `ValidationCases/ConditionalComponentShapes.json` through both
+CLI and MCP. It checks the one-based paths, every returned finite coordinate
+against independently computed exact rational line values, and agreement of
+the two interfaces. The changing-control example exercises both negative and
+nonnegative coordinates; no coordinate is used to infer a component shape.
+The expected structures and line formulas are used only by the verifier.
+
+| Fixed case | Expected component paths |
+| --- | --- |
+| Literal selected rank | `[1,1]`, `[1,2]`, `[2]` |
+| Varying condition, same branch rank | `[1,1]`, `[1,2]`, `[2,1]`, `[2,2]` |
+| Nested control and results | `[1,1,1]`, `[1,1,2]`, `[1,2]`, `[2,1,1]`, `[2,1,2]` |
+| Selected empty branch with scalar sibling | `[2]` |
+| Reversed ragged source | `[1,1]`, `[1,2]`, `[2]` |
+| Scoped selected rank | `[1,1]`, `[1,2]`, `[2,1]`, `[2,2]` |
+| Entirely empty literal result | No members; zero evaluation count |
+
+The retained actual Build 55 binaries failed all seven cases through each
+interface. `Evidence/ConditionalComponentShapes-Build55-Before.json` preserves
+the raw process results, protocol responses, actual version and SHA-256 hashes.
+It explicitly distinguishes the verifier checkout from the independently
+inspected retained Build 55 source checkout. The receipt has no protocol or
+verifier failures; the failures are the product's original unplanned shapes.
+Run the same requests against newly built matching binaries with:
+
+```sh
+python3 script/test_conditional_component_shapes.py --binary-dir .build/debug
+```
+
+The script does not compile Swift. `--baseline` accepts a separately identified
+older binary version but still returns failure for mathematical mismatches.
+It retains process stdout/stderr, all replies, source fingerprints and binary
+hashes, and rejects changes to the measured source or binaries during the run.
 
 A scalar/list conflict at a path still has no single stable component family.
 Callbacks returning unadvertised list dimensions, recursive/opaque returned
