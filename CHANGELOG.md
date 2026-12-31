@@ -7,7 +7,9 @@ offline exact and numerical mathematics, structured formula editing, 2D and
 3D graphing, geometric constructions, statistical plots, local document
 management, printed and handwritten formula suggestions with correction, and
 shared CLI and MCP interfaces. The app includes an editable graph example,
-offline guides and source schemas.
+offline guides and source schemas. Complex determinants and inverses keep
+exact real fractions through elimination. Matrix inversion distinguishes
+singularity, rounding limits and resource bounds.
 
 See the [release notes](Docs/ReleaseNotes/v0.1.0-beta.1.md) for installation,
 signature status, supported workflows and trial limitations.

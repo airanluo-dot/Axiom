@@ -1,5 +1,32 @@
 # Axiom development continuation
 
+## Build 69 集成与试用判断
+
+当前分支 `codex/cloud-computation-20261231`，源码父提交 `1e869a671028bfeed2bd28a51a09498de6a112dc`，
+待测源码指纹 `dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79`。唯一发行目标为 **Axiom 0.1.0 Beta 1**。
+首次试用按[当前发布标准](ReleaseValidation.md)评估，原始 358 项保留作参考。
+无需等逐条签署或实体 Mac 验收。发布不会自动修改任何一项验收状态。
+
+从 [Build 68](https://github.com/airanluo-dot/Axiom/commit/861d4dd51c7971f2a048a3c1a595f844d291171a)
+继续，整合复矩阵行列式、求逆与舍入残差、具名统计读数，保留全部原始失败样例。
+新加入的 Finder 场景只使用界面真实保存并重开过的文档。两项串行 UI 测试共用的
+Xcode 测试命令按方法数分配时间，超时仍会记录失败。此前
+[Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574937)
+通过，对应的 [Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574598)
+因未分配到运行器而取消，没有测试结果。
+较早的[原生组件结果](Evidence/Cloud-Early-a69bcfd.json)单独归档。
+在此版本上重新核对原生构建、输入与绘图、编辑保存、移动和重开文档、两套助手、识别、
+网络隔离、图标、DMG 与 ZIP。没有现场记录的体验仍待验证。
+
+干净工作区执行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_native_math.py`、`python3 script/test_complex_matrix_inverse_native.py` 和 `python3 script/test_polynomial_factor_candidate.py --installed`。
+核对 `python3 script/check_repository.py`、`python3 script/test_coverage_gate.py`、
+`python3 script/test_release_history.py` 与 `python3 -O script/test_distribution.py`。
+执行 `swift test --parallel`，再编译 `swift build --product axiom` 和
+`swift build --product axiom-mcp` 后运行 `python3 script/run_reference_checks.py`。
+按主仓库原有 [PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 验证准确的合并树。
+安装包校验、同渠道历史与公开下载流程详见 [ReleaseValidation.md](ReleaseValidation.md)。
+
 ## a69bcfd 原生组件专项
 
 [Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)
