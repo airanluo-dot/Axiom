@@ -4,6 +4,16 @@ import Foundation
 
 let nativeMathPrefix = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent(".native-math").path
 
+// PencilKit stores drawing replica state in the main executable's preferences
+// domain. Command-line products therefore need their own real Mach-O identity.
+// version.py generates these plists from the sole Version.json source.
+func nativeToolIdentity(_ name: String) -> [LinkerSetting] {
+    let info = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("Config/Generated-\(name)-Info.plist").path
+    return [.unsafeFlags(["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT",
+        "-Xlinker", "__info_plist", "-Xlinker", info], .when(platforms: [.macOS]))]
+}
+
 let package = Package(
     name: "Axiom",
     platforms: [.macOS("27.0")],
@@ -36,8 +46,8 @@ let package = Package(
         .target(name: "AxiomRecognition"),
         .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),
         .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion", .product(name: "SwiftMath", package: "SwiftMath", condition: .when(platforms: [.macOS]))]),
-        .executableTarget(name: "AxiomCLI", dependencies: ["AxiomAutomation", "AxiomVersion"]),
-        .executableTarget(name: "AxiomMCP", dependencies: ["AxiomAutomation", "AxiomVersion"]),
+        .executableTarget(name: "AxiomCLI", dependencies: ["AxiomAutomation", "AxiomVersion"], linkerSettings: nativeToolIdentity("CLI")),
+        .executableTarget(name: "AxiomMCP", dependencies: ["AxiomAutomation", "AxiomVersion"], linkerSettings: nativeToolIdentity("MCP")),
         .testTarget(name: "AxiomMathTests", dependencies: ["AxiomMath"]),
         .testTarget(name: "AxiomNumericsTests", dependencies: ["AxiomNumerics"]),
         .testTarget(name: "AxiomPlotTests", dependencies: ["AxiomPlot"]),

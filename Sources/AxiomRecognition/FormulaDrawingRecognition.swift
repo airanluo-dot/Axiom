@@ -96,7 +96,7 @@ func rasterizeFormulaDrawing(_ drawing: StrokeDrawing) async throws -> FormulaDr
     try Task.checkCancellation()
     let began = ProcessInfo.processInfo.systemUptime
     RecognitionTrace.emit("drawing.native", "begin")
-    let native = makeNativeStrokeDrawing(source)
+    let native = try makeNativeStrokeDrawing(source)
     RecognitionTrace.emit("drawing.native", "end")
     RecognitionTrace.emit("drawing.archive", "begin")
     let archived = native.dataRepresentation()

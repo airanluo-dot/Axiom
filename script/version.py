@@ -50,6 +50,22 @@ def generate():
         "UTExportedTypeDeclarations": [{"UTTypeIdentifier": "io.github.airanluo-dot.axiom.workspace", "UTTypeDescription": "Axiom Math Workspace", "UTTypeConformsTo": ["public.json"], "UTTypeTagSpecification": {"public.filename-extension": ["axiom"], "public.mime-type": "application/vnd.axiom.workspace+json"}}]
     }
     (config / "Generated-Info.plist").write_bytes(plistlib.dumps(info, sort_keys=True))
+    # Keep helpers and the development-only test host identifiable even when
+    # launched as single-file tools outside an .app. The linker embeds these
+    # real dictionaries in __TEXT,__info_plist; no runtime Bundle mutation.
+    for name, executable, suffix in (
+        ("CLI", "axiom", "cli"),
+        ("MCP", "axiom-mcp", "mcp"),
+        ("NativeTestHost", "swiftpm-testing-helper", "native-test-host"),
+    ):
+        tool_info = {key: info[key] for key in (
+            "CFBundleShortVersionString", "CFBundleVersion", "AxiomReleaseVersion",
+            "AxiomDisplayVersion", "AxiomReleaseChannel", "AxiomBetaNumber",
+            "LSMinimumSystemVersion", "NSHumanReadableCopyright")}
+        tool_info.update(CFBundleExecutable=executable,
+                         CFBundleIdentifier="io.github.airanluo-dot.Axiom." + suffix,
+                         CFBundleName=executable, CFBundleInfoDictionaryVersion="6.0")
+        (config / f"Generated-{name}-Info.plist").write_bytes(plistlib.dumps(tool_info, sort_keys=True))
     print(json.dumps(v))
 
 if __name__ == "__main__":

@@ -14,13 +14,15 @@ enum RecognitionTrace {
         var processID: Int32
         var uptimeSeconds: Double
         var mainThread: Bool
+        var mainBundleIdentifier: String?
         var details: [String: String]
     }
 
     static func emit(_ stage: String, _ state: String, details: [String: String] = [:]) {
         guard enabled else { return }
         let event = Event(stage: stage, state: state, processID: ProcessInfo.processInfo.processIdentifier,
-            uptimeSeconds: ProcessInfo.processInfo.systemUptime, mainThread: Thread.isMainThread, details: details)
+            uptimeSeconds: ProcessInfo.processInfo.systemUptime, mainThread: Thread.isMainThread,
+            mainBundleIdentifier: Bundle.main.bundleIdentifier, details: details)
         lock.lock()
         defer { lock.unlock() }
         guard let json = try? JSONEncoder().encode(event) else { return }

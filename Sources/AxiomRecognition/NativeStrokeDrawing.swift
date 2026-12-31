@@ -7,7 +7,18 @@ import PencilKit
 /// Shared conversion used unchanged by both native stroke-text recognition
 /// and explicit stroke-to-formula rasterization. No transcript enters this path.
 @available(macOS 27.0, *)
-func makeNativeStrokeDrawing(_ drawing: StrokeDrawing) -> PKDrawing {
+func makeNativeStrokeDrawing(_ drawing: StrokeDrawing) throws -> PKDrawing {
+    let identifier = Bundle.main.bundleIdentifier
+    RecognitionTrace.emit("pencilkit.host", "observed", details: ["bundleIdentifier": identifier ?? "unavailable"])
+    guard let identifier, !identifier.isEmpty else {
+        // Build56's real macOS reports identify PKReplicaManager saving to a
+        // null preferences domain before/during PKDrawing creation. A library
+        // cannot invent an application identity for its caller.
+        throw RecognitionError.nativeFailure(RecognitionFailure(stage: "pencilkit.host-identity",
+            engineVersion: "PencilKit", error: NSError(domain: "AxiomRecognition.NativeHost", code: 1,
+                userInfo: [NSLocalizedDescriptionKey:
+                    "PencilKit drawing creation requires a main executable with CFBundleIdentifier. Embed the tool's Info.plist in __TEXT,__info_plist, or run inside an identified app/test host."])))
+    }
     RecognitionTrace.emit("pencilkit.ink", "begin")
     let ink = PKInk(.pen, color: .black)
     RecognitionTrace.emit("pencilkit.ink", "end")

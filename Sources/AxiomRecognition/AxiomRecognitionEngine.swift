@@ -79,7 +79,7 @@ public enum AxiomRecognitionEngine {
         let worker = Task.detached(priority: .userInitiated) {
             try Task.checkCancellation()
             RecognitionTrace.emit("strokes.native", "begin")
-            let native = makeNativeStrokeDrawing(source)
+            let native = try makeNativeStrokeDrawing(source)
             RecognitionTrace.emit("strokes.native", "end")
             return try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
         }
