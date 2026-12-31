@@ -25,6 +25,7 @@ extension MathEngine {
         var rationalBranches: [Rational] = []
         var multiplicities: [Rational: Int] = [:]
         var remaining: [Polynomial] = []
+        var emptyRootProofs: [[Rational]] = []
         var completedBranches: [String] = []
         var pendingBranches: [String] = []
         func step(_ before: String, _ after: String, _ rule: String, _ english: String, _ chinese: String) {
@@ -103,13 +104,18 @@ extension MathEngine {
                      "The content \(content) is nonzero. A product is zero exactly when at least one factor is zero; a repeated factor adds no distinct root. Keep every factor branch and all earlier rational candidates, then apply the original-domain and exact interval checks.",
                      "常数因子 \(content) 非零。乘积为零当且仅当至少一个因式为零，重复因式不增加不同的根。保留每个因式分支及此前的有理候选，再检验原定义域与精确区间。")
             case .remainder(let polynomial): remaining.append(polynomial)
+            case .noRealRoots(let polynomial): emptyRootProofs.append(polynomial.coefficients)
             }
         }
         for (index, polynomial) in remaining.enumerated() {
             try Task.checkCancellation()
             pendingBranches = remaining.dropFirst(index + 1).map { $0.expression(variable: variable).description + " = 0" }
             let standard = polynomial.expression(variable: variable).description + " = 0"
-            if polynomial.degree == 0 {
+            if emptyRootProofs.contains(where: { $0 == polynomial.coefficients }) {
+                step(branches(standard), branches(nil), "native-sturm-no-real-roots",
+                     "The same solve execution obtained an exact zero real-root count from the native Sturm backend for this squarefree integer polynomial. This branch has no solutions on the real line. Retain the original domain, every other factor branch and earlier candidates; no claim about complex roots is made. This records the verified count, not the backend's internal Sturm sequence.",
+                     "同一次求解对该平方自由整系数多项式实际调用原生 Sturm 实根计数，精确结果为零，因此该分支在实数轴上无解。原定义域、其他因式分支及此前候选仍保留；此结论不否定复根。本步记录已验证的计数，不编造后端内部的 Sturm 序列。")
+            } else if polynomial.degree == 0 {
                 if polynomial.coefficients[0].isZero {
                     step(branches(standard), "0 = 0", "identity",
                          "The equality is an identity wherever its original expression is defined.",

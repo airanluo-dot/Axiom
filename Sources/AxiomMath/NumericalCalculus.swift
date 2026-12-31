@@ -47,6 +47,7 @@ enum PolynomialSolveEvent: Sendable {
     case squareFreeReduction(before: Polynomial, repeated: Polynomial, after: Polynomial)
     case nativeFactorization(before: Polynomial, content: Rational, factors: [PolynomialSolveFactor])
     case remainder(Polynomial)
+    case noRealRoots(Polynomial)
 }
 
 public struct ODEPoint: Codable, Sendable, Equatable {
@@ -350,6 +351,8 @@ extension MathEngine {
                 nativeFactorCount = factors.count
                 record?(.nativeFactorization(before: allowedNumerator, content: factorization.content, factors: factors))
             }
+            var provedEmptyFactorCount = 0
+            var unresolvedHigherDegree = false
             func resolveRemaining(_ remaining: Polynomial) throws {
                 record?(.remainder(remaining))
                 if remaining.degree == 1 {
@@ -377,6 +380,20 @@ extension MathEngine {
                         }
                     }
                 } else if remaining.degree > 2 {
+                    // Native factorization already verifies an exact product of
+                    // distinct squarefree integer factors. A zero Sturm count
+                    // proves no real roots anywhere, hence none in this interval.
+                    // A positive count is not root isolation or completeness.
+                    if remaining.degree <= 4, remaining.coefficients.allSatisfy(\.isInteger) {
+                        let factor = RationalPolynomialFactorization.Factor(
+                            coefficients: remaining.coefficients, multiplicity: 1)
+                        if try factor.realRootCount() == 0 {
+                            provedEmptyFactorCount += 1
+                            record?(.noRealRoots(remaining))
+                            return
+                        }
+                    }
+                    unresolvedHigherDegree = true
                     for root in try polynomialRoots(remaining, interval: interval, tolerance: tolerance) {
                         try Task.checkCancellation()
                         let exactCoordinate = try Rational(exactBinary64: root)
@@ -392,7 +409,7 @@ extension MathEngine {
             }
             accepted.sort { $0.coordinate < $1.coordinate }
             let roots = accepted.map(\.coordinate), exact = accepted.compactMap(\.exact)
-            let complete = remainingFactors.allSatisfy({ $0.degree <= 2 }) && !unverifiedCandidate
+            let complete = !unresolvedHigherDegree && !unverifiedCandidate
             let status: EquationSolution.Status = roots.isEmpty ? (complete ? .none : .undetermined) : .finite
             var notes = ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].",
                 "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
@@ -406,7 +423,10 @@ extension MathEngine {
             if nativeFactorCount > 0 {
                 notes.append("The native exact rational-polynomial backend produced \(nativeFactorCount) distinct factor branches after the existing rational-root and repeated-factor steps. Its complete product was verified exactly; each branch retains the original-domain and interval checks.")
             }
-            if remainingFactors.contains(where: { $0.degree > 2 }) {
+            if provedEmptyFactorCount > 0 {
+                notes.append("Exact native Sturm counting proved that \(provedEmptyFactorCount) higher-degree factor branches have no roots over the real numbers. They add no real solutions; this does not assert absence of complex roots.")
+            }
+            if unresolvedHigherDegree {
                 notes.append("A higher-degree factor branch remains unresolved by the implemented algebraic root methods. Its roots are numerical approximations unless separately verified exactly; completeness is not established for the whole equation.")
             }
             if unverifiedCandidate { notes.append("Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.") }

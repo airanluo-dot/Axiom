@@ -90,6 +90,18 @@ def main():
             result['rawReferenceJSONBase64'] = base64.b64encode(path.read_bytes()).decode()
             if record.get('caseCount') != 22 or len(record.get('results', [])) != 22:
                 result['verificationIssues'].append('All 22 fixed cases did not execute through both helpers')
+    if result['phase'] == 'after':
+        native = ROOT / 'artifacts/polynomial-real-root-count/Results.json'
+        if native.is_file():
+            record = json.loads(native.read_text())
+            result['nativeRootCount'] = record
+            result['nativeRootCountSHA256'] = digest(native)
+            if (record.get('sourceCommit') != result['sourceCommit'] or record.get('passed') is not True
+                    or record.get('caseCount') != 28 or record.get('passedCount') != 28
+                    or record.get('verificationIssues')):
+                result['verificationIssues'].append('The actual 28-case native root-count ABI check did not pass')
+        else:
+            result['verificationIssues'].append('Missing actual native root-count ABI receipt')
     result['fixedSHA256'] = {str(path.relative_to(ROOT)): digest(path) for path in [
         ROOT / 'Docs/ValidationCases/SturmZeroRootSolve.json',
         ROOT / 'script/test_sturm_zero_root_solve_reference.py',

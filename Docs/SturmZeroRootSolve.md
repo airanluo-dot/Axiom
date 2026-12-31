@@ -23,15 +23,15 @@ integer, squarefree irreducible factors, and the existing
 Sturm real-root count for degree at most four. It is not currently used by
 equation solving.
 
-The intended repair will discard only a factor whose actual exact count is zero.
+The candidate repair discards only a factor whose actual exact count is zero.
 A positive count does not isolate roots and must not promote numerical candidates
 to exact or complete results. Factors outside the narrow existing ABI retain the
 existing unresolved branch. Cancellation, native coefficient/working budgets,
 original exclusions, exact interval checks and every other factor branch remain
 part of the solve.
 
-The same execution will record a zero-real-root observation for learning output.
-The explanation will report the verified count, not invent FLINT's internal
+The same execution records a zero-real-root observation for learning output.
+The explanation reports the verified count; it does not invent FLINT's internal
 Sturm sequence or run a second independent solve.
 
 ## Fixed independent references
@@ -100,3 +100,40 @@ Permanent evidence: `Evidence/SturmZeroRootSolve-Before-Reference.json`,
 `Evidence/SturmZeroRootSolve-Before-Tests.xml`,
 `Evidence/SturmZeroRootSolve-Before-Summary.json` and the complete `SturmZeroRootSolve-Before.log`.
 This is a failing baseline, not a product repair or native result.
+
+
+## Candidate implementation, actual verification still pending
+
+After retaining the failed before run in commit
+`5c0451fff70f0d0f31215655588405b26c191fa5`, the product changes are limited to:
+
+- `NumericalCalculus.swift`: use the existing exact root-count adapter only
+  for eligible squarefree integer factors of degree three or four. A zero count
+  resolves an empty real factor; all other higher-degree factors retain their
+  existing numerical/incomplete path. Overall completeness still requires every
+  branch to be resolved and every accepted candidate to pass original validation.
+- `LearningAlgebra.swift`: consume the actual recorded zero-count event,
+  preserving pending/completed siblings and the original domain. It neither
+  recounts roots nor invents the backend's internal sequence.
+- `RationalPolynomialFactorization.swift`: document the already existing
+  shared adapter's use by both geometry and equation solving. Its API, bounds,
+  statuses and implementation are unchanged.
+
+No original test, fixture, tolerance, C ABI, library lock or version is modified.
+The 22 cases and seven new methods also remain byte-identical to their failed
+before run. The after workflow additionally executes the existing 28-case C ABI
+script, which checks real loaded FLINT/GMP/MPFR symbol paths and library hashes,
+and the coverage gate controls.
+
+`script/run_reference_checks.py` now includes
+`test_sturm_zero_root_solve_reference.py` immediately after the original
+native factor-solver suite. The source baseline actually had 67 registered
+scripts; all 67 remain, making 68 with this addition. The default command uses
+the real `.build/debug/axiom` and `axiom-mcp`, with 22 fixed cases per
+interface. Full Linux/Mac integration will therefore run the same checks.
+
+The scope remains real equation solving. A zero real-root count does not claim
+absence of complex roots. Exact native counting is documented by the
+[FLINT API](https://flintlib.org/doc/fmpz_poly/_fmpz_poly_num_real_roots_sturm.html);
+the repository's unchanged native lock remains FLINT 3.6.0 with its existing
+verified archive and LGPL shared linkage. No new dependency is introduced.
