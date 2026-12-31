@@ -84,9 +84,27 @@ final class ArcGeometryOperationTests: XCTestCase {
         let reopened = try DocumentCodec.decode(DocumentCodec.encode(document))
         let engine = try WorkspaceEvaluator.makeEngine(reopened).0
         XCTAssertNotNil(try engine.evaluate("A").geometryValue?.arcSource)
-        XCTAssertEqual(try engine.evaluate("P"), try expected("(0,1)"))
-        XCTAssertEqual(try engine.evaluate("glider(A,1)"), try expected("(0,1)"))
-        XCTAssertEqual(try engine.evaluate("intersections(A,line((0,0),(1,0)))"), try expected("[(1,0)]"))
+        let north = MathValue.point(try MathPoint([.real(0), .real(1)]))
+        let east = MathValue.point(try MathPoint([.real(1), .real(0)]))
+        XCTAssertEqual(try engine.evaluate("P"), north)
+        XCTAssertEqual(try engine.evaluate("glider(A,1)"), north)
+        XCTAssertEqual(try engine.evaluate("intersections(A,line((0,0),(1,0)))"), .list([east]))
+        XCTAssertFalse(try engine.evaluate("A").isExact)
+
+        // Stored JSON doubles keep their binary64 type. Explicit mathematical
+        // source remains exact and must retain the original exact assertions.
+        var exactGeometry = geometry
+        for index in 0..<3 {
+            guard case .freePoint(let point) = exactGeometry.nodes[index].construction else { continue }
+            exactGeometry.nodes[index].parameterExpressions = ["x": String(Int(point.x)), "y": String(Int(point.y))]
+        }
+        let exactBlock = MathBlock(kind: .geometry, source: try WorkspaceGeometryBindings.encode(exactGeometry))
+        let exactDocument = try DocumentCodec.decode(DocumentCodec.encode(WorkspaceDocument(blocks: [exactBlock])))
+        let exactEngine = try WorkspaceEvaluator.makeEngine(exactDocument).0
+        XCTAssertTrue(try exactEngine.evaluate("A").isExact)
+        XCTAssertEqual(try exactEngine.evaluate("P"), try expected("(0,1)"))
+        XCTAssertEqual(try exactEngine.evaluate("glider(A,1)"), try expected("(0,1)"))
+        XCTAssertEqual(try exactEngine.evaluate("intersections(A,line((0,0),(1,0)))"), try expected("[(1,0)]"))
     }
 
     func testSourceMidpointProvesZeroCoordinatesBeforeTrigonometricProjection() throws {

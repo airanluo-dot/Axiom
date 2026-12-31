@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Native segment interpolation controls, actual geometry drag projection and frozen point-on-line constraints. Expected values are independently derived from the binary64 request with Fraction; no expected result is sent to the product.",
+  "scope": "Native segment interpolation controls, actual geometry drag projection and frozen point-on-line constraints. Expected values are independently derived from the binary64 request with Fraction; no expected result is sent to the product. Four additional stored-double line controls test raw homogeneous coefficients without substituting exact parameter expressions. Original 14 requests remain; one workspace error-code classification and coverage metadata are corrected as documented.",
   "cases": [
     {
       "id": "subnormal-constant-interpolation",
@@ -63,8 +63,8 @@
         "kind": "interpolation",
         "id": "g",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -129,8 +129,8 @@
         "kind": "interpolation",
         "id": "g",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -193,11 +193,16 @@
       },
       "expected": {
         "kind": "error",
-        "code": "resource_limit",
+        "code": "operation_error",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
-        ]
+          "GEO-004",
+          "GEO-016"
+        ],
+        "messageContains": [
+          "geometry result",
+          "outside binary64 range"
+        ],
+        "basis": "The original binary64 half-minimum is nonzero but rounds to zero. The existing workspace definition resolver wraps the required explicit range failure as operation_error; it must never return a point."
       }
     },
     {
@@ -263,8 +268,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -331,8 +336,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -399,8 +404,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -467,8 +472,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -535,8 +540,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -603,8 +608,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -671,8 +676,8 @@
       "expected": {
         "kind": "projection",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -740,8 +745,8 @@
         "kind": "error",
         "code": "operation_error",
         "coverageIDs": [
-          "GEO-025",
-          "GEO-036"
+          "GEO-004",
+          "GEO-016"
         ]
       }
     },
@@ -828,7 +833,6 @@
       "expected": {
         "kind": "line-residual",
         "coverageIDs": [
-          "GEO-025",
           "GEO-036"
         ]
       }
@@ -917,7 +921,6 @@
         "kind": "error",
         "code": "resource_limit",
         "coverageIDs": [
-          "GEO-025",
           "GEO-036"
         ]
       }
@@ -1005,9 +1008,232 @@
       "expected": {
         "kind": "line-residual",
         "coverageIDs": [
-          "GEO-025",
           "GEO-036"
         ]
+      }
+    },
+    {
+      "id": "stored-line-huge-offset",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.3482698511467367e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.3482698511467367e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      }
+    },
+    {
+      "id": "stored-line-tiny-offset",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.1830521861667747e-271,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.1830521861667747e-271
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      }
+    },
+    {
+      "id": "stored-line-opposite-endpoints",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": -1.7976931348623157e+308,
+                      "y": -1.7976931348623157e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 1.7976931348623157e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      }
+    },
+    {
+      "id": "stored-line-ordinary-control",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 3
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
       }
     }
   ]

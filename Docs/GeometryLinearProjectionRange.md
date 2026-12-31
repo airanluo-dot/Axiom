@@ -114,3 +114,43 @@ expressions with shadowed user functions. Existing geometry-binding and
 interface Swift tests also run because the formatter serves those paths.
 This result must be established by the next focused CI; no pass is claimed
 from the prepared correction alone.
+
+## First correction results and checker assumptions
+
+[Run 52935111684](https://github.com/airanluo-dot/Axiom/actions/runs/52935111684)
+tested `f1f9c90435c758f0bde9c41a08f148e9c2e79d8a`. 145 selected XCTest
+methods ran; the original nine linear methods, two shared-API tests and
+three new binding tests passed. One older arc-workspace method failed only
+because its JSON Double coordinates were expected to have exact Rational
+types. The endpoint and intersection coordinates were unchanged. The
+corrected test now verifies binary64 values and types for those stored
+doubles, and additionally repeats all original exact assertions using
+explicit mathematical coordinate expressions after saving/reopening.
+
+Actual range 20/20, residual 17/17 and planar 152/152 checks passed through
+each helper. Linear checks were 13/14. The last midpoint now correctly failed
+with an explicit "geometry result is outside binary64 range" diagnostic.
+The existing workspace resolver wraps definition diagnostics as
+`operation_error`; the new fixture had incorrectly assumed the direct
+scalar `resource_limit` envelope. That single classification assertion is
+corrected and strengthened with required geometry/range message fragments.
+The original mathematical expectation remains an error, and a returned zero
+or any other point still fails. The original request is byte-equivalent as
+structured JSON. Full original failing results are preserved under
+`Docs/Evidence/GeometryLinear-FirstFix/`. This run is not described as an
+unchanged 14/14 pass.
+
+Coverage labels are corrected to GEO-004/016 for segment/glider behavior and
+GEO-036 for line constraints. GEO-025 denotes polygon edge extraction, whose
+existing five planar reference cases are unchanged. These metadata labels
+are not acceptance counts.
+
+Four additional stored-double line requests and four binding methods now
+exercise enormous and tiny offsets, opposite maximum finite endpoints, and
+an ordinary control. These do not replace literals with exact parameter
+expressions. They test whether homogeneous coefficients retain a renderable
+line when their unnormalized determinant or differences exceed binary64.
+This follow-up baseline changes no product Sources from f1f9c904.
+The checker currently runs 18 fixed requests: the original 14 requests with
+the documented one error-envelope correction, plus four line controls.
+The next CI establishes the actual result.
