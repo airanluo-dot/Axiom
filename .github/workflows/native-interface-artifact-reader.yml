@@ -181,29 +181,72 @@ jobs:
                   'missingSelectedMembers': missing}), flush=True)
               emit(archive_name, selected_raw)
 
-          read_one({'label': 'Mac70-cde98ec', 'kind': 'native', 'id': 18338112555,
-                    'run': 52980778444, 'job': 164039131648,
-                    'head': 'bd797400dd33ce756c5b2dca201dcac3add3d883',
-                    'checkout': 'cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8',
-                    'name': 'Axiom-native-package-reports-cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8',
-                    'bytes': 7228398, 'sha256': 'b1faf012a91fec9b8397719b53a7ab5a3a1287bfbd90a2c9ea7f9364561d7ad1'})
-          linux, _ = fetch_json('/actions/runs/52986161482/artifacts?per_page=100')
-          available = [item for item in linux['artifacts']
-                       if item['name'] == 'Axiom-core-evidence-a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb']
-          require(len(available) <= 1, 'Ambiguous portable source artifact')
-          if available:
-              item = available[0]
-              require(item['digest'].startswith('sha256:'), 'Portable official digest is absent')
-              read_one({'label': 'Linux72-a9ec8d0', 'kind': 'portable', 'id': item['id'],
-                        'run': 52986161482, 'job': 164057117575,
-                        'head': 'fe7709d2ad4109e2a352e4ed43984d54a2a7686e',
-                        'checkout': 'a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb',
-                        'name': item['name'], 'bytes': item['size_in_bytes'],
-                        'sha256': item['digest'].removeprefix('sha256:')})
-          else:
-              print('AXIOM_INTERFACE_ORIGINAL_NOT_AVAILABLE ' + json.dumps(
-                  {'runID': 52986161482, 'reason': 'The exact source portable artifact was not yet uploaded; no product rerun or polling.'}),
-                  flush=True)
+          specifications = [
+              {'id': 18338837984, 'name': 'Axiom-rational-debug-c215854b9d8c836cfa8c5af4889bb52398f31cb8',
+               'bytes': 192615, 'sha256': 'e29d529ab369a334f1c3de56ef9d7cb3f4d415aa7c2457be8f66be937eda9197',
+               'label': 'c215-Darwin-Debug'},
+              {'id': 18338159229, 'name': 'Axiom-rational-release-c215854b9d8c836cfa8c5af4889bb52398f31cb8',
+               'bytes': 192052, 'sha256': 'b52cd346d6755f3bddcd20a6a06ca8210e597a37cbea3792bd6fdb00fbda31d0',
+               'label': 'c215-Darwin-Release'},
+              {'id': 18340210683, 'name': 'Axiom-rational-tests-c215854b9d8c836cfa8c5af4889bb52398f31cb8',
+               'bytes': 5717, 'sha256': '25c599ba93427b73aa1b72222a3e6b9cadd66ed475b09ca543795644bc170186',
+               'label': 'c215-Darwin-Tests'},
+          ]
+          recovered = {'schemaVersion': 1, 'readerSourceCommit': reader_source,
+                       'readerRunID': os.environ['GITHUB_RUN_ID'],
+                       'originalRunID': 52988233315, 'originalJobID': 164063982492,
+                       'originalSourceCommit': 'c215854b9d8c836cfa8c5af4889bb52398f31cb8',
+                       'artifacts': [], 'productExecuted': False, 'swiftExecuted': False,
+                       'scope': 'Original archived bytes and observed records only; no product or test rerun.'}
+          import xml.etree.ElementTree as ET
+          for spec in specifications:
+              metadata, metadata_raw = fetch_json(f"/actions/artifacts/{spec['id']}")
+              require(metadata['id'] == spec['id'] and not metadata['expired'], 'Wrong or expired original artifact')
+              require(metadata['workflow_run']['id'] == recovered['originalRunID'], 'Original run differs')
+              require(metadata['workflow_run']['head_sha'] == recovered['originalSourceCommit'], 'Original source differs')
+              require(metadata['name'] == spec['name'], 'Original artifact name differs')
+              require(metadata['size_in_bytes'] == spec['bytes'], 'Official ZIP bytes differ')
+              require(metadata['digest'] == 'sha256:' + spec['sha256'], 'Official ZIP digest differs')
+              raw = fetch_archive(spec['id'], spec['bytes'], spec['sha256'])
+              filename = spec['label'] + '.zip'
+              (directory / filename).write_bytes(raw)
+              item = {'originalMetadata': metadata, 'filename': filename,
+                      'zipBytesVerified': len(raw), 'zipSHA256Verified': hashlib.sha256(raw).hexdigest(),
+                      'members': [], 'observations': {}}
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  entries = archive.infolist()
+                  require(len({entry.filename for entry in entries}) == len(entries), 'Duplicate original members')
+                  for entry in entries:
+                      if entry.is_dir():
+                          continue
+                      require(entry.file_size <= 24 * 1024 * 1024, 'Oversized original diagnostic member')
+                      content = archive.read(entry)
+                      item['members'].append({'path': entry.filename, 'bytes': len(content),
+                                              'sha256': hashlib.sha256(content).hexdigest(), 'crc32': entry.CRC})
+                      if entry.filename.endswith('ReferenceResults.json'):
+                          data = json.loads(content)
+                          require(data['sourceCommit'] == recovered['originalSourceCommit'], 'Receipt source differs')
+                          item['observations'][entry.filename] = {key: data.get(key) for key in (
+                              'sourceCommit', 'sourceFingerprint', 'sourceFingerprintAfter', 'worktreeChanges',
+                              'system', 'architecture', 'version', 'caseCount', 'cliPassed', 'mcpPassed',
+                              'requestCounts', 'passed', 'verificationIssues', 'binarySHA256',
+                              'fixtureSHA256', 'scriptSHA256')}
+                      elif entry.filename.endswith('.xml'):
+                          report = ET.fromstring(content)
+                          cases = list(report.iter('testcase'))
+                          identities = [(case.get('classname'), case.get('name')) for case in cases]
+                          item['observations'][entry.filename] = {
+                              'testcases': len(cases), 'uniqueIdentities': len(set(identities)),
+                              'failures': len(list(report.iter('failure'))),
+                              'errors': len(list(report.iter('error'))),
+                              'skipped': len(list(report.iter('skipped'))),
+                              'cases': [dict(case.attrib) for case in cases]}
+              recovered['artifacts'].append(item)
+              emit(filename, raw)
+              print('AXIOM_INTERFACE_ORIGINAL_OBSERVATIONS ' + json.dumps(item), flush=True)
+          receipt_raw = (json.dumps(recovered, indent=2) + '\n').encode()
+          (directory / 'ParserNativeAfter-Readback.json').write_bytes(receipt_raw)
+          emit('ParserNativeAfter-Readback.json', receipt_raw)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
