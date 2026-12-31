@@ -33,8 +33,8 @@ private:
     ux::DispatcherTimer previewTimer{nullptr}, playTimer{nullptr}, resizeTimer{nullptr};
     Json const& state() const;
     Json const& selected() const;
-    float raster() const;
-    studio::Theme theme() const;
+    float raster();
+    studio::Theme theme();
     void initialize();
     void controls();
     void menus();

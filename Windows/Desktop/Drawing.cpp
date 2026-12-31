@@ -10,7 +10,7 @@ struct Resources {
     com_ptr<ID2D1StrokeStyle> dash;
     Resources() {
         check_hresult(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, factory.put()));
-        check_hresult(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED,__uuidof(IDWriteFactory),writing.put_unknown()));
+        check_hresult(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED,__uuidof(IDWriteFactory),reinterpret_cast<IUnknown**>(writing.put())));
         auto style = D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND,D2D1_CAP_STYLE_ROUND,D2D1_CAP_STYLE_FLAT,
             D2D1_LINE_JOIN_ROUND,2,D2D1_DASH_STYLE_DASH);
         check_hresult(factory->CreateStrokeStyle(style,nullptr,0,dash.put()));

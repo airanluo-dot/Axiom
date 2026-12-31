@@ -77,3 +77,9 @@ Windows/Desktop 在 Visual Studio MSBuild 下编译 WinUI 3 C++/WinRT 项目，W
 方式部署。Windows/Build/Desktop.ps1 校验依赖和 PE 版本，Assemble.ps1 将两个 Swift 工具放入 bin，
 Windows/Tests/Window.ps1 从真实桌面捕获窗口。初次窗口提交前仅验证了 XAML、项目 XML、CI 定义和
 Windows/Examples/prepare.py 生成的 5 份可编辑示例。窗口是否通过以对应 Windows 构建、截图和操作为准。
+
+[首次 MSBuild](https://github.com/airanluo-dot/Axiom/actions/runs/53058423169) 已实际生成 XAML 和 C++/WinRT 头文件。
+编译在 DirectWrite 工厂的 COM 输出指针和 XAML 控件访问器的 const 限定处失败，未启动窗口。
+保留本次 NuGet 解析出的直接与间接依赖、内容摘要及锁定模式。修正这两处和 GetCurrentTime 宏冲突。
+公式预览和行内排版读取 Swift 返回的 AST，以 DirectWrite 和 Direct2D 绘制根号、分数、上下标、矩阵和分段结构。
+源文本在可编辑的 TextBox 中保留，图像的辅助功能名称也包含原公式。

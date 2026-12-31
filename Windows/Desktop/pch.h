@@ -9,6 +9,7 @@
 #include <dwrite.h>
 #include <wincodec.h>
 #include <robuffer.h>
+#undef GetCurrentTime
 #include <winrt/base.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>

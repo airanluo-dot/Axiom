@@ -85,11 +85,13 @@
     <ClInclude Include="MainWindow.xaml.h"><DependentUpon>MainWindow.xaml</DependentUpon></ClInclude>
     <ClInclude Include="Engine.h" />
     <ClInclude Include="Drawing.h" />
+    <ClInclude Include="Formula.h" />
     <ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
     <ClCompile Include="App.xaml.cpp"><DependentUpon>App.xaml</DependentUpon></ClCompile>
     <ClCompile Include="MainWindow.xaml.cpp"><DependentUpon>MainWindow.xaml</DependentUpon></ClCompile>
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="Drawing.cpp" />
+    <ClCompile Include="Formula.cpp" />
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
     <Image Include="Assets\Axiom.png" />
   </ItemGroup>

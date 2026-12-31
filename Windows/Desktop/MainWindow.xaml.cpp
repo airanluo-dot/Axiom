@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "MainWindow.xaml.h"
+#include "Formula.h"
 #include "MainWindow.g.cpp"
 
 namespace winrt::Axiom::implementation {
@@ -111,11 +112,11 @@ Json const& MainWindow::selected() const {
     static const Json blank=Json::object();
     return blank;
 }
-float MainWindow::raster() const {
+float MainWindow::raster() {
     if (auto x=Root().XamlRoot()) return static_cast<float>(x.RasterizationScale());
     return GetDpiForWindow(hwnd)/96.f;
 }
-studio::Theme MainWindow::theme() const { return studio::Theme::current(Root().ActualTheme()==ux::ElementTheme::Dark); }
+studio::Theme MainWindow::theme() { return studio::Theme::current(Root().ActualTheme()==ux::ElementTheme::Dark); }
 void MainWindow::status(std::wstring const& message) {
     Status().Text(message); ui::ToolTipService::SetToolTip(Status(),box_value(hstring(message)));
 }
@@ -453,7 +454,10 @@ void MainWindow::display() {
         auto formula=written(source.empty()?L"空行":source,kind=="note"?14:19);
         if(kind!="note") formula.FontFamily(ux::Media::FontFamily(L"Cambria Math, Microsoft YaHei UI"));
         formula.MaxLines(3); formula.TextTrimming(ux::TextTrimming::CharacterEllipsis);
-        content.Children().Append(formula);
+        float allowed=std::max(90.f,static_cast<float>(Sheet().ActualWidth())-90);
+        auto structure=studio::formula(member(row,"ast"),source,20,allowed,raster(),colors);
+        if(structure) content.Children().Append(structure);
+        else content.Children().Append(formula);
         auto result=value(row,"value"), issue=value(row,"error");
         if(!issue.empty() || (!result.empty() && kind!="geometry" && result!=source)) {
             auto label=written(!issue.empty()?issue:L"= "+result,issue.empty()?17:13,issue.empty());
@@ -503,7 +507,11 @@ void MainWindow::render() {
             auto kind=text(item,"kind");
             if(!text(item,"title").empty()) append(value(item,"title"),14,true);
             if(kind=="geometry" || kind=="image") append(kindName(kind),14);
-            else append(value(item,"source"),kind=="note"?15:20);
+            else {
+                auto math=studio::formula(member(item,"ast"),value(item,"source"),24,std::max(120.f,w-60),raster(),colors);
+                if(math) Detail().Children().Append(math);
+                else append(value(item,"source"),kind=="note"?15:20);
+            }
             auto result=value(item,"value");
             if(!result.empty() && result!=value(item,"source")) append(L"=  "+result,23,true);
             if(item.contains("error")) append(value(item,"error"),14);
@@ -566,7 +574,13 @@ void MainWindow::refreshPreview() {
     if(!drafting || ime || Kind().SelectedIndex()<0 || Kind().SelectedIndex()>3 || Source().Text().empty()) {
         PreviewScroll().Visibility(V::Collapsed); return;
     }
-    request({{"op","preview"},{"source",to_string(Source().Text())}},false,[this](Json const&){
+    request({{"op","preview"},{"source",to_string(Source().Text())}},false,[this](Json const& result){
+        auto math=studio::formula(member(result,"ast"),value(result,"source"),21,1600,raster(),theme());
+        if(math && !narrow) {
+            Preview().Width(math.Width()); Preview().Height(math.Height()); Preview().Source(math.Source());
+            Auto::SetName(Preview(),Source().Text());
+            PreviewScroll().Visibility(V::Visible);
+        } else PreviewScroll().Visibility(V::Collapsed);
         EditorHint().Text(L"Enter 应用");
         ui::ToolTipService::SetToolTip(EditorHint(),box_value(L"按 Enter 应用公式"));
     });
