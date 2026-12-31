@@ -1,5 +1,13 @@
 # Axiom development continuation
 
+## Native Finder entry beside the existing system file commands
+
+Parent `249de2437174d084ec6766c1e60cd931d921baac`, branch `codex/native-file-actions-20261231`, target remains 0.1.0 Beta 1 / Build 66.
+
+The original 506b355 AX tree actually contains Duplicate, Rename, Move To and Revert To with their system selectors. These commands remain managed by DocumentGroup. Added “在 Finder 中显示” after the save group; it selects the current saved URL through NSWorkspace. An unsaved document has no callback and the command stays disabled. Focused scene values follow the current window and the observable configuration URL after a native rename or move.
+
+The root execution service is unavailable. This small candidate is saved before the next combined native compile; no local execution or Finder interaction is claimed. No redundant unit test was added for this direct system action. Verify its enabled state, correct selected file and window routing in the next authorized Mac UI run. Original 358 requirements and acceptance states are unchanged.
+
 ## PR 2 original Mac readback from codex/cloud-computation-20261231
 
 Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905473966)
