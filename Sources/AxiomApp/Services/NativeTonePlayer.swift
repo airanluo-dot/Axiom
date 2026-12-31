@@ -1,6 +1,7 @@
 #if os(macOS)
 import AVFoundation
 import AudioToolbox
+#endif
 import Foundation
 import Synchronization
 import AxiomMath
@@ -16,18 +17,18 @@ final class NativeToneSignal: @unchecked Sendable {
         let frequency = Atomic<UInt64>(0)
         let amplitude = Atomic<UInt64>(0)
     }
-    private let controls = (0..<maximumVoices).map { _ in Controls() }
+    private let controls = (0..<NativeToneSignal.maximumVoices).map { _ in Controls() }
     private let generation = Atomic<UInt64>(0)
     @MainActor private var nextGeneration: UInt64 = 0
 
     // Render-thread-only storage, allocated before the node starts.
     private var acceptedGeneration: UInt64 = 0
-    private var frequencies = [Double](repeating: 0, count: maximumVoices)
-    private var amplitudes = [Double](repeating: 0, count: maximumVoices)
-    private var scratchFrequencies = [Double](repeating: 0, count: maximumVoices)
-    private var scratchAmplitudes = [Double](repeating: 0, count: maximumVoices)
-    private var phases = [Double](repeating: 0, count: maximumVoices)
-    private var currentAmplitudes = [Double](repeating: 0, count: maximumVoices)
+    private var frequencies = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var amplitudes = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var scratchFrequencies = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var scratchAmplitudes = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var phases = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var currentAmplitudes = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
 
     @MainActor func publish(_ tones: [MathTone]) throws {
         guard tones.count <= Self.maximumVoices else {
@@ -37,6 +38,9 @@ final class NativeToneSignal: @unchecked Sendable {
         // For one voice, gain 1 corresponds to peak 0.01. The sum never exceeds
         // peak 0.1 even when every selected voice has gain 10.
         let scale = 0.01 / Double(max(1, tones.count))
+        guard !tones.contains(where: { $0.gain > 0 && Float($0.gain * scale) == 0 }) else {
+            throw MathError.resourceLimit("The selected nonzero gain cannot be represented by the Float32 audio output")
+        }
         nextGeneration &+= 2
         generation.store(nextGeneration &- 1, ordering: .sequentiallyConsistent)
         for index in 0..<Self.maximumVoices {
@@ -69,10 +73,12 @@ final class NativeToneSignal: @unchecked Sendable {
         acceptedGeneration = before
     }
 
-    func render(frameCount: Int, buffers: UnsafeMutablePointer<AudioBufferList>) {
+    /// Shared numerical renderer. One render thread owns the state, and
+    /// the nonescaping writer sends each frame to the actual output buffers.
+    func render(frameCount: Int, write: (Int, Float) -> Void) -> Bool {
         receiveControls()
-        let output = UnsafeMutableAudioBufferListPointer(buffers)
         let rampStep = 0.1 / (Self.sampleRate * 0.005)
+        var isSilent = true
         for frame in 0..<frameCount {
             var sample = 0.0, amplitudeSum = 0.0
             for index in 0..<Self.maximumVoices {
@@ -88,21 +94,34 @@ final class NativeToneSignal: @unchecked Sendable {
                 }
             }
             if amplitudeSum > 0.1 { sample *= 0.1 / amplitudeSum }
-            for buffer in output {
-                if let data = buffer.mData?.assumingMemoryBound(to: Float.self) {
-                    data[frame] = Float(sample)
-                }
-            }
+            let projected = Float(sample)
+            if projected != 0 { isSilent = false }
+            write(frame, projected)
         }
+        return isSilent
     }
 
+}
+
+#if os(macOS)
+extension NativeToneSignal {
     func makeNode(format: AVAudioFormat) throws -> AVAudioSourceNode {
         guard format.sampleRate == Self.sampleRate, format.channelCount == 2,
               format.commonFormat == .pcmFormatFloat32, !format.isInterleaved else {
             throw MathError.domain("Native tone rendering requires stereo noninterleaved Float32 at 48000 Hz")
         }
-        return AVAudioSourceNode(format: format) { [self] _, _, frames, buffers in
-            render(frameCount: Int(frames), buffers: buffers)
+        return AVAudioSourceNode(format: format) { [self] isSilence, _, frames, buffers in
+            let output = UnsafeMutableAudioBufferListPointer(buffers)
+            let needed = Int(frames) * MemoryLayout<Float>.size
+            guard output.count == 2, output.allSatisfy({
+                $0.mNumberChannels == 1 && $0.mData != nil && Int($0.mDataByteSize) >= needed
+            }) else { return kAudio_ParamError }
+            let silent = render(frameCount: Int(frames)) { frame, sample in
+                for buffer in output {
+                    buffer.mData?.assumingMemoryBound(to: Float.self)[frame] = sample
+                }
+            }
+            isSilence.pointee = ObjCBool(silent)
             return noErr
         }
     }

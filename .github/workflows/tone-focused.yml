@@ -107,6 +107,41 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_tone_reference.py --output artifacts/tone/ReferenceResults.json 2>&1 | tee artifacts/tone/reference.log
+      - name: Preserve the actual selected-test counts and current raw result
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib, xml.etree.ElementTree as ET
+          path = pathlib.Path('artifacts/tone/ReferenceResults.json')
+          raw = path.read_bytes()
+          receipt = json.loads(raw)
+          print('AXIOM_TONE_CURRENT_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit','sourceFingerprint','caseCount','cliPassed','mcpPassed','verificationIssues','passed')}))
+          encoded = base64.b64encode(raw).decode('ascii')
+          print('AXIOM_TONE_CURRENT_RECEIPT_BEGIN')
+          for offset in range(0, len(encoded), 120):
+              print(encoded[offset:offset+120])
+          print('AXIOM_TONE_CURRENT_RECEIPT_END')
+          cases = ET.parse('artifacts/tone/tests.xml').getroot().findall('.//testcase')
+          expected = {
+              'AxiomMathTests.LazyListComponentTests': 9,
+              'AxiomMathTests.LazyListControlTests': 16,
+              'AxiomMathTests.ToneTests': 8,
+              'AxiomAutomationTests.WorkspaceRadianActionTests': 8,
+              'AxiomAutomationTests.WorkspaceRadianSourceTests': 8,
+              'AxiomAutomationTests.WorkspaceTonePlaybackTests': 10,
+              'AxiomAutomationTests.WorkspaceToneTests': 5,
+          }
+          actual = {}
+          for case in cases:
+              name = case.get('classname')
+              actual[name] = actual.get(name, 0) + 1
+          print('AXIOM_TONE_XCTEST_COUNTS '+json.dumps(actual, sort_keys=True))
+          if any(actual.get(name, 0) < count for name, count in expected.items()):
+              raise SystemExit('An existing selected XCTest group did not run completely')
+          if any(case.find(tag) is not None for case in cases for tag in ('failure','error','skipped')):
+              raise SystemExit('A selected XCTest failed or was skipped')
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

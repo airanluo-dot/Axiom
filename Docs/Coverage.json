@@ -8934,6 +8934,12 @@
           "sourceFingerprint": "9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1",
           "record": "Docs/Evidence/Cloud-ToneSessions65.json",
           "scope": "Document playback selection, removal, reopen, update, limits and muted state. No physical sound result from Linux."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "0daac2f99705edd7d5255a8fdb20cb490320570cb1a0be1cb9ce02320985043f",
+          "record": "Docs/Evidence/Cloud-ToneSamples65.json",
+          "scope": "Shared sample stream, frequency, RMS, limiter, transition, frame boundary and output silence. No AVAudioEngine execution on Linux."
         }
       ]
     }
@@ -8943,19 +8949,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated point dragging, keyboard movement, undo and redo, and the original two-window Mac records. Both recorded native runs passed byte-level replay against archived documents, actual canvas images and structured results. All 27 captured records for 7fc342f match the original attachment. The current helpers also read its original graph file. The point gesture additions await a new native result.",
+    "validation": "The nonmusical sine renderer is now shared between the actual source node and direct numerical tests. Silent output is flagged explicitly. An unrepresentable nonzero Float32 amplitude is rejected before changing the active controls. Linux passed 23 XCTest, three real sample-generation tests, 39 references per interface and four checker controls. The tested buffers stayed continuous across size changes and returned to zero after a fade.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "f5af857b82d40963843d3d86dd9b75fbd05344e3",
+    "implementationParent": "a55b817be366173d1cd0142e34194a39ce79c3e1",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "7b57fe1f304587c92788661919bd046fccda4edd71280a3f9b6e25d7a9cd2854",
+    "sourceFingerprint": "0daac2f99705edd7d5255a8fdb20cb490320570cb1a0be1cb9ce02320985043f",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-PointDriverIntegration65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ToneSamples65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",

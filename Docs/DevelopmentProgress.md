@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## ToneSamples65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `a55b817be366173d1cd0142e34194a39ce79c3e1`. The source fingerprint is
+`0daac2f99705edd7d5255a8fdb20cb490320570cb1a0be1cb9ce02320985043f`. [Results and commands](Evidence/Cloud-ToneSamples65.json)
+and [raw outputs](Evidence/Cloud-ToneSamples65.zip) are from Linux before the push.
+
+The nonmusical sine renderer is now shared between the actual source node and direct numerical tests. Silent output is flagged explicitly. An unrepresentable nonzero Float32 amplitude is rejected before changing the active controls. Linux passed 23 XCTest, three real sample-generation tests, 39 references per interface and four checker controls. The tested buffers stayed continuous across size changes and returned to zero after a fade.
+
+The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735)
+exercises an earlier renderer. The combined PR must independently validate this
+new render callback. Next restore the glider signed-zero cases and stage the
+distribution checks. No sound-device acceptance is inferred.
+
 ## PointDriverIntegration65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `f5af857b82d40963843d3d86dd9b75fbd05344e3`. The source fingerprint is
