@@ -13,8 +13,8 @@ import zipfile
 
 REPOSITORY = "airanluo-dot/Axiom"
 RUN = 52945996033
-ARTIFACTS = [18323297691]
-OUTPUT = Path("artifacts/native-source-toggle-crash-readback")
+ARTIFACTS = [18322693083]
+OUTPUT = Path("artifacts/native-source-toggle-readback")
 TOKEN = os.environ["GITHUB_TOKEN"]
 
 
@@ -50,12 +50,9 @@ def emit(label, value):
 
 
 def selected(name):
-    if ".xcresult/" in name:
-        return False
-    parts = Path(name).parts
-    if "Attachments" not in parts:
-        return False
-    return name.endswith((".txt", ".ips")) or Path(name).name == "manifest.json"
+    short = Path(name).name
+    return ("/Attachments/" not in name and ".xcresult/" not in name
+            and short in ("UIResults.json", "NativeStudentUIResults.json", "ReadbackResults.json"))
 
 
 def main():
@@ -76,11 +73,11 @@ def main():
         if metadata.get("workflow_run", {}).get("id") != RUN:
             raise RuntimeError("Artifact belongs to a different source run")
         raw = archive_bytes(identifier)
-        if len(raw) != 162427669 or hashlib.sha256(raw).hexdigest() != "1c59532c13343096f9fde7a4fd698ddb4fdac9fbe7dcffa5d579723005636953":
+        if len(raw) != 10485794 or hashlib.sha256(raw).hexdigest() != "4956f1b57334471bb515a0121375542a04daefc3dab89c87a789dbdea7399c18":
             raise RuntimeError("Original source-toggle archive differs from the reviewed published identity")
         if len(raw) != metadata["size_in_bytes"]:
             raise RuntimeError("Downloaded artifact byte count disagrees with source metadata")
-        if len(raw) > 256 * 1024 * 1024:
+        if len(raw) > 128 * 1024 * 1024:
             raise RuntimeError("Artifact exceeds the reader's bounded memory budget")
         checksum = hashlib.sha256(raw).hexdigest()
         if metadata.get("digest") != "sha256:" + checksum:
@@ -113,7 +110,8 @@ def main():
                 if info.filename.endswith(".png"):
                     emit("AXIOM_PNG", {**item, "base64": base64.b64encode(data).decode("ascii")})
                     continue
-                text = data.decode("utf-8", errors="replace")
+                text = data.decode("utf-8")
+                emit("AXIOM_RAW_TEXT", {**item, "text": text})
                 if info.filename.endswith((".json", ".axiom")):
                     try:
                         value = json.loads(text)
@@ -139,9 +137,8 @@ def main():
                             "skipped": sum(any(e.tag == "skipped" for e in c) for c in cases)})
                     except ET.ParseError:
                         emit("AXIOM_TEXT", {**item, "text": text[-240000:], "printedTailOnly": len(text) > 240000})
-                elif (info.filename.endswith(".ips")
-                      or any(word in Path(info.filename).name for word in ("test-without", "xcresult", "raster", "result", "launch"))
-                      or ("Attachments" in Path(info.filename).parts and info.filename.endswith(".txt"))
+                elif (any(word in Path(info.filename).name for word in ("test-without", "xcresult", "raster", "result", "launch"))
+                      or ("/Attachments/" in info.filename and info.filename.endswith(".txt"))
                       or info.filename.endswith("-accessibility.txt")
                       or Path(info.filename).name in ("SourceFingerprint.txt", "WorktreeStatus.txt")):
                     emit("AXIOM_TEXT", {**item, "text": text[-240000:], "printedTailOnly": len(text) > 240000})
