@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## SelectedRadians on `codex/cloud-computation-20261231`, build 64
+
+Parent `aa4305a717642c81d3d5b98f5d42832560b51459`. The source fingerprint is
+`7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e`. [Results and commands](Evidence/Cloud-SelectedRadians.json)
+and [raw outputs](Evidence/Cloud-SelectedRadians.zip) are from Linux before the push.
+
+The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.
+
+[Initial failure](https://github.com/airanluo-dot/Axiom/actions/runs/52917907778/job/163830789780)
+and [original CI evidence](Evidence/Cloud-Propagation-Before-5762528.zip)
+identify the source independently. The first local attempt over-preserved a
+tiny ordinary numeric addition. The corrected path retains ordinary rounding
+for that case and replays a mixed large offset once unit resolution is lost.
+Next reconcile the parallel typed result work 6f93de0 and its four additional
+tests, especially raw rebinding inside delayed scopes. The [UI run](https://github.com/airanluo-dot/Axiom/actions/runs/52920392637)
+checks 82ec37b separately.
+
 ## ScopedVerification on `codex/cloud-computation-20261231`, build 64
 
 Parent `638888410f9fc092b22719a55946e8e8c5cf2129`. The source fingerprint is

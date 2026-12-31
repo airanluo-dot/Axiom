@@ -350,6 +350,12 @@
           "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
           "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
           "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -393,6 +399,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "Function argument, shadowing and integral binding tests in RadianFormTests."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -454,6 +466,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "Numeric and symbolic list axes preserve selection and avoid discarded branches."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -558,6 +576,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -604,6 +628,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -7613,19 +7643,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The matrix-specific checkout failure was reproduced with foreign ownership and corrected using command-local trust for only the actual checkout. The original Mac raster ZIP is now archived and validated offline, including all four hashes, the identified host and the 27 input point IDs, indices and coordinates. No extra native execution is attributed to this replay.",
+    "validation": "The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "638888410f9fc092b22719a55946e8e8c5cf2129",
+    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
+    "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ScopedVerification.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SelectedRadians.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

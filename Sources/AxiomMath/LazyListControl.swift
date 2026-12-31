@@ -79,7 +79,9 @@ final class ListControlRuntime {
         root = builder.root(operation)
     }
 
-    func value(path: [Int] = []) throws -> MathValue { try builder.value(root, path: path) }
+    func value(path: [Int] = [], capture: RadianCapture? = nil) throws -> MathValue {
+        try builder.value(root, path: path, capture: capture)
+    }
 }
 
 private final class ListControlBuilder {
@@ -99,8 +101,14 @@ private final class ListControlBuilder {
     }
 
     func root(_ operation: ListControlOperation) -> DeferredControlTree {
+        var locals = operation.locals.mapValues(binding)
+        for (name, origin) in frame.evaluator.localTurns {
+            if case .value(let value) = operation.locals[name] {
+                locals[name] = DeferredControlTree { try self.literal(value, source: origin).shape() }
+            }
+        }
         let context = Context(values: frame.bindings, globalValues: frame.evaluator.globalBindings,
-                              locals: operation.locals.mapValues(binding), globals: operation.globals.mapValues(binding))
+                              locals: locals, globals: operation.globals.mapValues(binding))
         let condition = binding(operation.condition)
         switch operation.kind {
         case .logical(let name, let right): return logical(name, condition, expression(right, context: context, depth: depth + 1))
@@ -110,7 +118,7 @@ private final class ListControlBuilder {
         }
     }
 
-    func value(_ root: DeferredControlTree, path: [Int]) throws -> MathValue {
+    func value(_ root: DeferredControlTree, path: [Int], capture: RadianCapture?) throws -> MathValue {
         var selected = root
         for index in path {
             guard case .list(let children) = try selected.shape(), index >= 1, index <= children.count else {
@@ -118,7 +126,7 @@ private final class ListControlBuilder {
             }
             selected = children[index - 1]
         }
-        return try materialize(selected)
+        return try materialize(selected, capture: capture)
     }
 
     private func node(_ operation: ComponentNode.Operation, kind: MathComponentValueKind = .unknown) throws -> Int {
@@ -136,12 +144,16 @@ private final class ListControlBuilder {
         }
     }
 
-    private func literal(_ value: MathValue) throws -> DeferredControlTree {
+    private func literal(_ value: MathValue, source: RadianSource? = nil) throws -> DeferredControlTree {
         if let values = value.listValue {
             guard values.count <= 100_000 else { throw MathError.resourceLimit("A delayed list exceeds 100000 entries") }
-            return DeferredControlTree(.list(values.map { value in DeferredControlTree { try self.literal(value).shape() } }))
+            return DeferredControlTree(.list(values.enumerated().map { index, value in
+                DeferredControlTree { try self.literal(value, source: source?.element(index)).shape() }
+            }))
         }
-        return DeferredControlTree(.atom(try node(.literal(value), kind: ComponentShape.kind(value))))
+        let id = try node(.literal(value), kind: ComponentShape.kind(value))
+        if let source { frame.turns[id] = source }
+        return DeferredControlTree(.atom(id))
     }
 
     private func observed(_ id: Int) throws -> DeferredControlTree {
@@ -156,11 +168,23 @@ private final class ListControlBuilder {
         }))
     }
 
-    private func materialize(_ tree: DeferredControlTree) throws -> MathValue {
+    private func materialize(_ tree: DeferredControlTree, capture: RadianCapture? = nil) throws -> MathValue {
         try Task.checkCancellation()
         switch try tree.shape() {
-        case .atom(let id): return try frame.evaluate(id, depth: depth + 1)
-        case .list(let children): return try checked(.list(children.map(materialize)))
+        case .atom(let id):
+            let value = try frame.evaluate(id, depth: depth + 1)
+            capture?.source = frame.turns[id]
+            return value
+        case .list(let children):
+            var sources = [RadianSource?]()
+            let values = try children.map { child in
+                let sink = capture.map { _ in RadianCapture() }
+                let value = try materialize(child, capture: sink)
+                if let sink { sources.append(sink.source) }
+                return value
+            }
+            capture?.source = .members(sources)
+            return try checked(.list(values))
         }
     }
 
@@ -377,7 +401,9 @@ private final class ListControlBuilder {
         }
         let eligible: Set<Int>
         switch mode {
-        case .none: return try literal(ordinary(source, context: context, depth: depth))
+        case .none:
+            let capture = RadianCapture()
+            return try literal(ordinary(source, context: context, depth: depth, capture: capture), source: capture.source)
         case .all: eligible = Set(inputs.indices)
         case .arguments(let positions): eligible = positions
         }
@@ -389,11 +415,12 @@ private final class ListControlBuilder {
         }
         return broadcast(values, eligible: eligible) { ids in
             let arguments = try ids.map { try self.frame.evaluate($0, depth: depth + 1) }
+            let capture = RadianCapture()
             let result = try self.inScope(context) { globals in
-                try self.frame.circularSource(actualName, arguments: ids, builtinOnly: builtinOnly)
-                    ?? self.frame.evaluator.applyCall(actualName, values: arguments, variables: globals, depth: depth, builtinOnly: builtinOnly)
+                try self.frame.evaluator.applyCall(actualName, values: arguments, variables: globals, depth: depth,
+                    builtinOnly: builtinOnly, sources: ids.map { self.frame.turns[$0] }, capture: capture)
             }
-            return try self.literal(result)
+            return try self.literal(result, source: capture.source)
         }
     }
 
@@ -414,7 +441,7 @@ private final class ListControlBuilder {
         return try body(globals)
     }
 
-    private func ordinary(_ expression: MathExpression, context: Context, depth: Int) throws -> MathValue {
+    private func ordinary(_ expression: MathExpression, context: Context, depth: Int, capture: RadianCapture? = nil) throws -> MathValue {
         try inScope(context) { globals in
             var variables = globals
             variables.merge(context.values) { _, value in value }
@@ -422,21 +449,21 @@ private final class ListControlBuilder {
                 if let local = context.locals[name] { variables[name] = try materialize(local) }
                 else if let global = context.globals[name] { variables[name] = try materialize(global) }
             }
-            return try frame.evaluator.evaluate(expression, variables: variables, depth: depth)
+            return try frame.evaluator.evaluate(expression, variables: variables, depth: depth, capture: capture)
         }
     }
 }
 
 extension ExpressionEvaluator {
     func evaluateListControl(_ kind: ListControlOperation.Kind, condition: MathValue,
-                             variables: [String: MathValue], depth: Int) throws -> MathValue {
+                             variables: [String: MathValue], depth: Int, capture: RadianCapture? = nil) throws -> MathValue {
         let operation = ListControlOperation(kind: kind, condition: .value(condition),
                                              locals: variables.mapValues(ListControlBinding.value), globals: [:])
         let frame = ComponentEvaluationFrame(nodes: [], evaluator: self, bindings: variables)
         // The builder deliberately does not retain its owning frame. Keep the
         // standalone frame alive through evaluation as well as construction.
         return try withExtendedLifetime(frame) {
-            try ListControlRuntime(operation: operation, frame: frame, depth: depth).value()
+            try ListControlRuntime(operation: operation, frame: frame, depth: depth).value(capture: capture)
         }
     }
 }
