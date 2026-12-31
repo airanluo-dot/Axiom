@@ -55,3 +55,19 @@ XCTest 缺失或被跳过也不能通过。没有 PR、额外 Mac 构建、发�
 后续修复限于编辑器结构边界；共享 Parser 的合法标识符、用户函数、定义域和求值
 规则应保持不变。18 个原输入与期望不可降低。完整原生编辑、输入法、VoiceOver、
 物理键盘及 358 项验收依旧 pending。
+
+## 基线准备纠正（尚未作为数学复现）
+
+首个基线提交 `a6b6f2d5c91c77bb0becd7fade841f565b8ea91a` 已触发
+[run 52941396958](https://github.com/airanluo-dot/Axiom/actions/runs/52941396958)。
+运行期间的交叉源码审查发现夹具同时声明 alphasqrt 与 αsqrt，而原 normalizer
+会把 α 规范为 alpha；现有 defineAll 正确拒绝这种重复定义。此处准备错误必须和
+目标结构插入缺陷分开，原提交/运行原样保留，不能称作已经复现公式错误。
+编写此补充时该次运行仍在依赖阶段，尚无数学断言结果。
+
+下一基线只移除重复同义的 αsqrt 声明和同值 α binding，保留对应 ASCII 定义及全部
+Unicode 原输入、18 个 case ID、操作和数学期望。另根据已存在
+`Docs/ValidationCases/FormulaFunctionContext.json` 的 indexed-root 契约，
+root 返回 numeric，并不承诺 exact 类型；第 4 项从“必须 exact 4”纠正为
+“数值必须等于 binary64 4，maxULPs=0”。输入、独立表达式和数值 4 未改，
+没有放宽任何数值误差，也不为此修改产品求根实现。修复前后必须使用这版同一夹具。

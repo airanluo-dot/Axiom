@@ -10,7 +10,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -24,13 +23,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -80,7 +72,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -94,13 +85,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -150,7 +134,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -164,13 +147,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -220,7 +196,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -234,13 +209,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -281,7 +249,8 @@
       ],
       "expectedSource": "a*root(8,3)",
       "expected": {
-        "exact": "4"
+        "numeric": "4",
+        "maxULPs": 0
       }
     },
     {
@@ -291,7 +260,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -305,13 +273,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -368,7 +329,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -382,13 +342,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -436,7 +389,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -450,13 +402,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -504,7 +449,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -518,13 +462,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -574,7 +511,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -588,13 +524,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -645,7 +574,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -659,13 +587,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -713,7 +634,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -727,13 +647,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -774,7 +687,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -788,13 +700,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -842,7 +747,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -856,13 +760,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -912,7 +809,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -926,13 +822,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -982,7 +871,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -996,13 +884,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -1043,7 +924,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -1057,13 +937,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -1130,7 +1003,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -1144,13 +1016,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
@@ -1200,7 +1065,6 @@
       "bindings": {
         "a": "2",
         "alpha": "2",
-        "α": "2",
         "b": "3",
         "ab": "7"
       },
@@ -1214,13 +1078,6 @@
         },
         {
           "name": "alphasqrt",
-          "parameters": [
-            "t"
-          ],
-          "expression": "100"
-        },
-        {
-          "name": "αsqrt",
           "parameters": [
             "t"
           ],
