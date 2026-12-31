@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e538dfb437ea7cda9dfd13f847096be9da8906f7",
+  "baselineSourceCommit": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+  "branch": "codex/geometry-measurement-20261231",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52923702413",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52923702413/job/163849672054",
+  "conclusion": "failure",
+  "environment": "ubuntu-24.04 / swift:6.2-noble / x86_64",
+  "productSourceChanged": false,
+  "xctestCount": 84,
+  "xctestFailed": 8,
+  "newXCTestCount": 9,
+  "newXCTestFailed": 8,
+  "cli": {
+    "passed": 6,
+    "total": 15
+  },
+  "mcp": {
+    "passed": 6,
+    "total": 15
+  },
+  "existingPlanarCLI": {
+    "passed": 68,
+    "total": 68
+  },
+  "existingPlanarMCP": {
+    "passed": 68,
+    "total": 68
+  },
+  "artifact": {
+    "id": 18313426766,
+    "name": "Geometry-measurement-e538dfb437ea7cda9dfd13f847096be9da8906f7",
+    "size_in_bytes": 54319,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18313426766",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18313426766/zip",
+    "expired": false,
+    "created_at": "2026-12-31T07:37:24Z",
+    "expires_at": "2027-01-14T07:37:23Z",
+    "updated_at": "2026-12-31T07:37:24Z",
+    "digest": "sha256:7052f64402d70c84c7d279686e1907990ba90bd22b6ffc80b347989142362666",
+    "workflow_run": {
+      "id": 52923702413,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/geometry-measurement-20261231",
+      "head_sha": "e538dfb437ea7cda9dfd13f847096be9da8906f7"
+    }
+  },
+  "nativeUIExecuted": false,
+  "fullBetaAcceptance": "pending",
+  "sourceIdentity": {
+    "schemaVersion": 1,
+    "recordedAtUTC": "2026-12-31T07:35:45.549517+00:00",
+    "sourceCommit": "e538dfb437ea7cda9dfd13f847096be9da8906f7",
+    "baseCommit": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+    "productSourcesTree": "f9f40a6806bcd541561dfd5f72214dee208b870b",
+    "baseProductSourcesTree": "f9f40a6806bcd541561dfd5f72214dee208b870b",
+    "sourceFingerprint": "c535bc3e0aa28001093c0ed338e34078ad9cf8ab760de98e56b675aa42603c10",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52923702413",
+    "nativeUIExecuted": false,
+    "releaseAcceptance": "pending"
+  },
+  "nativeCache": {
+    "restored": false,
+    "savedAfterSuccessfulDependencyCheck": true,
+    "key": "native-math-Linux-X64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495"
+  },
+  "harnessIssue": {
+    "test": "testUnsignedAngleRetainsTheSameSlopeAcrossBinary64Scales",
+    "message": "The new typed-angle comparison omitted the existing required angleUnit argument. Its incorrect pi/4 value assertion failed before that API error; neither the missing argument nor the aborted later typed comparisons is counted as a product defect.",
+    "correction": "Supply angleUnit: .radians in the test-only typed comparison; retain all coordinate inputs, expectations and tolerances and rerun the unchanged product source."
+  }
+}

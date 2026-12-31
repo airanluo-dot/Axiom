@@ -23,7 +23,7 @@ final class GeometryMeasurementRangeTests: XCTestCase {
             let value = try GeometryMeasurements.angle(a, vertex: zero, b)
             XCTAssertTrue(value.isFinite)
             XCTAssertEqual(value, expected, accuracy: 2 * expected.ulp, "scale=\(scale)")
-            let typed = try MathGeometryObject(kind: .angle, points: [mathPoint(a), mathPoint(zero), mathPoint(b)])
+            let typed = try MathGeometryObject(kind: .angle, points: [mathPoint(a), mathPoint(zero), mathPoint(b)], angleUnit: .radians)
             XCTAssertEqual(value, try typed.radians, accuracy: 2 * expected.ulp)
         }
     }
