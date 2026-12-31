@@ -132,3 +132,20 @@ and checker remain saved verbatim under Before. All 20 IDs, original conic bits,
 reference mathematics, counts, range/collision expectations and 0-ULP bounds
 remain unchanged. A corrected baseline is still required against unchanged
 product Sources; this documentation does not claim that baseline has passed.
+
+## Corrected baseline on the identical product tree
+
+[Run 53006008764](https://github.com/airanluo-dot/Axiom/actions/runs/53006008764)
+executed `2d5e7d158c812145ddd50db0b42dcae44020b473` with the same
+`fa70b4463447e82d9d86b47fdab7e109c256f712` product Sources tree. It again
+**failed**: 4/10 XCTest methods passed, 6 failed (7 assertions), and both actual
+helpers passed 5/20. Independent controls remained 15/15. No tolerance,
+mathematical expectation, source coefficient, operation or case ID changed.
+
+The corrected stored-document request now decodes and reaches shared geometry.
+It returns four points, but its positive x coordinate differs from the independent
+single-rounding reference by one ULP. The other 19 pass/fail outcomes are unchanged.
+This separates the initial schema error from the now-reproduced document math
+failure. [BeforeSchemaCorrected/Summary.json](Evidence/GeneralConicIntersections/BeforeSchemaCorrected/Summary.json)
+and its original XML/results/log preserve this distinct run. Neither baseline
+claims a product fix, native macOS execution or requirement acceptance.

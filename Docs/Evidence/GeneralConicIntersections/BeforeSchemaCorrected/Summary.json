@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "phase": "schema-corrected-before",
+  "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+  "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff",
+  "productSourcesTree": "fa70b4463447e82d9d86b47fdab7e109c256f712",
+  "productChanged": false,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53006008764",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53006008764/job/164123761131",
+  "conclusion": "failure",
+  "macOSExecution": false,
+  "releaseAcceptance": "pending",
+  "artifact": {
+    "id": 18346967610,
+    "name": "General-conic-2d5e7d158c812145ddd50db0b42dcae44020b473",
+    "size_in_bytes": 102046,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18346967610",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18346967610/zip",
+    "expired": false,
+    "created_at": "2026-12-31T17:13:50Z",
+    "expires_at": "2027-01-14T17:13:50Z",
+    "updated_at": "2026-12-31T17:13:50Z",
+    "digest": "sha256:dab5013fdcbf6c8fc762d6ece2d043e1fceb0d534657b473bae2c56658357a8b",
+    "workflow_run": {
+      "id": 53006008764,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/general-conic-intersections-20261231",
+      "head_sha": "2d5e7d158c812145ddd50db0b42dcae44020b473"
+    }
+  },
+  "archiveIndependentlyDownloaded": false,
+  "jobLog": {
+    "bytes": 628354,
+    "sha256": "a309b624bc0d794e282c90a7e78f95be1ef0e81881a97b563db99a69d24d964a"
+  },
+  "files": [
+    {
+      "schemaVersion": 1,
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 676,
+      "sha256": "f9b11b0f612f7a0468ab822bbbfaf6e6294476ecb52a8ab00e83c5484490b548",
+      "encoding": "base64",
+      "base64Characters": 904,
+      "chunks": 1,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 141876,
+      "sha256": "6fa16dec56e0400933338857fb94577019f0950a49257375ed684b07744ea38a",
+      "encoding": "base64",
+      "base64Characters": 189168,
+      "chunks": 47,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 2107,
+      "sha256": "b159be6e05685fde145d962551279cd57db967c28ce7a57c72628ea1b1f56826",
+      "encoding": "base64",
+      "base64Characters": 2812,
+      "chunks": 1,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 114827,
+      "sha256": "5e2759c37556d10b7b14dfe7f05c7528182a51100276ff3081a6d8f714ab85d3",
+      "encoding": "base64",
+      "base64Characters": 153104,
+      "chunks": 38,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "NativeResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ExistingControls.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "FactoredConicResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ConicPrecisionResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ArcResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "reference-controls.log",
+      "status": "present",
+      "bytes": 63,
+      "sha256": "73926b5fef6d5ace3e3fffec13964382843cc1c3230b7ed9b6906f4aed501869",
+      "encoding": "base64",
+      "base64Characters": 84,
+      "chunks": 1,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "reference.log",
+      "status": "present",
+      "bytes": 93,
+      "sha256": "a3483c8bdfc0499ed6ee4349e6d9b8330eff06202f2105ea7bc5114a58b2c024",
+      "encoding": "base64",
+      "base64Characters": 124,
+      "chunks": 1,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "native-reference.log",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "native-math-check.log",
+      "status": "present",
+      "bytes": 60,
+      "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff",
+      "encoding": "base64",
+      "base64Characters": 80,
+      "chunks": 1,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "swiftmath-check.log",
+      "status": "present",
+      "bytes": 113,
+      "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94",
+      "encoding": "base64",
+      "base64Characters": 152,
+      "chunks": 1,
+      "sourceCommit": "2d5e7d158c812145ddd50db0b42dcae44020b473",
+      "sourceFingerprint": "6bb894e582e7b7c3da5d78e6aaa700df6eb0e87a154789d54abdbf430346aeff"
+    }
+  ],
+  "xctest": {
+    "testcases": 10,
+    "passed": 4,
+    "failed": 6,
+    "errors": 0,
+    "skipped": 0,
+    "rawAssertionFailures": 7
+  },
+  "references": {
+    "caseCount": 20,
+    "CLI": {
+      "passed": 5,
+      "failed": 15
+    },
+    "MCP": {
+      "passed": 5,
+      "failed": 15
+    },
+    "verificationIssues": [],
+    "independentControlsPassed": 15
+  },
+  "schemaCorrectionResult": {
+    "id": "stored-document-typed-intersections",
+    "successfullyDecoded": true,
+    "mathematicalExpectedUnchanged": true,
+    "CLI": [
+      "Point 2 coordinate 0 differs from independent zero-ULP projection"
+    ],
+    "MCP": [
+      "Point 2 coordinate 0 differs from independent zero-ULP projection"
+    ]
+  },
+  "interpretation": "The two missing labels are corrected. The stored-document call now actually reaches the shared math path and returns four points, but its positive x projection is one binary64 ULP from the independently rounded value. The other 19 pass/fail outcomes are unchanged. All 15 failures in this corrected run are mathematical or capability-contract failures, rather than the one schema error in the original run."
+}
