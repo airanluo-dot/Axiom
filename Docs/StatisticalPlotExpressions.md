@@ -40,9 +40,9 @@ The bounded contracts are 100000 observations, 100000 bins, the existing 100000-
 
 The original baseline document test omitted the required MathBlock.title field. The only fixture correction adds "Data list" as that title; its expression, all 27 expected mathematical results and every other request are unchanged. The original malformed request remains in Before.json and the baseline fixture at f8742bea.
 
-## Product verification pending
+## Initial product checkpoint (superseded by the actual runs below)
 
-The new product source and 20 focused XCTest methods are committed for actual Linux compilation and reference execution. Until that run completes, they are unverified implementation. The registry includes test_statistical_plot_expressions_reference.py (27 cases per helper), and the branch keeps the original 32 lazy-control and 39 fence cases unchanged. Native Plot2DView/NativePlotWorkflow hooks, real pixels and user interaction remain the integration thread's next native validation work; no full PLOT2 acceptance is claimed.
+At the initial product checkpoint, the new source and 20 focused XCTest methods were committed for actual Linux compilation and reference execution. They remained unverified until the actual runs below. The registry includes test_statistical_plot_expressions_reference.py (27 cases per helper), and the branch keeps the original 32 lazy-control and 39 fence cases unchanged. Native Plot2DView/NativePlotWorkflow hooks, real pixels and user interaction remain the integration thread's next native validation work; no full PLOT2 acceptance is claimed.
 
 ## First product run (test-build failure retained)
 
@@ -54,4 +54,4 @@ Source `c3e869fbb89e352a970df1769db75d69f0cd6642` passed [run 52947390962](https
 
 Complete After.json/After.log/After-Summary.json are saved in Docs/Evidence. This is Linux Swift 6.2, x86_64, Build 66; it is not Mac compilation or pixel acceptance. Main-thread native routing/pixel tests are still pending.
 
-A subsequent static review found a separate legacy Double-bin risk not covered by these 27 cases: actual binary64 width 0.2 has exact value 3602879701896397/2^54, so 2.5 times that width is 0.5+2^-55. A sample 0.5 belongs strictly to the lower bin, but the old Double grid compares against an already rounded edge. A separate actual-interface baseline must verify the direct-statistics/table disagreement before any fix. This remains an explicit unresolved item; the passing expression suite does not establish all histogram/dot-plot edge semantics.
+A subsequent review identified a separate legacy Double-bin error outside these 27 cases. The actual baseline da9066e reproduced eight direct-statistics/table failures per helper while all typed expression controls passed. The targeted 4ead1533 correction reuses the exact grid for binary64 inputs; actual run 52949897660 passed all 50 selected XCTest methods, all 36 new edge cases through each helper, and the unchanged 27/32/39 groups. See [StatisticalBinEdges.md](StatisticalBinEdges.md) for the independent proof, immutable fixture hashes, original failures and complete after evidence. These focused numerical results do not establish native pixel or complete histogram/dot-plot acceptance.
