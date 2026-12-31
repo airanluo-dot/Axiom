@@ -11,8 +11,9 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
     return try JSONDecoder().decode(RecognitionResult.self, from: Data(contentsOf: file))
 }
 
-@Test func archivedPencilKitNilAndFormulaObservationKeepDistinctProvenance() throws {
+@Test func archivedPencilKitNilAndFormulaObservationKeepDistinctProvenance() async throws {
     let primary = try archivedObservation("result")
+    let drawing = try #require(primary.sourceDrawing)
     let observed = try archivedObservation("formula-result")
     let layout = try #require(primary.strokeLayout)
     #expect(layout.wholeTextReturned == false)
@@ -20,9 +21,9 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
     let source = try StrokeLayoutRecognition.source(from: layout, engineVersion: primary.engineVersion)
     #expect(source.tokens.isEmpty && source.observations.isEmpty)
     #expect(try MathLayoutRecognition.candidates(from: source).isEmpty)
-    #expect(StrokeFormulaProposal.needsObservation(primary))
+    #expect(StrokeFormulaProposal.hasUnresolvedStack(primary))
 
-    let result = StrokeFormulaProposal.addingObservation(observed, to: primary)
+    let result = try await HandwritingFormulaRecovery.supplement(primary, drawing: drawing) { _ in observed }
     #expect(result.sourceDrawing == primary.sourceDrawing && result.text == primary.text && result.lines == primary.lines)
     #expect(result.layoutSource == primary.layoutSource && result.strokeLayout == primary.strokeLayout)
     #expect(result.formula == nil && result.formulaDrawing == nil && result.unadoptedStrokeFormula == nil)
@@ -30,11 +31,12 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
     #expect(candidate.kind == "fraction" && candidate.requiresCorrection)
     #expect(candidate.sourceStrokeIDs == primary.sourceDrawing?.strokes.map(\.id))
     #expect(candidate.sourceTokenIDs.isEmpty && candidate.sourceObservationIndices.isEmpty)
+    #expect(candidate.evidence.contains { $0.contains("horizontal stroke") })
     let evidence = try #require(candidate.formulaEvidence)
     #expect(evidence.formula == observed.formula && evidence.raster == observed.formulaDrawing)
     #expect(candidate.expression == observed.text && candidate.latex == evidence.formula.rawLaTeX)
     #expect(evidence.raster.pngSHA256 == evidence.formula.imageSHA256)
-    #expect(!StrokeFormulaProposal.needsObservation(result))
+    #expect(!StrokeFormulaProposal.hasUnresolvedStack(result))
     let engine = MathEngine()
     #expect(try engine.evaluate(candidate.expression).description == "2/3")
     var edited = candidate.expression
@@ -46,8 +48,9 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
     #expect(result.layoutCandidates?.first?.expression == observed.text)
 }
 
-@Test func drawingProposalDeclinesUnrelatedInkInconsistentPixelsAndPartialOutput() throws {
+@Test func drawingProposalDeclinesUnrelatedInkInconsistentPixelsAndPartialOutput() async throws {
     let primary = try archivedObservation("result")
+    let drawing = try #require(primary.sourceDrawing)
     let observed = try archivedObservation("formula-result")
     var different = observed
     different.sourceDrawing?.strokes[0].points[0].x += 1
@@ -56,7 +59,7 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
     var wrongID = observed
     wrongID.formulaDrawing?.strokeIDs[0] = UUID()
     for invalid in [different, wrongImage, wrongID] {
-        let result = StrokeFormulaProposal.addingObservation(invalid, to: primary)
+        let result = try await HandwritingFormulaRecovery.supplement(primary, drawing: drawing) { _ in invalid }
         #expect(result.layoutCandidates?.isEmpty == true && result.unadoptedStrokeFormula == nil)
     }
 
@@ -68,17 +71,17 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
     var timedOut = observed
     timedOut.formula?.withinTimeBudget = false
     for unverified in [partial, multiple, timedOut] {
-        let result = StrokeFormulaProposal.addingObservation(unverified, to: primary)
+        let result = try await HandwritingFormulaRecovery.supplement(primary, drawing: drawing) { _ in unverified }
         #expect(result.layoutCandidates?.isEmpty == true)
         #expect(result.unadoptedStrokeFormula?.formula == unverified.formula)
         #expect(result.text == primary.text && result.strokeLayout == primary.strokeLayout)
     }
     var beside = primary
     beside.strokeLayout?.groups[0].bounds.x += 80
-    #expect(!StrokeFormulaProposal.needsObservation(beside))
+    #expect(!StrokeFormulaProposal.hasUnresolvedStack(beside))
     var pending = primary
     pending.strokeLayout?.groups[1].recognitionAttempted = false
-    #expect(!StrokeFormulaProposal.needsObservation(pending))
+    #expect(!StrokeFormulaProposal.hasUnresolvedStack(pending))
 }
 
 @Test func onlyOneCompleteFractionEnvelopeCanDescribeStackedInk() {
@@ -93,9 +96,10 @@ private func archivedObservation(_ name: String) throws -> RecognitionResult {
 
 @Test func cancelledStrokeFormulaRequestCannotStartASecondRecognizer() async throws {
     let primary = try archivedObservation("result")
+    let drawing = try #require(primary.sourceDrawing)
     let cancelled = Task {
         withUnsafeCurrentTask { $0?.cancel() }
-        return try await StrokeFormulaProposal.augment(primary, modelDirectory: nil)
+        return try await HandwritingFormulaRecovery.supplement(primary, drawing: drawing) { _ in throw RecognitionError.unsupportedPlatform }
     }
     do {
         _ = try await cancelled.value

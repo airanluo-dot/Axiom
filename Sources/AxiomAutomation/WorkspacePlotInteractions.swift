@@ -45,7 +45,7 @@ public enum WorkspacePlotInteractions {
             if component.independentSymbols.isEmpty, component.valueKind == .point2D {
                 do {
                     let value = try session.evaluate(path: component.path)
-                    if let value = value.pointValue, let x = value.x.realValue, let y = value.y.realValue, x.isFinite, y.isFinite {
+                    if let value = value.pointValue, let x = try value.x.projectedReal(), let y = try value.y.projectedReal(), x.isFinite, y.isFinite {
                         point = .init(x: x, y: y)
                     }
                 } catch is CancellationError { throw CancellationError() }
@@ -169,7 +169,7 @@ public enum WorkspacePlotInteractions {
     }
 
     private static func binding(_ source: MathExpression, path: [Int], engine: MathEngine) throws -> String? {
-        guard let result = try assignmentBinding(source, path: path, engine: engine), result.value.realValue?.isFinite == true else { return nil }
+        guard let result = try assignmentBinding(source, path: path, engine: engine), try result.value.projectedReal()?.isFinite == true else { return nil }
         return result.target
     }
 

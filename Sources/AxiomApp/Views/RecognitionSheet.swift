@@ -412,11 +412,14 @@ struct RecognitionSheet: View {
                     recognitionFailure = formula.nativeFailure
                 } else if result.layoutCandidates?.contains(where: { $0.formulaEvidence != nil }) == true {
                     notice = result.text.isEmpty
-                        ? "PencilKit 未返回整段文字。本机公式模型从原始笔迹识别出分数候选，请选用后校正。"
-                        : "已保留 PencilKit 文字。本机公式模型另有分数候选，请对照原始笔迹核对。"
+                        ? "PencilKit 未返回整段文字。本机公式模型已生成独立候选，请先核对笔迹。"
+                        : "已保留 PencilKit 文字。本机公式模型另有候选，请对照原始笔迹核对。"
                 } else if let attempt = result.unadoptedStrokeFormula {
                     recognitionFailure = attempt.formula.nativeFailure
-                    notice = "本机公式模型未能确认单个完整分数。可查看原始输出，或手动输入。"
+                    notice = "本机公式模型未能确认单条完整公式。可查看原始输出，或手动输入。"
+                } else if let failure = result.handwritingFormula?.failure {
+                    recognitionFailure = failure
+                    notice = "本机公式模型未能完成。笔迹和原始文字已保留，可查看诊断后重试。"
                 } else if result.text.isEmpty, result.layoutSource?.tokens.isEmpty == false {
                     notice = result.sourceDrawing != nil
                         ? "整段文字未返回，但有真实笔画分组结果。可查看二维候选或分组，手动校正后插入。"

@@ -80,7 +80,15 @@ def inspect_result(record, protocol, *, expected_semver=None):
         'candidateCount': len(candidates),
         'fractionCandidateCount': sum(c.get('kind') == 'fraction' for c in candidates),
         'formulaComplete': (result.get('formula') or {}).get('isComplete'),
-        'formulaTermination': (result.get('formula') or {}).get('termination')}
+        'formulaTermination': (result.get('formula') or {}).get('termination'),
+        'candidateSources': [c.get('source') for c in candidates],
+        'pencilKitWholeTextReturned': (result.get('strokeLayout') or {}).get('wholeTextReturned'),
+        'pencilKitGroupTexts': [g.get('text') for g in (result.get('strokeLayout') or {}).get('groups', [])],
+        'supplementSource': (result.get('handwritingFormula') or {}).get('source'),
+        'supplementStatus': (result.get('handwritingFormula') or {}).get('status'),
+        'supplementFormulaComplete': ((result.get('handwritingFormula') or {}).get('formula') or {}).get('isComplete'),
+        'supplementFormulaTermination': ((result.get('handwritingFormula') or {}).get('formula') or {}).get('termination'),
+        'supplementFailure': (result.get('handwritingFormula') or {}).get('failure')}
     return result
 
 
@@ -180,6 +188,12 @@ def validate_stroke_candidate(result, drawing, provenance, events, protocol, res
     evidence = candidate.get('formulaEvidence')
     if evidence is not None:
         formula, raster = evidence['formula'], evidence['raster']
+        supplement = result.get('handwritingFormula') or {}
+        require(supplement.get('candidateIDs') == [candidate['id']] and supplement.get('status') == 'candidate'
+                and candidate.get('source') == supplement.get('source') == 'coreml-formula-drawing'
+                and candidate.get('engineVersion') == supplement.get('engineVersion')
+                and supplement.get('formula') == formula and supplement.get('rasterization') == raster,
+                'The candidate and whole-drawing provenance do not describe the same observation')
         require(candidate['sourceTokenIDs'] == [] and candidate['sourceObservationIndices'] == []
                 and candidate['expression'] == candidate['latex'] == formula['rawLaTeX'],
                 'Model proposal rewrote raw LaTeX or claimed PencilKit tokens')

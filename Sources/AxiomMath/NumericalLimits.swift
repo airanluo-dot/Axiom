@@ -272,10 +272,10 @@ extension MathEngine {
         catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
         catch { form = nil; emptyOriginalDomain = false }
         if let form {
-            func evidence(_ side: LimitSide, classification: LimitClassification, exact: Rational? = nil, explanation: String) -> LimitEvidence {
+            func evidence(_ side: LimitSide, classification: LimitClassification, exact: Rational? = nil, explanation: String) throws -> LimitEvidence {
                 let numeric: Double?
                 if let exact {
-                    let candidate = exact.doubleValue
+                    let candidate = try exact.binary64()
                     numeric = candidate.isFinite && (candidate != 0 || exact.isZero) ? candidate : nil
                 } else { numeric = nil }
                 var diagnostics = [explanation]
@@ -297,29 +297,29 @@ extension MathEngine {
             }
             func exactSide(_ direction: LimitSide) throws -> LimitEvidence {
                 if emptyOriginalDomain || form.denominator.isZero {
-                    return evidence(direction, classification: .doesNotExist, explanation: "An original denominator or forbidden zero-base power is undefined throughout the punctured real domain. A later inversion or cancellation cannot restore that domain.")
+                    return try evidence(direction, classification: .doesNotExist, explanation: "An original denominator or forbidden zero-base power is undefined throughout the punctured real domain. A later inversion or cancellation cannot restore that domain.")
                 }
-                if form.numerator.isZero { return evidence(direction, classification: .finite, exact: 0, explanation: "The rational numerator is identically zero; isolated original exclusions do not change the punctured-neighborhood limit.") }
+                if form.numerator.isZero { return try evidence(direction, classification: .finite, exact: 0, explanation: "The rational numerator is identically zero; isolated original exclusions do not change the punctured-neighborhood limit.") }
                 let power: Int, numerator: Rational, denominator: Rational, negativeDirection: Bool
                 switch point {
                 case .finite(let center):
                     let exactCenter = try Rational(decimal: String(center))
                     guard let a = try order(form.numerator, at: exactCenter), let b = try order(form.denominator, at: exactCenter) else {
-                        return evidence(direction, classification: .doesNotExist, explanation: "No nonzero local denominator term exists.")
+                        return try evidence(direction, classification: .doesNotExist, explanation: "No nonzero local denominator term exists.")
                     }
                     power = a.0 - b.0; numerator = a.1; denominator = b.1; negativeDirection = direction == .left
-                    if power > 0 { return evidence(direction, classification: .finite, exact: 0, explanation: "The numerator vanishes to higher order than the denominator at the exact decimal center.") }
-                    if power == 0 { return evidence(direction, classification: .finite, exact: try numerator.divided(by: denominator), explanation: "The common zero orders cancel; the ratio of the first nonzero derivatives gives the removable finite limit.") }
+                    if power > 0 { return try evidence(direction, classification: .finite, exact: 0, explanation: "The numerator vanishes to higher order than the denominator at the exact decimal center.") }
+                    if power == 0 { return try evidence(direction, classification: .finite, exact: try numerator.divided(by: denominator), explanation: "The common zero orders cancel; the ratio of the first nonzero derivatives gives the removable finite limit.") }
                 case .negativeInfinity, .positiveInfinity:
                     power = form.numerator.degree - form.denominator.degree
                     numerator = form.numerator.coefficients.last!; denominator = form.denominator.coefficients.last!
                     negativeDirection = point == .negativeInfinity
-                    if power < 0 { return evidence(direction, classification: .finite, exact: 0, explanation: "The denominator degree exceeds the numerator degree.") }
-                    if power == 0 { return evidence(direction, classification: .finite, exact: try numerator.divided(by: denominator), explanation: "Equal polynomial degrees give the exact ratio of leading coefficients.") }
+                    if power < 0 { return try evidence(direction, classification: .finite, exact: 0, explanation: "The denominator degree exceeds the numerator degree.") }
+                    if power == 0 { return try evidence(direction, classification: .finite, exact: try numerator.divided(by: denominator), explanation: "Equal polynomial degrees give the exact ratio of leading coefficients.") }
                 }
                 let coefficientNegative = numerator.numerator.isNegative != denominator.numerator.isNegative
                 let negative = coefficientNegative != (negativeDirection && abs(power) % 2 == 1)
-                return evidence(direction, classification: negative ? .negativeInfinity : .positiveInfinity,
+                return try evidence(direction, classification: negative ? .negativeInfinity : .positiveInfinity,
                     explanation: "The exact order and sign of the leading rational term determine this one-sided infinite limit.")
             }
             let left: LimitEvidence?, right: LimitEvidence?

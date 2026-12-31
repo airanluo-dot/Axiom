@@ -38,7 +38,7 @@ struct Polynomial: Sendable {
         // no user functions or domain guards are reinterpreted by its parser.
         return Polynomial(try NativePolynomial.power(coefficients, exponent: n))
     }
-    func value(at x: Double) -> Double { coefficients.reversed().reduce(0) { $0 * x + $1.doubleValue } }
+    func value(at x: Double) throws -> Double { try coefficients.reversed().reduce(0) { try $0 * x + $1.binary64() } }
     func value(at x: Rational) -> Rational { coefficients.reversed().reduce(0) { $0 * x + $1 } }
     var derivative: Polynomial {
         if degree == 0 { return .zero }

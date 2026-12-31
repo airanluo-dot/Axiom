@@ -497,7 +497,7 @@ extension MathEngine {
                 lower: exactLower, upper: exactUpper)
             return pairs.map(\.root).sorted()
         }
-        let coefficients = polynomial.coefficients.map(\.doubleValue)
+        let coefficients = try polynomial.coefficients.map { try $0.binary64() }
         guard coefficients.allSatisfy(\.isFinite), zip(coefficients, polynomial.coefficients).allSatisfy({ $0.0 != 0 || $0.1.isZero }) else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
         let repeated = try Polynomial.gcd(polynomial, polynomial.derivative)
         if repeated.degree > 0 {
@@ -510,7 +510,7 @@ extension MathEngine {
         // are clipped and deduplicated; this does not establish root membership.
         let samples = critical.map { min(interval.upperBound, max(interval.lowerBound, $0)) }
         let bounds = Array(Set([interval.lowerBound] + samples + [interval.upperBound])).sorted()
-        func f(_ x: Double) -> Double? { let value = polynomial.value(at: x); return value.isFinite ? value : nil }
+        func f(_ x: Double) -> Double? { let value = coefficients.reversed().reduce(0.0) { $0*x + $1 }; return value.isFinite ? value : nil }
         var roots: [Double] = []
         for x in bounds {
             let exactX = try Rational(exactBinary64: x)

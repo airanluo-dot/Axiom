@@ -291,7 +291,7 @@ struct NativeStatisticalValues {
         return String(value)
     }
     private func number(_ value: MathValue) throws -> JSONValue {
-        guard let number = value.realValue, number.isFinite else { throw AutomationError.invalidArgument("数据必须全部为有限实数。") }
+        guard let number = try value.projectedReal(), number.isFinite else { throw AutomationError.invalidArgument("数据必须全部为有限实数。") }
         return .number(number)
     }
     private func numbers(_ values: [MathValue]) throws -> [JSONValue] {

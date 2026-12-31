@@ -50,6 +50,12 @@
           "sourceFingerprint": "7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f",
           "record": "Docs/Evidence/Cloud-ProjectionMerge.json",
           "scope": "Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+          "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
+          "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
         }
       ]
     },
@@ -96,6 +102,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Selected complex ln/log10/log2 C and executable references preserve near-unit nonzero real components. Original140 expectations/tolerances unchanged; general logarithm acceptance and new Darwin execution remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+          "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
+          "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
         }
       ]
     },
@@ -222,6 +234,12 @@
           "sourceFingerprint": "7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f",
           "record": "Docs/Evidence/Cloud-ProjectionMerge.json",
           "scope": "Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+          "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
+          "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
         }
       ]
     },
@@ -3154,6 +3172,12 @@
           "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
           "record": "Docs/Evidence/Cloud-QuadraticProjection.json",
           "scope": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+          "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
+          "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
         }
       ]
     },
@@ -4347,6 +4371,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 identified native hosts and relocated helpers complete without the previous signal trap. One original3-stroke/27-point drawing has2/2 relocated formula-recognition checks and4/4 structure/evaluation checks; independent raster retains27/27 original coordinates. However recognizeStrokes still returns nil text for the whole drawing and3 subsets, so the unchanged fraction-candidate assertion fails. This requirement remains failed/pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+          "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
+          "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
         }
       ]
     },
@@ -4377,6 +4407,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+          "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
+          "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
         }
       ]
     },
@@ -6083,19 +6119,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases.",
+    "validation": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "8b72d51a6b691cd8f1cc1c64a9916885b2baf0ca",
+    "implementationParent": "986acd3a4b73ebabf40b55814bbf213c1c6005c0",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
+    "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
     "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
     "lastCompleteSharedSourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-handwriting61-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-QuadraticProjection.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-CombinedRecognition.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "41c16aaf2c8912ee013212cf0944ab52f9117815"

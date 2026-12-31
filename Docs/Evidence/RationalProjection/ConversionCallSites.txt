@@ -1,0 +1,54 @@
+Sources/AxiomMath/NumericalLimits.swift:278:                    let candidate = exact.doubleValue
+Sources/AxiomMath/ArcSource.swift:149:            let cs = cos(start.doubleValue), sn = sin(start.doubleValue)
+Sources/AxiomMath/ArcSource.swift:151:            let a = try m[0][0].divided(by: scale).doubleValue, b = try m[0][1].divided(by: scale).doubleValue
+Sources/AxiomMath/ArcSource.swift:152:            let c = try m[1][0].divided(by: scale).doubleValue, d = try m[1][1].divided(by: scale).doubleValue
+Sources/AxiomMath/ArcSource.swift:154:            sweepAngle = sweep.doubleValue * (m[0][0] * m[1][1] - m[0][1] * m[1][0] < 0 ? -1 : 1)
+Sources/AxiomMath/ArcSource.swift:164:        return try atan2(v[1].divided(by: scale).doubleValue, v[0].divided(by: scale).doubleValue)
+Sources/AxiomMath/GeometryArithmetic.swift:82:        var result = atan2(try cross.divided(by: scale).doubleValue, try dot.divided(by: scale).doubleValue)
+Sources/AxiomMath/RegressionExpressions.swift:112:            if let value = snapshot.constants[name], value.realValue == nil { throw MathError.domain("A regression parameter cannot overwrite a structured data value: \(name)") }
+Sources/AxiomMath/SpatialTransforms.swift:102:            let radians = reduced.doubleValue * (.pi / 180)
+Sources/AxiomMath/BigInteger.swift:217:        let n = numerator.doubleValue, d = denominator.doubleValue
+Sources/AxiomMath/SeriesAnalysis.swift:144:                    let numeric = previous.doubleValue
+Sources/AxiomMath/SeriesAnalysis.swift:160:            if let number = value.realValue, number.isFinite {
+Sources/AxiomMath/SeriesAnalysis.swift:176:                        if let value = boundValue?.realValue, value.isFinite, value > 0 || rational?.isZero == true { approximation = value }
+Sources/AxiomMath/Polynomial.swift:41:    func value(at x: Double) -> Double { coefficients.reversed().reduce(0) { $0 * x + $1.doubleValue } }
+Sources/AxiomMath/MathEngine.swift:463:    case (.exact, _): guard b.realValue != nil else { return nil }
+Sources/AxiomMath/MathEngine.swift:464:    case (_, .exact): guard a.realValue != nil else { return nil }
+Sources/AxiomMath/MathEngine.swift:496:            if a.binary64Underflows || b.binary64Underflows { return .boolean(operation == "!=") }
+Sources/AxiomMath/MathEngine.swift:498:            if let left = a.complexValue, let right = b.complexValue { equal = left == right } else { equal = a == b }
+Sources/AxiomMath/MathEngine.swift:517:    if a.binary64Underflows || b.binary64Underflows { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
+Sources/AxiomMath/MathEngine.swift:522:    if !hasExplicitComplex, let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
+Sources/AxiomMath/MathEngine.swift:534:    guard let left = a.complexValue, let right = b.complexValue else { throw MathError.domain("Arithmetic requires numeric values") }
+Sources/AxiomMath/SeriesRecognition.swift:281:            if let real = value.realValue, real.isFinite {
+Sources/AxiomMath/RationalGraphAnalysis.swift:109:                let projected = root.doubleValue
+Sources/AxiomMath/RationalGraphAnalysis.swift:128:                let projected = exactLimit.doubleValue
+Sources/AxiomMath/BuiltinFunctions.swift:98:            if name == "mean", list.contains(where: { $0.realValue == nil }) {
+Sources/AxiomMath/BuiltinFunctions.swift:288:            guard let complex = value.complexValue else { throw MathError.domain("\(name) requires a numeric value") }
+Sources/AxiomMath/BuiltinFunctions.swift:314:            guard let complex = value.complexValue else { throw MathError.domain("sqrt requires a number") }
+Sources/AxiomMath/BuiltinFunctions.swift:318:        if name == "ln", let complex = value.complexValue {
+Sources/AxiomMath/MathTypes.swift:148:    public var realValue: Double? {
+Sources/AxiomMath/MathTypes.swift:150:        case .exact(let value): return value.doubleValue
+Sources/AxiomMath/MathTypes.swift:158:    public var doubleValue: Double? { realValue }
+Sources/AxiomMath/MathTypes.swift:185:    public var complexValue: ComplexNumber? {
+Sources/AxiomMath/MathTypes.swift:187:        case .exact(let value): return ComplexNumber(real: value.doubleValue)
+Sources/AxiomMath/MathTypes.swift:216:        guard let value = realValue, value.isFinite else { throw MathError.notReal("A finite real number is required, received \(description)") }
+Sources/AxiomMath/MathTypes.swift:217:        if binary64Underflows { throw MathError.resourceLimit("A nonzero exact value is below binary64 range; use high-precision arithmetic") }
+Sources/AxiomMath/MathTypes.swift:220:    var binary64Underflows: Bool {
+Sources/AxiomMath/MathTypes.swift:221:        if case .exact(let value) = self { return !value.isZero && value.doubleValue == 0 }
+Sources/AxiomMath/NumericalCalculus.swift:487:        let coefficients = polynomial.coefficients.map(\.doubleValue)
+Sources/AxiomMath/NumericalCalculus.swift:532:    let root = value.doubleValue
+Sources/AxiomMath/NumericalCalculus.swift:570:    let q = -0.5 * normalizedB.doubleValue - 0.5 * (b.numerator.isNegative ? -radical : radical)
+Sources/AxiomRecognition/AxiomRecognitionEngine.swift:142:              width.doubleValue > 0, height.doubleValue > 0 else { throw RecognitionError.invalidImage }
+Sources/AxiomRecognition/AxiomRecognitionEngine.swift:143:        guard width.doubleValue <= 32_768, height.doubleValue <= 32_768,
+Sources/AxiomRecognition/AxiomRecognitionEngine.swift:144:              width.doubleValue * height.doubleValue <= 80_000_000 else {
+Sources/AxiomAutomation/FunctionFeatureAnalysis.swift:86:                    verifiedExactProjections.insert(root.doubleValue)
+Sources/AxiomAutomation/FunctionFeatureAnalysis.swift:134:                    } else if let value = exactValue.realValue, value.isFinite {
+Sources/AxiomAutomation/FunctionFeatureAnalysis.swift:155:                    verifiedExactProjections.insert(root.doubleValue)
+Sources/AxiomAutomation/FunctionFeatureAnalysis.swift:197:        let px = x.doubleValue, py = y.doubleValue
+Sources/AxiomAutomation/PlanarPrimitiveGeometry.swift:88:        if case .exact(let exact) = value { return exact.isZero }; return value.realValue == 0
+Sources/AxiomAutomation/WorkspacePlotInteractions.swift:48:                    if let value = value.pointValue, let x = value.x.realValue, let y = value.y.realValue, x.isFinite, y.isFinite {
+Sources/AxiomAutomation/WorkspacePlotInteractions.swift:172:        guard let result = try assignmentBinding(source, path: path, engine: engine), result.value.realValue?.isFinite == true else { return nil }
+Sources/AxiomAutomation/PlotRendering.swift:63:                let approximate = exact.doubleValue
+Sources/AxiomApp/Support/NativeStatisticalForms.swift:260:            } else if let real = value.realValue, real.isFinite, abs(real) <= 9_007_199_254_740_991 {
+Sources/AxiomApp/Support/NativeStatisticalForms.swift:294:        guard let number = value.realValue, number.isFinite else { throw AutomationError.invalidArgument("数据必须全部为有限实数。") }
+Sources/AxiomAutomation/GeometryFunctionBridge.swift:96:            let ratio = try $0.divided(by: scale), number = ratio.doubleValue

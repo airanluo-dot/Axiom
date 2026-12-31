@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:16:27.643944+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "986acd3a4b73ebabf40b55814bbf213c1c6005c0",
+  "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --xunit-output artifacts/merged-projection.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_rational_projection_native.py",
+    "python3 script/test_rational_projection_reference.py",
+    "python3 script/run_reference_checks.py"
+  ],
+  "summary": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61.",
+  "details": {
+    "mergedSource": "3140a19b91b28ca8069e64042ca24bb0e76b3c61",
+    "newRecognitionExecuted": false,
+    "previousQuadraticGrid": "Docs/Evidence/Cloud-QuadraticGrid.zip",
+    "previousQuadraticSource": "986acd3a4b73ebabf40b55814bbf213c1c6005c0"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "INPUT-013",
+    "INPUT-014",
+    "SCI-002",
+    "SCI-005",
+    "SCI-007",
+    "CAS-006"
+  ],
+  "files": [
+    {
+      "path": "artifacts/merged-projection.xml",
+      "bytes": 161603,
+      "sha256": "f8d70bf441f477a43404fd30e78fcb3da96fe8a4424be84b0257871ee54b8ffc"
+    },
+    {
+      "path": "artifacts/merged-projection-swift-testing.xml",
+      "bytes": 9692,
+      "sha256": "5826ebd5d8d2099b8d33fd79311a39219f548f6801dbca3d23bf3bf2c0799e6f"
+    },
+    {
+      "path": "artifacts/protocol/ReferenceSuiteResults.json",
+      "bytes": 17131,
+      "sha256": "744d734af6b262268d234f0d9725aa8acd74f65752441f5e00d3c7a7234b3929"
+    },
+    {
+      "path": "artifacts/rational-projection/ReferenceResults.json",
+      "bytes": 110473,
+      "sha256": "220efdd2b1d67556e6075981659b1c911d34498462de309c43cb84af8cfc73db"
+    },
+    {
+      "path": "artifacts/rational-projection-native/Results.json",
+      "bytes": 52041,
+      "sha256": "86f728f65d41978cb4f90cf6edaf13fb54aaf89999e6920889ab45176dfd98cc"
+    },
+    {
+      "path": "logs/merged-projection.log",
+      "bytes": 209075,
+      "sha256": "6f5a7fd79fcfc18724ab98c3f49fbb6b722ec6e9bf5a0530e2652473355a534a"
+    },
+    {
+      "path": "logs/merged-projection-interfaces.log",
+      "bytes": 1129,
+      "sha256": "6da0711a38e8f1da89d4781d35de2f4d34c5a6b3f3df9546d3b04a83f94243e0"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-CombinedRecognition.zip",
+    "sha256": "45e3ee94554f724337fde6b50920d9a158979880e86a9f8496a340f081900c5d",
+    "bytes": 93369
+  }
+}

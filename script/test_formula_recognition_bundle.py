@@ -76,9 +76,10 @@ def load_handwriting_fixture():
     return drawing, evidence
 
 
-def validate_drawing_metadata(output, drawing, source):
+def validate_drawing_metadata(output, drawing, source, *, supplement=None):
     require(output.get('sourceDrawing') == drawing, 'The formula result lost or changed original pen samples')
-    raster = output.get('formulaDrawing')
+    raster = output.get('formulaDrawing') if supplement is None else supplement.get('rasterization')
+    formula = output.get('formula') if supplement is None else supplement.get('formula')
     require(isinstance(raster, dict), 'Drawing recognition omitted native rasterization provenance')
     require(raster.get('strokeIDs') == source['strokeIDs'] and raster.get('strokeCount') == 3 and
             raster.get('pointCount') == 27, 'The rasterization used different stroke identities or samples')
@@ -119,9 +120,11 @@ def validate_drawing_metadata(output, drawing, source):
     elapsed = raster.get('elapsedMilliseconds')
     require(type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed >= 0,
             'Missing actual native rasterization time')
-    require(output['formula'].get('imageSHA256') == raster['pngSHA256'] and
-            output.get('imageByteCount') == raster['pngByteCount'],
+    require(formula.get('imageSHA256') == raster['pngSHA256'],
             'Formula inference did not identify the same PNG as native rasterization')
+    if supplement is None:
+        require(output.get('imageByteCount') == raster['pngByteCount'],
+                'Explicit formula inference reported a different PNG byte count')
     return {'originalDrawingPreserved': True, 'canonicalDrawingVerified': True,
             'rasterization': raster, 'imageHashMatchesInference': True,
             'pngAndArchiveBytesReturnedByProtocol': False,
@@ -223,21 +226,104 @@ def validate_recognition(output, case, lock, lock_hash, vocabulary, configuratio
     return check
 
 
+def validate_stroke_candidate(output, drawing, source, lock, lock_hash, vocabulary, configuration):
+    """Check actual default-stroke output; mathematics is checked afterwards.
+
+    PencilKit text/group fields keep their own meaning. A Core ML candidate
+    must carry separate real token/raster evidence and cannot claim PK glyphs.
+    """
+    require(output.get('source') == 'pencilkit-strokes' and output.get('sourceDrawing') == drawing,
+            'Default stroke recognition changed its primary source or original pen samples')
+    require(output.get('requiresCorrection') is True and output.get('recognitionLevel') is None and
+            output.get('formula') is None and output.get('formulaDrawing') is None,
+            'Default stroke recognition replaced its primary contract with an explicit formula result')
+    require(all(line.get('confidence') is None for line in output.get('lines', [])),
+            'PencilKit does not expose the claimed confidence')
+    layout = output.get('strokeLayout') or {}
+    groups = layout.get('groups') or []
+    require(groups and all(group.get('recognitionAttempted') is True for group in groups) and
+            {identity for group in groups for identity in group['strokeIDs']} == set(source['strokeIDs']),
+            'Original native stroke-group recognition evidence was omitted')
+    if layout.get('wholeTextReturned') is False:
+        require(output.get('text') == '', 'A nil PencilKit transcript was silently replaced')
+    layout_source = output.get('layoutSource') or {}
+    require(layout_source.get('recognitionLevel') == 'stroke-subsets', 'Original PK subset layout source was replaced')
+    candidates = [candidate for candidate in output.get('layoutCandidates') or [] if candidate.get('kind') == 'fraction']
+    require(candidates, 'The original handwritten drawing produced no fraction candidate in the shared stroke interface')
+    candidate = candidates[0]
+    require(candidate.get('requiresCorrection') is True and candidate.get('sourceStrokeIDs') == source['strokeIDs'],
+            'The fraction candidate lost correction or original stroke identities')
+    require(isinstance(candidate.get('expression'), str) and candidate['expression'], 'Missing actual candidate expression')
+    provider = candidate.get('source')
+    check = {'passed': True, 'candidate': candidate, 'candidateSource': provider,
+             'pencilKitWholeTextReturned': layout.get('wholeTextReturned'),
+             'pencilKitGroupTexts': [group.get('text') for group in groups],
+             'coreMLSupplementUsed': provider == 'coreml-formula-drawing'}
+    if provider == 'coreml-formula-drawing':
+        supplement = output.get('handwritingFormula') or {}
+        require(supplement.get('source') == provider and supplement.get('status') == 'candidate' and
+                candidate['id'] in supplement.get('candidateIDs', []) and
+                supplement.get('trigger') == 'no-usable-pencilkit-math-candidate',
+                'The mathematical candidate lacks a separately identified actual model request')
+        require(candidate.get('engineVersion') == supplement.get('engineVersion') and
+                candidate.get('heuristicVersion') == 'coreml-formula-ast-1' and
+                candidate.get('sourceTokenIDs') == [] and candidate.get('sourceObservationIndices') == [],
+                'A model candidate incorrectly claims PencilKit characters or geometry-only inference')
+        formula = supplement.get('formula') or {}
+        require(formula.get('modelName') == lock['model']['name'] and
+                formula.get('modelRevision') == lock['model']['convertedRevision'] and
+                formula.get('modelLockSHA256') == lock_hash and formula.get('computeUnits') == 'cpuOnly',
+                'The supplementary model identity differs from the verified local pack')
+        ids = formula.get('tokenIDs')
+        require(isinstance(ids, list) and ids and all(type(value) is int and 0 <= value < len(vocabulary) for value in ids),
+                'Missing actual supplementary token IDs')
+        require(formula.get('rawTokenStrings') == [vocabulary[value] for value in ids],
+                'Supplementary raw token strings differ from the locked vocabulary')
+        raw, valid, raw_hash = decoded_tokens(ids, vocabulary, configuration['tokens']['special'])
+        require(raw == formula.get('rawLaTeX') == candidate.get('latex') == candidate.get('expression') and valid and
+                formula.get('rawUTF8Valid') is True and formula.get('unexpectedSpecialTokenIDs') == [],
+                'The candidate did not preserve the actual model token stream')
+        require(formula.get('isComplete') is True and formula.get('termination') == 'end-token' and
+                ids[-1] == configuration['decoder']['end'] and formula.get('requiresRegionSelection') is False and
+                formula.get('withinTimeBudget') is True and formula.get('nativeFailure') is None and
+                supplement.get('failure') is None and supplement.get('parsingError') is None,
+                'An incomplete, separated or failed model output became a selectable candidate')
+        require(formula.get('encoderCallAttempted') is True and formula.get('encoderCallCompleted') is True and
+                formula.get('decoderCallsAttempted') == len(ids) and 0 < len(ids) <= 1024,
+                'No actual bounded encoder/decoder execution was recorded')
+        times = formula.get('decoderStepMilliseconds')
+        require(isinstance(times, list) and len(times) == len(ids) and
+                all(type(value) in (int, float) and math.isfinite(value) and value >= 0 for value in times),
+                'Missing actual supplementary decoder timings')
+        check['rawUTF8SHA256'] = raw_hash
+        check['drawingEvidence'] = validate_drawing_metadata(output, drawing, source, supplement=supplement)
+    else:
+        # A future native PK revision may return the correct glyphs. Preserve
+        # its successful path instead of requiring an unnecessary model call.
+        known = {token['id'] for token in layout_source.get('tokens', [])}
+        require(candidate.get('heuristicVersion') == 'geometry-2' and candidate.get('sourceTokenIDs') and
+                set(candidate['sourceTokenIDs']).issubset(known),
+                'The geometric fraction lacks real observed PK tokens')
+    return check
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('app', nargs='?', type=Path, default=ROOT/'dist/Axiom.app')
     parser.add_argument('--output', type=Path,
                         default=ROOT/'artifacts/formula-recognition-bundle/Results.json')
     args = parser.parse_args()
-    receipt = {'schemaVersion': 2, 'status': 'not-run', 'startedAt': datetime.now(timezone.utc).isoformat(),
+    receipt = {'schemaVersion': 3, 'status': 'not-run', 'startedAt': datetime.now(timezone.utc).isoformat(),
                'system': platform.system(), 'osVersion': platform.mac_ver()[0], 'architecture': platform.machine(),
                'commands': [], 'recognitionChecks': [], 'mathematicalChecks': [],
+               'imageProtocolFailures': [],
                'incompleteChecks': [], 'drawingRecognitionChecks': [], 'drawingMathematicalChecks': [],
+               'sharedStrokeRecognitionChecks': [], 'sharedStrokeMathematicalChecks': [], 'sharedStrokeCorrectionChecks': [],
                'sourceBundle': str(args.app.resolve()),
                'physicalAcceptance': 'not-established', 'handwritingAcceptance': 'not-established',
                'generalRecognitionAccuracy': 'not-established',
                'scope': 'Actual relocated packaged CLI/MCP, six unchanged original images, one original archived pen drawing, '
-                        'and one bounded incomplete image request per protocol. '
+                        'one bounded incomplete image request, and the default shared stroke path per protocol. '
                         'Four single-formula candidates receive independent AST/value checks; plain text and separated '
                         'formulas are never sent to parse/evaluate. The drawing mathematical reference is used only after '
                         'real inference. No installation artifact is published.'}
@@ -380,14 +466,24 @@ def main():
                 'path': str(image_paths[budget_case['id']]), 'imageMode': 'formula', 'maxSteps': 1, 'timeoutSeconds': 120}}))
             all_outputs = {}
             for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
-                all_outputs[protocol] = exchange(executable, protocol, recognition_requests, work, expected_version['semver'])
-            for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
-                outputs = all_outputs[protocol]
+                try:
+                    outputs = exchange(executable, protocol, recognition_requests, work, expected_version['semver'])
+                    all_outputs[protocol] = outputs
+                except Exception as error:
+                    receipt['imageProtocolFailures'].append({'protocol': protocol, 'stage': 'image-recognition-exchange',
+                        'error': {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}})
+                    continue
                 mathematical_requests, mathematical_expected = [], {}
                 for case in cases:
                     output = outputs[case['id']]
-                    check = validate_recognition(output, case, lock, lock_hash, vocabulary, configuration)
-                    receipt['recognitionChecks'].append(dict(check, protocol=protocol, caseID=case['id'], result=output))
+                    record = {'protocol': protocol, 'caseID': case['id'], 'result': output, 'passed': False}
+                    receipt['recognitionChecks'].append(record)
+                    try:
+                        check = validate_recognition(output, case, lock, lock_hash, vocabulary, configuration)
+                        record.update(check)
+                    except Exception as error:
+                        record['error'] = {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}
+                        continue
                     if case['reference']['kind'] != 'single-formula':
                         continue
                     raw = output['formula']['rawLaTeX']
@@ -400,22 +496,32 @@ def main():
                         mathematical_requests.append((key, {'operation': 'evaluate', 'arguments': {'expression': raw, 'variables': variables}}))
                         mathematical_expected[key] = ('evaluate', value)
                 partial = outputs['maximum-one-step']
-                partial_check = validate_recognition(partial, budget_case, lock, lock_hash, vocabulary, configuration, incomplete=True)
-                receipt['incompleteChecks'].append(dict(partial_check, protocol=protocol, result=partial,
-                                                       mathematicalEvaluationAttempted=False))
-                results = exchange(executable, protocol, mathematical_requests, work, expected_version['semver'])
-                for key, request in mathematical_requests:
-                    operation, target = mathematical_expected[key]
-                    issues = ([] if results[key] == target else ['Independent printed structure differs']) if operation == 'parse' else check_evaluation(results[key], target)
-                    receipt['mathematicalChecks'].append({'protocol': protocol, 'id': key, 'request': request,
-                        'expected': target, 'result': results[key], 'issues': issues, 'passed': not issues})
-                require(all(item['passed'] for item in receipt['mathematicalChecks']), 'A printed single-formula AST/value check failed')
-            receipt['rawOutputComparison'] = {case['id']: {
-                'rawTextEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['rawLaTeX'] == all_outputs['MCP'][case['id']]['formula']['rawLaTeX'],
-                'tokenIDsEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['tokenIDs'] == all_outputs['MCP'][case['id']]['formula']['tokenIDs']
-            } for case in cases}
-            require(len(receipt['recognitionChecks']) == 12 and len(receipt['incompleteChecks']) == 2 and
-                    len(receipt['mathematicalChecks']) == 20, 'A required packaged recognition or mathematical check was omitted')
+                partial_record = {'protocol': protocol, 'result': partial, 'passed': False, 'mathematicalEvaluationAttempted': False}
+                receipt['incompleteChecks'].append(partial_record)
+                try:
+                    partial_check = validate_recognition(partial, budget_case, lock, lock_hash, vocabulary, configuration, incomplete=True)
+                    partial_record.update(partial_check)
+                except Exception as error:
+                    partial_record['error'] = {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}
+                if mathematical_requests:
+                    try:
+                        results = exchange(executable, protocol, mathematical_requests, work, expected_version['semver'])
+                        for key, request in mathematical_requests:
+                            operation, target = mathematical_expected[key]
+                            issues = ([] if results[key] == target else ['Independent printed structure differs']) if operation == 'parse' else check_evaluation(results[key], target)
+                            receipt['mathematicalChecks'].append({'protocol': protocol, 'id': key, 'request': request,
+                                'expected': target, 'result': results[key], 'issues': issues, 'passed': not issues})
+                    except Exception as error:
+                        receipt['imageProtocolFailures'].append({'protocol': protocol, 'stage': 'image-mathematics-exchange',
+                            'error': {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}})
+            if set(all_outputs) == {'CLI', 'MCP'}:
+                receipt['rawOutputComparison'] = {case['id']: {
+                    'rawTextEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['rawLaTeX'] == all_outputs['MCP'][case['id']]['formula']['rawLaTeX'],
+                    'tokenIDsEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['tokenIDs'] == all_outputs['MCP'][case['id']]['formula']['tokenIDs']
+                } for case in cases if all(isinstance(all_outputs[protocol][case['id']], dict) and
+                        isinstance(all_outputs[protocol][case['id']].get('formula'), dict) and
+                        isinstance(all_outputs[protocol][case['id']]['formula'].get('rawLaTeX'), str) and
+                        isinstance(all_outputs[protocol][case['id']]['formula'].get('tokenIDs'), list) for protocol in ('CLI', 'MCP'))}
             # Preserve the six original image checks above. This is a separate
             # actual drawing operation, with only original pen samples and
             # inference budgets in its input. No expected formula enters it.
@@ -468,15 +574,83 @@ def main():
                     'tokenIDsEqualBetweenProtocols': left.get('formula', {}).get('tokenIDs') == right.get('formula', {}).get('tokenIDs'),
                     'pngHashesEqualBetweenProtocols': left.get('formulaDrawing', {}).get('pngSHA256') == right.get('formulaDrawing', {}).get('pngSHA256'),
                     'rgbaHashesEqualBetweenProtocols': left.get('formulaDrawing', {}).get('rgbaBytesSHA256') == right.get('formulaDrawing', {}).get('rgbaBytesSHA256')}
+            # The unchanged default entry point must now offer usable
+            # mathematics too. Keep its two requests, four mathematics checks
+            # and two explicit edits separate from the original formula mode.
+            stroke_request = {'operation': 'recognize', 'arguments': {'drawing': drawing, 'languages': ['en-US']}}
+            for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
+                record = {'protocol': protocol, 'caseID': HANDWRITING_ID, 'request': stroke_request,
+                          'passed': False, 'mathematicalEvaluationAttempted': False}
+                receipt['sharedStrokeRecognitionChecks'].append(record)
+                try:
+                    output = exchange(executable, protocol, [('shared-stroke', stroke_request)], work,
+                                      expected_version['semver'])['shared-stroke']
+                    record['result'] = output
+                    check = validate_stroke_candidate(output, drawing, drawing_source, lock, lock_hash, vocabulary, configuration)
+                    record.update(check)
+                    candidate = check['candidate']
+                    # Reference mathematics is introduced only after the real
+                    # native output, never into the recognition request.
+                    target_ast = {'kind': 'binary', 'operation': '/',
+                        'left': {'kind': 'number', 'value': {'numerator': '2', 'denominator': '1'}},
+                        'right': {'kind': 'number', 'value': {'numerator': '3', 'denominator': '1'}}}
+                    requests = [('shared-stroke::parse', {'operation': 'parse', 'arguments': {'expression': candidate['expression']}}),
+                                ('shared-stroke::evaluate', {'operation': 'evaluate', 'arguments': {'expression': candidate['expression']}})]
+                    record['mathematicalEvaluationAttempted'] = True
+                    results = exchange(executable, protocol, requests, work, expected_version['semver'])
+                    for key, request in requests:
+                        target = target_ast if request['operation'] == 'parse' else {'exact': '2/3'}
+                        issues = ([] if results[key] == target else ['Shared handwriting candidate/raw formula structure differs']) \
+                            if request['operation'] == 'parse' else check_evaluation(results[key], target)
+                        receipt['sharedStrokeMathematicalChecks'].append({'protocol': protocol, 'id': key,
+                            'request': request, 'expected': target, 'result': results[key], 'issues': issues,
+                            'passed': not issues})
+                    require(all(item['passed'] for item in receipt['sharedStrokeMathematicalChecks'] if item['protocol'] == protocol),
+                            'The shared stroke candidate differs from the independent handwritten fraction')
+                    original = candidate['expression']
+                    location = original.rfind('3')
+                    require(location >= 0, 'The parsed fraction candidate has no denominator token available for explicit editing')
+                    edited = original[:location]+'4'+original[location+1:]
+                    request = {'operation': 'evaluate', 'arguments': {'expression': edited}}
+                    corrected = exchange(executable, protocol, [('shared-stroke::user-correction', request)], work,
+                                         expected_version['semver'])['shared-stroke::user-correction']
+                    issues = check_evaluation(corrected, {'exact': '1/2'})
+                    receipt['sharedStrokeCorrectionChecks'].append({'protocol': protocol, 'candidateID': candidate['id'],
+                        'recognizedExpression': original, 'editedExpression': edited, 'edit': 'Explicit user-style denominator 3 to 4',
+                        'request': request, 'expected': {'exact': '1/2'}, 'result': corrected, 'issues': issues,
+                        'originalCandidateUnchanged': candidate['expression'] == original,
+                        'referenceWasRecognitionInput': False, 'physicalUIAcceptance': 'not-established', 'passed': not issues})
+                    require(not issues, 'The explicit user correction did not evaluate as an independent half')
+                except Exception as error:
+                    record['passed'] = False
+                    record['error'] = {'type': type(error).__name__, 'message': str(error),
+                                       'traceback': traceback.format_exc()}
+            # All independent protocols and drawing modes have now run. An
+            # earlier printed-image failure still fails this unchanged gate;
+            # it no longer discards later native handwriting diagnostics.
+            require(not receipt['imageProtocolFailures'] and len(receipt['recognitionChecks']) == 12 and
+                    all(item['passed'] for item in receipt['recognitionChecks']) and
+                    len(receipt['incompleteChecks']) == 2 and all(item['passed'] for item in receipt['incompleteChecks']) and
+                    len(receipt['mathematicalChecks']) == 20 and all(item['passed'] for item in receipt['mathematicalChecks']),
+                    'A required original packaged image recognition/incomplete/mathematical check failed or was omitted')
             require(len(receipt['drawingRecognitionChecks']) == 2 and
                     all(item['passed'] for item in receipt['drawingRecognitionChecks']) and
                     len(receipt['drawingMathematicalChecks']) == 4 and
                     all(item['passed'] for item in receipt['drawingMathematicalChecks']),
                     'A required actual packaged handwriting recognition/structure/value check failed')
+            require(len(receipt['sharedStrokeRecognitionChecks']) == 2 and
+                    all(item['passed'] for item in receipt['sharedStrokeRecognitionChecks']) and
+                    len(receipt['sharedStrokeMathematicalChecks']) == 4 and
+                    all(item['passed'] for item in receipt['sharedStrokeMathematicalChecks']) and
+                    len(receipt['sharedStrokeCorrectionChecks']) == 2 and
+                    all(item['passed'] for item in receipt['sharedStrokeCorrectionChecks']),
+                    'A required default shared handwriting recognition/structure/value/correction check failed')
             receipt.update(normalRecognitionCasesPerProtocol=7, originalImageCasesPerProtocol=6,
                            drawingCasesPerProtocol=1, incompleteRequestsPerProtocol=1,
                            mathematicalRequestsPerProtocol=12, imageMathematicalRequestsPerProtocol=10,
-                           drawingMathematicalRequestsPerProtocol=2, nonSingleMathematicalRequests=0)
+                           drawingMathematicalRequestsPerProtocol=2, nonSingleMathematicalRequests=0,
+                           sharedStrokeCasesPerProtocol=1, sharedStrokeMathematicalRequestsPerProtocol=2,
+                           sharedStrokeCorrectionRequestsPerProtocol=1)
             require(source_fingerprint() == fingerprint, 'Source changed during actual packaged validation')
             receipt['status'] = 'passed'
     except Exception as error:

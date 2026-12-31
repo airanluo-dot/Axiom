@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## CombinedRecognition on `codex/cloud-computation-20261231`, build 62
+
+Parent `986acd3a4b73ebabf40b55814bbf213c1c6005c0`. The source fingerprint is
+`b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34`. [Results and commands](Evidence/Cloud-CombinedRecognition.json)
+and [raw outputs](Evidence/Cloud-CombinedRecognition.zip) are from Linux before the push.
+
+The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61.
+
+The original focused candidate fixture and the parallel general recovery
+controls are both retained. Live native recognition, the new Xcode UI target
+and physical use remain pending on this combined source. An additional
+[557-case grid](Evidence/Cloud-QuadraticGrid.zip) exercised the preceding
+quadratic helper bytes on both protocols, separately from this run.
+Next incorporate the parallel UI notices, workflow and checkpoint, reconcile
+the two-curve default colors with the screen and file assertions, then run
+fresh tests. The existing PR Mac job is for the earlier source.
+
 ## QuadraticProjection on `codex/cloud-computation-20261231`, build 62
 
 Parent `8b72d51a6b691cd8f1cc1c64a9916885b2baf0ca`. The source fingerprint is

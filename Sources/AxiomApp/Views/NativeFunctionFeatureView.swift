@@ -51,6 +51,7 @@ struct NativeFunctionFeatureView: View {
         }
         .textSelection(.enabled)
         .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("workspace.analysis.report")
     }
 
     @ViewBuilder private var domain: some View {
@@ -158,6 +159,8 @@ struct NativeFunctionFeatureView: View {
                 .font(.caption2).foregroundStyle(.secondary)
         }
         .help(point.method)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("function.point.\(point.kind.rawValue)")
         .accessibilityLabel("\(names[point.kind] ?? point.kind.rawValue)，横坐标 \(x)，纵坐标 \(y)，\(point.isProven ? "已证明" : "候选")")
     }
 

@@ -32,6 +32,7 @@ struct WorkspaceBlockCard: View {
             HStack {
                 Image(systemName: block.kind.symbol).foregroundStyle(Color(axiomHex: block.style.color))
                 TextField(block.kind.displayName, text: $block.title).font(.headline).textFieldStyle(.plain)
+                    .accessibilityIdentifier("workspace.block.title")
                 Spacer()
                 if block.kind != .note && block.kind != .image {
                     Toggle("启用", isOn: $block.enabled).labelsHidden().toggleStyle(.switch).controlSize(.mini)

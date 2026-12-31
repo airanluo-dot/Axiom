@@ -53,14 +53,21 @@ private func handwrittenFraction() -> StrokeDrawing {
     #expect(source.tokens.allSatisfy { $0.sourceStrokeIDs?.isEmpty == false })
     let candidate = try #require(result.layoutCandidates?.first { $0.kind == "fraction" })
     #expect(candidate.requiresCorrection && candidate.sourceStrokeIDs?.count == 3)
-    if let evidence = candidate.formulaEvidence {
+    if candidate.source == "coreml-formula-drawing" {
+        let supplement = try #require(result.handwritingFormula)
+        let formula = try #require(supplement.formula)
+        let raster = try #require(supplement.rasterization)
+        #expect(supplement.status == .candidate && supplement.candidateIDs == [candidate.id])
+        #expect(formula.isComplete && formula.termination == .endToken && !formula.requiresRegionSelection)
+        #expect(raster.strokeIDs == drawing.strokes.map(\.id) && raster.pointCount == 27)
+        #expect(raster.pngSHA256 == formula.imageSHA256 && candidate.latex == formula.rawLaTeX)
+        #expect(candidate.engineVersion == supplement.engineVersion)
         #expect(candidate.sourceTokenIDs.isEmpty && candidate.sourceObservationIndices.isEmpty)
-        #expect(evidence.raster.strokeIDs == drawing.strokes.map(\.id))
-        #expect(evidence.raster.pngSHA256 == evidence.formula.imageSHA256)
-        #expect(evidence.formula.isComplete && evidence.formula.termination == .endToken)
-        #expect(evidence.formula.rawLaTeX == candidate.expression && !evidence.formula.requiresRegionSelection)
-        #expect(evidence.formula.encoderCallCompleted && evidence.formula.nativeFailure == nil)
         #expect(result.formula == nil && result.formulaDrawing == nil)
+        let evidence = try #require(candidate.formulaEvidence)
+        #expect(evidence.formula == formula && evidence.raster == raster)
+        #expect(formula.encoderCallCompleted && formula.nativeFailure == nil)
+        #expect(candidate.expression == formula.rawLaTeX)
     } else {
         #expect(!candidate.sourceTokenIDs.isEmpty && !candidate.sourceObservationIndices.isEmpty)
     }

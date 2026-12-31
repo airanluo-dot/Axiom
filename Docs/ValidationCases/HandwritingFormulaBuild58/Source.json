@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "Byte-exact archived native outputs for portable composition/provenance regression tests. Replaying these outputs is not a new model inference or native handwriting acceptance result. Product recognition never reads these files.",
+  "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+  "jobID": 163767874247,
+  "sourceArchive": "Docs/Evidence/Build58-Native-CI.zip",
+  "sourceArchiveSHA256": "aca6fe4ff60b9f52b194ed0d9e6d32a445a32edf864492dddf5240cd7b787f39",
+  "files": [
+    {
+      "file": "PencilKitResult.json",
+      "archiveMember": "artifacts/recognition/handwriting-fraction.result.json",
+      "bytes": 8126,
+      "sha256": "c4da6020dd4abe2cb478919d78f291921e42be22b215da4ca98a8ad103c3efd5"
+    },
+    {
+      "file": "CoreMLDrawingResult.json",
+      "archiveMember": "artifacts/formula-recognition/handwriting-fraction.formula-result.json",
+      "bytes": 8917,
+      "sha256": "7065ed20bf51224b77ec8fcd5888163fdc19a744aa52cc3b7f041a2f824152e2"
+    }
+  ]
+}

@@ -79,7 +79,7 @@ enum GeometryMath {
         let magnitudeDot = dot.numerator.isNegative ? -dot : dot
         let scale = max(magnitudeCross, magnitudeDot)
         guard !scale.isZero else { throw MathError.domain("An angle requires nonzero rays") }
-        var result = atan2(try cross.divided(by: scale).doubleValue, try dot.divided(by: scale).doubleValue)
+        var result = atan2(try cross.divided(by: scale).binary64(), try dot.divided(by: scale).binary64())
         if value.kind == .angle { result = abs(result) }
         return result + Double(value.turns) * 2 * Double.pi
     }

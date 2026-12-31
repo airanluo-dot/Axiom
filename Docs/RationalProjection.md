@@ -44,6 +44,33 @@ ABI 完全保留。新的 `Rational.binary64` 面向普通计算路径，可处�
 非抛错 `doubleValue`、`realValue`、`complexValue` 作为旧便利属性保留签名，
 不作为新计算路径的准确性接口。
 
+## 共享引擎和机器结果
+
+`MathValue.projectedReal` / `projectedComplex` 是抛错的统一投影入口。
+`requireReal`、混合实数/复数算术、原来直接使用 Rational 便利属性的求解器
+坐标、图形关键点、几何归一化、级数/极限显示值等计算调用已迁移到该入口。
+精确与精确的四则和整数幂保持原路径。混合比较继续以精确数表示 binary64
+操作数进行比较，不能用相邻浮点值代替精确相等关系。
+
+`integer` 在投影前拒绝精确非整数；逆三角/双曲函数在 GMP 有理数源上判域，
+随后整式求值。普通 `sqrt` 保留精确完全平方数结果，其余精确输入的整个平方根
+直接投影。`ln`/`log2`/`log10` 不再以分子和分母的对数前缀相减；负实数的
+对数仍使用原主值虚部，显式复数及其带符号零仍走已有复数引擎。
+
+精确概率先判定 `[0,1]`。严格内部概率若在 binary64 变成端点，或两个不同
+精确均匀分布端点无法分离，返回资源错误，避免伪称退化概率或错误定义域。
+既有 `geodist(0)` 行为保留。二项 PMF 的 `n=0` / `n=1` 分别采用退化分布和
+Bernoulli 恒等式；其他二项、正态等数值实现不变。
+
+`nthroot` 的奇整数分支从精确次数判断，并将精确倒数保留到幂运算。精确
+非整数指数若在负实底数处被投成整数，当前 binary64 复数引擎无法保留主值
+分支，此时明确报告资源错误；没有伪造非零虚部或冒充实整数幂。这仍是一个
+精度能力边界，不代表已完成任意高精度复数幂。
+
+其他一般超越函数仍有自身的 binary64 参数/实现边界；本模块不声称它们都
+已实现完整精确源正确舍入。非整数 `factorial` 保持近似 Gamma 计算类型，
+没有扩展为任意高精度 Gamma 求值。
+
 ## 已运行与待运行
 
 - Linux x86_64 独立 C 检查 **61/61**，实际编译本模块与未修改的旧 Decimal
@@ -54,6 +81,20 @@ ABI 完全保留。新的 `Rational.binary64` 面向普通计算路径，可处�
   旧局部 ABI 上限、无效参数、精确域错误、低预算未收敛和 flags 恢复。
 - 通过 `GIT_TEST_ASSUME_DIFFERENT_OWNER=1` 实际运行，Git 元数据采用逐命令
   `safe.directory=<本仓库>`，未全局放开信任。
+- 保存的真实 Build 58 helpers 对新固定机器参考为 CLI **12/45**、MCP
+  **12/45**。33 个失败包含数学值、类型、精确域和诊断文字要求，不能都
+  计为新数学功能。完整输入、stdout/stderr、版本、二进制和相邻资源指纹见
+  `Docs/Evidence/RationalProjection/Build58-ReferenceBefore.json`。
+- Build 58 二进制 SHA256：CLI
+  `9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac`；MCP
+  `cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b`。
+  保存时的源码工作区 SHA 与二进制基准分别记录，不把当前 verifier 提交
+  当作旧 helpers 的编译来源。
+- 最初审计的三个 raw probes 文件原样保留于同一证据目录。补充
+  `Build58-BernoulliAndRootBefore.json` 记录正确 binary64 `p=nextDown(1)`
+  的实际 Bernoulli PMF 为 `0x1.0000000000003p-53`，距恒等式参考
+  `0x1.0000000000000p-53` 正好 +3 ULP；亦保留原本正确的非整数根式
+  复数类型对照，防止修投影时引入错误实根。
 - Swift、实际新 CLI/MCP 和 Darwin 验证由主线程统一执行；本地 C 成绩不代表
   这些项目已经通过。Mac、原生 UI、完整产品验收均未由本模块完成。
 
@@ -61,7 +102,12 @@ ABI 完全保留。新的 `Rational.binary64` 面向普通计算路径，可处�
 
 ```sh
 python3 script/test_rational_projection_native.py --native-prefix /path/to/.native-math
+python3 script/test_rational_projection_reference.py --binary-dir .build/debug
+swift test --filter 'RationalProjectionTests|RationalProjectionCancellationTests|RationalProjectionOperationTests'
 ```
+
+上述 Swift 命令由主线程统一执行；本模块未另起并行构建。全量测试、旧复数
+参考、精度/几何/求解/统计参考也必须回归，独立固定集不替代完整测试。
 
 `script/generate_rational_projection_reference.py` 仅是开发参考生成器。生产引擎
 不导入 Python/mpmath；固定期望值只存在于测试，绝不传给产品计算接口。

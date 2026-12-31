@@ -20,7 +20,7 @@ formula result JSON. CLI/MCP use the existing `recognize` operation with explici
 `imageMode: "formula"`; its default remains `"text"`. See `AgentAPI.md` for the
 complete machine contract and source-selection rules.
 
-`RecognitionResult.text` equals the exact model LaTeX; the optional `formula`
+For this explicit formula operation, `RecognitionResult.text` equals the exact model LaTeX; the optional `formula`
 field retains raw token IDs/strings, termination, UTF-8 status, model revision,
 lock hash, image hash, actual preprocessing, timings and native errors. No
 confidence value is invented. Every proposal requires correction. Model loading
@@ -76,7 +76,11 @@ file whitespace. Its `pngSHA256` must match `formula.imageSHA256`.
 For CLI/MCP, keep the existing `recognize` operation and place the open drawing
 object in `drawing`, then explicitly select `imageMode:"formula"`. The
 historical parameter name now selects the mode for either source. Omitted/text
-mode still calls `recognizeStrokes`; formula mode rejects nonempty language
+mode still calls `recognizeStrokes`; after no usable PencilKit mathematical
+candidate, that shared operation can retain a separately identified local
+formula-drawing supplement without replacing its primary text or group
+evidence. See [HandwritingFormulaSupplement.md](HandwritingFormulaSupplement.md)
+for the new optional provenance and review states. Explicit formula mode rejects nonempty language
 hints and applies the same model step/time bounds as an image. A caller cannot
 supply `modelDirectory`. The **使用 Axiom 识别手写公式** App Intent accepts a JSON
 file and these two budget parameters, then calls the same asynchronous

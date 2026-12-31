@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-31T04:54:31.076939+00:00",
-  "sourceCommit": "68abc1225b387a9d13805b3c46ac63ed0c1fb338",
+  "startedAt": "2026-12-31T05:00:11.866984+00:00",
+  "sourceCommit": "1c11c1ac725f411d684bbcfc5585e3163fb285d7",
   "worktreeChanges": [
-    "M Sources/AxiomApp/Support/NativeStatisticalForms.swift",
+    "M Docs/RationalProjection.md",
+    " M Sources/AxiomApp/Support/NativeStatisticalForms.swift",
     " M Sources/AxiomAutomation/FunctionFeatureAnalysis.swift",
     " M Sources/AxiomAutomation/GeometryFunctionBridge.swift",
     " M Sources/AxiomAutomation/PlotRendering.swift",
@@ -23,13 +24,19 @@
     " M Sources/AxiomMath/SpatialTransforms.swift",
     " M Sources/AxiomMath/StatisticalExpressions.swift",
     " M Sources/AxiomNumerics/Distributions.swift",
-    " M Sources/CNativeMath/include/module.modulemap",
-    "?? Sources/AxiomMath/NativeRationalProjection.swift",
-    "?? Sources/CNativeMath/RationalProjection.cpp",
-    "?? Sources/CNativeMath/include/AxiomRationalProjection.h",
-    "?? Tests/Fixtures/rational-projection-reference.json",
-    "?? script/generate_rational_projection_reference.py",
-    "?? script/test_rational_projection_native.py"
+    " M Tests/Fixtures/rational-projection-reference.json",
+    " M script/generate_rational_projection_reference.py",
+    "?? Docs/Evidence/RationalProjection/Build58-BernoulliAndRootBefore.json",
+    "?? Docs/Evidence/RationalProjection/Build58-BypassAndDomainProbes.json",
+    "?? Docs/Evidence/RationalProjection/Build58-RawProbes.json",
+    "?? Docs/Evidence/RationalProjection/Build58-ReferenceBefore.json",
+    "?? Docs/Evidence/RationalProjection/Build58-SolverAndBudgetProbes.json",
+    "?? Docs/Evidence/RationalProjection/ConversionCallSites.txt",
+    "?? Docs/Evidence/RationalProjection/SharedProjectionAudit.md",
+    "?? Docs/Evidence/RationalProjection/SourceInventory.json",
+    "?? Tests/AxiomAutomationTests/RationalProjectionOperationTests.swift",
+    "?? Tests/AxiomMathTests/RationalProjectionTests.swift",
+    "?? script/test_rational_projection_reference.py"
   ],
   "system": "Linux",
   "architecture": "x86_64",
@@ -39,7 +46,7 @@
     "Sources/CNativeMath/include/AxiomRationalProjection.h": "d67bddf787c0cb513ad15e0f19c2963556a57d4d109b6d6f4bdbececf759d003",
     "Sources/CNativeMath/include/AxiomDecimal.h": "8dee930df9aa9889bdfb8f27f46d6134b35e74429ff96264026efc601d9898f9"
   },
-  "fixtureSHA256": "1b7625d397c2337dd335e739cf09b38cc05da2b670d38968d13cf7864b9c848a",
+  "fixtureSHA256": "b6fc66a1d5bf53b2693b622acc8b8ed15e98619edf7c47aea3526bc536a4ef48",
   "nativeLibrarySHA256": {
     "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10.5.0": "1b845a7a433f1659d862b7929a914636359dd737b0946e7f30ee7ca36e70d90c",
     "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983"
@@ -961,5 +968,5 @@
   "caseCount": 61,
   "passedCount": 61,
   "passed": true,
-  "finishedAt": "2026-12-31T04:54:31.957994+00:00"
+  "finishedAt": "2026-12-31T05:00:12.882388+00:00"
 }

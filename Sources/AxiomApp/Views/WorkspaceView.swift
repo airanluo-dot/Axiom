@@ -56,6 +56,7 @@ struct WorkspaceView: View {
                 .inspector(isPresented: $inspectorVisible) {
                     WorkspaceInspector(workspace: workspaceBinding, selectedID: selectedID, evaluation: evaluation)
                         .inspectorColumnWidth(min: 280, ideal: 320, max: 440)
+                        .accessibilityIdentifier("workspace.inspector")
                 }
         }
         .searchable(text: $searchText, placement: .sidebar, prompt: "搜索表达式、笔记与数据")
@@ -116,6 +117,7 @@ struct WorkspaceView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(block.title.isEmpty ? block.kind.displayName : block.title)
                                 .lineLimit(1)
+                                .accessibilityIdentifier("workspace.block.row.\(block.id.uuidString)")
                             if !block.source.isEmpty, block.kind != .geometry {
                                 Text(block.source.replacingOccurrences(of: "\n", with: " "))
                                     .font(.caption).foregroundStyle(.secondary).lineLimit(1)
@@ -314,6 +316,7 @@ struct WorkspaceView: View {
             }
             .pickerStyle(.segmented)
             .frame(width: 240)
+            .accessibilityIdentifier("workspace.presentation")
         }
         ToolbarItemGroup(placement: .primaryAction) {
             Menu {
@@ -337,6 +340,7 @@ struct WorkspaceView: View {
                     Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind) }
                 }
             } label: { Label("插入", systemImage: "plus") }
+            .accessibilityIdentifier("workspace.insert")
             Button("数学工具", systemImage: "function") { toolsVisible = true }
             Button("识别公式", systemImage: "text.viewfinder") { recognitionVisible = true }
             Button("导出", systemImage: "square.and.arrow.up") { exportVisible = true }

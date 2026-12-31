@@ -17,6 +17,9 @@ enum BuiltinFunctions {
         guard range.contains(values.count) else { throw MathError.functionArity(name, expected: range.lowerBound == range.upperBound ? String(range.lowerBound) : "\(range.lowerBound)...\(range.upperBound)", actual: values.count) }
     }
     static func integer(_ value: MathValue) throws -> Int {
+        if case .exact(let rational) = value, !rational.isInteger {
+            throw MathError.domain("An exactly representable integer is required")
+        }
         if case .exact(let rational) = value, rational.isInteger, let integer = rational.numerator.int64Value {
             guard integer >= Int64(Int.min), integer <= Int64(Int.max) else { throw MathError.resourceLimit("Integer is outside machine index range") }
             return Int(integer)
@@ -95,7 +98,7 @@ enum BuiltinFunctions {
             // Keep the existing complex-valued mean. Real reducers share the
             // exact list arithmetic used by Statistics, without narrowing the
             // observations or an intermediate variance to binary64 first.
-            if name == "mean", list.contains(where: { $0.realValue == nil }) {
+            if name == "mean", list.contains(where: { !$0.isRealScalar }) {
                 return try arithmetic("/", apply("total", list, options: options), .integer(Int64(list.count)))
             }
             let exact = try ListStatistics.exactValues(list)
@@ -179,6 +182,9 @@ enum BuiltinFunctions {
         case "factorial":
             try arity(name, values, 1...1)
             let numeric = try values[0].requireReal()
+            if case .exact(let rational) = values[0], !rational.isInteger {
+                return try checked(.real(tgamma(numeric + 1)))
+            }
             if numeric.rounded() != numeric { return try checked(.real(tgamma(numeric + 1))) }
             let n = try integer(values[0])
             guard (0...10_000).contains(n) else { throw MathError.domain("Integer factorial requires n in 0...10000") }
@@ -207,13 +213,35 @@ enum BuiltinFunctions {
         case "root", "nthroot":
             try arity(name, values, 2...2); let x = try values[0].requireReal(), n = try values[1].requireReal()
             guard n != 0 else { throw MathError.domain("Zeroth root is undefined") }
-            if x < 0, n.rounded() == n, abs(n.truncatingRemainder(dividingBy: 2)) == 1 { return .real(-pow(-x, 1 / n)) }
+            let oddIntegerDegree: Bool
+            if case .exact(let degree) = values[1] {
+                if degree.isInteger {
+                    let parity = try degree.numerator.quotientAndRemainder(dividingBy: BigInteger(2))
+                    oddIntegerDegree = !parity.remainder.isZero
+                } else { oddIntegerDegree = false }
+            } else {
+                oddIntegerDegree = n.rounded() == n && abs(n.truncatingRemainder(dividingBy: 2)) == 1
+            }
+            if x < 0, oddIntegerDegree { return .real(-pow(-x, 1 / n)) }
+            if case .exact(let degree) = values[1] {
+                return try arithmetic("^", values[0], .exact(Rational(1).divided(by: degree)))
+            }
             return try arithmetic("^", values[0], .real(1 / n))
         case "log":
             try arity(name, values, 1...2)
-            let base = values.count == 2 ? try values[1].requireReal() : 10
-            guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
-            return try arithmetic("/", apply("ln", [values[0]], options: options), .real(log(base)))
+            if values.count == 2, case .exact(let base) = values[1], base <= 0 || base == 1 {
+                throw MathError.domain("Logarithm base must be positive and unequal to 1")
+            }
+            let denominator: Double
+            if values.count == 2, case .exact(let exactBase) = values[1] {
+                denominator = try exactBase.elementaryBinary64("log")
+                guard denominator != 0 else { throw MathError.resourceLimit("The nonzero exact logarithm of the base is below binary64 range") }
+            } else {
+                let base = values.count == 2 ? try values[1].requireReal() : 10
+                guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
+                denominator = log(base)
+            }
+            return try arithmetic("/", apply("ln", [values[0]], options: options), .real(denominator))
         case "atan2", "hypot", "mod", "remainder":
             try arity(name, values, 2...2)
             if name == "mod" || name == "remainder", case .exact(let x) = values[0], case .exact(let y) = values[1] {
@@ -260,6 +288,41 @@ enum BuiltinFunctions {
         try arity(name, values, 1...1)
         let value = values[0]
         if case .exact(let rational) = value {
+            let magnitude = rational < 0 ? -rational : rational
+            switch name {
+            case "asin", "arcsin", "acos", "arccos":
+                guard magnitude <= 1 else { throw MathError.domain("\(name) requires a real argument in [-1,1]") }
+            case "acosh", "arccosh":
+                guard rational >= 1 else { throw MathError.domain("\(name) requires a real argument at least 1") }
+            case "atanh", "arctanh":
+                guard magnitude < 1 else { throw MathError.domain("\(name) requires a real argument strictly between -1 and 1") }
+            case "asec", "arcsec", "acsc", "arccsc":
+                guard magnitude >= 1 else { throw MathError.domain("\(name) requires an argument with absolute value at least 1") }
+            case "asech":
+                guard rational > 0, rational <= 1 else { throw MathError.domain("asech requires a real argument in (0,1]") }
+            case "acoth":
+                guard magnitude > 1 else { throw MathError.domain("acoth requires an argument with absolute value greater than 1") }
+            default: break
+            }
+            let inverseOperation: String?
+            switch name {
+            case "asin", "arcsin", "acsc", "arccsc": inverseOperation = "asin"
+            case "acos", "arccos", "asec", "arcsec": inverseOperation = "acos"
+            case "acosh", "arccosh", "asech": inverseOperation = "acosh"
+            case "atanh", "arctanh", "acoth": inverseOperation = "atanh"
+            default: inverseOperation = nil
+            }
+            if let operation = inverseOperation {
+                let reciprocal = ["asec", "arcsec", "acsc", "arccsc", "asech", "acoth"].contains(name)
+                let argument = try reciprocal ? Rational(1).divided(by: rational) : rational
+                let result = try argument.elementaryBinary64(operation,
+                    degrees: options.angleUnit == .degrees && (operation == "asin" || operation == "acos"))
+                let isZero = operation == "asin" || operation == "atanh" ? argument.isZero : argument == 1
+                guard result.isFinite, result != 0 || isZero else {
+                    throw MathError.resourceLimit("The nonzero exact \(name) result is outside binary64 range; use high-precision arithmetic")
+                }
+                return .real(result)
+            }
             if name == "abs" { return .exact(rational.numerator.isNegative ? -rational : rational) }
             if name == "sign" || name == "sgn" { return .integer(rational.isZero ? 0 : (rational.numerator.isNegative ? -1 : 1)) }
             if name == "arg" {
@@ -278,14 +341,18 @@ enum BuiltinFunctions {
             if ["ln", "log10", "log2"].contains(name) {
                 guard !rational.isZero else { throw MathError.domain("Logarithm of zero is undefined") }
                 let baseLog = name == "log10" ? log(10.0) : (name == "log2" ? log(2.0) : 1)
-                if rational.numerator.isNegative {
-                    return .complex(ComplexNumber(real: rational.logarithmicMagnitude / baseLog, imaginary: .pi / baseLog))
+                let result = try magnitude.elementaryBinary64(name == "ln" ? "log" : name)
+                guard result.isFinite, result != 0 || magnitude == 1 else {
+                    throw MathError.resourceLimit("The nonzero exact logarithm is outside binary64 range; use high-precision arithmetic")
                 }
-                return .real(rational.logarithmicMagnitude / baseLog)
+                if rational.numerator.isNegative {
+                    return .complex(ComplexNumber(real: result, imaginary: .pi / baseLog))
+                }
+                return .real(result)
             }
         }
         if ["real", "imag", "imaginary", "conj", "arg", "abs"].contains(name) {
-            guard let complex = value.complexValue else { throw MathError.domain("\(name) requires a numeric value") }
+            guard let complex = try value.projectedComplex() else { throw MathError.domain("\(name) requires a numeric value") }
             switch name {
             case "real": if case .exact = value { return value }; return .real(complex.real)
             case "imag", "imaginary": return .real(complex.imaginary)
@@ -311,11 +378,11 @@ enum BuiltinFunctions {
                 return .real(try rational.squareRootApproximation())
             }
             if case .real(let real) = value, real >= 0 { return .real(sqrt(real)) }
-            guard let complex = value.complexValue else { throw MathError.domain("sqrt requires a number") }
+            guard let complex = try value.projectedComplex() else { throw MathError.domain("sqrt requires a number") }
             let result = complex.squareRoot()
             return result.imaginary == 0 ? .real(result.real) : .complex(result)
         }
-        if name == "ln", let complex = value.complexValue {
+        if name == "ln", let complex = try value.projectedComplex() {
             let result = try complex.logarithm(); return result.imaginary == 0 ? .real(result.real) : .complex(result)
         }
         // An explicitly complex input retains its principal branch, including

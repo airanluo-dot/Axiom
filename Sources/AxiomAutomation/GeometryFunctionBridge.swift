@@ -93,7 +93,7 @@ public enum GeometryFunctionBridge {
         let scale = numbers.prefix(normalCount).map { $0.numerator.isNegative ? -$0 : $0 }.max() ?? 0
         guard !scale.isZero else { throw AutomationError.invalidArgument("The geometric coefficients have a zero normal") }
         return try numbers.map {
-            let ratio = try $0.divided(by: scale), number = ratio.doubleValue
+            let ratio = try $0.divided(by: scale), number = try ratio.binary64()
             guard number.isFinite, number != 0 || ratio.isZero else { throw AutomationError.notSupported("Geometry coefficient normalization exceeds binary64 range") }
             return number
         }

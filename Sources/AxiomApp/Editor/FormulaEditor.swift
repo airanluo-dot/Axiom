@@ -48,6 +48,7 @@ struct FormulaEditor: View {
                 .menuStyle(.borderlessButton).fixedSize().disabled(isComposing)
                 Spacer()
                 Toggle("源表达式", isOn: $isSourceVisible)
+                    .accessibilityIdentifier("formula.source.toggle")
                     .toggleStyle(.button)
                     .controlSize(.small)
                     .help("编辑可复制的纯文本或 LaTeX 输入")
