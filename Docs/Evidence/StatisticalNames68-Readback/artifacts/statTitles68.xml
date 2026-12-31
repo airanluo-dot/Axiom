@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="94" failures="0" time="26.194117417">
+<testcase classname="AxiomAutomationTests.StatisticalChartRenderingTests" name="testHistogramSVGBarsRepresentContiguousIntervalsAndDensity" time="0.046137395">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalChartRenderingTests" name="testDotSVGPreservesEachObservationAndSwitchesOnlyDisplayedPositions" time="0.049472432">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalChartRenderingTests" name="testBoxSVGUsesMooreMcCabeQuartilesAndExplicitOutlierMode" time="0.049774983">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalChartRenderingTests" name="testSelectedChartExportReportsRenderedScopeAndWritesActualSVG" time="0.049731112">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalChartRenderingTests" name="testSVGRetainsEscapedLabelsAndRejectsInvalidDataOrStyle" time="0.049872076">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalFenceRenderingTests" name="testSVGKeepsTheActualOutsideObservationAsOneDetachedMark" time="0.041363734">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalFenceRenderingTests" name="testSVGWhiskerEndsAtTheActualInlier" time="0.046825767">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testCollapsedWhiskersStayLinesAndDoNotConsumeAnotherDotColor" time="0.071821154">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testCancelledStatisticalExportDoesNotReturnAPartialDrawing" time="0.07199483">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testBlockIdentitySelectsItsOwnOptionsAndDocumentViewport" time="0.072350432">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors" time="0.055659221">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testExplicitPartialOptionsReplaceRatherThanMergeStoredSettings" time="0.065564066">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testInvalidAndAmbiguousBlockSelectionDoesNotChooseAnotherSource" time="0.044390905">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testStatisticalExportKeepsUnselectedDataBranchesUnevaluated" time="0.049491471">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceContractTests" name="testInvalidConfigurationDoesNotOverwriteAnExistingExport" time="0.049903189">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceTests" name="testInvalidMetadataAndUnresolvableBoxNeverPersist" time="0.046812959">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceTests" name="testMissingAndConflictingInputsReturnStructuredSelectionErrors" time="0.042342651">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testExactFenceSeparatesAnOutlierEvenWhenDisplayCoordinatesCoincide" time="0.085920055">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testActionsSaveAndReopenKeepTypedSourcesAndBuiltinIdentity" time="0.117261576">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceTests" name="testSelectingAPrimitiveByIdentityPassesTheOriginalSourceToTheRenderer" time="0.120701141">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotPersistenceTests" name="testReopenedSelectionSuppliesOnlyItsOwnSavedOptions" time="0.145575747">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testExactValuesOnBothSidesOfABinEdgeAreNotRoundedBeforeClassification" time="0.107471471">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testExistingAlignmentDensityPositionAndBoxOptionsAreShared" time="0.040212139">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testIndependentCancellationRemainsAnError" time="0.046025313">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testLegalFiveThousandDigitBinDisplacementsRetainTheirClassification" time="0.049423509">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testPlanningAndInteractionDescriptionDoNotCallTheDataFunction" time="0.040130098">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testProjectedCachesCannotChangeTypedObservationsAndZeroKeepsItsSign" time="0.04783508">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalSummaryInputTests" name="testMixedInputsAndKnownSigmaRetainTheirStatisticalMeaning" time="0.045559825">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalSummaryInputTests" name="testSummaryTMatchesOriginalObservationsWithoutSynthesizingSamples" time="0.032761451">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testListErrorsKeepTheirPathsAndVertexBudgetDoesNotPublishPartialGeometry" time="0.120363703">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalPlotWorkspaceTests" name="testNonstatisticalRoutesReuseThePreparedDefinitionContext" time="0.120422545">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalSummaryInputTests" name="testAmbiguousOrInsufficientSummariesFailExplicitly" time="0.093746144">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalValueBridgeTests" name="testDistributionMembersPreserveDiscreteEndpointAndMassSemantics" time="0.043021956">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalBinEdgeTests" name="testDotStacksUseTheSameUnroundedMembership" time="0.0445819">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalBinEdgeTests" name="testLeftAlignedUpperEdgeDoesNotAbsorbTheLowerObservation" time="0.030598068">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalBinEdgeTests" name="testCenteredUpperEdgeUsesOriginalWidthBeforeProjection" time="0.088585015">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalValueBridgeTests" name="testInferenceNullAndConfidenceRecomputeWithSummaryEquivalence" time="0.116930243">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testBoxplotOutliersUseOriginalQuartilesAndInclusiveFences" time="0.024820759">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalBinEdgeTests" name="testNegativeAndAdjacentRepresentableControlsKeepTheirSide" time="0.061682899">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testHistogramCountRelativeAndDensityConserveObservationsAndMass" time="0.036225808">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalValueBridgeTests" name="testTwoSampleAndCategoricalTestsUseSharedNumericalResults" time="0.165328378">
+</testcase>
+<testcase classname="AxiomAutomationTests.StatisticalValueBridgeTests" name="testPersistedSeedAndProfessionalTypedValuesAgreeWithAgentEvaluation" time="0.175067716">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testDotplotKeepsSourceValuesWhileBinningCoordinatesAndStacks" time="0.075590386">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testHistogramEdgeTiesAndAdjacentFloatingValuesAreDistinct" time="0.028955962">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testPlotsDoNotRequireFiniteUnusedVarianceOrSum" time="0.027341305">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testHistogramOriginAlignmentAndWidthDefault" time="0.051810978">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testMooreMcCabeQuartilesForOddEvenAndSmallSamples" time="0.074295946">
+</testcase>
+<testcase classname="AxiomNumericsTests.StatisticalPlotTests" name="testInvalidAndUnrepresentableGridFailsWithoutIntegerTraps" time="0.085578922">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalPlotTests" name="testExactBoxOutlierRemainsADisconnectedNativeDot" time="0.049740081">
+</testcase>
+<testcase classname="AxiomAppTests.GraphExampleRequestTests" name="testPreviouslySavedOrChangedWorkspaceCannotBeReplacedByALateRead" time="0.066024706">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalPlotTests" name="testHistogramClippingPreservesOriginalFillColors" time="0.061149232">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalPlotTests" name="testFamilyColorsKeepFailedPathsAndActualDotPositions" time="0.099194459">
+</testcase>
+<testcase classname="AxiomAppTests.GraphExampleRequestTests" name="testEditableGraphIsIndependentWithBothExactIntersectionsAndUndo" time="0.175650639">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalPlotTests" name="testWidthFamilyPreviewPreservesActualMemberCounts" time="0.046150252">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testConfiguredPreviewRetainsTheOriginalSourceAndRejectsInvalidSettings" time="0.099522765">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalPlotTests" name="testInspectorAndPreviewUseActualStatisticalMetadata" time="0.230795637">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testNativeInspectorUsesReopenedDotAndBoxSettings" time="0.071251449">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testNativeInspectorUsesReopenedHistogramSettings" time="0.072944375">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testNativePrimitiveColorsReuseThePreparedDefinitions" time="0.130003469">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testNativeStatisticalColorsReuseThePreparedDefinitions" time="0.099975469">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testStatisticalDotPolicyRetainsOriginalPaletteAndStationaryCurvePolicy" time="0.092783338">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalPlotTests" name="testStatisticalSelectionKeepsPointAndFunctionInspection" time="0.53445385">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testMissingHandwritingTextDoesNotInventAProposalForManualCorrection" time="0.077231556">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testAutomaticSelectionRespectsVisibilityOriginalDomainAndDocumentRange" time="0.205103837">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testReviewTracksAdoptedLayoutSeparatelyFromPrimaryTextAndCalculatedCorrection" time="0.097541942">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testReviewRecordRetainsExactSourceAndOnlyInsertsCorrectedText" time="0.144246929">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testRoleTransferPreservesAssignmentsAndDoesNotRepurposeOtherBlocks" time="0.110773915">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testComponentFamiliesRetainTheirOriginalPaths" time="0.044893469">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testConstructorsRetainTheDataListAndDefaultWidth" time="0.088435587">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testShortcutGraphSelectionReportsTheSameIDsAndPoints" time="0.191216888">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testNativeCurveColorsReuseThePreparedDefinitions" time="0.836531121">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testDecodingRevalidatesTheFullDescriptor" time="0.089711397">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testDescriptorArithmeticCannotMasqueradeAsAScalarOrMatrix" time="0.120924645">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStudentPlotWorkflowTests" name="testTypedConversionAndSecondGraphAutomaticallyFindBothCrossingsAfterReopen" time="0.351524193">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testLargeLegalSourceKeepsAllDigitsAndRealZeroSign" time="0.149757488">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testSelectedBranchesUseTheActualDataWithoutSpeculativeCallbacks" time="0.053075677">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testFiniteDomainAndUnrepresentableNonzeroSourcesRemainErrors" time="0.173538741">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testUserOverridesAndExplicitBuiltinHaveDifferentDispatch" time="0.035883644">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testOnlyTheWidthArgumentBroadcasts" time="0.171506749">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testDistributionRandomBackendReceivesExactSeedAndValidatesShape" time="0.05899833">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testFunctionRandomSeedsUseTheirOwnArgumentsAndRestoreCallerState" time="0.046243185">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testDistributionConstructorsValidateAndPreserveDataArguments" time="0.126478855">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testMemberSelectorsAreNotFreeVariablesAndSurviveSubstitution" time="0.047339744">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testStatisticalModelsRoundTripWithoutLosingOriginalInputs" time="0.080380206">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testRandomSamplingIsReproducibleBoundedAndPreservesExactChoices" time="0.083740042">
+</testcase>
+<testcase classname="AxiomDocumentTests.StatisticalPlotConfigurationTests" name="testEveryOptionAndOriginalSourceSurviveTheBundledSchemaCodec" time="0.044235623">
+</testcase>
+<testcase classname="AxiomDocumentTests.StatisticalPlotConfigurationTests" name="testInvalidSaveCannotReplaceAValidConfiguredDocument" time="0.065331963">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalValueTests" name="testGeometryArgumentsRetainReproducibleFunctionSampling" time="0.216903374">
+</testcase>
+<testcase classname="AxiomDocumentTests.StatisticalPlotConfigurationTests" name="testInvalidTypesDomainsAndUnresolvableDimensionsFailExplicitly" time="0.059013756">
+</testcase>
+<testcase classname="AxiomDocumentTests.StatisticalPlotConfigurationTests" name="testOmittedAndPartialObjectsKeepTheDocumentedDefaults" time="0.059528496">
+</testcase>
+<testcase classname="AxiomDocumentTests.StatisticalPlotConfigurationTests" name="testUndoRedoRestoresOptionsWithoutRewritingTheFormula" time="0.050106874">
+</testcase>
+<testcase classname="AxiomDocumentTests.StatisticalPlotConfigurationTests" name="testUnknownNestedOptionsAreRejectedInsteadOfSilentlyDiscarded" time="0.078114869">
+</testcase>
+<testcase classname="AxiomMathTests.StatisticalPlotExpressionTests" name="testWidthFamiliesHaveAnAggregateObservationBudget" time="3.020834516">
+</testcase>
+<testcase classname="AxiomAppTests.NativeStatisticalSettingsTests" name="testNativeInequalityColorsReuseThePreparedDefinitions" time="14.13799567">
+</testcase>
+</testsuite>
+</testsuites>

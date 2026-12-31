@@ -1,0 +1,17 @@
+test_actual_controls_apply_undo_and_redo_cannot_be_omitted_or_replaced (__main__.StatisticalSettingsControls.test_actual_controls_apply_undo_and_redo_cannot_be_omitted_or_replaced) ... ok
+test_actual_point_copy_receipt_rejects_unchanged_clipboard_or_injected_text (__main__.StatisticalSettingsControls.test_actual_point_copy_receipt_rejects_unchanged_clipboard_or_injected_text) ... ok
+test_all_four_native_canvas_receipts_and_negative_probes_are_required (__main__.StatisticalSettingsControls.test_all_four_native_canvas_receipts_and_negative_probes_are_required) ... ok
+test_attachment_transport_preserves_both_ui_files_and_rejects_bad_child_binding (__main__.StatisticalSettingsControls.test_attachment_transport_preserves_both_ui_files_and_rejects_bad_child_binding) ... ok
+test_byte_snapshots_reject_missing_or_reordered_states_and_digest_timestamp_changes (__main__.StatisticalSettingsControls.test_byte_snapshots_reject_missing_or_reordered_states_and_digest_timestamp_changes) ... ok
+test_complete_synthetic_receipt_accepts_repeated_redo_revision_without_claiming_ui (__main__.StatisticalSettingsControls.test_complete_synthetic_receipt_accepts_repeated_redo_revision_without_claiming_ui) ... ok
+test_configured_document_rejects_source_style_identity_or_other_changes (__main__.StatisticalSettingsControls.test_configured_document_rejects_source_style_identity_or_other_changes) ... ok
+test_configured_geometry_rejects_a_default_or_incomplete_graph (__main__.StatisticalSettingsControls.test_configured_geometry_rejects_a_default_or_incomplete_graph) ... ok
+test_fixed_settings_reference_preserves_default_inputs_and_original_mathematics (__main__.StatisticalSettingsControls.test_fixed_settings_reference_preserves_default_inputs_and_original_mathematics) ... ok
+test_original_file_parent_binding_and_actual_final_file_are_required (__main__.StatisticalSettingsControls.test_original_file_parent_binding_and_actual_final_file_are_required) ... ok
+test_receipts_bind_both_documents_to_the_real_ui_output_directory (__main__.StatisticalSettingsControls.test_receipts_bind_both_documents_to_the_real_ui_output_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.140s
+
+OK
+AXIOM_STATISTICAL_SETTINGS_CONTROLS {"sourceRoot": "/workspace/Axiom", "sourceCommit": "435b3e1678ec68ed646d153bb47b3f59fe19478d", "sourceWorktreeChanges": ["M .github/workflows/student-ui-validation.yml", " M Sources/AxiomApp/Views/WorkspaceInspector.swift", " M Tests/AxiomStudentUITests/StudentWorkflowUITests.swift", " M script/check_native_methods.py", " M script/native_statistical_settings_evidence.py", " M script/test_native_statistical_settings_controls.py", " M script/test_native_statistical_ui_controls.py", " M script/verify_native_statistical_document.py", "?? Sources/AxiomApp/Views/NativeStatisticReadout.swift", "?? Tests/AxiomAppTests/NativeStatisticReadoutTests.swift"], "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c", "testsRun": 11, "failures": 0, "errors": 0, "skipped": 0, "passed": true, "scope": "synthetic verifier rejection controls only; no native app or helper execution", "nativeUIExecuted": false, "swiftCompile": "not-run", "helperProcesses": "not-run", "physicalMacAcceptance": "pending"}
