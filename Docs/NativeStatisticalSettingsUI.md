@@ -68,7 +68,7 @@ python3 script/test_native_statistical_settings_controls.py --output artifacts/n
 
 ## 当前状态
 
-本提交保存原生操作及校验器，尚未执行新增设置/复制的 Mac 编译或行为验证。Picker 层级、Save As 在当前 DocumentGroup 中的实际行为、焦点与 Undo 分组、画布颜色/位置、原生选择复制及系统重开时序，均待主线程下一次统一 Mac。便携控制的实际结果另存原日志与证据，不以计划命令代替执行。
+代码提交为 `1024dd27f8c92ecbbb8854c396f28c6f045436fc`。新增设置/复制的 Mac 编译或行为验证尚未执行。Picker 层级、Save As 在当前 DocumentGroup 中的实际行为、焦点与 Undo 分组、画布颜色/位置、原生选择复制及系统重开时序，均待主线程下一次统一 Mac。实际便携控制已在 [run 52959481986](https://github.com/airanluo-dot/Axiom/actions/runs/52959481986/job/163968532945) 的 Ubuntu 26.04.1 完成：新增设置/复制校验器 10 方法、默认统计 7 方法、旧附件 16 控制与 12 方法、自动保存 21 控制、历史归档 2 方法全部通过。实际 sourceCommit 为上述代码提交，工作区干净，指纹 `33efb17df6460b1a53c30e97ad278c1d907dcc4df9c2c44b00cceb57ef966f95`。原始带时间戳日志和结构摘要保存在 [NativeStatisticalSettingsUI-Controls-1024dd2.log](Evidence/NativeStatisticalSettingsUI-Controls-1024dd2.log) 与 [NativeStatisticalSettingsUI-Controls-1024dd2.json](Evidence/NativeStatisticalSettingsUI-Controls-1024dd2.json)。这次任务没有运行 Swift、App 或 helpers，不能据此标原生能力通过。
 
 Build 67 的原生 point readout 组件测试已有真实失败，主线程正在专门诊断；原学生实际 UI 测试结果与组件失败分开记录。本增量不删改组件断言。Finder 实际选中 URL 仍 not-run；全部 358 项最终验收及用户物理体验仍 pending。
 
