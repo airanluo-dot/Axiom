@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2db91f66e83f9e2dff4db6bac652095da089e939",
+  "sourceFingerprint": "8fc2573c7c49a600a6497dea80f4cf351a9fcc0c5f05df729f7cd9fde8833e29",
+  "productBase": "8f95e2a11662d4fe896e1cf02ca85c9e9dd54c8e",
+  "beforeSource": "240b644b5df4e241af3e14e2ace2e79c1766f1a1",
+  "beforeEvidenceCommit": "8f5047ca07c33535a4c71917be1b919823067097",
+  "productCommit": "f2b63c6a7c63e99b3691281c8cbd03a8feb9e6b2",
+  "capabilityTransitionCommit": "2db91f66e83f9e2dff4db6bac652095da089e939",
+  "runID": 52996333964,
+  "jobID": 164091236641,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52996333964",
+  "environment": {
+    "sourceCommit": "2db91f66e83f9e2dff4db6bac652095da089e939",
+    "baseSource": "8f95e2a11662d4fe896e1cf02ca85c9e9dd54c8e",
+    "sourceFingerprint": "8fc2573c7c49a600a6497dea80f4cf351a9fcc0c5f05df729f7cd9fde8833e29",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/GaussianMatrix.swift",
+      "Sources/AxiomMath/MathMatrix.swift"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "productChanges": [
+    "Sources/AxiomMath/GaussianMatrix.swift",
+    "Sources/AxiomMath/MathMatrix.swift"
+  ],
+  "xctest": {
+    "count": 78,
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0,
+    "retainedMethodCount": 62,
+    "newMethodCount": 16
+  },
+  "newReference": {
+    "caseCount": 48,
+    "cliPassed": 48,
+    "mcpPassed": 48,
+    "verificationIssues": [],
+    "fixtureSHA256": "95448b8f3f75bff95dae2abf78365ee60c9eeeaff7c0e6b4cb3363e0cb97e726",
+    "scriptSHA256": "0b0f7c6553cd79f9596f60c6e78a054d7166ce7665bddcc0be12fcddad40ba83"
+  },
+  "retainedReferences": [
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "count": 32,
+      "cli": 32,
+      "mcp": 32,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "count": 7,
+      "cli": 7,
+      "mcp": 7,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "count": 27,
+      "cli": 27,
+      "mcp": 27,
+      "passed": true
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "count": 97,
+      "cli": 97,
+      "mcp": 97,
+      "passed": true
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "count": 124,
+      "cli": 124,
+      "mcp": 124,
+      "passed": true
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "count": 20,
+      "cli": 20,
+      "mcp": 20,
+      "passed": true
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "count": 32,
+      "cli": 32,
+      "mcp": 32,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-rref/ReferenceResults.json",
+      "count": 31,
+      "cli": 31,
+      "mcp": 31,
+      "passed": true
+    }
+  ],
+  "nativeABI": {
+    "rref": 26,
+    "rrefPassed": 26,
+    "rationalInverse": 42,
+    "rationalInversePassed": 42,
+    "gaussianDeterminant": 20,
+    "gaussianInverse": 10,
+    "backendVersion": "3.6.0",
+    "allPassed": true
+  },
+  "binarySHA256": {
+    "axiom": "088ff30bef92ffa2fc788cb44e0ab1cb2c58fbe6ac3598d1636f5ef7cae0f34a",
+    "axiom-mcp": "e9e8d40460cbc6a5da4084b79aa1bc1c792fd86c81971a817e2c5755d838d19b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+  },
+  "unchanged": {
+    "fixedFileCount": 26,
+    "fixedSource": "240b644b5df4e241af3e14e2ace2e79c1766f1a1",
+    "fixedDifferences": [],
+    "fixtureAndNewMethodsUnchanged": true,
+    "cBridgeAndHeaderUnchanged": true
+  },
+  "capabilityTransition": {
+    "caseID": "nonreal-rank-remains-explicit",
+    "requestUnchanged": true,
+    "newExpectedExactRank": 1,
+    "eigenRefusalUnchanged": true,
+    "allOtherThirtyRREFCasesUnchanged": true,
+    "originalFixtureSHA256": "5eacc64fc1fd98ac929291e13a37173655b8492fcecc3196c636f274cf0cd3e5",
+    "currentFixtureSHA256": "6b09b0cce42f290d34eb43f645a1a5c8bc73ad4c0660df96593de43e78ca756d",
+    "originalTestsSHA256": "5b25b8696a4e1b11c8ffe16e11c2df5149a41d7836a2893ec2d3af67962f9472",
+    "currentTestsSHA256": "9c5997ae1641c6cb3d4fa126bed41aa2adb26fc6cfb6ea0668df7e8035df7873",
+    "rawBytesInValidationReceipt": true
+  },
+  "artifact": {
+    "id": 18342991372,
+    "name": "ComplexMatrixSpaces-2db91f66e83f9e2dff4db6bac652095da089e939",
+    "size_in_bytes": 1725851,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18342991372",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18342991372/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:09:25Z",
+    "expires_at": "2027-01-14T16:09:23Z",
+    "updated_at": "2026-12-31T16:09:25Z",
+    "digest": "sha256:bdba6603af51ebaaa917fc2fc7e5655c5cb2526ff172bde8c5423ec1087aadab",
+    "workflow_run": {
+      "id": 52996333964,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-spaces-20261231",
+      "head_sha": "2db91f66e83f9e2dff4db6bac652095da089e939"
+    }
+  },
+  "files": {
+    "Docs/Evidence/ComplexMatrixSpaces-After-2db91f-Job.log": {
+      "sha256": "cbbeabf7c25fc470153157b2aac9df5df56c80cf39c2ee1105419e5adcda2f96",
+      "bytes": 2205173
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-After-2db91f-Validation.json": {
+      "sha256": "b66dcef9bf7102c1b2307b71145893160105adaf94114735a77fbe9a264c8f08",
+      "bytes": 1406385
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-After-2db91f-Reference.json": {
+      "sha256": "7ac998f6f5c3800c6440d8aa611bd488270b7fb555940bb18a376f3f3468186a",
+      "bytes": 629995
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-After-2db91f-Tests.xml": {
+      "sha256": "18f756efe96d10cbaa7905ac892621b7b8a390de193bc14a919859f47d41cf0b",
+      "bytes": 12566
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-After-2db91f-RREFABI.json": {
+      "sha256": "8fd13b1ce821c96f02274869d76de3f856017af757e5eb687b77cdda6e552bb0",
+      "bytes": 216779
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-After-2db91f-NativeMath.json": {
+      "sha256": "a362549e766a32db509482de8aa0a9c19ce59fa00e169a53b4ba6f4425db176a",
+      "bytes": 7075
+    }
+  },
+  "evidenceValid": true,
+  "passed": true,
+  "verificationIssues": [],
+  "nativeExecuted": false,
+  "fullFeatureAcceptance": false,
+  "scope": "Actual Linux Swift/CLI/MCP and linked C ABI verification of nonreal matrix rank and vector spaces. No new Mac or native UI run; original 358 requirements and strict release gates remain unchanged.",
+  "rawRecordNote": "The complete original job log is preserved byte for byte as fetched. Its embedded base64 receipt was decoded after removing only timestamp prefixes, including one timestamp-prefixed BOM introduced between log chunks; no receipt payload was altered. Standalone RREFABI and NativeMath bytes match their collector-recorded SHA256 values. The rational inverse ABI data and its original-file SHA256 are preserved inside the raw validation receipt."
+}

@@ -119,9 +119,9 @@ permanent source-bound evidence. Its retained rank refusal was a real
 missing capability, not a requirement that rank remain unsupported.
 
 After actual implementation, the existing case ID
-nonreal-rank-remains-explicit will keep its exact request and become a
-single positive rank-one assertion. The corresponding old XCTest will
-replace only that rank refusal with the exact integer assertion. The
+nonreal-rank-remains-explicit keeps its exact request and has become a
+single positive rank-one assertion. The corresponding old XCTest
+replaces only that rank refusal with the exact integer assertion. The
 eigen refusal, every other original case, input and tolerance remain
 unchanged. The collector preserves the exact before/after bytes and checks
 that these are the only two authorized capability-transition edits. It
@@ -152,6 +152,61 @@ condition or random operation is reevaluated while extracting a basis.
 The 48 new protocol cases and 16 new methods remain byte-identical to the
 before source. [The explicit rank transition](ComplexMatrixSpacesRankTransition.md)
 documents the sole former rejection upgraded in the earlier RREF corpus.
-The after workflow now checks these exact source differences and all
-78 selected methods. No after execution is claimed at this implementation
-checkpoint; Linux and Mac results must remain separately identified.
+The after workflow checks these exact source differences and all
+78 selected methods. Its actual Linux result is recorded below; Mac
+results remain separately identified.
+
+## Actual after result
+
+Source 2db91f66e83f9e2dff4db6bac652095da089e939 ran in
+[52996333964](https://github.com/airanluo-dot/Axiom/actions/runs/52996333964),
+job 164091236641. The actual source fingerprint is
+8fc2573c7c49a600a6497dea80f4cf351a9fcc0c5f05df729f7cd9fde8833e29.
+The clean Linux x86_64 checkout used Swift 6.2.4 and the locked FLINT
+3.6.0 library. It changed only GaussianMatrix.swift and MathMatrix.swift
+under Sources relative to the verified RREF base.
+
+The exact XML records 78/78 passed methods, zero failed methods and no
+skips. All 16 new methods passed alongside the original 62 methods.
+The 48 fixed independent reference cases passed 48/48 through each actual
+CLI and MCP helper. The original 31 RREF cases also passed, with the one
+explicit rank-capability transition described above. The 32+7 inverse,
+27 determinant, 97 typed matrix, 124 range, 20 eigen and 32 lazy cases
+all passed through each helper. The linked C ABI controls passed
+26 RREF, 42 rational inverse, 20 Gaussian determinant and 10 Gaussian
+inverse checks. These C checks executed on Linux, not Darwin.
+
+All 26 protected files match their fixed before source byte for byte.
+This includes the new 48-case fixture, its checker, all 16 new methods,
+and the unchanged native RREF bridge and verifier. The collector records
+evidenceValid=true, passed=true and no verification issues. The authorized
+rank assertion transition is checked separately against the complete
+preserved original fixture and XCTest bytes. No check accepts both a
+failure and a successful mathematical result.
+
+[The after manifest](Evidence/ComplexMatrixSpaces-After-2db91f.json) links
+the permanent complete job log, raw validation receipt, exact XML,
+original requests and replies, actual binary and adjacent-resource hashes,
+and native receipts. The previous failed source, original responses and
+all original failed assertions remain in the before manifest. The after
+product commit is f2b63c6a7c63e99b3691281c8cbd03a8feb9e6b2; the subsequent
+2db91f66e83f9e2dff4db6bac652095da089e939 records the explicit assertion
+transition and the after workflow, rather than changing the new cases.
+
+For the next complete Linux and Mac reference run, register the existing
+command once:
+
+```sh
+python3 script/test_complex_matrix_spaces_reference.py --binary-dir .build/debug
+```
+
+It has 48 fixed cases and writes
+artifacts/complex-matrix-spaces/ReferenceResults.json. Keep the existing
+31-case RREF checker and 26-case native RREF verifier registered as well;
+this module does not introduce another C ABI. The focused collector
+expects its specific 78-method XML and must not be applied as a count
+gate to an unrelated complete-suite XML.
+
+The current result does not prove Mac execution, native UI behavior,
+complete matrix acceptance or release readiness. Full MAT-017 and the
+original 358 requirements remain subject to their existing acceptance.
