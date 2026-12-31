@@ -5087,6 +5087,12 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-167527a.json",
           "scope": "Darwin 17 native polynomial solves per helper including both original exact-root cases."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
+          "record": "Docs/Evidence/Cloud-Sturm67.json",
+          "scope": "Exact zero counts remove empty quartic branches after original-domain exclusion. Repeated factors, closed endpoints, large inputs and cancellation tested."
         }
       ]
     },
@@ -5460,6 +5466,12 @@
           "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
           "record": "Docs/Evidence/Cloud-PolynomialExclusions.json",
           "scope": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
+          "record": "Docs/Evidence/Cloud-Sturm67.json",
+          "scope": "A dedicated learning event retains unresolved sibling factors and original candidates. No numeric sample is used as an absence proof."
         }
       ]
     },
@@ -10064,10 +10076,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "c28f3b115843fee2e7b3c4fad1a34729ddd13ec3",
+    "implementationParent": "df9475f478869c481cb89f1c9eb2ca742095c975",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Position cues now encode height as frequency and horizontal location with equal-power stereo gains inside each 55 ms buffer. The app creates the engine only when needed, detaches a failed start, uses a monotonic clock, stops on dismissal and releases an idle engine. Turning on audio with an active point plays that actual point. Tests measured rising zero crossings, both channel extremes, center equality, power and silence at the boundaries. 16 XCTest, 3 Swift Testing and 39 tone cases per helper passed. No audio device or Mac renderer was used in this Linux run.",
+    "validation": "Reproduced four failing methods and 5/22 cases per helper on the original inputs. The shared solver now calls the existing FLINT Sturm adapter on verified irreducible quartic factors. A zero count discharges only that factor. A positive count supplies no root coordinates, and an unsupported higher degree still has no completeness claim. A new bilingual derivation step reports only the proof obtained in the same solve. All 70 focused XCTest and all 22 fixed cases per helper passed. The original 17 solver, 39 exclusion, 27 quadratic projection and 21 factor checks passed in both interfaces. The native root count ABI passed 28 checks on Linux.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10192,8 +10204,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-TraceCue67.json",
+    "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-Sturm67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

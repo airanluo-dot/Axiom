@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## Sturm67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `df9475f478869c481cb89f1c9eb2ca742095c975`. The source fingerprint is
+`0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504`. [Results and commands](Evidence/Cloud-Sturm67.json)
+and [raw outputs](Evidence/Cloud-Sturm67.zip) are from Linux before the push.
+
+Reproduced four failing methods and 5/22 cases per helper on the original inputs. The shared solver now calls the existing FLINT Sturm adapter on verified irreducible quartic factors. A zero count discharges only that factor. A positive count supplies no root coordinates, and an unsupported higher degree still has no completeness claim. A new bilingual derivation step reports only the proof obtained in the same solve. All 70 focused XCTest and all 22 fixed cases per helper passed. The original 17 solver, 39 exclusion, 27 quadratic projection and 21 factor checks passed in both interfaces. The native root count ABI passed 28 checks on Linux.
+
+The independent [baseline](https://github.com/airanluo-dot/Axiom/actions/runs/52961776745/job/163976097863) ran a narrower set and found the same four failures. The combined reference runner now includes test_sturm_zero_root_solve_reference.py for both platforms. Confirm the actual packaged Mac and Linux results after integration.
+
 ## TraceCue67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `c28f3b115843fee2e7b3c4fad1a34729ddd13ec3`. The source fingerprint is

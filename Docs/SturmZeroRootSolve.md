@@ -1,0 +1,79 @@
+# Exact zero-real-root factor proofs in equation solving
+
+## Scope and current checkpoint
+
+This work remains part of the complete Axiom 0.1.0 Beta 1 target.
+CAS-001 and CAS-015 are not fully accepted. No version, release policy, native
+runtime or Mac workflow is changed.
+
+The isolated branch is `codex/sturm-zero-root-solve-20261231`.
+The initial product source is `db1851c0ef4a4b7776a695a1b85d880fada6e07c`.
+The initial checkpoint adds seven XCTest methods, 22 fixed CLI/MCP cases,
+a test-only independent checker and a branch-limited Linux workflow.
+It does not change product source. No execution result is claimed at this
+checkpoint; the actual before run and complete original failures will be saved
+before any product repair.
+
+## Defect and existing implementation boundary
+
+`NumericalCalculus.swift` currently marks every factor above degree two as
+unresolved, even when no real root exists. Numerical sampling appropriately
+cannot prove absence. The existing verified FLINT factorization already supplies
+integer, squarefree irreducible factors, and the existing
+`RationalPolynomialFactorization.Factor.realRootCount()` adapter calls FLINT's
+Sturm real-root count for degree at most four. It is not currently used by
+equation solving.
+
+The intended repair will discard only a factor whose actual exact count is zero.
+A positive count does not isolate roots and must not promote numerical candidates
+to exact or complete results. Factors outside the narrow existing ABI retain the
+existing unresolved branch. Cancellation, native coefficient/working budgets,
+original exclusions, exact interval checks and every other factor branch remain
+part of the solve.
+
+The same execution will record a zero-real-root observation for learning output.
+The explanation will report the verified count, not invent FLINT's internal
+Sturm sequence or run a second independent solve.
+
+## Fixed independent references
+
+`Docs/ValidationCases/SturmZeroRootSolve.json` contains 22 immutable inputs and
+expectations. Test-only Python Fraction arithmetic verifies the exact positive
+sum-of-squares certificates for the nonvanishing factors. For example:
+
+\[
+x^4+x+1=(x^2-1/2)^2+(x+1/2)^2+1/2>0.
+\]
+
+The suite includes reflection, translation, nonzero rational/negative content,
+multiple factors, multiplicity, original and cancelled rational poles,
+irrational poles, known linear/quadratic roots, a closed endpoint and a
+restricted interval. Cubic and quartic real-root controls retain incomplete
+results, as does a degree-six positive irreducible factor outside the narrow
+bridge. Empty original domains and same-execution learning branches are checked.
+
+Rational and quadratic display coordinates retain the existing 8-ULP allowance.
+Only unresolved numerical cubic/quartic controls use the existing solver
+reference's 1e-8 absolute allowance. No original fixture or tolerance is changed.
+The original 17 native factor-solver, 39 exclusion and 27 quadratic-projection
+cases run independently even when the new before assertions fail.
+
+## Reproduction and evidence
+
+```sh
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+python3 script/version.py
+swift build --jobs 2 --product axiom
+swift build --jobs 2 --product axiom-mcp
+swift test --parallel --jobs 2 --filter 'SturmZeroRootSolveTests|NativePolynomialSolveTests|LearningPolynomialSolveTests|RationalFactorSolverTests|SolverDomainPrecisionTests|SquareFreeSolverTests' --xunit-output artifacts/sturm-zero-root-solve/Tests.xml
+python3 script/test_sturm_zero_root_solve_reference.py --binary-dir .build/debug
+python3 script/test_native_polynomial_solve_reference.py
+python3 script/test_polynomial_exclusions_reference.py
+python3 script/test_quadratic_projection_reference.py
+```
+
+The dedicated receipt retains actual source/fingerprint, raw requests and
+responses, binary/resource SHA256, XCTest XML and fixed-file hashes. All
+independent failures remain failures. Linux evidence does not establish Darwin,
+native UI, all algebraic completeness or complete feature acceptance.

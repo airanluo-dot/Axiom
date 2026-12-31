@@ -9,7 +9,7 @@ public struct RationalPolynomialFactorization: Sendable {
         public let coefficients: [Rational]
         public let multiplicity: Int
 
-        /// An exact count, not a root approximation. This narrow geometry
+        /// An exact count, not a root approximation. This shared native
         /// helper supports only the squarefree integer factors of degree≤4
         /// returned by the established factorization backend.
         public func realRootCount() throws -> Int {

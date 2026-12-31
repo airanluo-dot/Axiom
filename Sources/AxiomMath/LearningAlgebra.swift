@@ -24,7 +24,7 @@ extension MathEngine {
         var steps: [DerivationStep] = []
         var rationalBranches: [Rational] = []
         var multiplicities: [Rational: Int] = [:]
-        var remaining: [Polynomial] = []
+        var remaining: [(polynomial: Polynomial, provenEmpty: Bool)] = []
         var completedBranches: [String] = []
         var pendingBranches: [String] = []
         func step(_ before: String, _ after: String, _ rule: String, _ english: String, _ chinese: String) {
@@ -102,14 +102,19 @@ extension MathEngine {
                 step(branches(before.expression(variable: variable).description + " = 0"), branches(alternatives), "zero-product-factor-branches",
                      "The content \(content) is nonzero. A product is zero exactly when at least one factor is zero; a repeated factor adds no distinct root. Keep every factor branch and all earlier rational candidates, then apply the original-domain and exact interval checks.",
                      "常数因子 \(content) 非零。乘积为零当且仅当至少一个因式为零，重复因式不增加不同的根。保留每个因式分支及此前的有理候选，再检验原定义域与精确区间。")
-            case .remainder(let polynomial): remaining.append(polynomial)
+            case .remainder(let polynomial, let provenEmpty): remaining.append((polynomial, provenEmpty))
             }
         }
-        for (index, polynomial) in remaining.enumerated() {
+        for (index, branch) in remaining.enumerated() {
+            let polynomial = branch.polynomial
             try Task.checkCancellation()
-            pendingBranches = remaining.dropFirst(index + 1).map { $0.expression(variable: variable).description + " = 0" }
+            pendingBranches = remaining.dropFirst(index + 1).map { $0.polynomial.expression(variable: variable).description + " = 0" }
             let standard = polynomial.expression(variable: variable).description + " = 0"
-            if polynomial.degree == 0 {
+            if branch.provenEmpty {
+                step(branches(standard), branches(nil), "native-sturm-no-real-roots",
+                     "FLINT counted zero real roots of this square-free integer factor by Sturm's theorem. This excludes only this factor, over every real interval. Other branches and all original domain restrictions remain.",
+                     "FLINT 用斯图姆定理精确判定该无重根整系数因式的实根数为零。在任意实区间内都可以排除此分支，其他分支和原式的定义域限制仍须保留。")
+            } else if polynomial.degree == 0 {
                 if polynomial.coefficients[0].isZero {
                     step(branches(standard), "0 = 0", "identity",
                          "The equality is an identity wherever its original expression is defined.",

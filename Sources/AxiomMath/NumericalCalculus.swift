@@ -37,6 +37,7 @@ public struct EquationSolution: Codable, Sendable, Equatable {
 struct PolynomialSolveFactor: Sendable {
     let polynomial: Polynomial
     let multiplicity: Int
+    let provenEmpty: Bool
 }
 
 enum PolynomialSolveEvent: Sendable {
@@ -46,7 +47,7 @@ enum PolynomialSolveEvent: Sendable {
     case rationalFactor(before: Polynomial, root: Rational, after: Polynomial)
     case squareFreeReduction(before: Polynomial, repeated: Polynomial, after: Polynomial)
     case nativeFactorization(before: Polynomial, content: Rational, factors: [PolynomialSolveFactor])
-    case remainder(Polynomial)
+    case remainder(Polynomial, provenEmpty: Bool = false)
 }
 
 public struct ODEPoint: Codable, Sendable, Equatable {
@@ -336,22 +337,30 @@ extension MathEngine {
                     rationalFactorsRemoved += 1
                 } while allowedNumerator.degree > 0 && allowedNumerator.value(at: root).isZero
             }
-            var remainingFactors = [allowedNumerator]
+            var remainingFactors = [PolynomialSolveFactor(polynomial: allowedNumerator, multiplicity: 1, provenEmpty: false)]
             var nativeFactorCount = 0
             if allowedNumerator.degree > 2 {
-                let factorization = try NativePolynomial.factor(allowedNumerator.coefficients)
-                let factors = factorization.factors.map {
-                    PolynomialSolveFactor(polynomial: Polynomial($0.coefficients), multiplicity: $0.multiplicity)
+                let factorization = try RationalPolynomialFactorization.factor(allowedNumerator.coefficients)
+                let factors = try factorization.factors.map { factor in
+                    try Task.checkCancellation()
+                    // Linear and quadratic branches have exact formulas. Odd
+                    // degrees have a real zero. Of the remaining factors only
+                    // a quartic is within the verified native Sturm interface.
+                    let empty = try factor.coefficients.count == 5 && factor.realRootCount() == 0
+                    return PolynomialSolveFactor(polynomial: Polynomial(factor.coefficients),
+                                                 multiplicity: factor.multiplicity, provenEmpty: empty)
                 }
                 // NativePolynomial validates the typed representation and the C
                 // bridge verifies the complete exact product before returning.
                 // Multiplicity changes no distinct real-root branch.
-                remainingFactors = factors.map(\.polynomial)
+                remainingFactors = factors
                 nativeFactorCount = factors.count
                 record?(.nativeFactorization(before: allowedNumerator, content: factorization.content, factors: factors))
             }
-            func resolveRemaining(_ remaining: Polynomial) throws {
-                record?(.remainder(remaining))
+            func resolveRemaining(_ branch: PolynomialSolveFactor) throws {
+                let remaining = branch.polynomial
+                record?(.remainder(remaining, provenEmpty: branch.provenEmpty))
+                guard !branch.provenEmpty else { return }
                 if remaining.degree == 1 {
                     try acceptExact((-remaining.coefficients[0]).divided(by: remaining.coefficients[1]))
                 } else if remaining.degree == 2 {
@@ -392,7 +401,8 @@ extension MathEngine {
             }
             accepted.sort { $0.coordinate < $1.coordinate }
             let roots = accepted.map(\.coordinate), exact = accepted.compactMap(\.exact)
-            let complete = remainingFactors.allSatisfy({ $0.degree <= 2 }) && !unverifiedCandidate
+            let unresolved = remainingFactors.contains { $0.polynomial.degree > 2 && !$0.provenEmpty }
+            let complete = !unresolved && !unverifiedCandidate
             let status: EquationSolution.Status = roots.isEmpty ? (complete ? .none : .undetermined) : .finite
             var notes = ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].",
                 "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
@@ -406,7 +416,10 @@ extension MathEngine {
             if nativeFactorCount > 0 {
                 notes.append("The native exact rational-polynomial backend produced \(nativeFactorCount) distinct factor branches after the existing rational-root and repeated-factor steps. Its complete product was verified exactly; each branch retains the original-domain and interval checks.")
             }
-            if remainingFactors.contains(where: { $0.degree > 2 }) {
+            if remainingFactors.contains(where: { $0.provenEmpty }) {
+                notes.append("An exact FLINT Sturm count established zero real roots for each discarded quartic factor. Other factors are checked independently.")
+            }
+            if unresolved {
                 notes.append("A higher-degree factor branch remains unresolved by the implemented algebraic root methods. Its roots are numerical approximations unless separately verified exactly; completeness is not established for the whole equation.")
             }
             if unverifiedCandidate { notes.append("Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.") }

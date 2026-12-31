@@ -85,6 +85,7 @@ SUITES = (
     'test_document_file_reference.py',
     'test_document_compatibility_reference.py',
     'test_batch_reference.py',
+    'test_sturm_zero_root_solve_reference.py',
     'test_student_workflow.py',
 )
 
