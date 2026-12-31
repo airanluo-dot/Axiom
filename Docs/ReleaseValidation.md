@@ -77,3 +77,15 @@ CHANGELOG 也须列出该版本的规范标题。最终验收材料要求见 [Ac
 校验表。发布后 `verify_published_release.py` 检查标签指向、说明、预发行标记和精确资产清单，
 再用不带凭据的 HTTPS 请求读取四份公开文件并核对字节。若下载或校验失败应保留失败记录，
 不得覆盖既有标签或替换其资产。
+
+## 原生应用图标
+
+`Sources/AxiomApp/AppIcon.icon` 包含三个原创 SVG 图层。抛物线与割线构成 A，
+圆点位于它们的右侧交点。按照 [Apple 图标设计指南](https://developer.apple.com/design/human-interface-guidelines/app-icons)
+和 [Icon Composer 的 Xcode 接入说明](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer)，
+图层保留矢量轮廓，由系统绘制材质、遮罩和外观变化。两个 Xcode 构建配置选择同一资源。
+SwiftPM 命令行测试目标不打包这个应用专用资源。
+
+`python3 script/app_icon.py` 检查源文件和项目引用。Mac 上的 `verify_distribution.py`
+读取三份应用的图标标识并比较编译产物，在 `artifacts/distribution/` 保存系统从应用读取的
+`AppIcon-32.png` 和 `AppIcon-256.png`。人工检查可辨识度时使用这两份图片与实际 Dock 截图。

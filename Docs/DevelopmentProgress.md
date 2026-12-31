@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## 严格完整接续：合并并行有效代码，保留原始失败
+
+本集成以 `b651889655d0ca8c34f992bbf9abd34218410c48` 为父提交，位于同仓库独立分支 `codex/full-scope-continuation-20261231`。选择性纳入并行源码 `8342ae7196e85473b8ede6614d98e3c2328395ce` 中有实际用途的修改：真实 App 宿主测试目标、统计界面证据路径控制、原创原生图标及安装后图标核对、Build 67 原始运行记录。没有纳入 `2ef05a8c94181fc124da6bea6a1576fa123762a3` 的发布放宽。
+
+- 原始 358 项 ID、要求与最终验收状态保留。全部仍待最终验收；`script/release_gate.py`、`script/test_coverage_gate.py`、发布工作流、AGENTS 和产品要求沿用严格分支原件。
+- 三项点坐标组件方法直接由真实 `AxiomMac` 宿主运行，与 SwiftPM 同一测试文件。当前独立候选为 `1da3cf909747611912a78050d5c009908da65801`，[实际运行 52961802044](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044)；此处不提前填写 Mac 通过。
+- [统计界面运行 52961519887](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887) 使用 `798d558a7d150c069d8f28fb519886bc4e921160`。保留此前 `5be65bb` 的新空白窗口失败；首条学生流程成功不代替第二条统计流程。
+- 图标采用现有并行分支的原生 Icon Composer 资源；SwiftPM 只排除 App 专用图标资源。安装核验增加对实际编译图标和系统读取预览的检查，未降低签名、公证、原生或人工验收要求。实际 Mac 编译、Dock 外观和安装后图标检查仍须运行。
+- Linux Build 67 原始 XML 与 64 项接口参考已在 `Docs/Verification-Build67-167527a.md` 保留；仅对应 `167527a95b0ff98939e7d5c4b440c1e97d31e1d1`，不能作为本集成的测试结果。Mac 新增归档和 JSON 同样保留来源、失败与未验证边界。
+
+本次没有本地执行器，未把静态阅读写成实际测试。下一次统一验证必须先生成当前版本字段、检查原生依赖，再执行完整 Linux/Mac 验证及新增 App 宿主和统计设置流程。所有旧失败继续保留；没有新标签、Release 或公开安装包。
+
 ## 当前接续约束核对（北京时间 2026-12-31）
 
 后续并行提交 `2ef05a8` 已实际加入 Beta 1 发布豁免并修改 AGENTS/release gate；本会话未收到该放宽授权，当前接续保留 `db1851c` 产品源码及完整门禁，不合入该政策提交。外部分支保持不动。

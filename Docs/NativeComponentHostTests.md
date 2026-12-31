@@ -1,0 +1,55 @@
+# 真正 App 宿主中的原生点坐标组件测试
+
+本候选以 `db1851c0ef4a4b7776a695a1b85d880fada6e07c` 为基准，只增加 Xcode 宿主接入和验证工具。它不改变当前产品、三条组件测试、学生 UI、Package.swift、版本、358 项覆盖、发布门禁或 SwiftPM 的原测试入口。
+
+## 原始失败与接续边界
+
+Build 67 原 [run 52951897364 / job 163943342003](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) 的两个点坐标方法实际失败，共 99 个断言失败，32 次 AX 遍历只有 host、没有 readout。原生学生 App 的独立 AX 流程通过，不能替代这两项组件要求。
+
+[99153d6 的独立比较](https://github.com/airanluo-dot/Axiom/actions/runs/52958617733/job/163965676133) 中，原 SwiftPM probe 与公开 finishLaunching/activate/event pump 两个阶段都实际执行 2 方法、都失败。该结果只证明这种比较没有修好组件；不是正常 App 宿主测试的结果。原日志、XML 摘要和类型诊断见 [NativePointHostDiagnostics.md](NativePointHostDiagnostics.md)。
+
+`db1851c` 当前产品已明确声明 native coordinate 字段的 staticText/element/enabled；测试增加 role/enabled 断言、通过 window/host 的真实 accessibility children/navigation children 遍历，并按实际 NSTextView writable types 请求复制，仍严格要求相同 `.string` 和 NSString-object 内容。此处保留这套最新契约；不声称 writer 参数与旧失败版本逐字相同，也不把将来的宿主结果当作单独根因证明。
+
+## Xcode 接入
+
+新 `AxiomNativeComponentTests` 是 `com.apple.product-type.bundle.unit-test`，直接引用同一 `Tests/AxiomAppTests/NativePointReadoutTests.swift`，不复制实现或测试。依赖实际 `AxiomMac` target，Debug 的 `@testable import AxiomMac` 与真实应用源码连接；SwiftPM 继续使用该文件的 `AxiomApp` 导入。
+
+`TEST_HOST` 为 `$(BUILT_PRODUCTS_DIR)/Axiom.app/Contents/MacOS/Axiom`，`BUNDLE_LOADER=$(TEST_HOST)`。独立 shared scheme 只选此 bundle，Debug、串行、没有 skipped/selected test 子集。仅独立测试构建覆盖为本地 ad-hoc 签名，真实签名检查和二进制哈希被保留；不是发行签名或公证。
+
+该配置依据 Apple [Test Host / Bundle Loader build settings](https://developer.apple.com/documentation/xcode/build-settings-reference) 及 [Running Tests and Viewing Results](https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/05-running_tests.html) 的 application-hosted 生命周期。Apple 的 [Application Unit Tests 设置说明](https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/UnitTesting/02-Setting_Up_Unit_Tests_in_a_Project/setting_up.html) 也给出 Mac `.app/Contents/MacOS/` 的宿主路径与 target dependency。
+
+三条实际方法全部执行：
+
+- `testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates`
+- `testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes`
+- `testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision`
+
+不设置旧 `AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH`。只有诊断目录 `AXIOM_POINT_PROBE_LOG_DIRECTORY` 加入 Xcode 实际生成的 xctestrun 环境；不改 TestHostPath、TestBundlePath 或测试身份，不代替启动流程。每一条实际 probe record 都含 processID/processName、Bundle.main 的 identifier/path/executablePath，校验器将其与本次实际构建的 Axiom.app 和二进制绑定。
+
+## 运行和严格结果
+
+在已有授权的 Apple Silicon/macOS 27/Xcode 27 环境：
+
+```sh
+python3 script/version.py
+python3 script/test_native_component_host.py --output artifacts/native-component-host
+```
+
+runner 先检查真实平台、版本、源码提交、已有依赖收据和 SwiftMath；然后调用一次 Xcode build-for-testing 和一次 test-without-building。它使用独立 DerivedData，不写共享 `.native-math`。如有已运行 Axiom 进程就失败，不终止未知用户工作。
+
+实际构建设置必须确认 app module、TEST_HOST、BUNDLE_LOADER 与 ENABLE_TESTABILITY；生成 xctestrun 必须是 app-hosted、非 UI-test、无测试过滤。实际 App/test bundle 必须是 ARM64，bundle 标识和 build 与对应源码一致。保留 `codesign --verify`、`otool -L`、二进制与依赖收据 SHA256。
+
+验收必须同时满足：xcodebuild 实际成功；xcresult summary 是 3/3、零失败/跳过/expected failure；实际 test tree 恰好包含这三条方法；32 次完整 AX 遍历及 3 个 probe window 都由真实 App 进程产生；初始、更新、120 位文本、负零、标签与原生复制符合当前断言。缺原件、零测试、错误身份、旧 launch 标志或未收敛/失败结果均保留为失败。
+
+完整 Build.xcresult、Tests.xcresult、生成与执行的 xctestrun、实际 build settings、stdout/stderr、每个 probe JSON 及结果表由独立 workflow 上传。即使组件失败，原始 per-process JSON 仍保存。结果 summary 的结构如果因 Xcode SDK 变化无法解析，也须保持失败并保留原文件，不猜测试通过。
+
+## 便携控制及状态
+
+```sh
+python3 script/test_native_component_host.py --check-configuration
+python3 script/test_native_component_host.py --self-test
+```
+
+这两个入口只检查 project/scheme/source 及合成 xctestrun/result/probe 控制；不执行 App、Swift 或原生组件。独立分支 `codex/native-component-host-20261231` 的 Ubuntu gate 还核对当前 db185 的产品、原测试、学生 UI 和 Package.swift 未变，通过后才触发同一 workflow 的一个专用 Mac job。
+
+提交时尚未获得本新宿主的实际 Xcode 编译或运行结果，后续单独保存真实 CI 源码身份、完整日志、通过与失败。原 SwiftPM 组件门禁仍在；新的宿主测试不授权删除它、不代替学生 UI / VoiceOver / 物理体验或全部 358 项最终验收。未发布，不能据此创建 Beta tag、安装包或放宽 release gate。

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 
+from app_icon import check_installation, check_source
 from artifact_manifest import signature_state
 from distribution import (CHECKSUMS, EXECUTABLES, MANIFEST, bundle_tree, check_inspection, checksum,
                           git_head, names, read_json, regular, require, validate_source, verify_payload)
@@ -52,7 +53,7 @@ def inspect_application(app, manifest, candidate, cwd):
     mcp = helper('axiom-mcp')
     require(cli.get('version') == mcp == candidate['semver'] and cli.get('build') == str(candidate['build']),
             'Packaged helper version mismatch')
-    return {'tree': tree, 'codesignVerified': True, 'signature': signature, 'notarized': notarized,
+    return {'appIcon': check_installation(app, info), 'tree': tree, 'codesignVerified': True, 'signature': signature, 'notarized': notarized,
             'version': info['AxiomReleaseVersion'], 'build': info['CFBundleVersion'],
             'cliVersion': cli['version'], 'cliBuild': cli['build'], 'mcpVersion': mcp,
             'executableArchitectures': architectures}
@@ -108,6 +109,7 @@ def main():
     try:
         require(platform.system() == 'Darwin' and platform.machine() == 'arm64'
                 and platform.mac_ver()[0].split('.')[0] == '27', 'macOS 27 on ARM64 is required')
+        report['iconSources'] = check_source()
         manifest = read_json(directory / MANIFEST)
         validate_source(manifest, v, report['commit'], report['sourceFingerprint'])
         verify_payload(directory, v, manifest)
@@ -130,6 +132,13 @@ def main():
                     report['verificationIssues'].append(label + ': ' + str(error))
                 retain()
         require(not report['verificationIssues'], 'One or more application inspections failed')
+        icon = report['applications']['original']['appIcon']
+        require(all(sample['appIcon'] == icon for sample in report['applications'].values()),
+                'Installer icons differ from the staged app')
+        subprocess.run(['xcrun', 'swift', str(ROOT / 'script/InspectAppIcon.swift'),
+                        str(directory / 'Axiom.app'), str(output)], check=True, timeout=150)
+        report['workspaceIconPreviews'] = {str(size): checksum(output / f'AppIcon-{size}.png')
+                                           for size in (32, 256)}
         require(report['commit'] == git_head() and report['sourceFingerprint'] == source_fingerprint(),
                 'The source changed during inspection')
         report['passed'] = True

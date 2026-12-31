@@ -153,7 +153,27 @@ class StatisticalSettingsControls(unittest.TestCase):
         self.fixed = evidence.reference(self.default)
 
     def context(self, folder):
-        return synthetic_settings(self.default, self.fixed, Path(folder))
+        # Mirror test_native_student_ui: receipts bind to the resolved output
+        # root. Darwin's temporary directory often has a symlink ancestor.
+        return synthetic_settings(self.default, self.fixed, Path(folder).resolve(strict=True))
+
+    def test_receipts_bind_both_documents_to_the_real_ui_output_directory(self):
+        with TemporaryDirectory() as folder:
+            parent = Path(folder)
+            work = parent / 'long' / 'actual'
+            work.mkdir(parents=True)
+            alias = parent / 'selected'
+            alias.symlink_to(work, target_is_directory=True)
+            context = self.context(alias)
+            original = str(work.resolve() / 'Documents/StatisticalWorkflow.axiom')
+            configured = str(work.resolve() / 'Documents/ConfiguredStatisticalWorkflow.axiom')
+            self.assertEqual(context['parent']['documentPath'], original)
+            self.assertEqual(context['ui']['originalDocumentPath'], original)
+            self.assertEqual(context['ui']['configuredDocumentPath'], configured)
+            verify(context)
+            context['ui']['configuredDocumentPath'] = original
+            with self.assertRaisesRegex(RuntimeError, 'distinct actual document paths'):
+                verify(context)
 
     def test_fixed_settings_reference_preserves_default_inputs_and_original_mathematics(self):
         self.assertEqual(len(self.default['probes']), 41)
@@ -346,7 +366,11 @@ class StatisticalSettingsControls(unittest.TestCase):
             damaged = deepcopy(context['parent'])
             damaged['configurationWorkflow']['evidenceSHA256'] = '0' * 64
             packet(dict(payloads, **{'StatisticalUIResults.json': encoded(damaged)}))
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, 'not bound to its original settings attachment'):
+                export_evidence(directory, expected_app=Path('/SyntheticControl.app'))
+            wrong = dict(context['parent'], documentPath=str(context['configured_path']))
+            packet(dict(payloads, **{'StatisticalUIResults.json': encoded(wrong)}))
+            with self.assertRaisesRegex(ValueError, 'another document'):
                 export_evidence(directory, expected_app=Path('/SyntheticControl.app'))
             packet(payloads)
             result = export_evidence(directory, expected_app=Path('/SyntheticControl.app'))
