@@ -230,6 +230,57 @@ def check_point_interaction(ui, original, directory, before_file):
     return path, data, checksum, moved
 
 
+
+def check_point_copy(ui, directory):
+    """Bind actual user text selection and Cmd-C to its retained XCTest step."""
+    point = ui.get('pointInteraction')
+    binding = point.get('coordinateCopy') if isinstance(point, dict) else None
+    require(isinstance(binding, dict) and binding.get('status') == 'passed'
+            and binding.get('evidence') == 'PointCoordinateCopy.json', 'Missing the actual coordinate-copy step')
+    path = directory / binding['evidence']
+    require(path.is_file() and not path.is_symlink() and digest(path) == binding.get('evidenceSHA256'),
+            'Coordinate-copy receipt is not the original XCTest attachment')
+    record = parse_json(path.read_bytes())
+    require(isinstance(record, dict) and type(record.get('schemaVersion')) is int and record['schemaVersion'] == 1
+            and record.get('kind') == 'axiom-native-point-coordinate-copy' and record.get('test') == TEST_NAME
+            and record.get('nativeUIExecuted') is True and record.get('status') == 'passed',
+            'The real coordinate-copy action did not pass')
+    require(record.get('fieldIdentifier') == 'workspace.analysis.point'
+            and record.get('fieldLabel') == '平面点，x 等于 1，y 等于 2'
+            and record.get('fieldValue') == '(1, 2)' and record.get('copiedText') == '(1, 2)',
+            'Actual copied text differs from the visible original point coordinates')
+    raw = record['copiedText'].encode('utf-8')
+    require(type(record.get('copiedBytes')) is int and record['copiedBytes'] == len(raw)
+            and record.get('copiedSHA256') == hashlib.sha256(raw).hexdigest(),
+            'Actual clipboard bytes differ from the copy evidence')
+    require(record.get('testWrotePasteboard') is False
+            and record.get('selectionMethod') == 'mouse-drag-across-visible-textfield'
+            and record.get('copyCommand') == 'command-c',
+            'Coordinate copying did not use only actual user selection and Cmd-C')
+    before, after = record.get('pasteboardChangeCountBefore'), record.get('pasteboardChangeCountAfter')
+    require(type(before) is int and type(after) is int and 0 <= before < after,
+            'Cmd-C did not change the actual native pasteboard')
+    frame = record.get('fieldFrame')
+    require(isinstance(frame, list) and len(frame) == 4
+            and all(type(v) in (int, float) and math.isfinite(v) for v in frame)
+            and frame[2] > 20 and frame[3] > 8,
+            'The real coordinate field has no selectable frame')
+    require(record.get('selectionStartOffset') == [1, frame[3]/2]
+            and record.get('selectionEndOffset') == [frame[2]-1, frame[3]/2],
+            'The actual mouse selection did not span the visible coordinate field')
+    issued, observed = record.get('copyIssuedUptime'), record.get('observedUptime')
+    require(type(issued) in (int, float) and type(observed) in (int, float)
+            and math.isfinite(issued) and math.isfinite(observed) and 0 <= issued <= observed,
+            'Coordinate-copy evidence lacks actual ordered timestamps')
+    require(record.get('selectionCapture') == '09-point-coordinate-selection', 'Missing actual coordinate selection capture')
+    for suffix, key in (('.png', 'selectionPNG_SHA256'), ('-accessibility.txt', 'selectionAX_SHA256')):
+        capture = directory / (record['selectionCapture'] + suffix)
+        require(capture.is_file() and not capture.is_symlink() and capture.stat().st_size > 0
+                and digest(capture) == record.get(key), 'The coordinate selection screenshot or AX tree changed')
+    return {'status': 'passed', 'evidenceSHA256': digest(path), 'copiedText': record['copiedText'],
+            'copiedSHA256': record['copiedSHA256'], 'pasteboardChangeCountBefore': before,
+            'pasteboardChangeCountAfter': after, 'testWrotePasteboard': False}
+
 def check_autosave_record(record, expected_path, final_bytes, first_hash, expected_source):
     """Validate retained bytes; never create a workspace from an attachment."""
     require(isinstance(record, dict) and type(record.get('schemaVersion')) is int
@@ -427,6 +478,8 @@ def main():
     parser.add_argument('--ui-receipt', type=Path)
     parser.add_argument('--require-autosave', action='store_true',
                         help='Require the new actual open-document edit/Undo autosave evidence')
+    parser.add_argument('--require-point-copy', action='store_true',
+                        help='Require actual visible coordinate selection and Cmd-C evidence')
     args = parser.parse_args()
     document_path, binaries = args.document.resolve(), args.binary_dir.resolve()
     source_root, output = args.source_root.resolve(), args.output.resolve()
@@ -492,6 +545,7 @@ def main():
     hashes = {}
     point_document = None
     autosave_verified = False
+    point_copy_verified = False
     try:
         initial_source = source_metadata(source_root)
         receipt.update(initial_source)
@@ -521,6 +575,12 @@ def main():
                     independent = check_independent_window(ui, on_disk, document_path.parent, before_file)
                 if 'pointInteraction' in ui:
                     point_document = check_point_interaction(ui, on_disk, document_path.parent, before_file)
+                    if 'coordinateCopy' in ui['pointInteraction'] or args.require_point_copy:
+                        try:
+                            receipt['pointCopyEvidence'] = check_point_copy(ui, ui_path.parent)
+                            point_copy_verified = True
+                        except Exception as error:
+                            receipt['verificationIssues'].append('Point coordinate copy: '+str(error))
                     if 'autosave' in ui['pointInteraction'] or args.require_autosave:
                         try:
                             receipt['autosaveFileEvidence'] = check_autosave(ui, ui_path.parent, point_document)
@@ -623,6 +683,8 @@ def main():
                 require(final_source == initial_source, 'The identified source checkout changed during readback')
         except Exception as error:
             receipt['verificationIssues'].append(str(error))
+        if args.require_point_copy and not point_copy_verified:
+            receipt['verificationIssues'].append('The required actual coordinate-copy evidence did not pass')
         if args.require_autosave and not autosave_verified:
             receipt['verificationIssues'].append('The required native autosave evidence did not pass')
         receipt['passed'] = not receipt['verificationIssues'] and all(
