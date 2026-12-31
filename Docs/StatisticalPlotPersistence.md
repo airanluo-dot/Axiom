@@ -151,11 +151,10 @@ the stored log is 1894591 UTF-8 bytes.
 
 The existing `script/run_reference_checks.py` already registers
 `test_statistical_plot_persistence_reference.py` (17 per helper), along with
-the expression, bin, fence, lazy and format suites. For an explicit executable
-pair use:
+the expression, bin, fence, lazy and format suites. For an explicit directory containing both named executables, use:
 
 ```sh
-python3 script/test_statistical_plot_persistence_reference.py --cli /absolute/path/axiom --mcp /absolute/path/axiom-mcp --output artifacts/statistical-persistence/ReferenceResults.json
+python3 script/test_statistical_plot_persistence_reference.py --binary-dir /absolute/path/to/helpers --output artifacts/statistical-persistence/ReferenceResults.json
 ```
 
 The settings summary identifiers remain `workspace.analysis.statistical.*`.
@@ -163,3 +162,8 @@ Portable adapter results do not substitute for actual native settings
 interaction, accessibility or PNG/PDF pixel verification. Three-dimensional
 workspace/color preparation is a separate follow-up and is not claimed by
 this 2D result.
+
+The directory must contain both `axiom` and `axiom-mcp`. The actual parser accepts
+`--binary-dir` and `--output`; it does not accept separate `--cli`/`--mcp` flags.
+This command correction changes only documentation, not the already executed
+workflow, either retained checker, or any test result.
