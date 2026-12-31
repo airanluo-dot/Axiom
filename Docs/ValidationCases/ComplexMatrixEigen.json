@@ -1,0 +1,3595 @@
+{
+  "schemaVersion": 1,
+  "requirements": [
+    "MAT-015",
+    "MAT-016"
+  ],
+  "caseCount": 56,
+  "scope": "Bounded nonreal complex eigenvalues and normalized right eigenvectors. Exact multiplicities and geometric dimensions are distinguished; defective spectra do not imply a complete eigenbasis. Full matrix acceptance remains pending.",
+  "cases": [
+    {
+      "id": "scalar-complex-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[-3+4*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "-3",
+            "4"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "-3",
+            "0"
+          ],
+          "imaginary": [
+            "4",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "scalar-complex-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[-3+4*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "-3",
+            "4"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "-3",
+            "0"
+          ],
+          "imaginary": [
+            "4",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "scalar-negative-real-zero-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[complex(z,2)]])",
+          "variables": {
+            "z": -0.0
+          }
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15,
+        "negativeZero": [
+          {
+            "root": 0,
+            "component": "real"
+          }
+        ]
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "scalar-negative-real-zero-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[complex(z,2)]])",
+          "variables": {
+            "z": -0.0
+          }
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15,
+        "negativeZero": [
+          {
+            "root": 0,
+            "component": "real"
+          }
+        ]
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "diagonal-exact-third-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,0],[0,1/3]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1/3",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "diagonal-exact-third-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,0],[0,1/3]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1/3",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "repeated-semisimple-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[2*i,0],[0,2*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "repeated-semisimple-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[2*i,0],[0,2*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "nilpotent-defective-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,1],[1,-i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "nilpotent-defective-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,1],[1,-i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "jordan-defective-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,1],[0,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "jordan-defective-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,1],[0,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "upper-nonnormal-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,3],[0,2*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "3",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "upper-nonnormal-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,3],[0,2*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "3",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "hermitian-irrational-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[1,i],[-i,2]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "5",
+      "roots": [
+        {
+          "real": [
+            "3/2",
+            "-1/2"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "3/2",
+            "1/2"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "hermitian-irrational-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[1,i],[-i,2]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "5",
+      "roots": [
+        {
+          "real": [
+            "3/2",
+            "-1/2"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "3/2",
+            "1/2"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "general-complex-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[1+i,2],[3*i,4-i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "3"
+          ],
+          [
+            "4",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "1",
+            "0"
+          ],
+          "imaginary": [
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "4",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "general-complex-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[1+i,2],[3*i,4-i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "3"
+          ],
+          [
+            "4",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "1",
+            "0"
+          ],
+          "imaginary": [
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "4",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "quadratic-complex-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,1],[2,0]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "7",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "quadratic-complex-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,1],[2,0]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "7",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "cubic-companion-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[0,0,i],[1,0,0],[0,1,0]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "3",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 3,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "cubic-companion-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[0,0,i],[1,0,0],[0,1,0]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "3",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1/2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 3,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "quartic-shifted-companion-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,0,0,-1],[1,i,0,0],[0,1,i,0],[0,0,1,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "2",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1",
+            "-1/2"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1",
+            "1/2"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1",
+            "-1/2"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1",
+            "1/2"
+          ]
+        }
+      ],
+      "geometricDimension": 4,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "quartic-shifted-companion-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,0,0,-1],[1,i,0,0],[0,1,i,0],[0,0,1,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "2",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1",
+            "-1/2"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "-1/2"
+          ],
+          "imaginary": [
+            "1",
+            "1/2"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1",
+            "-1/2"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "1/2"
+          ],
+          "imaginary": [
+            "1",
+            "1/2"
+          ]
+        }
+      ],
+      "geometricDimension": 4,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "semisimple-repeated-triangle-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,0,1],[0,i,0],[0,0,2*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 3,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "semisimple-repeated-triangle-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,0,1],[0,i,0],[0,0,2*i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 3,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "large-offset-cancellation-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[2^501+i,1],[1,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "6546781215792283740026379393655198304433284092086129578966582736192267592809349109766540184651808314301773368255120142018434513091770786106657055178752",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069377",
+      "roots": [
+        {
+          "real": [
+            "3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376",
+            "-1"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376",
+            "1"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "large-offset-cancellation-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[2^501+i,1],[1,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "6546781215792283740026379393655198304433284092086129578966582736192267592809349109766540184651808314301773368255120142018434513091770786106657055178752",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069377",
+      "roots": [
+        {
+          "real": [
+            "3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376",
+            "-1"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376",
+            "1"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "wide-exact-diagonal-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,0],[0,(99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999)/(100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001)]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "wide-exact-diagonal-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,0],[0,(99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999)/(100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001)]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "smallest-vector-component-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,2^1074],[0,1+i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "smallest-vector-component-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,2^1074],[0,1+i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "unrequested-vector-underflow-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,2^1076],[0,1+i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "unrequested-vector-underflow-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,2^1076],[0,1+i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "vector-underflow"
+    },
+    {
+      "id": "nonzero-root-underflow-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[(1-1/(2^1076)),i],[-i,(1-1/(2^1076))]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979135/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979135/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "-1/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1619218026458484946819962773751338456396453198113136946855210864219442716543962775135683069611496995961496622914534495291118469899086347814936107199525908079372139394212530890915735261936745730729918141427781960548496059867397541588944826845193276450726480452098870156418667316921844020257490620069168050106461661928747958271/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-range"
+    },
+    {
+      "id": "nonzero-root-underflow-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[(1-1/(2^1076)),i],[-i,(1-1/(2^1076))]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979135/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979135/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "-1/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1619218026458484946819962773751338456396453198113136946855210864219442716543962775135683069611496995961496622914534495291118469899086347814936107199525908079372139394212530890915735261936745730729918141427781960548496059867397541588944826845193276450726480452098870156418667316921844020257490620069168050106461661928747958271/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-range"
+    },
+    {
+      "id": "root-overflow-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,2^1024],[2^1024,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ]
+        ],
+        [
+          [
+            "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "-179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-range"
+    },
+    {
+      "id": "root-overflow-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,2^1024],[2^1024,i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ]
+        ],
+        [
+          [
+            "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "-179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-range"
+    },
+    {
+      "id": "distinct-roots-collide-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[1+i,1/(2^100)],[1/(2^100),1+i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1/1267650600228229401496703205376",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1/1267650600228229401496703205376",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "1267650600228229401496703205375/1267650600228229401496703205376",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1267650600228229401496703205377/1267650600228229401496703205376",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": "distinct"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-collision"
+    },
+    {
+      "id": "distinct-roots-collide-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[1+i,1/(2^100)],[1/(2^100),1+i]])"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1/1267650600228229401496703205376",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1/1267650600228229401496703205376",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "1267650600228229401496703205375/1267650600228229401496703205376",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1267650600228229401496703205377/1267650600228229401496703205376",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": "distinct"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-collision"
+    },
+    {
+      "id": "strict-third-tolerance-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,0],[0,1/3]])",
+          "tolerance": 1e-20
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1/3",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": "tolerance"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-tolerance"
+    },
+    {
+      "id": "strict-third-tolerance-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,0],[0,1/3]])",
+          "tolerance": 1e-20
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "0"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "1/3",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "diagonal",
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": "tolerance"
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank.",
+      "referenceProof": "root-tolerance"
+    },
+    {
+      "id": "strict-exact-residual-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,1],[0,2*i]])",
+          "tolerance": 1e-20
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "strict-exact-residual-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,1],[0,2*i]])",
+          "tolerance": 1e-20
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 2,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "nonsquare-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,0],[0,1],[1,1]])"
+        }
+      },
+      "reference": "A square eigensystem and explicit algebraic-work bounds are required; no sampled or partial spectrum is accepted.",
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "nonsquare-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,0],[0,1],[1,1]])"
+        }
+      },
+      "reference": "A square eigensystem and explicit algebraic-work bounds are required; no sampled or partial spectrum is accepted.",
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "dense-order-five-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,1,0,0,0],[0,i,1,0,0],[0,0,i,1,0],[0,0,0,i,1],[1,0,0,0,i]])"
+        }
+      },
+      "reference": "A square eigensystem and explicit algebraic-work bounds are required; no sampled or partial spectrum is accepted.",
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit"
+      }
+    },
+    {
+      "id": "dense-order-five-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvectors",
+          "expression": "matrix([[i,1,0,0,0],[0,i,1,0,0],[0,0,i,1,0],[0,0,0,i,1],[1,0,0,0,i]])"
+        }
+      },
+      "reference": "A square eigensystem and explicit algebraic-work bounds are required; no sampled or partial spectrum is accepted.",
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit"
+      }
+    },
+    {
+      "id": "invalid-tolerance-0",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i]])",
+          "tolerance": 0
+        }
+      },
+      "reference": "The public tolerance must be finite and strictly between zero and one.",
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "invalid-tolerance-1",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i]])",
+          "tolerance": 1
+        }
+      },
+      "reference": "The public tolerance must be finite and strictly between zero and one.",
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "unselected-spectrum-stays-lazy",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(1=0,eigenvalues(matrix([[1/0,i]])),7)"
+        }
+      },
+      "reference": "The unselected branch must not divide by zero or request a spectrum.",
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "7"
+      }
+    },
+    {
+      "id": "named-eigen-override",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "eigenvalues(matrix([[i]]))",
+          "functions": [
+            {
+              "name": "eigenvalues",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "reference": "A same-named user function remains authoritative for ordinary formulas.",
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "99"
+      }
+    },
+    {
+      "id": "explicit-eigen-builtin",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "builtin(eigenvalues,matrix([[i,1],[1,-i]]))",
+          "functions": [
+            {
+              "name": "eigenvalues",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "structured-eigen-bypasses-override",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenvalues",
+          "expression": "matrix([[i,1],[1,-i]])",
+          "functions": [
+            {
+              "name": "eigenvalues",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "expression-eigenvalues",
+      "requirements": [
+        "MAT-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "eigenvalues(matrix([[i,1],[1,-i]]))"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    },
+    {
+      "id": "expression-eigenvectors",
+      "requirements": [
+        "MAT-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "eigenvectors(matrix([[i,1],[1,-i]]))"
+        }
+      },
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ],
+      "radicand": "0",
+      "roots": [
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "real": [
+            "0",
+            "0"
+          ],
+          "imaginary": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "geometricDimension": 1,
+      "order": "sorted",
+      "expected": {
+        "kind": "eigenvectors",
+        "exact": false,
+        "maximumRootULPs": 0,
+        "maximumNormError": 2e-15
+      },
+      "reference": "Independent rational characteristic-polynomial identity in Q(sqrt(d),i), exact algebraic multiplicities, normalized paired-vector residuals from original rational components, and rounded-basis rank."
+    }
+  ]
+}
