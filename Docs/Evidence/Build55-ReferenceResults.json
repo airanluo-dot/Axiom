@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "build": 55,
+  "target": "v0.1.0-beta.1",
+  "sourceParent": "c8449be2cb9571595c86eb37cea91f435e5e114b",
+  "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+  "testedProductSourceFingerprint": "63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563",
+  "verificationOnlyDelta": {
+    "schemaVersion": 1,
+    "testedSourceFingerprint": "63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563",
+    "finalSourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+    "verificationOnlyDelta": [
+      {
+        "path": ".github/workflows/release.yml",
+        "change": "added actual list reference invocation/archive retention",
+        "beforeSHA256": "6b316de068f75094fa132aef4c9221ef1f5b8ebdacc053239c64c4717ed1ac9b",
+        "afterSHA256": "b4723e10fc5113d03a58e9d343d8396e3412fa715183db056d1ae839465868dd"
+      },
+      {
+        "path": ".github/workflows/verify.yml",
+        "change": "added actual list reference invocation/archive retention",
+        "beforeSHA256": "cbd30376aa789838e4a9caa490202a30cf06a349901b51737d9d82510f9c52a7",
+        "afterSHA256": "f077923a445c601359f689fcb0f3d00521eb41af95dab4b3c4b3e8d03eee4861"
+      },
+      {
+        "path": "Docs/ValidationCases/ListControl.json",
+        "change": "added verification file",
+        "sha256": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+      },
+      {
+        "path": "script/test_list_control_reference.py",
+        "change": "added verification file",
+        "sha256": "1f64a02e71536107369d174bad13e489c6e93416f90710802982212b4a9cff2a"
+      }
+    ],
+    "scope": "The exact source fingerprint tested by full Swift and existing executable references is reproduced from the final snapshot by removing only two added verifier files and restoring only the two pre-hook workflows from the unchanged parent. Sources, Tests, version, dependencies and schemas are byte-identical; no code/test change is silently attributed to the earlier test run."
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "XCTest": {
+    "tests": 864,
+    "failures": 0,
+    "errors": 0
+  },
+  "SwiftTesting": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0
+  },
+  "targetedTests": {
+    "tests": 59,
+    "failures": 0,
+    "unexpected": 0,
+    "source": "artifacts/build55/targeted-tests.log",
+    "scope": "The actual nonparallel Swift runner reported59 selected XCTest tests passed in stdout; it did not emit the requested targeted-tests.xml. Full-suite XCTest and Swift Testing XML are both retained separately."
+  },
+  "testCommand": {
+    "command": [
+      "swift",
+      "test",
+      "--parallel",
+      "--jobs",
+      "2",
+      "--xunit-output",
+      "artifacts/build55/shared-tests.xml"
+    ],
+    "sourceFingerprintBefore": "63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563",
+    "sourceCommit": "c8449be2cb9571595c86eb37cea91f435e5e114b",
+    "version": {
+      "major": 0,
+      "minor": 1,
+      "patch": 0,
+      "prerelease": [
+        "beta",
+        "1"
+      ],
+      "build": 55,
+      "product": "Axiom"
+    },
+    "exitCode": 0,
+    "elapsedSeconds": 19.048312399994757,
+    "sourceFingerprintAfter": "63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563"
+  },
+  "references": {
+    "sourceFingerprintBefore": "63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563",
+    "sourceFingerprintAfter": "63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563",
+    "commands": [
+      {
+        "name": "interfaces",
+        "command": [
+          "python3",
+          "script/test_interfaces.py"
+        ],
+        "log": "artifacts/build55/interfaces.log",
+        "exitCode": 0,
+        "elapsedSeconds": 8.586825582002348
+      },
+      {
+        "name": "precision",
+        "command": [
+          "python3",
+          "script/test_precision_reference.py",
+          "--skip-build"
+        ],
+        "log": "artifacts/build55/precision.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.6890412720022141
+      },
+      {
+        "name": "matrix",
+        "command": [
+          "python3",
+          "script/test_linear_algebra_reference.py",
+          "--skip-build",
+          "--binary-dir",
+          ".build/debug"
+        ],
+        "log": "artifacts/build55/matrix.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.24984707399562467
+      },
+      {
+        "name": "moments",
+        "command": [
+          "python3",
+          "script/test_distribution_moments_reference.py",
+          "--skip-build"
+        ],
+        "log": "artifacts/build55/moments.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.318637881995528
+      },
+      {
+        "name": "formula-context",
+        "command": [
+          "python3",
+          "script/test_formula_context_reference.py",
+          "--skip-build"
+        ],
+        "log": "artifacts/build55/formula-context.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.9417731260036817
+      },
+      {
+        "name": "recognized-latex",
+        "command": [
+          "python3",
+          "script/test_recognized_latex_reference.py"
+        ],
+        "log": "artifacts/build55/recognized-latex.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.2557856050043483
+      },
+      {
+        "name": "scope",
+        "command": [
+          "python3",
+          "script/test_scope_boundary_reference.py"
+        ],
+        "log": "artifacts/build55/scope.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.879135712995776
+      },
+      {
+        "name": "exact-geometry",
+        "command": [
+          "python3",
+          "script/test_exact_geometry_reference.py"
+        ],
+        "log": "artifacts/build55/exact-geometry.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.3277541659990675
+      },
+      {
+        "name": "complex",
+        "command": [
+          "python3",
+          "script/test_complex_hyperbolic_reference.py"
+        ],
+        "log": "artifacts/build55/complex.log",
+        "exitCode": 0,
+        "elapsedSeconds": 0.5223710179998307
+      }
+    ]
+  },
+  "listControl": {
+    "caseCount": 32,
+    "passedCases": 32,
+    "failedCases": [],
+    "verificationIssues": [],
+    "passed": true,
+    "version": {
+      "build": "55",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+    "binarySHA256": {
+      "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+      "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+    },
+    "adjacentResourceSHA256": {
+      "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+      "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+      "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+      "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+      "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+      "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+    }
+  },
+  "originalBefore": {
+    "path": "Docs/Evidence/ListControl-Build54-Before.json",
+    "sha256": "2376905617a300f77d99301ed6d87f6a3094435156ebe815e9a2e7a51352bdb0",
+    "cases": 32,
+    "passed": 7,
+    "failed": 25,
+    "scope": "Actual resource-isolated original binary, unchanged requests and outputs. Not a new-source result."
+  },
+  "validationArchive": {
+    "path": "Docs/Evidence/Build55-Validation.zip",
+    "bytes": 249543,
+    "sha256": "878d6ef443dbc7618186d408121b18a45a33eced7f3dc55153d1d51f6232dbcf",
+    "members": 32,
+    "entries": [
+      {
+        "path": "artifacts/build55/ListControlReference.json",
+        "sha256": "595cb87b533fa6c7e2718f610d72171a1d7f2ccb9575c96be363a2c53a14df15"
+      },
+      {
+        "path": "artifacts/build55/VerificationOnlyDelta.json",
+        "sha256": "5f00c8fff5e082d7b308890ebaa869a59e4a84735764cdbf30f6e711a42379c7"
+      },
+      {
+        "path": "artifacts/build55/complex.log",
+        "sha256": "f4ebe73cf5f76c2d8589076031920a2c8bf6b1cf52f9e7854af946122ffd2ee5"
+      },
+      {
+        "path": "artifacts/build55/coverage.log",
+        "sha256": "28ee8a52b07617029358332fc8247c1b2e555fbe1e841aa8be0ad57df99f7b4a"
+      },
+      {
+        "path": "artifacts/build55/exact-geometry.log",
+        "sha256": "57c227b96758d055815002a3bff8d538f3abde979227387acd469034cb4dc656"
+      },
+      {
+        "path": "artifacts/build55/formula-context.log",
+        "sha256": "95b32ab0207e1f37bd4b26031a536448923a36b21f8cf47bd7e0b13590343a4a"
+      },
+      {
+        "path": "artifacts/build55/interfaces.log",
+        "sha256": "7d49a850946ceae192e900dde829921f1c8709cbc12f429b5e3aae9ef23c2394"
+      },
+      {
+        "path": "artifacts/build55/list-module-import.json",
+        "sha256": "45c450c75d16d48bf0cac57dbac572c0b7d47b017db263a988d1f79239ff313b"
+      },
+      {
+        "path": "artifacts/build55/matrix.log",
+        "sha256": "68d10e317dc3b8b5160fbc966bb692bf7806b9b6bf57b63b19cc789b05b975b4"
+      },
+      {
+        "path": "artifacts/build55/moments.log",
+        "sha256": "4b9046588be339401b56eadf044ace631461d9c9ea49cad114303effb855aeae"
+      },
+      {
+        "path": "artifacts/build55/precision.log",
+        "sha256": "78a5abaa9f79e3e59680e6c08c1b32593b84cf87febdd42e5539da44130c87d2"
+      },
+      {
+        "path": "artifacts/build55/recognized-latex.log",
+        "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+      },
+      {
+        "path": "artifacts/build55/reference-commands.json",
+        "sha256": "278b4bb63611f2a25e0bf17649fd4499715ca72d9a37dd4e406038923f2a1791"
+      },
+      {
+        "path": "artifacts/build55/scope.log",
+        "sha256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+      },
+      {
+        "path": "artifacts/build55/shared-tests-swift-testing.xml",
+        "sha256": "9d31fe34bd713fb72a7261a70838a4e432de3787cd38e2c42d130262c8121c52"
+      },
+      {
+        "path": "artifacts/build55/shared-tests.xml",
+        "sha256": "b005650b507bf2be08db909f9d6d77cca975bd7408371b89a3616ad807ab7db3"
+      },
+      {
+        "path": "artifacts/build55/swift-test.log",
+        "sha256": "d9771bcd191ebd2aa50f70a21d86db41320403f51cce81376782b519df4ab470"
+      },
+      {
+        "path": "artifacts/build55/targeted-command.json",
+        "sha256": "e27b79f470a40f61b2037e79aa1219e90411e1709903a5794f7fb4c5c7a13cad"
+      },
+      {
+        "path": "artifacts/build55/targeted-log-summary.json",
+        "sha256": "b8f745c438c2c268e2d3a74d4d826d4eec49a35303d615a2cdd835ef8332f927"
+      },
+      {
+        "path": "artifacts/build55/targeted-tests-swift-testing.xml",
+        "sha256": "119f370f82f408f3397a96aacb157511283f3ffd3ad09799181b66e1c803f2f5"
+      },
+      {
+        "path": "artifacts/build55/targeted-tests.log",
+        "sha256": "611d0f51df57242c2bffeeab2c8634a4c6cbef8686bb5d91feb92e93e36f23e9"
+      },
+      {
+        "path": "artifacts/build55/test-command.json",
+        "sha256": "3f90570a7085ea9cb886627592be0992a7e979d7255e7d7f81da82b3bcd4831c"
+      },
+      {
+        "path": "artifacts/protocol/InterfaceResults.json",
+        "sha256": "f89ee6c2929246cac2987d5ff3342c5bcc0c4712d44513a30526222fe4143653"
+      },
+      {
+        "path": "artifacts/precision/BoundaryReferenceResults.json",
+        "sha256": "a19f0eaccfada80a1c7613c38fd99948ee7efd01c58e8cd6c3419ebbb29c42c6"
+      },
+      {
+        "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+        "sha256": "84ae56a7cc271d1d5495bb091b3c77ccf7e8fb19b7eb333fca920f595a789a69"
+      },
+      {
+        "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+        "sha256": "404486b1af1605812c5a716832c1f4fb8dd1ba490a4260509d2569bb0f8d012f"
+      },
+      {
+        "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+        "sha256": "dbee39eac8d0c81664eca39a1b4e29d8e08d96a31ba46d667424ab70d3533bfa"
+      },
+      {
+        "path": "artifacts/recognized-latex/ReferenceResults.json",
+        "sha256": "c259c904ea647fded4bfa509d5a45c9f1e55b6d742f55cfcf164d5a6c67c7070"
+      },
+      {
+        "path": "artifacts/scope-boundaries/ReferenceResults.json",
+        "sha256": "f8cadcda248c7833d4c6bd80c0c9687d8413ea595fbfb4c2ae0eb869cc7409c9"
+      },
+      {
+        "path": "artifacts/exact-geometry/ReferenceResults.json",
+        "sha256": "81f966ec44646aacc6c081e9695ccadc13a6140aec1716063a4de1a482c50c60"
+      },
+      {
+        "path": "artifacts/complex/ComplexHyperbolicResults.json",
+        "sha256": "36ce0cfeaec5061547f1743713cf05851d141d5323a3330d5c1d351b46ecd8e0"
+      },
+      {
+        "path": "artifacts/coverage/CoverageGateResults.json",
+        "sha256": "bc571e4eb70c77b6fcfdf1ae8f9d266705a6ce6e7d30ef2fbaf46507c8e97315"
+      }
+    ]
+  },
+  "scope": "Actual Linux/shared execution. Original358 coverage identities retained; all acceptance pending. Final source differs from Swift-tested snapshot only by fixed verifier files/workflow hooks, with exact fingerprint reconstruction provided. Component changing/extra rank, native graph/UI, recognition, physical use and full first-Beta acceptance remain open. No release, accepted installer or tag."
+}

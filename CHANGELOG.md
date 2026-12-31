@@ -1,5 +1,16 @@
 # Changelog
 
+## Internal Build 55 — same unreleased Beta 1 target
+
+- Added shared per-position lazy list Boolean/conditional evaluation, retaining
+  eager ordinary arguments, whole-list reducers, scopes, caches and budgets.
+- Passed59 focused tests,864 XCTest/58 Swift Testing and all existing references.
+  32 fixed CLI/MCP cases each now pass; all25 previous failures remain archived.
+- Added actual reference checks to portable/native/release workflows, preserved
+  Build54 portable CI and updated obsolete current native-blocker descriptions.
+  Fixed-shape graph limits, native/physical acceptance and original recognition
+  failures remain explicit. No release or tag is created.
+
 ## Internal Build 54 — same unreleased Beta 1 target
 
 - Repaired formula model-pack root/inventory alias handling using canonical path

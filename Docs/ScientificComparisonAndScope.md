@@ -59,16 +59,17 @@ Focused validation command after the locked native math build is available:
 swift test --jobs 2 --filter ExactComparisonAndSortTests
 ```
 
-## Explicit unsupported scope retained for later work
+## Earlier unsupported scope and current continuation
 
 The following Build 51 failures are separate from the incorrect-result fix.
-No implementation or acceptance claim is made for them by this change.
+The original failures below are retained. Subsequent verification is recorded
+separately; none is full native or product acceptance.
 
-| Capability / coverage IDs | Actual input and result | Necessary next work |
+| Capability / coverage IDs | Actual input and result | Current verified continuation |
 | --- | --- | --- |
-| List Boolean composition, `LIST-025`, `LIST-026` | `[1,2,3][([1,2,3]>1) and ([1,2,3]<3)]` and `[true,false] or [false,true]` both return `domain_error`: a Boolean condition is required. Simple comparison filtering works. | Define shape-aware logical evaluation while preserving per-element short-circuit domains and existing list-length errors. |
-| Conditional user function with a list argument, `SCI-012`, `SCI-014` | With `f(t)={t<0:-t,t}`, `f([-2,0,3])` returns the same `domain_error`. Explicit `f(t) for t=[-2,0,3]` returns `[2,0,3]`. | Specify conditional/list argument semantics without broadcasting every aggregate function or eagerly evaluating unused branches. |
-| Complex hyperbolic extension, `SCI-006`, `FN-014` | `cosh(i*pi)` returns `non_real_result`; `ln(-1)` and `exp(i*pi)` work. | Provide verified complex hyperbolic functions with branch, cancellation and finite-range behavior. The identity `cosh(i*pi)=-1` is an independent reference. |
+| List Boolean composition, `LIST-025`, `LIST-026` | `[1,2,3][([1,2,3]>1) and ([1,2,3]<3)]` and `[true,false] or [false,true]` both return `domain_error`: a Boolean condition is required. Simple comparison filtering works. | Build55 implements per-position lazy Boolean/conditional evaluation.32 independent CLI/MCP cases passed; graph rank limits remain in `ListConditionalEvaluation.md`. |
+| Conditional user function with a list argument, `SCI-012`, `SCI-014` | With `f(t)={t<0:-t,t}`, `f([-2,0,3])` returns the same `domain_error`. Explicit `f(t) for t=[-2,0,3]` returns `[2,0,3]`. | Build55 verifies conditional user functions, eager arguments and complete-list reducers without function-wide scalarization; source/component tests and real protocols passed. |
+| Complex hyperbolic extension, `SCI-006`, `FN-014` | `cosh(i*pi)` returns `non_real_result`; `ln(-1)` and `exp(i*pi)` work. | Build53 native C99 integration passed77 native references/11 ABI controls and74 cases per CLI/MCP. `ComplexHyperbolic.md` retains branch/range limits; ordinary real domains remain. |
 
 The same audit verified small exact sequences, empty-iteration identities,
 factorial recursion, mutual recursion, global overrides and caller/callee

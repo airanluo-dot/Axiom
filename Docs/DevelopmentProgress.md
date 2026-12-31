@@ -3,28 +3,52 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **54**, exclusively sourced from
+- Existing branch: `main`; numeric build: **55**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current working implementation: **Build 54, shared verification passed**.
-  Parent on main: `6c86021437c9f284e7a9325db5b89a54bce06384` (Build53).
-  Source fingerprint `31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5`.
-  **839 XCTest +58 Swift Testing passed**, zero failures/errors; actual CLI/MCP
-  interface checks and all74 complex references per protocol also passed.
-  `Evidence/Build54-ReferenceResults.json` indexes original logs/XML/receipts.
-  The formula resource loader now canonicalizes both roots and inventory entries
-  and compares complete path components. Legitimate parent aliases are allowed;
-  internal symlinks, traversal, unknown/missing files and all original pinned
-  size/hash checks remain enforced. Six real portable filesystem tests passed.
-  The Darwin /private/tmp versus /tmp test and actual compiled model-pack alias
-  test await Mac execution; the original relocated inference harness is unchanged.
-  See `FormulaResourcePaths.md`. This repair does not claim to resolve the separate
-  native recognition signal5 or the original PencilKit fraction failure.
-  **No Build54 native/physical result or release exists yet.** All358 original
-  requirements remain pending full acceptance. Next: push this checkpoint and
-  record its actual SHA/CI, integrate the frozen list-control module, then arc
-  geometry after independent review; run original native fixtures and inspect
-  captured crash reports before changing recognition behavior.
+- Current working implementation: **Build 55, shared verification passed**.
+  Parent on main: `c8449be2cb9571595c86eb37cea91f435e5e114b` (Build54).
+  **864 XCTest +58 Swift Testing passed**, zero failures/errors, after59 focused
+  tests including25 new list-control cases. All existing independent executable
+  suites passed;32 new fixed list-control cases passed through both CLI and MCP.
+  The unchanged Build54 baseline passed7/32 and failed25/32 in each protocol;
+  original requests/results and an observed resource-version mismatch remain
+  preserved rather than relabeled. Copied development binaries now retain their
+  adjacent exact version/document bundles for reproducible baseline identity.
+  Source fingerprint after adding the fixed verifier and CI hooks:
+  `ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1`.
+  Full Swift and existing protocol checks ran at
+  `63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563`;
+  a recomputed fingerprint proves only two new verifier files and two workflow
+  hooks differ, with byte-identical Sources, Tests, version and dependencies.
+  `Evidence/Build55-ReferenceResults.json` indexes that proof and original logs.
+  Nested list Boolean/if/piecewise evaluation now shares the actual evaluator,
+  cache, lexical globals and budgets. Unselected positions do not evaluate
+  domains, callbacks or variable bindings; eager user arguments and complete-list
+  reducers preserve their contracts. Fixed-shape graph projections share the same
+  path. Extra selected leaf rank and changing scalar/list rank remain explicitly
+  unsupported in component plans; see `ListConditionalEvaluation.md`.
+  **No Build55 native/physical result or release exists yet.** All358 original
+  requirements remain pending full acceptance. Next: push and record actual CI;
+  integrate frozen arc source/intersection/roundtrip work after peer corrections;
+  then integrate independently verified complex elementary operations. Inspect
+  Build54 native recognition/crash evidence when a runner actually executes it.
+- Previous committed implementation: **Build 54**,
+  `c8449be2cb9571595c86eb37cea91f435e5e114b` on `main`.
+  [CI52876993567](https://github.com/airanluo-dot/Axiom/actions/runs/52876993567)
+  portable job163696148124 passed **839 XCTest +58 Swift Testing** and all
+  executable references. Its original17-member artifact and exact job snapshot
+  are in `Evidence/Build54-Portable-CI.zip` and `Build54-CIResults.json`.
+  Native job163696147180 and focused recognition job163696154106 were queued
+  without executed steps in the recorded snapshot. Shared fingerprint
+  `31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5`
+  and local evidence remain in `Evidence/Build54-ReferenceResults.json`.
+  Formula resource inventory now canonicalizes roots/children consistently and
+  compares complete path components. Six portable filesystem tests passed while
+  pinned hashes/sizes, unknown/missing files and internal-symlink rejection remain.
+  Darwin alias and full compiled-pack tests await actual native execution. The
+  unchanged relocated formula harness remains decisive. The separate Build52
+  signal5 and original PencilKit fraction are not claimed fixed by path handling.
 - Previous committed implementation: **Build 53**,
   `6c86021437c9f284e7a9325db5b89a54bce06384` on `main`.
   [CI52875629953](https://github.com/airanluo-dot/Axiom/actions/runs/52875629953)
@@ -33,8 +57,9 @@
   existing precision, matrix, moments, scope, geometry and protocol references.
   The original17-member artifact is retained as `Evidence/Build53-Portable-CI.zip`;
   exact metadata is in `Evidence/Build53-CIResults.json`. Native job163691582476
-  and focused recognition job163691582275 were queued with no assigned runner or
-  steps at that snapshot. No native result is inferred from those queued jobs.
+  cancelled after15minutes1second with no assigned runner/steps; focused
+  recognition job163691582275 also cancelled without executing. The cancellation
+  reason is not established; no native product result is inferred.
   Local shared evidence fingerprint
   `78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2`
   and all raw before/after evidence remain in `Evidence/Build53-ReferenceResults.json`
@@ -585,40 +610,42 @@ of the source fingerprint and its changes trigger CI. All 16 focused metadata re
 
 ## Native/remaining blockers
 
-- Build49 product-native job `163641126308` cancelled with no assigned runner
-  or executed step. Build48 job `163622341661` remains the latest actual full
-  native failure record. Build49's separate probe job `163640077046` succeeded
-  on six unchanged images; it does not validate the integrated product, signing,
-  relocation, radical raster fixes or native UI. Inspect the next full native run.
-- Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
-  architectures, SwiftMath/model resources, moved-app execution and signing state.
-- Build48 Vision accurate recognition failed on both original images across
-  seven actual attempts per image; the fast layout pass never executed because
-  it depended on accurate success. Evaluate an independently attempted native
-  fast recovery with truthful quality/configuration/revision and unchanged
-  accuracy assertions. Do not claim it already succeeded.
-- The original PencilKit fraction returned nil for the complete drawing and
-  three subsets. Preserve this evidence. A proposed separate formula-drawing
-  path must render the same actual PKDrawing through native APIs, record stroke,
-  drawing and PNG provenance, then run the existing Core ML image engine.
-  Any seventh derived image is additional evidence, not a replacement for the
-  six original probe images or a successful PencilKit text-recognizer claim.
-- The fixed Core ML probe has now succeeded twice on ARM64 for six printed
-  images; Build49 integrated the selected offline native backend. Product/native
-  and handwriting results remain pending. The native Tesseract printed fallback
-  probe remains a comparison only, not a product dependency. See
-  `RecognitionVerification.md` and `CoreMLFormulaProbeResults.md`.
-- `KnownLimits.md` preserves the original reducible-cubic exact-root gap and the
-  bounded factor-reuse correction. Higher-degree remainders outside that existing
-  search still lack complete root isolation. General coupled binary64 matrices
-  also retain documented working-range limits;
-  the solver does not silently erase unresolved nonzero data.
-- All original coverage gaps remain. Continue source/test/evidence review per
-  row; do not remove pending features or mark unsupported methods complete.
+- The latest completed full native product run is Build52 job163677845487
+  ([CI52871509460](https://github.com/airanluo-dot/Axiom/actions/runs/52871509460)).
+  Its actual ARM64 App distribution, strict ad-hoc signatures, relocated helpers,
+  CLI/MCP references, process launch,855 XCTest and66App+1Document Swift Testing
+  passed. Both original Vision image tests and runtime UTType conformance passed.
+  These are CI results, not notarization, physical use or general OCR acceptance.
+- The original PencilKit fraction still failed: the complete drawing and all
+  three native subsets returned nil. The independent formula-drawing path did
+  render the original PKDrawing and PNG, but the recognition test process exited
+  with signal5 before either that inference or the six-image test completed.
+  Do not assume concurrency, memory, deadline or the printed scaler diagnostic
+  caused the trap. Build53+ retains DiagnosticReports when actually available.
+- Build52 relocated formula inference failed at resource inventory because
+  /private/tmp and /tmp were compared with different path spellings. Build54
+  implements the component-based normalization repair while preserving all
+  payload hashes/size/inventory/internal-symlink checks. Six portable regressions
+  passed; the Darwin alias and full actual compiled pack tests, unchanged native
+  inference fixtures and relocated CLI/MCP harness need the new Mac execution.
+- Build53 native job163691582476 and focused recognition job163691582275
+  cancelled without a runner or steps; cause remains unestablished. Build54 native
+  job163696147180 and focused recognition job163696154106 were queued in the
+  recorded snapshot. No result is inferred from a queued job or from the successful
+  standalone Build48/49 six-image probes. Inspect actual completed jobs and
+  original artifacts before updating status.
+- The full original mathematical scope remains mandatory. Bounded rational
+  factor reuse does not implement complete higher-degree root isolation. General
+  coupled binary64 matrices retain documented working-range limits; unresolved
+  nonzero data are not silently erased. List controls, arcs and additional complex
+  functions have dedicated in-progress modules and keep their explicit limits.
+- All358 original coverage identities remain. Continue source/test/evidence
+  review per row; do not delete pending features or mark unsupported methods
+  complete. Automated evidence and physical acceptance are separate fields.
 - The four structural-editor AX regressions passed in the actual Build48 native
   run. VoiceOver speech, rotor behavior, focus and Chinese IME interaction still
   require physical acceptance; structural tests do not replace them.
-- Physical macOS 27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
+- Physical macOS27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
   autosave, offline operation, recognition corpus, Shortcuts and measured
   performance. Neither CI process launch nor CPU timing substitutes for this.
 - The complete `AcceptanceEvidence.json` is absent and `release_gate.py` blocks
@@ -643,6 +670,9 @@ python3 script/test_distribution_moments_reference.py
 python3 script/test_formula_context_reference.py
 python3 script/test_recognized_latex_reference.py
 python3 script/test_scope_boundary_reference.py
+python3 script/test_exact_geometry_reference.py
+python3 script/test_complex_hyperbolic_reference.py
+python3 script/test_list_control_reference.py
 ```
 
 `build_native_math.py` accepts `--source-cache PATH` for already obtained locked

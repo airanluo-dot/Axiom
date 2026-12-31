@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Preserve the actual version observation before the parent isolated the copied executable resources.",
+  "command": [
+    "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom",
+    "--version"
+  ],
+  "cwd": "/workspace/scratch/91eb9cb7a5e7/axiom-list-control",
+  "exitCode": 0,
+  "stdout": "{\"build\":\"55\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+  "stderr": "",
+  "toolChunkID": "774571",
+  "executionTimestampCaptured": false,
+  "binaryHashAtObservationCaptured": false,
+  "note": "This is the unmodified observed tool output. The directory label is not substituted for the actual reported version. It does not describe the later resource-isolated baseline execution."
+}

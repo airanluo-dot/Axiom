@@ -21,6 +21,12 @@ private struct ComponentTree {
     var list: [ComponentTree]? { if case .list(let values) = content { return values }; return nil }
     var leaf: Int? { if case .leaf(let index) = content { return index }; return nil }
     var isList: Bool { list != nil }
+    var controlBinding: ListControlBinding {
+        switch content {
+        case .leaf(let id): return .node(id)
+        case .list(let children): return .list(children.map(\.controlBinding))
+        }
+    }
 
     func at(_ path: [Int]) -> ComponentTree? {
         var tree = self
@@ -155,8 +161,9 @@ private final class ComponentPlanner {
         case .unary(let operation, let child):
             let argument = try compile(child, environment: environment, depth: depth + 1)
             if operation == "not" {
-                let value = try scalar(argument, operation: "not")
-                return try leaf(node(.unary(operation, value), symbols: argument.symbols, kind: .scalar, boolean: true))
+                return try broadcast([argument], eligible: [0]) { values in
+                    try self.leaf(self.node(.unary(operation, values[0]), symbols: self.symbols(values), kind: .scalar, boolean: true))
+                }
             }
             return try broadcast([argument], eligible: [0]) { values in
                 let originalKind = self.nodes[values[0]].kind
@@ -174,11 +181,22 @@ private final class ComponentPlanner {
                 return try leaf(node(.transposePower(source, fallback: fallback), symbols: symbols([source] + (fallback.map { [$0] } ?? []))))
             }
             if operation == "and" || operation == "or" {
+                if a.isList {
+                    return try listControl(.logical(operation, right: right), condition: a, expressions: [right], environment: environment)
+                }
                 let first = try scalar(a, operation: operation)
                 if let known = try knownTruth(first), (operation == "and" && !known) || (operation == "or" && known) {
                     return try require(a, before: literal(.boolean(known)))
                 }
                 let b = try compile(right, environment: environment, depth: depth + 1)
+                if b.isList {
+                    guard try knownTruth(first) != nil else {
+                        throw MathError.unsupported("A scalar short-circuit condition and a list RHS have an input-dependent result rank")
+                    }
+                    return try broadcast([a, b], eligible: [1]) { values in
+                        try self.leaf(self.node(.binary(operation, values[0], values[1]), symbols: self.symbols(values), kind: .scalar, boolean: true))
+                    }
+                }
                 let second = try scalar(b, operation: operation)
                 return try leaf(node(.binary(operation, first, second), symbols: symbols([first, second]), kind: .scalar, boolean: true))
             }
@@ -186,8 +204,16 @@ private final class ComponentPlanner {
             return try binary(operation, a, b)
         case .piecewise(let branches, let otherwise):
             var choices: [(condition: Int, value: ComponentTree)] = []
-            for branch in branches {
-                let condition = try scalar(compile(branch.condition, environment: environment, depth: depth + 1), operation: "A piecewise condition")
+            for (index, branch) in branches.enumerated() {
+                let tree = try compile(branch.condition, environment: environment, depth: depth + 1)
+                if tree.isList {
+                    let remaining = Array(branches.dropFirst(index + 1))
+                    let fallback: MathExpression? = remaining.isEmpty ? otherwise : .piecewise(remaining, otherwise: otherwise)
+                    let selected = try listControl(.conditional(value: branch.value, otherwise: fallback), condition: tree,
+                                                   expressions: [branch.value] + (fallback.map { [$0] } ?? []), environment: environment)
+                    return choices.isEmpty ? selected : try choice(choices, otherwise: selected)
+                }
+                let condition = try scalar(tree, operation: "A piecewise condition")
                 if let known = try knownTruth(condition) {
                     if !known { continue }
                     let selected = try require(leaf(condition), before: compile(branch.value, environment: environment, depth: depth + 1))
@@ -284,12 +310,88 @@ private final class ComponentPlanner {
         return values.allSatisfy({ nodes[$0].kind == kind }) ? kind : .unknown
     }
 
+    /// The control shape is known without evaluating either branch. Each leaf
+    /// requests one path from a shared runtime tree in the same component frame.
+    /// In particular, preparing a graph never calls an unreachable native body
+    /// or binds a reducer's data list to the control's current element.
+    func listControl(_ kind: ListControlOperation.Kind, condition: ComponentTree,
+                     expressions: [MathExpression], environment: Environment) throws -> ComponentTree {
+        guard condition.exactShape else { throw MathError.unsupported("List conditions need a fixed structural shape for component planning") }
+        let explicitNames = expressions.reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
+        var globalNames = explicitNames.subtracting(environment.local.keys)
+        for expression in expressions {
+            for function in expression.functionCalls where engine.nativeFunctions[function] == nil {
+                globalNames.formUnion(recursiveGlobals(function, seen: []))
+            }
+        }
+        let locals = environment.local.filter { explicitNames.contains($0.key) }
+        var globals: [String: ComponentTree] = [:]
+        var dependencies = condition.symbols
+        for name in globalNames {
+            if let value = environment.global[name] { globals[name] = value }
+            else if constants[name] != nil || MathEngine.builtinConstantNames.contains(name) || independentVariables.contains(name) {
+                // Ordinary globals already exist in the frame's actual value
+                // bindings. Record their structure/dependency without turning
+                // every possible branch reference into an eager scope read.
+                // Only with's explicit overrides need captured global nodes.
+                let value = try binding(name, environment: .init(global: environment.global))
+                dependencies.formUnion(value.symbols)
+            }
+            // An unknown symbol in a branch remains an error only when that
+            // branch is needed. No coordinate is sampled to decide reachability.
+        }
+        for tree in Array(locals.values) + Array(globals.values) { dependencies.formUnion(tree.symbols) }
+        let operation = ListControlOperation(kind: kind, condition: condition.controlBinding,
+                                             locals: locals.mapValues(\.controlBinding), globals: globals.mapValues(\.controlBinding))
+        let root = try node(.listControl(operation), symbols: dependencies)
+        let logical: Bool
+        if case .logical = kind { logical = true } else { logical = false }
+        func result(_ shape: ComponentTree, path: [Int]) throws -> ComponentTree {
+            if let children = shape.list {
+                return try list(children.enumerated().map { try result($0.element, path: path + [$0.offset + 1]) }, extraSymbols: dependencies)
+            }
+            let kinds = expressions.map { conditionalKind($0, path: path, environment: environment) }
+            let valueKind = logical ? MathComponentValueKind.scalar : (kinds.first.flatMap { first in kinds.allSatisfy { $0 == first } ? first : nil } ?? .unknown)
+            return try leaf(node(.listControlProjection(root, path: path), symbols: dependencies, kind: valueKind, boolean: logical))
+        }
+        return try result(condition, path: [])
+    }
+
+    /// A conservative type hint only; runtime still rejects an unplanned list
+    /// rank. Unknown callbacks are never executed to discover a rendering kind.
+    func conditionalKind(_ expression: MathExpression, path: [Int], environment: Environment) -> MathComponentValueKind {
+        switch expression {
+        case .number, .real: return .scalar
+        case .symbol(let name):
+            let tree = environment.local[name] ?? environment.global[name] ?? globalTrees[name]
+            guard let tree else { return independentVariables.contains(name) || MathEngine.builtinConstantNames.contains(name) ? .scalar : .unknown }
+            if let id = (tree.isList ? tree.at(path) : tree)?.leaf { return nodes[id].kind }
+            return .unknown
+        case .list(let children):
+            guard let first = path.first, first > 0, first <= children.count else { return .unknown }
+            return conditionalKind(children[first - 1], path: Array(path.dropFirst()), environment: environment)
+        case .unary(_, let child): return conditionalKind(child, path: path, environment: environment) == .scalar ? .scalar : .unknown
+        case .binary(let operation, let a, let b):
+            if ["and", "or", "=", "!=", "<", ">", "<=", ">="].contains(operation) { return .scalar }
+            return conditionalKind(a, path: path, environment: environment) == .scalar && conditionalKind(b, path: path, environment: environment) == .scalar ? .scalar : .unknown
+        case .piecewise(let branches, let otherwise):
+            let kinds = (branches.map(\.value) + (otherwise.map { [$0] } ?? [])).map { conditionalKind($0, path: path, environment: environment) }
+            return kinds.first.flatMap { first in kinds.allSatisfy { $0 == first } ? first : nil } ?? .unknown
+        case .call: return .unknown
+        }
+    }
+
     func call(_ name: String, _ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
         // These special forms have the same precedence as ExpressionEvaluator:
         // they bind names or preserve laziness before ordinary function lookup.
         if name == "if" {
             guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
-            let condition = try scalar(compile(arguments[0], environment: environment, depth: depth), operation: "if")
+            let tree = try compile(arguments[0], environment: environment, depth: depth)
+            if tree.isList {
+                return try listControl(.conditional(value: arguments[1], otherwise: arguments.count == 3 ? arguments[2] : nil), condition: tree,
+                                       expressions: Array(arguments.dropFirst()), environment: environment)
+            }
+            let condition = try scalar(tree, operation: "if")
             if let known = try knownTruth(condition) {
                 if known { return try require(leaf(condition), before: compile(arguments[1], environment: environment, depth: depth)) }
                 if arguments.count == 3 { return try require(leaf(condition), before: compile(arguments[2], environment: environment, depth: depth)) }
@@ -375,7 +477,7 @@ private final class ComponentPlanner {
     func callKind(_ name: String, _ arguments: [Int]) -> MathComponentValueKind {
         let name = name.lowercased()
         if ["angle", "directedangle", "angleobject", "coterminal", "supplement"].contains(name) { return .angle2D }
-        if ["line", "linecoefficients", "supportingline", "ray", "raydirection", "circle", "polygon", "arc", "arccenter", "arcradians", "ellipse", "ellipseradians", "hyperbola", "hyperbolaradians", "parabola", "parabolaradians", "conic", "parallel", "perpendicular", "perpendicularbisector", "anglebisector", "circumcircle"].contains(name) { return .spatial2D }
+        if ["line", "linecoefficients", "supportingline", "ray", "raydirection", "circle", "polygon", "arc", "arccenter", "arcradians", "arcaffine", "ellipse", "ellipseradians", "hyperbola", "hyperbolaradians", "parabola", "parabolaradians", "conic", "parallel", "perpendicular", "perpendicularbisector", "anglebisector", "circumcircle"].contains(name) { return .spatial2D }
         if ["radius", "measure", "signedarea"].contains(name) { return .scalar }
         // Zero dilation can turn an entire geometric object into its center.
         // Do not promise a fixed spatial kind for a varying scale factor.
@@ -677,6 +779,7 @@ private final class ComponentPlanner {
         !reachable([index]).contains { identifier in
             switch nodes[identifier].operation {
             case .binding, .slot: return true
+            case .listControl, .listControlProjection: return true
             case .call(let name, _, let builtinOnly, _): return !builtinOnly && (engine.nativeFunctions[name] != nil || engine.userFunctions[name] != nil)
             default: return false
             }
@@ -694,12 +797,17 @@ private final class ComponentPlanner {
     func constantValue(_ index: Int) throws -> MathValue? {
         guard nodes[index].symbols.isEmpty else { return nil }
         let visited = reachable([index])
-        if visited.contains(where: { if case .slot = nodes[$0].operation { return true }; return false }) { return nil }
+        if visited.contains(where: {
+            switch nodes[$0].operation {
+            case .slot, .listControl, .listControlProjection: return true
+            default: return false
+            }
+        }) { return nil }
         var configured = engine
         let remaining = min(engine.options.maximumSteps, 1_000_000) - staticSteps
         guard remaining > 0 else { throw MathError.resourceLimit("Structural component preparation exhausted its step budget") }
         configured.options.maximumSteps = remaining
-        let evaluator = ExpressionEvaluator(engine: configured, globalBindings: constants)
+        let evaluator = ExpressionEvaluator(engine: configured, globalBindings: constants, componentSelection: true)
         defer { staticSteps += evaluator.steps }
         return try ComponentEvaluationFrame(nodes: nodes, evaluator: evaluator, bindings: constants).evaluate(index)
     }

@@ -49,6 +49,7 @@ jobs:
           python3 script/test_scope_boundary_reference.py
           python3 script/test_exact_geometry_reference.py
           python3 script/test_complex_hyperbolic_reference.py
+          python3 script/test_list_control_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -67,6 +68,7 @@ jobs:
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
             artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/list-control-reference/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -156,6 +158,7 @@ jobs:
           python3 script/test_scope_boundary_reference.py
           python3 script/test_exact_geometry_reference.py
           python3 script/test_complex_hyperbolic_reference.py
+          python3 script/test_list_control_reference.py
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
@@ -195,6 +198,7 @@ jobs:
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
             artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

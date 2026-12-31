@@ -1,0 +1,2541 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T01:19:38.673214+00:00",
+  "baselineOnly": true,
+  "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+  "sourceFingerprint": "626d755d430c310594ff6f8a21d0c481be42d9f4610f33e48224d51858097a6f",
+  "sourceVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 52,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "worktreeChanges": [
+    "M Sources/AxiomMath/ComponentEvaluation.swift",
+    " M Sources/AxiomMath/ComponentPlanner.swift",
+    " M Sources/AxiomMath/MathEngine.swift",
+    "?? Docs/ListConditionalEvaluation.md",
+    "?? Docs/ValidationCases/ListControl.json",
+    "?? Sources/AxiomMath/LazyListControl.swift",
+    "?? Tests/AxiomMathTests/LazyListComponentTests.swift",
+    "?? Tests/AxiomMathTests/LazyListControlTests.swift",
+    "?? script/test_list_control_reference.py"
+  ],
+  "fixture": "Docs/ValidationCases/ListControl.json",
+  "fixtureSHA256": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "binaryDirectory": "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before",
+  "binarySHA256": {
+    "axiom": "2837583659d7aac6403f513db1b726e1e52f7fd2790df51be2f8c03331d7fced",
+    "axiom-mcp": "53c9a9d5463a8f8f80268d94284ef09ff3a9fa44038e8ef39c12687941857da3"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "353cdea77ef7698324b7a940307d9267ec9df5cc30cda4ea66a79234659dc7dd"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T01:19:38.923065+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"54\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T01:19:38.938261+00:00",
+      "elapsedMilliseconds": 15.192980004940182
+    },
+    "cli": {
+      "command": [
+        "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"version\", \"arguments\": {}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"[false,false,true,true] and [false,true,false,true]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"[false,false,true,true] or [false,true,false,true]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"not [[true,false],[false]]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"false and [true,missing]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"true or 1/0=0\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"true and [true,false]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"false or []\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with((x!=0) and (1/x>0),x,[-1,0,2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with((x=0) or (1/x>0),x,[-1,0,2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"[1,2,3][([1,2,3]>1) and ([1,2,3]<3)]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"f([-2,0,3])\", \"document\": {\"schemaVersion\": 1, \"id\": \"98CB22B9-6AA8-5AF0-9CB8-66B8C64B562E\", \"revision\": \"643A6603-5C63-504C-BBAB-2D3BBDF1EB7E\", \"title\": \"List control reference: user-piecewise-absolute\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"F73A1A91-B463-50E3-A0B9-76AD22EBCD6E\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"f(t)={t<0:-t,t}\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with(if(x!=0,1/x,0),x,[0,2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with({x<0:-x,x=0:5,1/x},x,[-2,0,2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with({x=0:7,1/x>0:1,-1},x,[0,2,-2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([[true,false],[]],[[1,1/0],[]],[[1/0,2],[]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"[] and missing\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([],1/0,missing)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"[true,false] and [true]\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([false,false],[1,2,3],0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"[true,1] and true\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([true,false],[1,2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([true,false],sin([[],[]],1),0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([false,false],sin([[],[]],1),0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"g([1,2,3])\", \"document\": {\"schemaVersion\": 1, \"id\": \"AE838CC3-92FB-5E15-BEEF-1F3FA0BC62AD\", \"revision\": \"A1F20319-FC6F-5A4C-86CC-F8917BBCE7A6\", \"title\": \"List control reference: user-whole-list-reducer\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"67D8D0F8-44C9-51AA-9AF1-803AF7D81FF6\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"g(x)=sum(x)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"f([-1,2])\", \"document\": {\"schemaVersion\": 1, \"id\": \"854CE74E-618D-5803-82E9-561B2159782D\", \"revision\": \"935CFCB5-297E-5F0A-A4C3-8197DE342110\", \"title\": \"List control reference: selected-reducer-keeps-source-list\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"2B234488-11F1-5A3D-AF2F-7BFB70538EA5\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"f(x)={x<0:sum(x),x}\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"h([0,2],[10,20,30])\", \"document\": {\"schemaVersion\": 1, \"id\": \"04643328-C0D8-5B9D-8B19-0857A2795EE0\", \"revision\": \"14FAD3DF-2B83-54A2-9F43-E424CC726808\", \"title\": \"List control reference: independent-aggregate-data-list\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"C173DD01-CD47-5CFE-B4C7-1C25396DF2A5\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"h(x,data)=if(x!=0,1/x,mean(data))\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"discard(1/0)\", \"document\": {\"schemaVersion\": 1, \"id\": \"D636AF58-D5BA-51DA-B5BA-BEC0F9E910E2\", \"revision\": \"D8CB4DE4-858C-547E-BD94-B3821BAABADF\", \"title\": \"List control reference: unused-user-argument-is-eager\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"1AD3BE5A-EB91-5C00-B6D1-1D0EDF570CE2\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"discard(x)=1\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"pick([1/0,2])\", \"document\": {\"schemaVersion\": 1, \"id\": \"73AD6F82-2E5F-5ACE-B519-4B75BAB7F6F9\", \"revision\": \"BF05F52E-C42C-5392-B0ED-F060F8A2E110\", \"title\": \"List control reference: user-list-argument-is-eager\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"EF545DED-FE1E-5B4B-8391-D661E51AF6AF\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"pick(x)=if([false,true],x,0)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if([false,false],discard(1/0),0)\", \"document\": {\"schemaVersion\": 1, \"id\": \"4C6D6909-7E78-52ED-BE01-FD6CF6FA6096\", \"revision\": \"7DA606A5-D879-58F1-871A-08F29F21E143\", \"title\": \"List control reference: entire-user-call-is-unselected\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"804986F0-AC42-5D40-B6EE-34D41148D017\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"discard(x)=1\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"outer(99)\", \"document\": {\"schemaVersion\": 1, \"id\": \"30C68187-9049-5328-AC31-5966772FE056\", \"revision\": \"88AAD83D-C4ED-550E-A244-4F9A54509CFE\", \"title\": \"List control reference: callee-globals-not-caller-parameters\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"39FA3446-FA31-5495-9A42-F56E6C07CD3F\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"a=100\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"F0591537-2A04-58CC-A4EF-9EF2DAE88B6A\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"inner(t)=a+t\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"D2357825-5BE1-5089-A38C-D144689F17DE\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"outer(a)=if([true,false],inner(1),a)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with(outer(99),a,7)\", \"document\": {\"schemaVersion\": 1, \"id\": \"8D49C3B7-1347-5CBD-B424-566EBDC44F45\", \"revision\": \"39AA4927-CE8D-54F0-81C0-896B248807E8\", \"title\": \"List control reference: with-globals-reach-callee\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"E72CE732-DD8A-5E26-9A54-BCEE6F4A9C61\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"a=100\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"61627F30-CBEC-5F1B-A99D-70504713896A\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"inner(t)=a+t\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"FA28E3E7-DA45-5FD6-B03C-59C35E5A64BB\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"outer(a)=if([true,false],inner(1),a)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"f([0,3])\", \"document\": {\"schemaVersion\": 1, \"id\": \"8ECB3EE7-4D92-571C-BC39-D5EC44D45356\", \"revision\": \"B77A1B7A-C65E-5A32-9BEE-38E2C8CB1BBA\", \"title\": \"List control reference: recursive-list-condition\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"1FA77E5A-6840-5A08-8CE5-AF282CD38C4A\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"f(n)=if(n<=0,1,n*f(n-1))\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}\n",
+      "startedAt": "2026-12-31T01:19:38.938579+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"build\":54,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"false\",\"value\":{\"boolean\":{\"_0\":false}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"true\",\"value\":{\"boolean\":{\"_0\":true}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"6\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"},\"ok\":false}\n{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T01:19:39.040210+00:00",
+      "elapsedMilliseconds": 101.6458820013213
+    },
+    "mcp": {
+      "command": [
+        "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-list-control-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"version\", \"method\": \"tools/call\", \"params\": {\"name\": \"version\", \"arguments\": {}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"and-truth-table\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"[false,false,true,true] and [false,true,false,true]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"or-truth-table\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"[false,false,true,true] or [false,true,false,true]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-not\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"not [[true,false],[false]]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"scalar-false-keeps-rank\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"false and [true,missing]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"scalar-true-short-circuit\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"true or 1/0=0\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"scalar-true-demanded-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"true and [true,false]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"scalar-false-empty-or\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"false or []\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"masked-and-reciprocal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"with((x!=0) and (1/x>0),x,[-1,0,2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"masked-or-reciprocal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"with((x=0) or (1/x>0),x,[-1,0,2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"original-filtered-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"[1,2,3][([1,2,3]>1) and ([1,2,3]<3)]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"user-piecewise-absolute\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"f([-2,0,3])\", \"document\": {\"schemaVersion\": 1, \"id\": \"98CB22B9-6AA8-5AF0-9CB8-66B8C64B562E\", \"revision\": \"643A6603-5C63-504C-BBAB-2D3BBDF1EB7E\", \"title\": \"List control reference: user-piecewise-absolute\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"F73A1A91-B463-50E3-A0B9-76AD22EBCD6E\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"f(t)={t<0:-t,t}\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"masked-if-reciprocal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"with(if(x!=0,1/x,0),x,[0,2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"piecewise-first-match\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"with({x<0:-x,x=0:5,1/x},x,[-2,0,2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"masked-later-condition\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"with({x=0:7,1/x>0:1,-1},x,[0,2,-2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-masked-values\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([[true,false],[]],[[1,1/0],[]],[[1/0,2],[]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"empty-logical-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"[] and missing\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"empty-conditional-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([],1/0,missing)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"demanded-dimension-mismatch\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"[true,false] and [true]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unused-dimension-not-probed\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([false,false],[1,2,3],0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"strict-boolean-condition\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"[true,1] and true\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"missing-final-branch\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([true,false],[1,2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"selected-empty-builtin-arity\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([true,false],sin([[],[]],1),0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unselected-builtin-arity\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([false,false],sin([[],[]],1),0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"user-whole-list-reducer\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"g([1,2,3])\", \"document\": {\"schemaVersion\": 1, \"id\": \"AE838CC3-92FB-5E15-BEEF-1F3FA0BC62AD\", \"revision\": \"A1F20319-FC6F-5A4C-86CC-F8917BBCE7A6\", \"title\": \"List control reference: user-whole-list-reducer\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"67D8D0F8-44C9-51AA-9AF1-803AF7D81FF6\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"g(x)=sum(x)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"selected-reducer-keeps-source-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"f([-1,2])\", \"document\": {\"schemaVersion\": 1, \"id\": \"854CE74E-618D-5803-82E9-561B2159782D\", \"revision\": \"935CFCB5-297E-5F0A-A4C3-8197DE342110\", \"title\": \"List control reference: selected-reducer-keeps-source-list\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"2B234488-11F1-5A3D-AF2F-7BFB70538EA5\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"f(x)={x<0:sum(x),x}\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"independent-aggregate-data-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"h([0,2],[10,20,30])\", \"document\": {\"schemaVersion\": 1, \"id\": \"04643328-C0D8-5B9D-8B19-0857A2795EE0\", \"revision\": \"14FAD3DF-2B83-54A2-9F43-E424CC726808\", \"title\": \"List control reference: independent-aggregate-data-list\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"C173DD01-CD47-5CFE-B4C7-1C25396DF2A5\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"h(x,data)=if(x!=0,1/x,mean(data))\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unused-user-argument-is-eager\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"discard(1/0)\", \"document\": {\"schemaVersion\": 1, \"id\": \"D636AF58-D5BA-51DA-B5BA-BEC0F9E910E2\", \"revision\": \"D8CB4DE4-858C-547E-BD94-B3821BAABADF\", \"title\": \"List control reference: unused-user-argument-is-eager\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"1AD3BE5A-EB91-5C00-B6D1-1D0EDF570CE2\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"discard(x)=1\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"user-list-argument-is-eager\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"pick([1/0,2])\", \"document\": {\"schemaVersion\": 1, \"id\": \"73AD6F82-2E5F-5ACE-B519-4B75BAB7F6F9\", \"revision\": \"BF05F52E-C42C-5392-B0ED-F060F8A2E110\", \"title\": \"List control reference: user-list-argument-is-eager\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"EF545DED-FE1E-5B4B-8391-D661E51AF6AF\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"pick(x)=if([false,true],x,0)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"entire-user-call-is-unselected\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if([false,false],discard(1/0),0)\", \"document\": {\"schemaVersion\": 1, \"id\": \"4C6D6909-7E78-52ED-BE01-FD6CF6FA6096\", \"revision\": \"7DA606A5-D879-58F1-871A-08F29F21E143\", \"title\": \"List control reference: entire-user-call-is-unselected\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"804986F0-AC42-5D40-B6EE-34D41148D017\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"discard(x)=1\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"callee-globals-not-caller-parameters\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"outer(99)\", \"document\": {\"schemaVersion\": 1, \"id\": \"30C68187-9049-5328-AC31-5966772FE056\", \"revision\": \"88AAD83D-C4ED-550E-A244-4F9A54509CFE\", \"title\": \"List control reference: callee-globals-not-caller-parameters\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"39FA3446-FA31-5495-9A42-F56E6C07CD3F\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"a=100\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"F0591537-2A04-58CC-A4EF-9EF2DAE88B6A\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"inner(t)=a+t\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"D2357825-5BE1-5089-A38C-D144689F17DE\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"outer(a)=if([true,false],inner(1),a)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"with-globals-reach-callee\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"with(outer(99),a,7)\", \"document\": {\"schemaVersion\": 1, \"id\": \"8D49C3B7-1347-5CBD-B424-566EBDC44F45\", \"revision\": \"39AA4927-CE8D-54F0-81C0-896B248807E8\", \"title\": \"List control reference: with-globals-reach-callee\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"E72CE732-DD8A-5E26-9A54-BCEE6F4A9C61\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"a=100\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"61627F30-CBEC-5F1B-A99D-70504713896A\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"inner(t)=a+t\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}, {\"id\": \"FA28E3E7-DA45-5FD6-B03C-59C35E5A64BB\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"outer(a)=if([true,false],inner(1),a)\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"recursive-list-condition\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"f([0,3])\", \"document\": {\"schemaVersion\": 1, \"id\": \"8ECB3EE7-4D92-571C-BC39-D5EC44D45356\", \"revision\": \"B77A1B7A-C65E-5A32-9BEE-38E2C8CB1BBA\", \"title\": \"List control reference: recursive-list-condition\", \"mode\": \"professional\", \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}, \"blocks\": [{\"id\": \"1FA77E5A-6840-5A08-8CE5-AF282CD38C4A\", \"kind\": \"expression\", \"title\": \"\", \"source\": \"f(n)=if(n<=0,1,n*f(n-1))\", \"enabled\": true, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}}]}}}}\n",
+      "startedAt": "2026-12-31T01:19:39.040541+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"version\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"build\\\":54,\\\"major\\\":0,\\\"minor\\\":1,\\\"patch\\\":0,\\\"prerelease\\\":[\\\"beta\\\",\\\"1\\\"],\\\"product\\\":\\\"Axiom\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"build\":54,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}}\n{\"id\":\"or-truth-table\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"scalar-true-short-circuit\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"true\\\",\\\"value\\\":{\\\"boolean\\\":{\\\"_0\\\":true}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"true\",\"value\":{\"boolean\":{\"_0\":true}}}}}\n{\"id\":\"scalar-false-keeps-rank\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"false\\\",\\\"value\\\":{\\\"boolean\\\":{\\\"_0\\\":false}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"false\",\"value\":{\"boolean\":{\"_0\":false}}}}}\n{\"id\":\"nested-not\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"and-truth-table\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"masked-and-reciprocal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"scalar-true-demanded-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"scalar-false-empty-or\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"original-filtered-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"masked-if-reciprocal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"masked-or-reciprocal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"piecewise-first-match\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"masked-later-condition\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"empty-logical-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"demanded-dimension-mismatch\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"nested-masked-values\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"empty-conditional-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"unused-dimension-not-probed\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"strict-boolean-condition\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"user-piecewise-absolute\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"selected-empty-builtin-arity\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"unselected-builtin-arity\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"missing-final-branch\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"user-whole-list-reducer\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"6\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"6\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"6\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}}}}}\n{\"id\":\"selected-reducer-keeps-source-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"unused-user-argument-is-eager\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"division_by_zero\\\",\\\"message\\\":\\\"Division by zero is undefined.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}}}}\n{\"id\":\"independent-aggregate-data-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"callee-globals-not-caller-parameters\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"user-list-argument-is-eager\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"division_by_zero\\\",\\\"message\\\":\\\"Division by zero is undefined.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}}}}\n{\"id\":\"entire-user-call-is-unselected\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"with-globals-reach-callee\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n{\"id\":\"recursive-list-condition\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A comparison or Boolean condition is required\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T01:19:39.077549+00:00",
+      "elapsedMilliseconds": 37.02118999353843
+    },
+    "versionAfter": {
+      "command": [
+        "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T01:19:39.078116+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"54\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T01:19:39.092648+00:00",
+      "elapsedMilliseconds": 14.537968003423885
+    }
+  },
+  "results": [
+    {
+      "id": "and-truth-table",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[false,false,true,true] and [false,true,false,true]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Conjunction is true only for the final true/true pair."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "and-truth-table",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "or-truth-table",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[false,false,true,true] or [false,true,false,true]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Disjunction is false only for the first false/false pair."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "or-truth-table",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "nested-not",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "not [[true,false],[false]]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "list": [
+                {
+                  "boolean": false
+                },
+                {
+                  "boolean": true
+                }
+              ]
+            },
+            {
+              "list": [
+                {
+                  "boolean": true
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Negate each Boolean without flattening either nested list."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-not",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "scalar-false-keeps-rank",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "false and [true,missing]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": false
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A false scalar left operand ends conjunction before the RHS is inspected; the result stays a scalar."
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "false",
+          "value": {
+            "boolean": {
+              "_0": false
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "scalar-false-keeps-rank",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"false\",\"value\":{\"boolean\":{\"_0\":false}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "false",
+            "value": {
+              "boolean": {
+                "_0": false
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "scalar-true-short-circuit",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "true or 1/0=0"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A true scalar left operand ends disjunction before division by zero."
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "true",
+          "value": {
+            "boolean": {
+              "_0": true
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "scalar-true-short-circuit",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"true\",\"value\":{\"boolean\":{\"_0\":true}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "true",
+            "value": {
+              "boolean": {
+                "_0": true
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "scalar-true-demanded-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "true and [true,false]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": true
+            },
+            {
+              "boolean": false
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "After a non-short-circuiting scalar true, preserve the actual demanded RHS list shape."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "scalar-true-demanded-list",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "scalar-false-empty-or",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "false or []"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A false left operand requires the empty Boolean list RHS; the empty mathematical list has no approximate members."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "scalar-false-empty-or",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "masked-and-reciprocal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with((x!=0) and (1/x>0),x,[-1,0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The zero entry stops before reciprocal evaluation; the nonzero reciprocals are negative and positive respectively."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "masked-and-reciprocal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "masked-or-reciprocal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with((x=0) or (1/x>0),x,[-1,0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "At zero the first condition is true, so the reciprocal is not evaluated."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "masked-or-reciprocal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "original-filtered-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[1,2,3][([1,2,3]>1) and ([1,2,3]<3)]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Only 2 satisfies the two strict inequalities 1<n<3."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "original-filtered-list",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "user-piecewise-absolute",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f([-2,0,3])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "98CB22B9-6AA8-5AF0-9CB8-66B8C64B562E",
+            "revision": "643A6603-5C63-504C-BBAB-2D3BBDF1EB7E",
+            "title": "List control reference: user-piecewise-absolute",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "F73A1A91-B463-50E3-A0B9-76AD22EBCD6E",
+                "kind": "expression",
+                "title": "",
+                "source": "f(t)={t<0:-t,t}",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The defined function uses -t below zero and t otherwise at each position."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "user-piecewise-absolute",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "masked-if-reciprocal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with(if(x!=0,1/x,0),x,[0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1/2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Select zero before evaluating 1/x at x=0; at x=2 the exact reciprocal is 1/2."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "masked-if-reciprocal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "piecewise-first-match",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with({x<0:-x,x=0:5,1/x},x,[-2,0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "1/2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Use the first satisfied branch; only the final positive entry evaluates the fallback reciprocal."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "piecewise-first-match",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "masked-later-condition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with({x=0:7,1/x>0:1,-1},x,[0,2,-2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "7"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "-1"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The zero entry has already selected 7 and must not evaluate a later reciprocal condition."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "masked-later-condition",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "nested-masked-values",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([[true,false],[]],[[1,1/0],[]],[[1/0,2],[]])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "list": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "2"
+                }
+              ]
+            },
+            {
+              "list": []
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Both division-by-zero expressions are unselected; the empty inner axis remains empty."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-masked-values",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "empty-logical-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[] and missing"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An empty control has no demanded RHS position."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "empty-logical-control",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "empty-conditional-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([],1/0,missing)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An empty control has no selected branch and does not inspect either branch shape."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "empty-conditional-control",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "demanded-dimension-mismatch",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[true,false] and [true]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The first demanded RHS list has length 1 but must align with the controlling length 2."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "demanded-dimension-mismatch",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected the explicit error dimension_mismatch"
+      ],
+      "mcpIssues": [
+        "Expected the explicit error dimension_mismatch"
+      ]
+    },
+    {
+      "id": "unused-dimension-not-probed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([false,false],[1,2,3],0)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The length-three branch is never selected; no shape check may force it to run."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "unused-dimension-not-probed",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "strict-boolean-condition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[true,1] and true"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The number 1 is not an implicit Boolean condition."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "strict-boolean-condition",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "missing-final-branch",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([true,false],[1,2])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The demanded second position is false and has no fallback; returning a partial list would be wrong."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "missing-final-branch",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "selected-empty-builtin-arity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([true,false],sin([[],[]],1),0)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "function_arity"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A selected standard sine call has two arguments; empty inner lists cannot erase its one-argument contract."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "selected-empty-builtin-arity",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected the explicit error function_arity"
+      ],
+      "mcpIssues": [
+        "Expected the explicit error function_arity"
+      ]
+    },
+    {
+      "id": "unselected-builtin-arity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([false,false],sin([[],[]],1),0)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The malformed sine call is entirely unselected and must not be inspected."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "unselected-builtin-arity",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "user-whole-list-reducer",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "g([1,2,3])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "AE838CC3-92FB-5E15-BEEF-1F3FA0BC62AD",
+            "revision": "A1F20319-FC6F-5A4C-86CC-F8917BBCE7A6",
+            "title": "List control reference: user-whole-list-reducer",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "67D8D0F8-44C9-51AA-9AF1-803AF7D81FF6",
+                "kind": "expression",
+                "title": "",
+                "source": "g(x)=sum(x)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "6"
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "g receives the complete list and sums 1+2+3; it is not automatically mapped to scalar calls."
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "6",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "6"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "user-whole-list-reducer",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"6\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "6",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "6"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "selected-reducer-keeps-source-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f([-1,2])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "854CE74E-618D-5803-82E9-561B2159782D",
+            "revision": "935CFCB5-297E-5F0A-A4C3-8197DE342110",
+            "title": "List control reference: selected-reducer-keeps-source-list",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "2B234488-11F1-5A3D-AF2F-7BFB70538EA5",
+                "kind": "expression",
+                "title": "",
+                "source": "f(x)={x<0:sum(x),x}",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The negative position selects sum([-1,2])=1, while the other position selects its original value 2."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "selected-reducer-keeps-source-list",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "independent-aggregate-data-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "h([0,2],[10,20,30])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "04643328-C0D8-5B9D-8B19-0857A2795EE0",
+            "revision": "14FAD3DF-2B83-54A2-9F43-E424CC726808",
+            "title": "List control reference: independent-aggregate-data-list",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "C173DD01-CD47-5CFE-B4C7-1C25396DF2A5",
+                "kind": "expression",
+                "title": "",
+                "source": "h(x,data)=if(x!=0,1/x,mean(data))",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "20"
+            },
+            {
+              "exact": "1/2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The independent dataset mean is (10+20+30)/3=20; its three observations are not zipped to the two controls."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "independent-aggregate-data-list",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "unused-user-argument-is-eager",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discard(1/0)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "D636AF58-D5BA-51DA-B5BA-BEC0F9E910E2",
+            "revision": "D8CB4DE4-858C-547E-BD94-B3821BAABADF",
+            "title": "List control reference: unused-user-argument-is-eager",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "1AD3BE5A-EB91-5C00-B6D1-1D0EDF570CE2",
+                "kind": "expression",
+                "title": "",
+                "source": "discard(x)=1",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An ordinary function argument is evaluated before the body even though that body ignores it."
+      },
+      "cli": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "unused-user-argument-is-eager",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "division_by_zero",
+              "message": "Division by zero is undefined."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "user-list-argument-is-eager",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "pick([1/0,2])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "73AD6F82-2E5F-5ACE-B519-4B75BAB7F6F9",
+            "revision": "BF05F52E-C42C-5392-B0ED-F060F8A2E110",
+            "title": "List control reference: user-list-argument-is-eager",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "EF545DED-FE1E-5B4B-8391-D661E51AF6AF",
+                "kind": "expression",
+                "title": "",
+                "source": "pick(x)=if([false,true],x,0)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The actual original list argument must be evaluated before entering the function body; its first entry is undefined."
+      },
+      "cli": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "user-list-argument-is-eager",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "division_by_zero",
+              "message": "Division by zero is undefined."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "entire-user-call-is-unselected",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([false,false],discard(1/0),0)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "4C6D6909-7E78-52ED-BE01-FD6CF6FA6096",
+            "revision": "7DA606A5-D879-58F1-871A-08F29F21E143",
+            "title": "List control reference: entire-user-call-is-unselected",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "804986F0-AC42-5D40-B6EE-34D41148D017",
+                "kind": "expression",
+                "title": "",
+                "source": "discard(x)=1",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An unselected call is not entered, so its otherwise-eager argument is not evaluated."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "entire-user-call-is-unselected",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "callee-globals-not-caller-parameters",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "outer(99)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "30C68187-9049-5328-AC31-5966772FE056",
+            "revision": "88AAD83D-C4ED-550E-A244-4F9A54509CFE",
+            "title": "List control reference: callee-globals-not-caller-parameters",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "39FA3446-FA31-5495-9A42-F56E6C07CD3F",
+                "kind": "expression",
+                "title": "",
+                "source": "a=100",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "F0591537-2A04-58CC-A4EF-9EF2DAE88B6A",
+                "kind": "expression",
+                "title": "",
+                "source": "inner(t)=a+t",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "D2357825-5BE1-5089-A38C-D144689F17DE",
+                "kind": "expression",
+                "title": "",
+                "source": "outer(a)=if([true,false],inner(1),a)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "101"
+            },
+            {
+              "exact": "99"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "inner uses the document global a=100 plus 1; outer local a=99 only supplies the fallback."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "callee-globals-not-caller-parameters",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "with-globals-reach-callee",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with(outer(99),a,7)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "8D49C3B7-1347-5CBD-B424-566EBDC44F45",
+            "revision": "39AA4927-CE8D-54F0-81C0-896B248807E8",
+            "title": "List control reference: with-globals-reach-callee",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "E72CE732-DD8A-5E26-9A54-BCEE6F4A9C61",
+                "kind": "expression",
+                "title": "",
+                "source": "a=100",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "61627F30-CBEC-5F1B-A99D-70504713896A",
+                "kind": "expression",
+                "title": "",
+                "source": "inner(t)=a+t",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "FA28E3E7-DA45-5FD6-B03C-59C35E5A64BB",
+                "kind": "expression",
+                "title": "",
+                "source": "outer(a)=if([true,false],inner(1),a)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "8"
+            },
+            {
+              "exact": "99"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "with changes the global a seen by inner to 7, but outer own parameter remains 99."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "with-globals-reach-callee",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    },
+    {
+      "id": "recursive-list-condition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f([0,3])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "8ECB3EE7-4D92-571C-BC39-D5EC44D45356",
+            "revision": "B77A1B7A-C65E-5A32-9BEE-38E2C8CB1BBA",
+            "title": "List control reference: recursive-list-condition",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "1FA77E5A-6840-5A08-8CE5-AF282CD38C4A",
+                "kind": "expression",
+                "title": "",
+                "source": "f(n)=if(n<=0,1,n*f(n-1))",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "6"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The recurrence f(n)=1 for n<=0 and n*f(n-1) otherwise gives 0!=1 and 3!=6, while retaining complete list arguments."
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "A comparison or Boolean condition is required"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "recursive-list-condition",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"A comparison or Boolean condition is required\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "A comparison or Boolean condition is required"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'domain_error', 'message': 'A comparison or Boolean condition is required'}"
+      ]
+    }
+  ],
+  "verificationIssues": [],
+  "swiftWasRun": false,
+  "scope": "Fixed independent Boolean/rational and domain references through actual CLI/MCP. Not a source-build attestation, full list plotting, native UI or Beta acceptance.",
+  "caseCount": 32,
+  "binaryProvenance": {
+    "path": "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/ResourceIsolation.json",
+    "sha256": "ec099c9294f4043d66d063b9ade1985d7ac7d7b71ffc0404c6516e200175b8f2",
+    "contents": {
+      "explanation": "Copied binaries retain the SwiftPM absolute resource fallback. Build55 compilation updated that shared Version.json resource; preserve any already-observed mismatch receipts. This copies the exact committed Build54 version resource adjacent to the original Build54 binaries, which takes precedence under the generated SwiftPM Bundle.module accessor. Mathematical binaries remain byte-identical.",
+      "versionSourceCommit": "c8449be2cb9571595c86eb37cea91f435e5e114b",
+      "files": [
+        {
+          "path": "Axiom_AxiomDocument.resources/function-plugin.schema.json",
+          "sha256": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32"
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/geometry.schema.json",
+          "sha256": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637"
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/plot-series.schema.json",
+          "sha256": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e"
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/strokes.schema.json",
+          "sha256": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f"
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/workspace.schema.json",
+          "sha256": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d"
+        },
+        {
+          "path": "Axiom_AxiomVersion.resources/Version.json",
+          "sha256": "353cdea77ef7698324b7a940307d9267ec9df5cc30cda4ea66a79234659dc7dd"
+        },
+        {
+          "path": "axiom",
+          "sha256": "2837583659d7aac6403f513db1b726e1e52f7fd2790df51be2f8c03331d7fced"
+        },
+        {
+          "path": "axiom-mcp",
+          "sha256": "53c9a9d5463a8f8f80268d94284ef09ff3a9fa44038e8ef39c12687941857da3"
+        }
+      ],
+      "versionCommand": {
+        "exitCode": 0,
+        "stdout": "{\"build\":\"54\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+        "stderr": ""
+      }
+    }
+  },
+  "version": {
+    "build": "54",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceVersionMatchesExecutable": false,
+  "initialization": {
+    "id": "initialize",
+    "jsonrpc": "2.0",
+    "result": {
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "instructions": "Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.",
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "axiom-mcp",
+        "title": "Axiom",
+        "version": "0.1.0-beta.1"
+      }
+    }
+  },
+  "versionResponses": {
+    "cli": {
+      "ok": true,
+      "result": {
+        "build": 54,
+        "major": 0,
+        "minor": 1,
+        "patch": 0,
+        "prerelease": [
+          "beta",
+          "1"
+        ],
+        "product": "Axiom"
+      }
+    },
+    "mcp": {
+      "id": "version",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"build\":54,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "build": 54,
+          "major": 0,
+          "minor": 1,
+          "patch": 0,
+          "prerelease": [
+            "beta",
+            "1"
+          ],
+          "product": "Axiom"
+        }
+      }
+    }
+  },
+  "sourceFingerprintAfter": "626d755d430c310594ff6f8a21d0c481be42d9f4610f33e48224d51858097a6f",
+  "fixtureSHA256After": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7",
+  "binarySHA256After": {
+    "axiom": "2837583659d7aac6403f513db1b726e1e52f7fd2790df51be2f8c03331d7fced",
+    "axiom-mcp": "53c9a9d5463a8f8f80268d94284ef09ff3a9fa44038e8ef39c12687941857da3"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "353cdea77ef7698324b7a940307d9267ec9df5cc30cda4ea66a79234659dc7dd"
+  },
+  "binaryProvenanceSHA256After": "ec099c9294f4043d66d063b9ade1985d7ac7d7b71ffc0404c6516e200175b8f2",
+  "failedCases": [
+    "and-truth-table",
+    "or-truth-table",
+    "nested-not",
+    "scalar-true-demanded-list",
+    "scalar-false-empty-or",
+    "masked-and-reciprocal",
+    "masked-or-reciprocal",
+    "original-filtered-list",
+    "user-piecewise-absolute",
+    "masked-if-reciprocal",
+    "piecewise-first-match",
+    "masked-later-condition",
+    "nested-masked-values",
+    "empty-logical-control",
+    "empty-conditional-control",
+    "demanded-dimension-mismatch",
+    "unused-dimension-not-probed",
+    "selected-empty-builtin-arity",
+    "unselected-builtin-arity",
+    "selected-reducer-keeps-source-list",
+    "independent-aggregate-data-list",
+    "entire-user-call-is-unselected",
+    "callee-globals-not-caller-parameters",
+    "with-globals-reach-callee",
+    "recursive-list-condition"
+  ],
+  "passedCases": 7,
+  "passed": false,
+  "sourceVersionGateSatisfied": false,
+  "recordedAt": "2026-12-31T01:19:39.164986+00:00",
+  "finishedAt": "2026-12-31T01:19:39.164986+00:00",
+  "elapsedMilliseconds": 491.77614400105085
+}

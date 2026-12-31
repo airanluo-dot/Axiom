@@ -81,7 +81,7 @@ public final class MathComponentSession {
         var engine = plan.engine
         engine.options.maximumSteps = min(engine.options.maximumSteps, maximumSteps - stepCount)
         guard engine.options.maximumSteps > 0 else { throw MathError.resourceLimit("The shared component step budget is exhausted") }
-        let evaluator = ExpressionEvaluator(engine: engine, globalBindings: globals, randomSource: plan.source)
+        let evaluator = ExpressionEvaluator(engine: engine, globalBindings: globals, randomSource: plan.source, componentSelection: true)
         let frame = ComponentEvaluationFrame(nodes: plan.nodes, evaluator: evaluator, bindings: globals)
         defer { stepCount += evaluator.steps }
         let value = try frame.evaluate(root)
@@ -135,6 +135,8 @@ struct ComponentNode: Sendable {
         case call(String, [Int], builtinOnly: Bool, globals: [String: Int])
         case member(String, [Int])
         case choice([ComponentBranch], otherwise: Int?)
+        case listControl(ListControlOperation)
+        case listControlProjection(Int, path: [Int])
         case required([Int], value: Int)
         case projection(Int, path: [Int], shape: ComponentShape?)
         case selection(index: Int, candidates: [Int?])
@@ -161,6 +163,8 @@ struct ComponentNode: Sendable {
             for branch in branches { result.append(branch.condition); if let value = branch.value { result.append(value) } }
             if let otherwise { result.append(otherwise) }
             return result
+        case .listControl(let operation): return operation.nodes
+        case .listControlProjection(let root, _): return [root]
         case .required(let guards, let value): return guards + [value]
         case .projection(let source, _, _): return [source]
         case .selection(let index, let candidates): return [index] + candidates.compactMap { $0 }
@@ -174,12 +178,13 @@ struct ComponentNode: Sendable {
 /// Only graph structure is new here. Arithmetic, unary operations, members,
 /// builtin functions and native overrides dispatch through the ordinary engine.
 final class ComponentEvaluationFrame {
-    let nodes: [ComponentNode]
+    var nodes: [ComponentNode]
     let evaluator: ExpressionEvaluator
     let bindings: [String: MathValue]
     let slots: [Int: MathValue]
     var cache: [Int: MathValue] = [:]
     var validatedShapes: [Int: ComponentShape] = [:]
+    private var listControls: [Int: ListControlRuntime] = [:]
     init(nodes: [ComponentNode], evaluator: ExpressionEvaluator, bindings: [String: MathValue], slots: [Int: MathValue] = [:]) {
         self.nodes = nodes; self.evaluator = evaluator; self.bindings = bindings; self.slots = slots
     }
@@ -236,6 +241,10 @@ final class ComponentEvaluationFrame {
             }
             guard let selected else { throw MathError.domain("This list component is absent from the active piecewise branch") }
             result = try child(selected)
+        case .listControl:
+            result = try listControl(index, depth: depth).value()
+        case .listControlProjection(let root, let path):
+            result = try listControl(root, depth: depth).value(path: path)
         case .required(let arguments, let value):
             for argument in arguments { _ = try child(argument) }
             result = try child(value)
@@ -285,6 +294,16 @@ final class ComponentEvaluationFrame {
         let value = try checked(result)
         cache[index] = value
         return value
+    }
+
+    private func listControl(_ index: Int, depth: Int) throws -> ListControlRuntime {
+        if let cached = listControls[index] { return cached }
+        guard case .listControl(let operation) = nodes[index].operation else {
+            throw MathError.unsupported("A delayed list control requires its original structural operation")
+        }
+        let runtime = ListControlRuntime(operation: operation, frame: self, depth: depth)
+        listControls[index] = runtime
+        return runtime
     }
 
     private func select(_ value: MathValue, path: [Int]) throws -> MathValue {

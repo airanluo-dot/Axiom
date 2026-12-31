@@ -1,0 +1,1190 @@
+{
+  "schemaVersion": 1,
+  "title": "Fixed independent list logical and conditional references",
+  "scope": "Shared evaluator mathematics through actual CLI/MCP. These fixed cases are not full list plotting, native UI, handwriting or Beta acceptance.",
+  "referencePolicy": "All expected Boolean/rational outputs and error domains are fixed below before any executable is run. No mathematical output from Axiom is used to generate an oracle, and no expected value is sent as a product input.",
+  "cases": [
+    {
+      "id": "and-truth-table",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[false,false,true,true] and [false,true,false,true]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Conjunction is true only for the final true/true pair."
+      }
+    },
+    {
+      "id": "or-truth-table",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[false,false,true,true] or [false,true,false,true]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Disjunction is false only for the first false/false pair."
+      }
+    },
+    {
+      "id": "nested-not",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "not [[true,false],[false]]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "list": [
+                {
+                  "boolean": false
+                },
+                {
+                  "boolean": true
+                }
+              ]
+            },
+            {
+              "list": [
+                {
+                  "boolean": true
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Negate each Boolean without flattening either nested list."
+      }
+    },
+    {
+      "id": "scalar-false-keeps-rank",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "false and [true,missing]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": false
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A false scalar left operand ends conjunction before the RHS is inspected; the result stays a scalar."
+      }
+    },
+    {
+      "id": "scalar-true-short-circuit",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "true or 1/0=0"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A true scalar left operand ends disjunction before division by zero."
+      }
+    },
+    {
+      "id": "scalar-true-demanded-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "true and [true,false]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": true
+            },
+            {
+              "boolean": false
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "After a non-short-circuiting scalar true, preserve the actual demanded RHS list shape."
+      }
+    },
+    {
+      "id": "scalar-false-empty-or",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "false or []"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A false left operand requires the empty Boolean list RHS; the empty mathematical list has no approximate members."
+      }
+    },
+    {
+      "id": "masked-and-reciprocal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with((x!=0) and (1/x>0),x,[-1,0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The zero entry stops before reciprocal evaluation; the nonzero reciprocals are negative and positive respectively."
+      }
+    },
+    {
+      "id": "masked-or-reciprocal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with((x=0) or (1/x>0),x,[-1,0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "At zero the first condition is true, so the reciprocal is not evaluated."
+      }
+    },
+    {
+      "id": "original-filtered-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[1,2,3][([1,2,3]>1) and ([1,2,3]<3)]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Only 2 satisfies the two strict inequalities 1<n<3."
+      }
+    },
+    {
+      "id": "user-piecewise-absolute",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f([-2,0,3])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "98CB22B9-6AA8-5AF0-9CB8-66B8C64B562E",
+            "revision": "643A6603-5C63-504C-BBAB-2D3BBDF1EB7E",
+            "title": "List control reference: user-piecewise-absolute",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "F73A1A91-B463-50E3-A0B9-76AD22EBCD6E",
+                "kind": "expression",
+                "title": "",
+                "source": "f(t)={t<0:-t,t}",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The defined function uses -t below zero and t otherwise at each position."
+      }
+    },
+    {
+      "id": "masked-if-reciprocal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with(if(x!=0,1/x,0),x,[0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1/2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Select zero before evaluating 1/x at x=0; at x=2 the exact reciprocal is 1/2."
+      }
+    },
+    {
+      "id": "piecewise-first-match",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with({x<0:-x,x=0:5,1/x},x,[-2,0,2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "1/2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Use the first satisfied branch; only the final positive entry evaluates the fallback reciprocal."
+      }
+    },
+    {
+      "id": "masked-later-condition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with({x=0:7,1/x>0:1,-1},x,[0,2,-2])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "7"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "-1"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The zero entry has already selected 7 and must not evaluate a later reciprocal condition."
+      }
+    },
+    {
+      "id": "nested-masked-values",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([[true,false],[]],[[1,1/0],[]],[[1/0,2],[]])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "list": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "2"
+                }
+              ]
+            },
+            {
+              "list": []
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "Both division-by-zero expressions are unselected; the empty inner axis remains empty."
+      }
+    },
+    {
+      "id": "empty-logical-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[] and missing"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An empty control has no demanded RHS position."
+      }
+    },
+    {
+      "id": "empty-conditional-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([],1/0,missing)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An empty control has no selected branch and does not inspect either branch shape."
+      }
+    },
+    {
+      "id": "demanded-dimension-mismatch",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[true,false] and [true]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The first demanded RHS list has length 1 but must align with the controlling length 2."
+      }
+    },
+    {
+      "id": "unused-dimension-not-probed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([false,false],[1,2,3],0)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The length-three branch is never selected; no shape check may force it to run."
+      }
+    },
+    {
+      "id": "strict-boolean-condition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[true,1] and true"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The number 1 is not an implicit Boolean condition."
+      }
+    },
+    {
+      "id": "missing-final-branch",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([true,false],[1,2])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The demanded second position is false and has no fallback; returning a partial list would be wrong."
+      }
+    },
+    {
+      "id": "selected-empty-builtin-arity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([true,false],sin([[],[]],1),0)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "function_arity"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "A selected standard sine call has two arguments; empty inner lists cannot erase its one-argument contract."
+      }
+    },
+    {
+      "id": "unselected-builtin-arity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([false,false],sin([[],[]],1),0)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The malformed sine call is entirely unselected and must not be inspected."
+      }
+    },
+    {
+      "id": "user-whole-list-reducer",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "g([1,2,3])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "AE838CC3-92FB-5E15-BEEF-1F3FA0BC62AD",
+            "revision": "A1F20319-FC6F-5A4C-86CC-F8917BBCE7A6",
+            "title": "List control reference: user-whole-list-reducer",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "67D8D0F8-44C9-51AA-9AF1-803AF7D81FF6",
+                "kind": "expression",
+                "title": "",
+                "source": "g(x)=sum(x)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "6"
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "g receives the complete list and sums 1+2+3; it is not automatically mapped to scalar calls."
+      }
+    },
+    {
+      "id": "selected-reducer-keeps-source-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f([-1,2])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "854CE74E-618D-5803-82E9-561B2159782D",
+            "revision": "935CFCB5-297E-5F0A-A4C3-8197DE342110",
+            "title": "List control reference: selected-reducer-keeps-source-list",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "2B234488-11F1-5A3D-AF2F-7BFB70538EA5",
+                "kind": "expression",
+                "title": "",
+                "source": "f(x)={x<0:sum(x),x}",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The negative position selects sum([-1,2])=1, while the other position selects its original value 2."
+      }
+    },
+    {
+      "id": "independent-aggregate-data-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "h([0,2],[10,20,30])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "04643328-C0D8-5B9D-8B19-0857A2795EE0",
+            "revision": "14FAD3DF-2B83-54A2-9F43-E424CC726808",
+            "title": "List control reference: independent-aggregate-data-list",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "C173DD01-CD47-5CFE-B4C7-1C25396DF2A5",
+                "kind": "expression",
+                "title": "",
+                "source": "h(x,data)=if(x!=0,1/x,mean(data))",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "20"
+            },
+            {
+              "exact": "1/2"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The independent dataset mean is (10+20+30)/3=20; its three observations are not zipped to the two controls."
+      }
+    },
+    {
+      "id": "unused-user-argument-is-eager",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discard(1/0)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "D636AF58-D5BA-51DA-B5BA-BEC0F9E910E2",
+            "revision": "D8CB4DE4-858C-547E-BD94-B3821BAABADF",
+            "title": "List control reference: unused-user-argument-is-eager",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "1AD3BE5A-EB91-5C00-B6D1-1D0EDF570CE2",
+                "kind": "expression",
+                "title": "",
+                "source": "discard(x)=1",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An ordinary function argument is evaluated before the body even though that body ignores it."
+      }
+    },
+    {
+      "id": "user-list-argument-is-eager",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "pick([1/0,2])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "73AD6F82-2E5F-5ACE-B519-4B75BAB7F6F9",
+            "revision": "BF05F52E-C42C-5392-B0ED-F060F8A2E110",
+            "title": "List control reference: user-list-argument-is-eager",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "EF545DED-FE1E-5B4B-8391-D661E51AF6AF",
+                "kind": "expression",
+                "title": "",
+                "source": "pick(x)=if([false,true],x,0)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero"
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The actual original list argument must be evaluated before entering the function body; its first entry is undefined."
+      }
+    },
+    {
+      "id": "entire-user-call-is-unselected",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if([false,false],discard(1/0),0)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "4C6D6909-7E78-52ED-BE01-FD6CF6FA6096",
+            "revision": "7DA606A5-D879-58F1-871A-08F29F21E143",
+            "title": "List control reference: entire-user-call-is-unselected",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "804986F0-AC42-5D40-B6EE-34D41148D017",
+                "kind": "expression",
+                "title": "",
+                "source": "discard(x)=1",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "An unselected call is not entered, so its otherwise-eager argument is not evaluated."
+      }
+    },
+    {
+      "id": "callee-globals-not-caller-parameters",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "outer(99)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "30C68187-9049-5328-AC31-5966772FE056",
+            "revision": "88AAD83D-C4ED-550E-A244-4F9A54509CFE",
+            "title": "List control reference: callee-globals-not-caller-parameters",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "39FA3446-FA31-5495-9A42-F56E6C07CD3F",
+                "kind": "expression",
+                "title": "",
+                "source": "a=100",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "F0591537-2A04-58CC-A4EF-9EF2DAE88B6A",
+                "kind": "expression",
+                "title": "",
+                "source": "inner(t)=a+t",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "D2357825-5BE1-5089-A38C-D144689F17DE",
+                "kind": "expression",
+                "title": "",
+                "source": "outer(a)=if([true,false],inner(1),a)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "101"
+            },
+            {
+              "exact": "99"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "inner uses the document global a=100 plus 1; outer local a=99 only supplies the fallback."
+      }
+    },
+    {
+      "id": "with-globals-reach-callee",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with(outer(99),a,7)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "8D49C3B7-1347-5CBD-B424-566EBDC44F45",
+            "revision": "39AA4927-CE8D-54F0-81C0-896B248807E8",
+            "title": "List control reference: with-globals-reach-callee",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "E72CE732-DD8A-5E26-9A54-BCEE6F4A9C61",
+                "kind": "expression",
+                "title": "",
+                "source": "a=100",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "61627F30-CBEC-5F1B-A99D-70504713896A",
+                "kind": "expression",
+                "title": "",
+                "source": "inner(t)=a+t",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "FA28E3E7-DA45-5FD6-B03C-59C35E5A64BB",
+                "kind": "expression",
+                "title": "",
+                "source": "outer(a)=if([true,false],inner(1),a)",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "8"
+            },
+            {
+              "exact": "99"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "with changes the global a seen by inner to 7, but outer own parameter remains 99."
+      }
+    },
+    {
+      "id": "recursive-list-condition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f([0,3])",
+          "document": {
+            "schemaVersion": 1,
+            "id": "8ECB3EE7-4D92-571C-BC39-D5EC44D45356",
+            "revision": "B77A1B7A-C65E-5A32-9BEE-38E2C8CB1BBA",
+            "title": "List control reference: recursive-list-condition",
+            "mode": "professional",
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "blocks": [
+              {
+                "id": "1FA77E5A-6840-5A08-8CE5-AF282CD38C4A",
+                "kind": "expression",
+                "title": "",
+                "source": "f(n)=if(n<=0,1,n*f(n-1))",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "6"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Ordinary Boolean truth tables, exact rational arithmetic and declared eager/lazy scope rules; no product output is used as the oracle.",
+        "conclusion": "The recurrence f(n)=1 for n<=0 and n*f(n-1) otherwise gives 0!=1 and 3!=6, while retaining complete list arguments."
+      }
+    }
+  ]
+}

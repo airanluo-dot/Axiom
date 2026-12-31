@@ -144,12 +144,14 @@ public struct MathEngine: Sendable {
 
 final class ExpressionEvaluator {
     let engine: MathEngine
+    let componentSelection: Bool
     var globalBindings: [String: MathValue]
     var steps = 0
     var randomFrameSeed: UInt64
     var randomOrdinal: UInt64 = 0
-    init(engine: MathEngine, globalBindings: [String: MathValue], randomSource: String = "") {
+    init(engine: MathEngine, globalBindings: [String: MathValue], randomSource: String = "", componentSelection: Bool = false) {
         self.engine = engine; self.globalBindings = globalBindings
+        self.componentSelection = componentSelection
         randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["expression", randomSource])
     }
     func nextRandomSeed(_ operation: String, values: [MathValue]) throws -> UInt64 {
@@ -157,6 +159,7 @@ final class ExpressionEvaluator {
         return SimulationSeed.derive(randomFrameSeed, components: [operation, String(ordinal)] + (try values.map(SimulationSeed.key)))
     }
     func random(receiver: MathValue?, arguments: [MathValue]) throws -> MathValue {
+        try requireRandomCallOrder()
         try BuiltinFunctions.arity("random", arguments, 0...2)
         var remaining = 100_000
         return try broadcastArguments(arguments) { values in
@@ -170,6 +173,7 @@ final class ExpressionEvaluator {
         }
     }
     func shuffled(receiver: MathValue, arguments: [MathValue]) throws -> MathValue {
+        try requireRandomCallOrder()
         try BuiltinFunctions.arity("shuffle", arguments, 0...1)
         let count = try receiver.requireList().count
         var remaining = 100_000
@@ -179,6 +183,11 @@ final class ExpressionEvaluator {
             if let extraSeed = values.first { try SimulationSeed.validateExtraSeed(extraSeed) }
             let seed = try nextRandomSeed("shuffle", values: [receiver] + values)
             return try SimulationExpressions.shuffle(receiver, seed: seed)
+        }
+    }
+    private func requireRandomCallOrder() throws {
+        guard !componentSelection else {
+            throw MathError.unsupported("Materialize seeded random/shuffled results as a document list before planning components; selected evaluation must not change random call order")
         }
     }
     func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
@@ -200,8 +209,14 @@ final class ExpressionEvaluator {
             }
         case .list(let values): return .list(try values.map { try evaluate($0, variables: variables, depth: depth + 1) })
         case .piecewise(let branches, let otherwise):
-            for branch in branches {
-                if try truth(evaluate(branch.condition, variables: variables, depth: depth + 1)) { return try evaluate(branch.value, variables: variables, depth: depth + 1) }
+            for (index, branch) in branches.enumerated() {
+                let condition = try evaluate(branch.condition, variables: variables, depth: depth + 1)
+                if condition.listValue != nil {
+                    let remaining = Array(branches.dropFirst(index + 1))
+                    let fallback: MathExpression? = remaining.isEmpty ? otherwise : .piecewise(remaining, otherwise: otherwise)
+                    return try evaluateListControl(.conditional(value: branch.value, otherwise: fallback), condition: condition, variables: variables, depth: depth)
+                }
+                if try truth(condition) { return try evaluate(branch.value, variables: variables, depth: depth + 1) }
             }
             if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
             throw MathError.domain("No piecewise branch applies at this point")
@@ -214,10 +229,15 @@ final class ExpressionEvaluator {
             }
             let a = try evaluate(left, variables: variables, depth: depth + 1)
             if operation == "^", case .symbol("T") = right, let matrix = a.matrixValue { return .matrix(try matrix.transposed()) }
+            if (operation == "and" || operation == "or"), a.listValue != nil {
+                return try evaluateListControl(.logical(operation, right: right), condition: a, variables: variables, depth: depth)
+            }
             if operation == "and", try !truth(a) { return .boolean(false) }
             if operation == "or", try truth(a) { return .boolean(true) }
             let b = try evaluate(right, variables: variables, depth: depth + 1)
-            if operation == "and" || operation == "or" { return .boolean(try truth(b)) }
+            if operation == "and" || operation == "or" {
+                return try broadcastArguments([b]) { .boolean(try truth($0[0])) }
+            }
             return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
@@ -255,6 +275,9 @@ final class ExpressionEvaluator {
             if name == "if" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
                 let condition = try evaluate(arguments[0], variables: variables, depth: depth + 1)
+                if condition.listValue != nil {
+                    return try evaluateListControl(.conditional(value: arguments[1], otherwise: arguments.count == 3 ? arguments[2] : nil), condition: condition, variables: variables, depth: depth)
+                }
                 if try truth(condition) { return try evaluate(arguments[1], variables: variables, depth: depth + 1) }
                 guard arguments.count == 3 else { throw MathError.domain("Condition does not hold") }
                 return try evaluate(arguments[2], variables: variables, depth: depth + 1)
@@ -337,7 +360,7 @@ final class ExpressionEvaluator {
                 let globals = globalBindings, key = MathEngine.canonicalIdentifier(variable)
                 return .real(try NumericalQuadrature.integrate(lower: a, upper: b, tolerance: 1e-9) { x in
                     var local = variables; local[key] = .real(x)
-                    let integrand = ExpressionEvaluator(engine: self.engine, globalBindings: globals)
+                    let integrand = ExpressionEvaluator(engine: self.engine, globalBindings: globals, componentSelection: self.componentSelection)
                     return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1).requireReal()
                 }.value)
             }
@@ -357,7 +380,7 @@ final class ExpressionEvaluator {
         switch operation {
         case "+": return value
         case "-": return try arithmetic("*", .integer(-1), value)
-        case "not": return .boolean(try !truth(value))
+        case "not": return try broadcastArguments([value]) { .boolean(try !truth($0[0])) }
         case "%": return try arithmetic("/", value, .integer(100))
         case "!": return try BuiltinFunctions.apply("factorial", [value], options: engine.options)
         default: throw MathError.unsupported("Unary operator \(operation)")

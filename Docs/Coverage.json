@@ -280,6 +280,13 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        },
+        {
+          "build": 55,
+          "record": "Docs/ListConditionalEvaluation.md",
+          "result": "Docs/Evidence/Build55-ReferenceResults.json",
+          "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+          "scope": "Actual shared59 targeted and864 XCTest/58 Swift Testing passed.32 independent CLI/MCP list-control cases passed (original baseline7/32 retained). Per-position Boolean/conditional domains, nested lists, user functions, whole-list reducers, eager arguments, lexical scopes and shared budgets verified within the documented shape limits; native/physical and full scope acceptance remain pending."
         }
       ]
     },
@@ -314,6 +321,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 55,
+          "record": "Docs/ListConditionalEvaluation.md",
+          "result": "Docs/Evidence/Build55-ReferenceResults.json",
+          "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+          "scope": "Actual shared59 targeted and864 XCTest/58 Swift Testing passed.32 independent CLI/MCP list-control cases passed (original baseline7/32 retained). Per-position Boolean/conditional domains, nested lists, user functions, whole-list reducers, eager arguments, lexical scopes and shared budgets verified within the documented shape limits; native/physical and full scope acceptance remain pending."
         }
       ]
     },
@@ -1125,7 +1139,7 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -1133,6 +1147,13 @@
           "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
           "record": "Docs/Evidence/Build51-Scope-Audit.json",
           "scope": "Actual list and/filter request returned domain_error; scalar-only condition path has not yet been extended with per-element short-circuit semantics. This failure is preserved and is not corrected by Build52."
+        },
+        {
+          "build": 55,
+          "record": "Docs/ListConditionalEvaluation.md",
+          "result": "Docs/Evidence/Build55-ReferenceResults.json",
+          "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+          "scope": "Actual shared59 targeted and864 XCTest/58 Swift Testing passed.32 independent CLI/MCP list-control cases passed (original baseline7/32 retained). Per-position Boolean/conditional domains, nested lists, user functions, whole-list reducers, eager arguments, lexical scopes and shared budgets verified within the documented shape limits; native/physical and full scope acceptance remain pending."
         }
       ]
     },
@@ -1142,7 +1163,7 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -1150,6 +1171,13 @@
           "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
           "record": "Docs/Evidence/Build51-Scope-Audit.json",
           "scope": "Actual Boolean list or request returned domain_error; shape-aware lazy logic remains incomplete. This failure is preserved and is not corrected by Build52."
+        },
+        {
+          "build": 55,
+          "record": "Docs/ListConditionalEvaluation.md",
+          "result": "Docs/Evidence/Build55-ReferenceResults.json",
+          "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+          "scope": "Actual shared59 targeted and864 XCTest/58 Swift Testing passed.32 independent CLI/MCP list-control cases passed (original baseline7/32 retained). Per-position Boolean/conditional domains, nested lists, user functions, whole-list reducers, eager arguments, lexical scopes and shared budgets verified within the documented shape limits; native/physical and full scope acceptance remain pending."
         }
       ]
     },
@@ -5528,24 +5556,24 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 54,
+    "build": 55,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build54 actual local shared verification: 839 XCTest +58 Swift Testing passed, all original requirements retained. Real CLI/MCP interface and complex reference checks passed. Six portable filesystem tests passed; Darwin alias and actual compiled model-pack verification remain pending. Original recognition failures remain open.",
+    "validation": "Build55:864 XCTest+58 Swift Testing,59 targeted tests, all existing independent protocols, and32 new fixed list-control cases per CLI/MCP passed. Historical Build54 baseline passed7/32;25 original failures retained. All358 requirements retained; native/physical acceptance pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "6c86021437c9f284e7a9325db5b89a54bce06384",
-    "implementationParent": "6c86021437c9f284e7a9325db5b89a54bce06384",
-    "referenceResults": "Docs/Evidence/Build54-ReferenceResults.json",
-    "sourceFingerprint": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
-    "previousReferenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52875629953",
-    "previousPortableJob": 163691583304,
+    "previousImplementationCommit": "c8449be2cb9571595c86eb37cea91f435e5e114b",
+    "implementationParent": "c8449be2cb9571595c86eb37cea91f435e5e114b",
+    "referenceResults": "Docs/Evidence/Build55-ReferenceResults.json",
+    "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+    "previousReferenceResults": "Docs/Evidence/Build54-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52876993567",
+    "previousPortableJob": 163696148124,
     "previousNativeJobs": [
-      163691582476
+      163696147180
     ],
-    "previousCIResults": "Docs/Evidence/Build53-CIResults.json",
-    "previousFocusedRecognitionCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52875629875",
-    "ciStatus": "Build53 portable CI passed; both native jobs queued without runner or steps in the saved snapshot. Build54 must be pushed before source-specific CI exists."
+    "previousCIResults": "Docs/Evidence/Build54-CIResults.json",
+    "previousFocusedRecognitionCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52876993633",
+    "ciStatus": "Build54 portable passed; native and focused recognition are queued at saved snapshot. Build55 source-specific CI identifiers must be recorded after push."
   }
 }
