@@ -41,6 +41,12 @@ do {
     }
     if command == "--version" || command == "version" {
         try write(.object(["version": .string(ReleaseVersion.current.semver), "build": .string(ReleaseVersion.current.buildNumber), "displayName": .string(ReleaseVersion.current.displayName)]))
+    } else if command == "studio" {
+        let studio = try DesktopStudio(rootURL: root)
+        while let line = readLine() {
+            do { FileHandle.standardOutput.write(try studio.respond(line)) }
+            catch { try write(.object(["ok": .bool(false), "error": AutomationService.errorValue(error)])) }
+        }
     } else if command == "serve" {
         while let line = readLine() {
             do { try write(.object(["ok": .bool(true), "result": try await service.executeAsync(request(line))])) }

@@ -48,3 +48,18 @@ Visual Studio 18.13.12503.80，屏幕 1024 × 768。没有声称在用户的 Win
 文档被 POSIX 路径判断误拒，测试日志也遇到 CP1252 输出错误，见[原始检查](Evidence/Port1/relocation.zip)。
 改用 Win32 规范路径和文件句柄解析现存父目录，检查绝对和相对路径、同名目录前缀、上层目录、联接点、流名和设备路径。
 用 UTF-8 保留所有后续失败。下一步复查五份 Mac 保存的文档及 Windows 保存结果。
+
+## Windows 路径修复通过，接通桌面会话
+
+[运行 53055971548](https://github.com/airanluo-dot/Axiom/actions/runs/53055971548) 对应
+[bd4a1b7](https://github.com/airanluo-dot/Axiom/commit/bd4a1b7a98159ac2de1debcfc379ef0d31c3c01b)。
+[Windows 原始记录](Evidence/Port1/paths-verified.zip) 中 EngineResults.json 记录 CLI、MCP 从新路径运行。
+5 份 Mac UI 保存的文件原件不变，曲线、交点、双方另存和对端打开均通过。两个接口均拒绝父目录、同前缀相邻目录、
+目录联接逃逸、流名和设备路径。此轮为 Windows Debug 共享引擎验证。
+
+Build 83 的窗口通过私有 stdin/stdout 启动同包的 bin/axiom.exe studio。每个窗口独立一个进程，
+数学、图形采样、自动交点、几何依赖、相机、滑块、计时器、撤销和带版本冲突检查的文件保存都由原 Swift 模块完成。
+视角变化复用已有网格，修改定义和范围时重新采样。原件、附件、精确值和样式由共享文档保存，界面只传递编辑意图。
+新窗口会话已在 Linux Debug 通过 50 次往返，涵盖外部并发修改、表格、点拖动、动态圆和三维曲面相机。
+运行 python3 Windows/Tests/studio.py --bin .build/debug --out .windows/reports 可重现。
+下一次在 Windows Release 产物上重复，再验证原生窗口与此通道的交互。

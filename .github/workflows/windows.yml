@@ -7,6 +7,7 @@ on:
       - 'Sources/**'
       - 'Tests/**'
       - 'Package.swift'
+      - 'script/version.py'
       - '.github/workflows/windows.yml'
       - 'ThirdParty/**'
   workflow_dispatch:
@@ -16,7 +17,7 @@ jobs:
   engine:
     env:
       PYTHONUTF8: 1
-      AXIOM_ENGINE_CONFIG: debug
+      AXIOM_ENGINE_CONFIG: release
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
@@ -69,6 +70,9 @@ jobs:
       - name: Check genuine CLI, MCP and the five Mac documents after relocation
         shell: pwsh
         run: python -u Windows/Tests/engine.py 2>&1 | Tee-Object .windows/reports/check.log
+      - name: Exercise native desktop sessions, edits, plots and conflict handling
+        shell: pwsh
+        run: python -u Windows/Tests/studio.py 2>&1 | Tee-Object .windows/reports/studio.log
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         if: steps.engine.outputs.cache-hit != 'true'
         with:

@@ -1,0 +1,181 @@
+"""Drive the exact native-window transport against unmodified Mac documents."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import uuid
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def check(value, message):
+    if not value:
+        raise AssertionError(message)
+
+
+def run(binary, output):
+    sys.stdout.reconfigure(encoding='utf-8')
+    output.mkdir(exist_ok=True, parents=True)
+    log = {'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+           'system': sys.platform, 'sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
+           'events': [], 'passed': False}
+    def store():
+        (output/'StudioResults.json').write_text(json.dumps(log, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+
+    with tempfile.TemporaryDirectory(prefix='Axiom studio ') as folder:
+        path = Path(folder)/'课程 笔记'
+        path.mkdir()
+        archive = ROOT/'Docs/Evidence/MacWindow82/Integrated/PR7/NativeUISelection.zip'
+        with zipfile.ZipFile(archive) as z:
+            originals = {Path(n).name: z.read(n) for n in z.namelist() if n.endswith('.axiom')}
+        for name, raw in originals.items():
+            (path/name).write_bytes(raw)
+        env = dict(os.environ)
+        if os.name == 'nt':
+            env['PATH'] = str(Path(env['SYSTEMROOT'])/'System32')+';'+env['SYSTEMROOT']
+        with (output/'studio-stderr.log').open('wb') as err:
+            p = subprocess.Popen([binary, '--root', path, 'studio'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                 stderr=err, cwd=path, env=env)
+
+            def send(op, fail=False, **values):
+                before = time.perf_counter()
+                line = (json.dumps(dict(op=op, **values), ensure_ascii=False)+'\n').encode('utf-8')
+                timer = threading.Timer(120, p.kill)
+                timer.start()
+                try:
+                    p.stdin.write(line)
+                    p.stdin.flush()
+                    raw = p.stdout.readline()
+                finally:
+                    timer.cancel()
+                check(raw, 'No response to '+op+' exit '+str(p.poll()))
+                data = json.loads(raw)
+                record = dict(op=op, inputs=values, bytes=len(raw), milliseconds=round((time.perf_counter()-before)*1000, 2))
+                if 'error' in data:
+                    record['error'] = data['error']
+                workspace = data.get('workspace')
+                if workspace:
+                    record['revision'] = workspace['revision']
+                    record['layers'] = len(workspace['layers'])
+                    record['issues'] = [b['error'] for b in workspace['rows'] if b.get('error')]
+                    record['features'] = [[pt['x'],pt['y']] for pt in workspace['features'] if pt['kind']=='intersection']
+                log['events'].append(record)
+                store()
+                check(data.get('ok') is not fail, f"{op} {values}: {data.get('error')}")
+                return workspace or data.get('result',data.get('error'))
+
+            try:
+                for name, raw in originals.items():
+                    w = send('open', path=name)
+                    check(not w['dirty'] and not w['canUndo'], 'New session state')
+                    original = json.loads(raw)
+                    check([r['id'] for r in w['rows']]==[b['id'] for b in original['blocks']], 'Row identities')
+                    check(not any(r.get('error') for r in w['rows']), 'Mac input has diagnostics')
+                    if name == 'StudentWorkflow.axiom':
+                        points = [pt for pt in w['features'] if pt['kind']=='intersection']
+                        check(sorted((pt['x'],pt['y']) for pt in points)==[(-2,0),(4,6)] and
+                              all(pt['isProven'] for pt in points),'Intersection proof')
+                        for i, layer in enumerate(w['layers']):
+                            samples = layer['lines'][0]
+                            check(len(samples) >= 64, 'Missing curve')
+                            for x,y in zip(samples[::2],samples[1::2]):
+                                check(math.isclose(y, (x*x-4)/2 if i == 0 else x+2, abs_tol=1e-12), 'Curve mismatch')
+                    if 'Statistical' in name:
+                        check([r['chart']['configuration']['kind'] for r in w['rows']]==['histogram','dotplot','boxplot'],
+                              'Wrong chart roles')
+                        for b, r in zip(original['blocks'],w['rows']):
+                            for k,v in b.get('statisticalPlot',{}).items():
+                                check(r['chart']['configuration'].get(k)==v, 'Chart configuration '+k)
+                    if name == 'DraggedPoint.axiom':
+                        changed = send('drag', x=1.5, y=-2.5)
+                        check(changed['layers'][0]['lines']==[[1.5,-2.5]], 'Point movement')
+                        w = send('undo')
+                    dest = path/('副本 '+name)
+                    send('save', path=str(dest))
+                    saved = json.loads(dest.read_bytes())
+                    check({**saved,'revision':original['revision']} == original, 'A document field was lost: '+name)
+                    check(not send('open',path=str(dest))['dirty'], 'Saved file did not reopen')
+                print('Mac round trips, chart options, points and intersections passed',flush=True)
+
+                send('new',title='精确数学')
+                w = send('add',kind='expression',source='1/3+1/6')
+                check(w['rows'][0]['value']=='1/2' and w['rows'][0]['exact'], 'Exact arithmetic')
+                ast = send('preview', source='sqrt(2)/3')['ast']
+                check(ast['operation']=='/' and ast['left']['name']=='sqrt','Structured formula')
+                check(send('tool',name='solve',source='x^2-4=0')['exactRoots']==['-2','2'],'Solve')
+                check(len(send('tool',name='explain.differentiate',source='x^2')['steps'])>1,'Learning steps')
+                check(send('settings',mode='professional',precision=50)['rows'][0]['value'].startswith('0.5'),'Precision')
+                send('new',fail=True)
+                saved = path/'带空格.axiom'
+                w = send('save',path=str(saved))
+                check(not w['dirty'], 'Save state')
+                send('update',source='2^100')
+                w = send('save')
+                check(json.loads(saved.read_bytes())['blocks'][0]['source']=='2^100','Update existing document')
+                outside = {**json.loads(saved.read_bytes()),'revision':str(uuid.uuid4()).upper(),'title':'外部修改'}
+                saved.write_text(json.dumps(outside, ensure_ascii=False),encoding='utf-8')
+                send('update',source='1/0')
+                send('save',fail=True)
+                check(json.loads(saved.read_bytes())==outside,'Concurrent writer data lost')
+                check(send('undo')['rows'][0]['source']=='2^100', 'Undo after conflict')
+                check(send('redo')['rows'][0]['error'], 'Redo error reporting')
+                send('new',discard=True)
+                send('add',kind='slider',source='a',minimum=0,maximum=10,value=2,step=.5)
+                w = send('add',kind='plot2D',source='y=a*x')
+                sid = w['rows'][0]['id']
+                w = send('slider',id=sid,value=3)
+                check(w['layers'][0]['lines'][0][:2]==[-10,-30], 'Variable did not update')
+                w = send('add',kind='table',source='u\tv\n1\t2\n2\t3\n3\t3\n')
+                check(w['rows'][-1]['table']['columns']==['u','v'],'Table')
+                w = send('chart',kind='histogram',width=1,column=1)
+                check([b['count'] for b in w['rows'][-1]['chart']['histogram']['bins']]==[1,2],'Histogram counts')
+                send('export',path='table.csv')
+                check('1,2' in (path/'table.csv').read_text(), 'CSV export')
+                send('export',path='document.md')
+                send('open',path='document.md',discard=True)
+                print('Edits, conflicts, undo, math, sliders, table and imports passed',flush=True)
+
+                send('new',discard=True)
+                w = send('construct',kind='point',x=0,y=0)
+                w = send('construct',kind='point',x=3,y=4)
+                ids = [l['node'] for l in w['layers']]
+                w = send('construct',kind='circle',nodes=ids)
+                check(len(w['layers'])==3,'Dynamic circle missing')
+                w = send('drag',node=ids[1],x=1,y=0)
+                circle = w['layers'][2]['lines'][0]
+                check(len(circle)>30 and all(abs(x*x+y*y-1)<1e-10 for x,y in zip(circle[::2],circle[1::2])),'Dependent circle')
+                send('new',discard=True)
+                w = send('add',kind='plot3D',source='z=sin(x)*cos(y)')
+                layer = w['layers'][0]
+                check(len(layer['indices'])>300,'3D triangles')
+                pts = layer['vertices']
+                for x,y,z in zip(pts[::3],pts[1::3],pts[2::3]):
+                    check(abs(z-math.sin(x)*math.cos(y))<1e-12,'Surface values')
+                moved = send('orbit',dx=18,dy=-12,zoom=.9)
+                check(moved['layers']==w['layers'] and moved['camera']!=w['camera'],'Camera movement')
+                send('save',path='3D.axiom')
+                check(send('open',path='3D.axiom')['camera']==moved['camera'],'Camera was not saved')
+                check(all((path/n).read_bytes()==b for n,b in originals.items()),'Mac originals changed')
+                print('Dynamic geometry and 3D mesh, orbit, save and reopen passed',flush=True)
+            finally:
+                p.stdin.close()
+                p.wait(timeout=10)
+            check(p.returncode==0,'Studio process exit code')
+    log['passed'] = True
+    store()
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--bin', type=Path, default=ROOT/'.windows/engine')
+    parser.add_argument('--out', type=Path, default=ROOT/'.windows/reports')
+    args=parser.parse_args()
+    run((args.bin/('axiom.exe' if os.name=='nt' else 'axiom')).resolve(),args.out.resolve())
