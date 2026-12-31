@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0548082297f5d431a37cab2ce987130e7121727b",
+  "run": 52928309897,
+  "job": 163864684716,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52928309897",
+  "environment": "Ubuntu 24.04 / Python and Git",
+  "overall": "passed",
+  "controls": {
+    "kind": "synthetic-release-history-controls",
+    "testsRun": 14,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "publishedAnyRelease": false,
+    "fullReleaseGatePassed": false
+  },
+  "actualPublicHistory": {
+    "schemaVersion": 1,
+    "target": "v0.1.0-beta.1",
+    "build": 64,
+    "channel": "beta",
+    "publishedReleaseCount": 0,
+    "maximumPublishedBuild": 0,
+    "previousReleaseInSameChannel": null,
+    "notesComparisonBase": "initial",
+    "historyChecksPassed": true,
+    "fullReleaseGatePassed": false,
+    "scope": "Version history and immutable target checks only; no native, physical, artifact or publication acceptance.",
+    "sourceCommit": "0548082297f5d431a37cab2ce987130e7121727b",
+    "releaseSnapshot": "/home/runner/work/Axiom/Axiom/artifacts/release-history-controls/PublishedReleases.json"
+  },
+  "originalRequirements": 358,
+  "coverageControls": 16,
+  "publishedReleaseOrTag": false,
+  "scope": "Release-history rules and actual read-only metadata only. Full functional/native/physical release acceptance remains pending."
+}

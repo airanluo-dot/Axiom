@@ -1,5 +1,14 @@
 # Axiom development continuation
 
+## 发布历史核对的实际 CI 已通过
+
+`0548082297f5d431a37cab2ce987130e7121727b` 的 [实际 job](https://github.com/airanluo-dot/Axiom/actions/runs/52928309897/job/163864684716)
+通过 14 项发布规则/Git 控制、16 项既有覆盖门禁及 358 项原始需求一致性检查。
+只读获取的真实 GitHub 历史仍为零个 Release，目标为 `v0.1.0-beta.1`，说明比较基线为 initial。
+[原始结果汇总](Evidence/ReleaseHistory-0548082.json) 与完整 job 日志已保存。检查输出明确 `fullReleaseGatePassed: false`；
+没有发布或创建标签，也没有修改唯一版本源。三个相关要求仅更新为部分自动验证，全部最终验收仍 pending。
+下一步与最新数学、文档及原生 UI 源码合并后执行完整验证；本次历史规则通过不能代替那次运行。
+
 ## 发布前版本历史核对已实现，待实际规则验证
 
 分支 `codex/release-history-20261231` 从 `f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc` 接续。
