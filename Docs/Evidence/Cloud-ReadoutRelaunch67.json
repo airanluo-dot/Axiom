@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:58:36.167446+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "dda7a8c05a17fc76a855a89bc2685fe6d30338a4",
+  "sourceFingerprint": "8329d1b53f72ccc3ccbdf36d3d3d3efccb5dc42e4828319289315ad37933a117",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomAppTests/NativePointReadoutTests.swift Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_native_student_artifact_replay.py --output <fresh-directory>",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_statistical_settings_controls.py",
+    "python3 script/verify_native_student_document.py --self-test-autosave",
+    "actionlint .github/workflows/{verify,release,student-ui-validation,native-statistical-ui-controls}.yml"
+  ],
+  "summary": "An explicit enabled static text role on the selectable point field, AX traversal from the real window and a request for native advertised selection types address the previous host observations. Statistical relaunch waits for an empty window and permits closing only a known point fixture matched by its original block UUID. Added independent Undo, clipboard and configured-chart verification from the parallel history. macOS-target parsing, workflow lint, evidence transport, autosave rejection, historical replay and 7 + 10 statistical verifier controls passed on Linux. Native execution is pending.",
+  "details": {
+    "previousDiagnostic": "Docs/Evidence/NativePointHost-99153d6-Summary.json",
+    "previousStudentFailure": "https://github.com/airanluo-dot/Axiom/actions/runs/52955728301/job/163956111173",
+    "verifiedIncomingSettingsControls": "Docs/Evidence/NativeStatisticalSettingsUI-Controls-1024dd2.json"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-011": "Both failed host lifecycles remain recorded. The new check traverses real AX nodes and reads the actual selection from a unique pasteboard. No VoiceOver result inferred.",
+    "NATIVE-009": "Wait for the previous point document to close and detect only a known restored point. The evidence checks do not assert a new Mac pass."
+  },
+  "files": [
+    {
+      "path": "logs/parse.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/test_native_statistical_settings_controls.log",
+      "bytes": 2947,
+      "sha256": "4344b43b37b728aac5d2c943b11ff82eafb769e27d40b273ca95c2610401f355"
+    },
+    {
+      "path": "logs/test_native_statistical_ui_controls.log",
+      "bytes": 2153,
+      "sha256": "5735b23c2b3f1a73950d5320eff1592de0c72cb9d0d7112e61af191f6b84a40d"
+    },
+    {
+      "path": "logs/test_native_student_artifact_replay.log",
+      "bytes": 3989,
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "path": "logs/test_native_student_evidence.log",
+      "bytes": 2314,
+      "sha256": "5c4b11011c4469b4f91a503a4ce8a1dd6f39189ce5bf59e285d0108d2878f798"
+    },
+    {
+      "path": "logs/test_student_attachments.log",
+      "bytes": 76,
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "path": "logs/test_student_canvas_archive.log",
+      "bytes": 100,
+      "sha256": "2def5aeac6b65b2581bff5adb7c7df030d387019f3d5c82880f178c6765609c4"
+    },
+    {
+      "path": "logs/autosave.json",
+      "bytes": 1116,
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    },
+    {
+      "path": "logs/configuration.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "artifacts/native-statistical-ui-controls/Source.json",
+      "bytes": 614,
+      "sha256": "7865b072b7d74b62a62b602c236235ca6e60f1facfdab451ef1cadd784507c7a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ReadoutRelaunch67.zip",
+    "sha256": "2d1b9c577e549e228f1d256ca4275551cfeb2d1738c45ee3e4d9d3cfb0d35dbd",
+    "bytes": 6534
+  }
+}

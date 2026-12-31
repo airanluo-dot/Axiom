@@ -95,6 +95,11 @@ struct NativePointCoordinateReadout: NSViewRepresentable {
         field.maximumNumberOfLines = 0
         field.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
         field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        // A wrapping, selectable label can otherwise report AXUnknown in
+        // a hosted Form. The coordinates are read-only but support selection.
+        field.setAccessibilityElement(true)
+        field.setAccessibilityRole(.staticText)
+        field.setAccessibilityEnabled(true)
         field.setAccessibilityIdentifier("workspace.analysis.point")
         publish(to: field)
         return field

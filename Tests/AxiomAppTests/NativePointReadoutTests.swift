@@ -18,6 +18,8 @@ final class NativePointReadoutTests: XCTestCase {
         XCTAssertFalse(field.isEditable)
         XCTAssertTrue(field.isSelectable)
         XCTAssertTrue(field.isAccessibilityElement())
+        XCTAssertEqual(field.accessibilityRole(), .staticText)
+        XCTAssertTrue(field.isAccessibilityEnabled())
         XCTAssertEqual(field.accessibilityIdentifier(), "workspace.analysis.point")
 
         // Traverse the actual hosted accessibility subtree. A separate plain
@@ -35,7 +37,12 @@ final class NativePointReadoutTests: XCTestCase {
         XCTAssertEqual(editor.selectedRange(), NSRange(location: 0, length: "(1, 2)".utf16.count))
         let pasteboard = NSPasteboard.withUniqueName()
         defer { pasteboard.releaseGlobally() }
-        XCTAssertTrue(editor.writeSelection(to: pasteboard, types: [.string]))
+        // Ask the editor to supply both the public string representation
+        // and its native text representation. AppKit may only advertise
+        // NSStringPboardType for a plain-text field editor.
+        let writable = editor.writablePasteboardTypes
+        XCTAssertFalse(writable.isEmpty)
+        XCTAssertTrue(editor.writeSelection(to: pasteboard, types: writable.contains(.string) ? writable : writable + [.string]))
         XCTAssertEqual(pasteboard.string(forType: .string), "(1, 2)")
         XCTAssertEqual(field.stringValue, "(1, 2)")
     }
@@ -185,7 +192,11 @@ private final class NativePointReadoutProbe {
     }
 
     func accessibilityReadouts(stage: String) throws -> [[String: String]] {
-        var pending: [Any] = [host]
+        // NSHostingView can be ignored in the accessibility hierarchy.
+        // Start from its real window so AppKit can expose unignored children.
+        // Never substitute NSView.subviews for an accessibility observation.
+        var pending: [Any] = [window, host]
+        var nodes: [[String: String]] = []
         var visited: Set<ObjectIdentifier> = []
         var matches: [[String: String]] = []
         while let object = pending.popLast() {
@@ -201,14 +212,21 @@ private final class NativePointReadoutProbe {
             let label = element.accessibilityLabel()
             let title = element.accessibilityTitle()
             let value = element.accessibilityValue() as? String
-            _ = element.accessibilityRole()
+            let role = element.accessibilityRole()
+            if nodes.count < 64 {
+                nodes.append(["class": String(describing: type(of: element)),
+                              "role": role?.rawValue ?? "", "identifier": identifier ?? ""])
+            }
             if identifier == "workspace.analysis.point" {
                 matches.append(["identifier": identifier ?? "", "label": label ?? "",
                                 "title": title ?? "", "value": value ?? ""])
             }
             pending.append(contentsOf: element.accessibilityChildren() ?? [])
+            if let ordered = element.accessibilityChildrenInNavigationOrder() {
+                for child in ordered { pending.append(child) }
+            }
         }
-        record(["stage": stage, "visited": visited.count, "readouts": matches],
+        record(["stage": stage, "visited": visited.count, "nodes": nodes, "readouts": matches],
                marker: "AXIOM_NATIVE_POINT_READOUT_AX")
         return matches
     }
@@ -250,7 +268,14 @@ private final class NativePointReadoutProbe {
 
     func record(_ value: [String: Any], marker: String) {
         do {
-            let data = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
+            var observed = value
+            observed["recordKind"] = marker
+            observed["processID"] = ProcessInfo.processInfo.processIdentifier
+            observed["processName"] = ProcessInfo.processInfo.processName
+            observed["bundleIdentifier"] = Bundle.main.bundleIdentifier ?? ""
+            observed["bundlePath"] = Bundle.main.bundleURL.path
+            observed["executablePath"] = Bundle.main.executableURL?.path ?? ""
+            let data = try JSONSerialization.data(withJSONObject: observed, options: [.sortedKeys])
             print(marker + " " + String(decoding: data, as: UTF8.self))
             if let directory = ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_LOG_DIRECTORY"] {
                 let root = URL(fileURLWithPath: directory, isDirectory: true)

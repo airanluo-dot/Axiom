@@ -53,7 +53,10 @@ jobs:
           if current.count(authorized_copy_call) != 1 or current.count(authorized_copy_result) != 1:
               raise RuntimeError('The separately authorized native clipboard step is missing or duplicated')
           without_copy_additions = current.replace(authorized_copy_call, '').replace(authorized_copy_result, '')
-          if body not in current or not without_copy_additions.endswith(old[old.index(helpers):]):
+          close_wait = '            try wait(element("workspace.insert", app), predicate: "exists == false",\n                     message: "The final point document did not close before relaunch")\n            output.testDocumentIsOpen = false\n'
+          if current.count(close_wait) != 1:
+              raise RuntimeError('The last point window must close before a subsequent launch')
+          if body not in current.replace(close_wait, '') or not without_copy_additions.endswith(old[old.index(helpers):]):
               raise RuntimeError('An original student assertion or helper changed')
           baseline = '5afa2f0395a3f8f5a31dd3eb2d22696527f91e1d'
           for unchanged in ('Docs/ValidationCases/NativeStatisticalWorkflow.json',

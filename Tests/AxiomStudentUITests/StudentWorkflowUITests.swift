@@ -171,6 +171,9 @@ final class StudentWorkflowUITests: XCTestCase {
                                           "preserve-original-window-and-file"]
             try write(receipt, to: output)
             app.typeKey("w", modifierFlags: .command)
+            try wait(element("workspace.insert", app), predicate: "exists == false",
+                     message: "The final point document did not close before relaunch")
+            output.testDocumentIsOpen = false
         } catch {
             receipt["status"] = "failed"
             receipt["applicationStateAtFailure"] = String(describing: app.state)
@@ -243,9 +246,32 @@ final class StudentWorkflowUITests: XCTestCase {
                 try wait(panel, predicate: "exists == false", message: "New Document did not dismiss the Open panel")
                 receipt["newDocumentCommand"] = "NSOpenPanel.NewDocumentButton"
             } else if workspace.exists {
-                try require(app.windows.buttons["新建表达式"].firstMatch.exists,
-                            "The statistical test requires a new, empty workspace")
-                receipt["newDocumentCommand"] = "empty-application-window"
+                let empty = app.windows.buttons["新建表达式"].firstMatch
+                if empty.waitForExistence(timeout: 10) {
+                    receipt["newDocumentCommand"] = "empty-application-window"
+                } else {
+                    // Do not edit, close or capture an unknown restored document.
+                    // A prior fixture must match its real saved block identity.
+                    let rows = app.descendants(matching: .any).matching(
+                        NSPredicate(format: "identifier BEGINSWITH %@", "workspace.block.row."))
+                    receipt["launchWindowCount"] = app.windows.count
+                    receipt["launchBlockCount"] = rows.count
+                    try writeStatistical(receipt, to: output)
+                    let pointURL = document.deletingLastPathComponent().appendingPathComponent("DraggedPoint.axiom")
+                    guard app.windows.count == 1, rows.count == 1,
+                          let data = try? Data(contentsOf: pointURL),
+                          let point = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                          let blocks = point["blocks"] as? [[String: Any]], blocks.count == 1,
+                          let id = blocks.first?["id"] as? String, UUID(uuidString: id) != nil,
+                          rows.firstMatch.identifier == "workspace.block.row." + id else {
+                        throw WorkflowFailure(message: "The statistical test requires a new, empty workspace")
+                    }
+                    app.typeKey("w", modifierFlags: .command)
+                    try wait(workspace, predicate: "exists == false", message: "Restored point fixture stayed open")
+                    try require(try Data(contentsOf: pointURL) == data, "Closing the restored fixture changed its bytes")
+                    app.typeKey("n", modifierFlags: .command)
+                    receipt["newDocumentCommand"] = "command-n-after-restored-point"
+                }
             } else {
                 app.typeKey("n", modifierFlags: .command)
                 receipt["newDocumentCommand"] = "command-n"
@@ -1020,7 +1046,7 @@ final class StudentWorkflowUITests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.05))
         }
         let after = NSPasteboard.general.changeCount
-        let copied = NSPasteboard.general.string(forType: .string)
+        let copied = after > before ? NSPasteboard.general.string(forType: .string) : nil
         let bytes = copied.map { Data($0.utf8) }
         let passed = after > before && copied == value && copied == "(1, 2)"
         var record: [String: Any] = [
@@ -1038,7 +1064,8 @@ final class StudentWorkflowUITests: XCTestCase {
             "testWrotePasteboard": false, "selectionCapture": "09-point-coordinate-selection",
             "selectionPNG_SHA256": digest(selectionPNG), "selectionAX_SHA256": digest(selectionAX)
         ]
-        if let copied, let bytes {
+        // Only the known synthetic coordinates can be included in an artifact.
+        if passed, let copied, let bytes {
             record["copiedText"] = copied; record["copiedBytes"] = bytes.count
             record["copiedSHA256"] = digest(bytes)
         }

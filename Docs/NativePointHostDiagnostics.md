@@ -38,3 +38,22 @@ The next candidate keeps both existing methods and every existing assertion. Its
 One separate method requests the real editor's own `writablePasteboardTypes`, records returned types and bytes through the native pasteboard, and still requires the same standard plain-text string and NSString-object readback. It does not write the expected coordinate string to that pasteboard. The original unsupported-type request remains in the original method until the new control actually establishes the correct contract.
 
 When a runner supplies `AXIOM_POINT_PROBE_LOG_DIRECTORY`, observations are also written to uniquely named per-process JSON files so successful parallel XCTest output suppression cannot hide them. Failure to preserve a requested record is a test failure. These are actual observations, not fabricated AX nodes or supplied expected responses. The application-hosted candidate has not yet run.
+
+## Follow-up under the selected directory and UI regression build
+
+The coordinate field now declares an enabled, read-only static text role.
+The SwiftPM check reads the window and host through the public accessibility
+children and navigation APIs. The count, texts, separate signed-zero case and
+16 traversals per state remain required. The selection check requests the
+field editor's [advertised types](https://developer.apple.com/documentation/appkit/nstextview/writablepasteboardtypes)
+alongside the public string representation. Both this test and the independent
+advertised-types check must still read the exact plain text back from AppKit.
+The unchanged historical failure using only the unsupported requested type
+is retained above. The separate running app uses a pointer selection and
+Command-C. This test captures only the known synthetic point text.
+
+The student case now waits for the last point window to close. A second launch
+can use an existing empty document or a new one. If a single point document
+is restored, its saved UUID must match the visible row before closing it and
+checking the unchanged bytes. No unknown document may be closed or edited by
+this recovery path. Collect the new results from the scoped Mac job.

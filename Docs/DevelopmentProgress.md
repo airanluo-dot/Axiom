@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ReadoutRelaunch67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `dda7a8c05a17fc76a855a89bc2685fe6d30338a4`. The source fingerprint is
+`8329d1b53f72ccc3ccbdf36d3d3d3efccb5dc42e4828319289315ad37933a117`. [Results and commands](Evidence/Cloud-ReadoutRelaunch67.json)
+and [raw outputs](Evidence/Cloud-ReadoutRelaunch67.zip) are from Linux before the push.
+
+An explicit enabled static text role on the selectable point field, AX traversal from the real window and a request for native advertised selection types address the previous host observations. Statistical relaunch waits for an empty window and permits closing only a known point fixture matched by its original block UUID. Added independent Undo, clipboard and configured-chart verification from the parallel history. macOS-target parsing, workflow lint, evidence transport, autosave rejection, historical replay and 7 + 10 statistical verifier controls passed on Linux. Native execution is pending.
+
+Run the focused Apple workflow on codex/cloud-student-20261231. Inspect the three native text-field tests, two UI methods, file coordination and system Trash on temporary files. Keep completed product interaction checks separate from the synthetic input controls.
+
 ## ListedPath67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `fd5fcb95a1f61116b4661362f935dc4b5a61c20c`. The source fingerprint is
