@@ -94,4 +94,19 @@ final class GeometryConstraintResidualRangeTests: XCTestCase {
         XCTAssertFalse(solution.converged)
         XCTAssertTrue(solution.residuals.contains { $0 != 0 })
     }
+
+    func testSubnormalEqualLengthsUseRepresentableLocalProbes() throws {
+        let scale: Double = 0x1p-1000
+        let document = GeometryDocument(nodes: points(scale), constraints: [
+            .equalLength(firstStart: "o", firstEnd: "a", secondStart: "o", secondEnd: "b")
+        ])
+        XCTAssertGreaterThan(try XCTUnwrap(document.constraintResiduals().first), 0)
+        var distantProbe = document
+        distantProbe.nodes[0].construction = .freePoint(.init(x: 1e-6, y: 0))
+        XCTAssertThrowsError(try distantProbe.constraintResiduals())
+        let solution = try document.solvingConstraints(maxIterations: 1, tolerance: Double.leastNonzeroMagnitude)
+        XCTAssertFalse(solution.converged)
+        XCTAssertEqual(solution.iterations, 1)
+        XCTAssertTrue(solution.residuals.allSatisfy { $0.isFinite && $0 != 0 })
+    }
 }

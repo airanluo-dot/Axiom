@@ -341,13 +341,21 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             let currentMaximum = residuals.map(abs).max() ?? 0
             if currentMaximum <= tolerance { break }
             iterations = iteration + 1
+            // Probe the actual geometry scale, not an implicit unit-sized
+            // object. A unit floor can turn a valid tiny norm difference into
+            // an unrepresentable residual at an unrelated distant sample.
+            let coordinateScale = freeIndices.reduce(0.0) { magnitude, index in
+                guard case .freePoint(let p) = current.nodes[index].construction else { return magnitude }
+                return max(magnitude, max(abs(p.x), abs(p.y)))
+            }
             var jacobian = Array(repeating: Array(repeating: 0.0, count: coordinateCount), count: residuals.count)
             for column in 0..<coordinateCount {
                 let index = freeIndices[column / 2]
                 guard case .freePoint(let p) = current.nodes[index].construction else { continue }
                 try Task.checkCancellation()
                 let coordinate = column % 2 == 0 ? p.x : p.y
-                let h = 1e-6 * max(1, abs(coordinate))
+                let scale = coordinateScale > 0 ? coordinateScale : currentMaximum
+                let h = max(coordinate.ulp, 1e-6 * max(abs(coordinate), scale))
                 // At the largest finite coordinate only the inward sample
                 // exists. Measure the actual representable step in both cases.
                 let high = (coordinate + h).isFinite ? coordinate + h : coordinate
@@ -357,15 +365,34 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 for row in residuals.indices { jacobian[row][column] = (plus[row] - minus[row]) / (high - low) }
             }
             let j = try Matrix(jacobian), jt = try j.transposed(), normal = try jt.multiplied(by: j)
-            let gradient = try jt.multiplied(by: residuals.map { -$0 })
+            // Solve for a step measured in units of the current residual.
+            // Multiplying a tiny residual by a small Jacobian entry before
+            // this scaling can otherwise erase the whole gradient component.
+            let gradient = try jt.multiplied(by: residuals.map { -$0 / currentMaximum })
             var regularized = normal.values
             for i in 0..<coordinateCount { regularized[i][i] += damping * max(1, abs(regularized[i][i])) }
             let step = try Matrix(regularized).solve(gradient)
             guard step.kind == .unique, let delta = step.particular else { damping *= 10; continue }
             var candidate = current
-            for coordinate in 0..<coordinateCount { candidate = changing(candidate, coordinate: coordinate, by: delta[coordinate]) }
             let candidateResiduals: [Double]
-            do { candidateResiduals = try candidate.constraintResiduals(evaluator: evaluator) }
+            do {
+                let residualScale = try Rational(exactBinary64: currentMaximum)
+                for coordinate in 0..<coordinateCount where delta[coordinate] != 0 {
+                    let index = freeIndices[coordinate / 2]
+                    guard case .freePoint(var p) = candidate.nodes[index].construction else { continue }
+                    let old = coordinate % 2 == 0 ? p.x : p.y
+                    // Restore the step's scale only inside the final endpoint
+                    // sum. A separately rounded tiny delta is not a new point.
+                    let exact = try Rational(exactBinary64: old) + Rational(exactBinary64: delta[coordinate]) * residualScale
+                    let value = try exact.roundedBinary64()
+                    guard value.isFinite, value != 0 || exact.isZero else {
+                        throw MathError.resourceLimit("A trial constraint coordinate is outside binary64 range")
+                    }
+                    if coordinate % 2 == 0 { p.x = value } else { p.y = value }
+                    candidate.nodes[index].construction = .freePoint(p)
+                }
+                candidateResiduals = try candidate.constraintResiduals(evaluator: evaluator)
+            }
             catch is CancellationError { throw CancellationError() }
             catch { damping *= 10; continue }
             // Use ONE scale for the two objectives, preserving their
