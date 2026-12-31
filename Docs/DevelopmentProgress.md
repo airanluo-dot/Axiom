@@ -1,5 +1,24 @@
 # Axiom development continuation
 
+## ProjectionMerge on `codex/cloud-computation-20261231`, build 62
+
+Parent `2745e3d46725f9ff734ae7bd535517362eba8860`. The source fingerprint is
+`7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f`. [Results and commands](Evidence/Cloud-ProjectionMerge.json)
+and [raw outputs](Evidence/Cloud-ProjectionMerge.zip) are from Linux before the push.
+
+Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified.
+
+The [first PR portable job](https://github.com/airanluo-dot/Axiom/actions/runs/52904469752/job/163786840641)
+passed on GitHub's test merge `010c6f1`. Its tree equals head `e2b3112`.
+The [artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52904469752/artifacts/18305980337)
+contains 965 XCTest and 62 Swift Testing passes, 24 passing suites and the
+installed factor receipt (18 cases, 12 boundaries and 54 concurrent calls).
+The prior ownership failure is resolved on that hosted Linux container.
+The native job remained queued at this check. The later normal interval,
+student and rational projection work belongs to a separate source tree.
+Next integrate exact exclusion checks and recheck caller projections before
+the next full shared and native runs. Release and all physical checks remain pending.
+
 ## Student graph and file workflow on `codex/cloud-computation-20261231`, build 62
 
 Parent `8fa626014814e2377b110498dddff34858020637`. The source fingerprint is
@@ -77,7 +96,7 @@ merging. No released installer or physical acceptance has been established.
 - The complete unreleased goal remains0.1.0 Beta1, `v0.1.0-beta.1`; all358 original requirements remain mandatory and pending final acceptance.
 - Current isolated branch is `codex/build61-20261231`, based on the verified remote Build60 checkpoint `1e97c96009098713cdb685c8a74220401dfb4e3d`, tree `b4a23ef82f89c0e572e4439fc4595e109b0ef020`. Main remains Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`; no newer main writer was found at the last read. Earlier branches, dirty worktrees and exact local/remote mappings remain preserved.
 - New-source complete Build61 verification has not run. The archived Build60 result of965 XCTest+58 Swift Testing and23 executable reference suites applies only to its recorded fingerprint.
-- Actual Build58 native evidence is now available:967 XCTest passed;109 Swift Testing methods ran,108 passed and the original handwriting fraction candidate assertion failed. Independent rasterization succeeded; the actual drawing PNG reached CoreML and returned a fraction. PencilKit text candidate generation still returned nil. Complete native artifact/log indexing and the source-specific repair are being saved on the recognition branch.
+- Actual Build58 native evidence is now available:967 XCTest passed;109 Swift Testing methods ran,108 passed and the original handwriting fraction candidate assertion failed. Independent rasterization succeeded; the actual drawing PNG reached CoreML and returned a fraction. PencilKit text candidate generation still returned nil. The original207-member native artifact and5-member raw-log/metadata archive are retained in `Evidence/Build58-Native-CI.zip` and `Build58-Native-CI-Logs.zip`, indexed by `Build58-NativeCIResults.json`. The source-specific candidate repair is in progress.
 - Next: integrate the actual native CI evidence and the candidate-path repair, shared exact rational projection fixes, and the real native student UI target from isolated branches. Run their targeted checks before a new complete shared sequence. Preserve the original fraction assertion, raw strokes and candidate origins; do not claim recognition/UI acceptance from the earlier numeric results.
 
 

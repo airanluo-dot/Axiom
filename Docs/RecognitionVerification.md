@@ -1,5 +1,15 @@
 # Recognition evidence and remaining native blocker
 
+## Latest executed checkpoint: Build58
+
+[The actual native job](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247) ran source `1d0745ae81c70933db1561661dfa92bdc8ed5745` on ARM64 macOS27.0.1, Xcode27.1 and SDK27.0. Its967 XCTest methods passed. Swift Testing ran109 methods:108 passed and the original handwriting-fraction candidate assertion failed. Both original image/Vision test methods passed in this run. The complete job still failed.
+
+The identified test host actually loaded all test entry points; its bundle identity and explicit SDK are recorded. Independent rasterization placed ink at all27 original stroke coordinates. The real derived image reached the offline model and produced the actual LaTeX fraction. PencilKit text recognition separately returned nil for the whole drawing and all three subsets, leaving the original stroke-text result with no fraction candidate. These are different results; the successful model path does not make the original assertion pass.
+
+Relocated checks passed12/12 protocol checks for six printed images,20/20 structure/evaluation checks for four single-formula images,2/2 recognition and4/4 mathematical checks for one three-stroke handwriting fixture. Two truncated-output checks correctly performed no evaluation. Six isolated helper processes completed, but two were empty PencilKit text results; six completed processes are not six recognized formulas. No broad handwriting, general OCR or physical UI acceptance is inferred.
+
+`Evidence/Build58-NativeCIResults.json` indexes the original native ZIP (207 members), raw job log and metadata ZIP (5 members), exact hashes, host receipts, original stroke/PNG/model data, test counts and every independent protocol suite. The candidate-path repair is a new source change and must run in a new native job. Earlier observations below remain historical evidence.
+
 Selected original Build 45 XML, image/stroke inputs and raw recognition
 responses are retained in `Evidence/Native-Build45-Fixtures.zip`, with member
 hashes in `Evidence/Native-Build45-Fixtures.json`. Each member was checked

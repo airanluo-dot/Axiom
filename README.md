@@ -26,8 +26,11 @@ AXIOM_RECOGNITION_FIXTURE_OUTPUT=artifacts/recognition \
 AXIOM_RENDER_FIXTURE_OUTPUT=artifacts/rendering \
 python3 script/native_swift_test.py --parallel
 python3 script/test_native_math.py
-python3 script/test_interfaces.py
-python3 script/test_complex_hyperbolic_reference.py
+python3 script/test_polynomial_factor_candidate.py --installed
+python3 script/test_polynomial_real_root_count.py
+python3 script/test_normal_tail_native.py
+python3 script/test_native_flint_functions.py
+python3 script/run_reference_checks.py
 ./script/build_and_run.sh
 ```
 

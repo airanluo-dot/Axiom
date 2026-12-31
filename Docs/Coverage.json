@@ -44,6 +44,12 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f",
+          "record": "Docs/Evidence/Cloud-ProjectionMerge.json",
+          "scope": "Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified."
         }
       ]
     },
@@ -148,6 +154,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
           "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
           "scope": "Darwin native/CLI/MCP elementary cases each 140/140 including the previous three near-unit logarithms. Hyperbolic 98 native and 94 per helper, arithmetic 36 per helper. Broader complex acceptance is open."
+        },
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 Darwin independently passes98/98 complex-hyperbolic native references+11 ABI controls and CLI/MCP94/94; elementary functions140/140+11 controls and CLI/MCP140/140; basic complex arithmetic36/36 per protocol. Original Mac lost-component and near-unit-log failures are preserved. Separate reproduced exact-rational projection gaps remain under repair; this does not establish complete complex-number acceptance."
         }
       ]
     },
@@ -202,6 +216,12 @@
           "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
           "record": "Docs/Verification-2026-12-31.md",
           "scope": "95 independent high-precision cases passed on actual CLI/MCP; GMP rootrem, directed MPFR roots and reciprocal hyperbolics are called through the existing native bridge. Exact domains, real-only precision scope and resource limits remain explicit. These bounded automated cases do not certify complete feature/native acceptance."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f",
+          "record": "Docs/Evidence/Cloud-ProjectionMerge.json",
+          "scope": "Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified."
         }
       ]
     },
@@ -4085,7 +4105,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4166,6 +4186,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
           "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
           "scope": "Six image inputs passed both packaged formula endpoints, with 20 structure/value checks. Fast Vision still missed layout on the two-dimensional text control. General image recognition remains open."
+        },
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 actual ARM64/macOS27.0.1 nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance and nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence both pass. Six actual printed image fixtures produce12/12 relocated protocol checks; four single-formula fixtures produce20/20 mathematical checks. Original Vision failures are retained. This is selected automated image evidence, not general OCR/native UI acceptance."
         }
       ]
     },
@@ -4232,6 +4260,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
           "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
           "scope": "Original three nil PencilKit subset responses and zero candidates reproduced. The same drawing registered 27/27 points and the separate offline formula mode returned a correct fraction. New selection, negative controls and correction arithmetic passed on archived observations. Awaiting new Darwin live execution."
+        },
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 identified native hosts and relocated helpers complete without the previous signal trap. One original3-stroke/27-point drawing has2/2 relocated formula-recognition checks and4/4 structure/evaluation checks; independent raster retains27/27 original coordinates. However recognizeStrokes still returns nil text for the whole drawing and3 subsets, so the unchanged fraction-candidate assertion fails. This requirement remains failed/pending."
         }
       ]
     },
@@ -4439,9 +4475,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 actually builds and runs on macOS27.0.1 with Xcode27.1/SDK27.0; the app, identified native test host and relocated helpers execute. This establishes only selected platform compatibility evidence, not HIG, all UI or physical acceptance."
+        }
+      ]
     },
     {
       "id": "NATIVE-002",
@@ -4449,9 +4494,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 package and moved-bundle checks verify actual arm64-only app/helpers/native libraries and runtime library load paths. Native math/20 executable suites execute on Apple Silicon. Full workload and physical acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "NATIVE-003",
@@ -5944,20 +5998,21 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition.",
+    "validation": "Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "8fa626014814e2377b110498dddff34858020637",
+    "implementationParent": "2745e3d46725f9ff734ae7bd535517362eba8860",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
-    "previousNativeCIResults": "Docs/Evidence/Cloud-StrokeRecovery.json",
+    "sourceFingerprint": "7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f",
+    "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
     "lastCompleteSharedSourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-handwriting61-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StudentGraphs.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ProjectionMerge.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
-    "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json"
+    "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
+    "mergedSource": "41c16aaf2c8912ee013212cf0944ab52f9117815"
   }
 }

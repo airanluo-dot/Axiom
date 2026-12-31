@@ -84,6 +84,47 @@ No SDK files or installed tools are changed. Python syntax validation can run
 locally; actual host linking and subsequent recognition still require a new
 native CI run of the corrected source.
 
+## Build 58 native validation and remaining nil candidate
+
+The [complete native job 163767874247](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247)
+finished for source `1d0745ae81c70933db1561661dfa92bdc8ed5745`.
+`Docs/Evidence/Build58-NativeCIResults.json` indexes the original 207-member
+artifact and complete job log with individual SHA256 values. The host receipts
+record the actual selected `MacOSX27.0.sdk`, a compiled host identity of
+`io.github.airanluo-dot.Axiom.native-test-host`, and nine real entry-point
+receipts in each of the full and isolated invocations. Both recorded
+`identifiedHostActuallyUsed=true`; their exits are respectively 1 and 0.
+
+The original XCTest XML contains 967 passing tests. Swift Testing contains
+109 tests, 108 passing and one failure: the original fraction-candidate
+requirement at `NativeStrokeRecognitionTests.swift:52`. PencilKit version 9
+again returns nil for the entire drawing and each of its three real stroke
+subsets. The input, measured groups and nil results are retained. This remaining
+text-recognition failure is distinct from the previous preferences trap and
+the Build 57 host compiler failure.
+
+The independent raster test passes. Both pixel-registration records find ink
+at all 27 original source points, including eight positions not satisfied by
+vertical reflection. The real 8,945-byte PNG has SHA256
+`cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f`.
+The existing offline CoreML formula backend reads this drawing as
+`\frac { 2 } { 3 }` and retains its raw tokens and drawing-to-image provenance.
+
+Relocated helpers report their actual `.cli` and `.mcp` bundle identifiers.
+All six independent processes complete without a signal termination: two
+PencilKit text requests still have no candidate, while two original-stroke
+formula requests and two derived-image formula requests produce that same
+real LaTeX. The bundle verifier passes 12 protocol checks over six original
+image fixtures, 20 mathematical checks over four single-formula images,
+two recognition checks over the one original handwriting drawing, four
+mathematical checks for that drawing, and two bounded incomplete requests
+without evaluation. All 20 independent reference scripts pass on this source.
+
+These results validate the host identity and raster corrections on the
+recorded native fixtures. They do not establish general handwriting/OCR,
+physical UI acceptance, or the original nil-candidate assertion. No installer
+or release was published from this failed overall native test run.
+
 ## Repair and explicit checks
 
 Apple's documented [single-file tool Info.plist mechanism](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html#//apple_ref/doc/uid/TP40005929-CH4-SW6)
