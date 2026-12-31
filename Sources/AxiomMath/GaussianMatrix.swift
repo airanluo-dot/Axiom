@@ -90,9 +90,51 @@ extension MathMatrix {
     }
 
 
-    /// Rank and row equivalence are exact over the original rational or stored
-    /// binary64 components. Only the returned components are approximated.
+
+    private struct ComplexRowReduction {
+        let original: [[(Rational, Rational)]]
+        let rows: [[(Rational, Rational)]]
+        let pivots: [Int]
+        var rank: Int { pivots.count }
+    }
+
     func complexReducedRowEchelon(tolerance: Double) throws -> MathMatrix {
+        try projectComplexReduction(exactComplexReduction(), tolerance: tolerance)
+    }
+
+    /// These operations use the same exact certified row space. Only requested
+    /// computed basis coordinates are projected; rank and original columns
+    /// never need an approximate copy of unrelated free RREF coordinates.
+    func complexVectorSpace(_ operation: MatrixOperation, tolerance: Double) throws -> MathValue {
+        try Task.checkCancellation()
+        if operation == .leftnullspace {
+            return try transposed().complexVectorSpace(.nullspace, tolerance: tolerance)
+        }
+        let reduced = try exactComplexReduction()
+        switch operation {
+        case .rank:
+            return .integer(Int64(reduced.rank))
+        case .columnspace:
+            return .list(try reduced.pivots.map { column in
+                try Task.checkCancellation()
+                return .matrix(try MathMatrix(values.map { [$0[column]] }))
+            })
+        case .rowspace:
+            let projected = try projectComplexReduction(reduced, tolerance: tolerance)
+            return .list(try projected.values.prefix(reduced.rank).map { row in
+                try Task.checkCancellation()
+                return .matrix(try MathMatrix([row]))
+            })
+        case .nullspace:
+            return .list(try projectComplexKernel(reduced, tolerance: tolerance))
+        default:
+            throw MathError.unsupported("This operation is not a complex vector-space extraction")
+        }
+    }
+
+    /// Rank and row equivalence are exact over the original rational or stored
+    /// binary64 components. Projection is deferred to the requested result.
+    private func exactComplexReduction() throws -> ComplexRowReduction {
         try Task.checkCancellation()
         let m = rowCount, n = columnCount
         guard 8 * m * n * min(m, n) <= 5_000_000 else {
@@ -166,27 +208,17 @@ extension MathMatrix {
         let norm = u * u + v * v
         guard !norm.isZero else { throw MathError.nonConvergence("Zero native complex RREF denominator") }
         var exact: [[(Rational, Rational)]] = []
-        var rows: [[MathValue]] = []
-        var certified = true
         for i in 0..<m {
             try Task.checkCancellation()
             var exactRow: [(Rational, Rational)] = []
-            var row: [MathValue] = []
             for j in 0..<n {
                 let index = 2 + 2 * (i * n + j)
                 let a = components[index], b = components[index + 1]
                 let x = try work.check(Rational(a * u + b * v, norm))
                 let y = try work.check(Rational(b * u - a * v, norm))
-                let z = try Self.projectPair(x, y)
                 exactRow.append((x, y))
-                row.append(.complex(z))
-                if try !Self.projectionCertified(x, rounded: z.real, tolerance: tolerance)
-                    || !Self.projectionCertified(y, rounded: z.imaginary, tolerance: tolerance) {
-                    certified = false
-                }
             }
             exact.append(exactRow)
-            rows.append(row)
         }
         var pivots: [Int] = []
         for i in 0..<m {
@@ -206,15 +238,110 @@ extension MathMatrix {
             }
             pivots.append(first)
         }
+        return ComplexRowReduction(original: original, rows: exact, pivots: pivots)
+    }
+
+
+    private func projectComplexReduction(_ reduced: ComplexRowReduction, tolerance: Double) throws -> MathMatrix {
+        var rows: [[MathValue]] = []
+        var certified = true
+        for exactRow in reduced.rows {
+            try Task.checkCancellation()
+            var row: [MathValue] = []
+            for (x, y) in exactRow {
+                let z = try Self.projectPair(x, y)
+                row.append(.complex(z))
+                if try !Self.projectionCertified(x, rounded: z.real, tolerance: tolerance)
+                    || !Self.projectionCertified(y, rounded: z.imaginary, tolerance: tolerance) {
+                    certified = false
+                }
+            }
+            rows.append(row)
+        }
         let result = try MathMatrix(rows)
         if !certified {
-            // An inconclusive sufficient entrywise bound is not a failure.
-            // Check the actual rounded reconstruction from ORIGINAL input bits
-            // and rationals, using the certified input pivot columns.
-            try verifyComplexRREFReconstruction(original: original, reduced: result,
-                                                pivots: pivots, tolerance: tolerance)
+            try verifyComplexRREFReconstruction(original: reduced.original, reduced: result,
+                                                pivots: reduced.pivots, tolerance: tolerance)
         }
         return result
+    }
+
+    private func projectComplexKernel(_ reduced: ComplexRowReduction, tolerance: Double) throws -> [MathValue] {
+        let pivotSet = Set(reduced.pivots)
+        let freeColumns = (0..<columnCount).filter { !pivotSet.contains($0) }
+        var result: [MathValue] = []
+        var work = MatrixWorkBudget()
+        var originalNorm: Rational?
+        for free in freeColumns {
+            try Task.checkCancellation()
+            var exact = Array(repeating: (Rational(0), Rational(0)), count: columnCount)
+            exact[free] = (1, 0)
+            for (row, pivot) in reduced.pivots.enumerated() {
+                let (x, y) = reduced.rows[row][free]
+                exact[pivot] = (-x, -y)
+            }
+            var rows: [[MathValue]] = []
+            var certified = true
+            for (x, y) in exact {
+                _ = try work.check(x)
+                _ = try work.check(y)
+                let z = try Self.projectPair(x, y)
+                rows.append([.complex(z)])
+                if try !Self.projectionCertified(x, rounded: z.real, tolerance: tolerance)
+                    || !Self.projectionCertified(y, rounded: z.imaginary, tolerance: tolerance) {
+                    certified = false
+                }
+            }
+            if !certified {
+                let rounded = try rows.map { try Self.gaussianComponents($0[0]) }
+                if originalNorm == nil {
+                    var norm: Rational = 0
+                    for row in reduced.original {
+                        var sum: Rational = 0
+                        for (a, b) in row {
+                            sum = try work.check(sum + Self.absolute(a) + Self.absolute(b))
+                        }
+                        norm = max(norm, sum)
+                    }
+                    originalNorm = norm
+                }
+                guard let norm = originalNorm else {
+                    throw MathError.nonConvergence("Missing original kernel norm")
+                }
+                try verifyComplexKernelVector(original: reduced.original, rounded: rounded,
+                                              originalNorm: norm, tolerance: tolerance, work: &work)
+            }
+            result.append(.matrix(try MathMatrix(rows)))
+        }
+        return result
+    }
+
+    /// The exact kernel construction has A*v=0. Test the actual rounded v
+    /// only when the sufficient componentwise bound is inconclusive.
+    private func verifyComplexKernelVector(
+        original: [[(Rational, Rational)]], rounded: [(Rational, Rational)],
+        originalNorm: Rational, tolerance: Double, work: inout MatrixWorkBudget
+    ) throws {
+        var vectorNorm: Rational = 0
+        for (x, y) in rounded {
+            vectorNorm = max(vectorNorm, try work.check(Self.absolute(x) + Self.absolute(y)))
+        }
+        let scale = try work.check(originalNorm * vectorNorm)
+        let limit = try work.check(Rational(exactBinary64: tolerance) * max(1, scale))
+        for row in original {
+            try Task.checkCancellation()
+            var real: Rational = 0, imaginary: Rational = 0
+            for ((a, b), (x, y)) in zip(row, rounded) {
+                let realProduct = try work.check(a * x - b * y)
+                let imaginaryProduct = try work.check(a * y + b * x)
+                real = try work.check(real + realProduct)
+                imaginary = try work.check(imaginary + imaginaryProduct)
+            }
+            let residual = try work.check(Self.absolute(real) + Self.absolute(imaginary))
+            guard residual <= limit else {
+                throw MathError.nonConvergence("The rounded complex kernel vector exceeds the requested relative residual tolerance")
+            }
+        }
     }
 
     private func verifyComplexRREFReconstruction(
