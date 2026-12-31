@@ -322,6 +322,9 @@ jobs:
           set -o pipefail
           python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
           python3 script/check_native_methods.py
+      - name: Emit original native test results into recoverable logs
+        if: ${{ always() }}
+        run: python3 script/emit_native_test_evidence.py --test-step-outcome '${{ steps.native-tests.outcome }}'
       - name: Retain mathematical diagnostics before independent native checks
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -332,6 +335,7 @@ jobs:
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/NativeMethods.json
+            artifacts/NativeTestEvidence.json
             artifacts/native-test-host/
           if-no-files-found: warn
           retention-days: 14
@@ -408,6 +412,7 @@ jobs:
             artifacts/native-student-ui/Attachments/*.ips
             artifacts/native-student-ui/Attachments/*.crash
             artifacts/NativeMethods.json
+            artifacts/NativeTestEvidence.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/
