@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Build 77 · 复矩阵向量空间与椭圆周长合并检查
+
+从 [Build 76 试用候选](https://github.com/airanluo-dot/Axiom/commit/04d8fe101c8e794c5b58f42edc93883d7dc923e1) 接入
+[并行数学工作](https://github.com/airanluo-dot/Axiom/commit/17686b24054d3799d23a1d11daf8c0e919aa5bb0)，保留本次试用发布政策。
+此处为合并源码检查点，分支为 `codex/cloud-math-integration-20261231`。
+[复矩阵空间](ComplexMatrixSpaces.md) 和 [椭圆周长](ConicPerimeter.md)
+包含各自的原始失败、精确参考和资源限制。
+并行分支的[历史接续文档](https://github.com/airanluo-dot/Axiom/blob/17686b24054d3799d23a1d11daf8c0e919aa5bb0/Docs/DevelopmentProgress.md)
+和旧政策验证原件保留。Build 76 专项分支与试用分支分属不同提交，请按 SHA 区分。
+
+先运行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_conic_perimeter_native.py` 和 `swift test --parallel`。
+两端验证以 `script/run_reference_checks.py` 的实际结果为准。此处不沿用早期成果作为新构建结论。
+
 ## Build 76 · 0.1.0 Beta 1 试用版
 
 本次执行[项目所有者更新后的试用要求](ContinuationAuthority-2026-12-31.md)。

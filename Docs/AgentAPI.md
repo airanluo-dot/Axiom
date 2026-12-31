@@ -58,6 +58,11 @@ before projecting the answer. For a rectangular matrix, try
 `{"operation":"matrix","arguments":{"op":"rref","expression":"matrix([[1,i,2],[0,0,0]])"}}`.
 The result retains the imaginary entry. Read the [work and range limits](MatrixOperations.md).
 
+For nonreal input, `rank`, `columnspace`, `rowspace`, `nullspace` and
+`leftnullspace` use the same exact pivots. For example, evaluate
+`rank(matrix([[i,1],[-1,i]]))` to obtain 1. See
+[complex vector spaces](ComplexMatrixSpaces.md) for basis conventions.
+
 Mixed exact real cells and stored binary64 values are retained until the
 final projection. The inverse tolerance constrains the rounded residual.
 Singular, range, resource and convergence errors remain distinct. See

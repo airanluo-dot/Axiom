@@ -4880,6 +4880,13 @@
           "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
           "caseMapping": "Docs/Evidence/GeometryLinear-Passed/ScopeAudit.json",
           "scope": "Source-specific Linux result: 154 selected XCTest, measurement20/residual17/linear22/planar152 per actual CLI and MCP. The linked mapping distinguishes this requirement's checks. No complete requirement or current integrated/native acceptance is claimed."
+        },
+        {
+          "sourceCommit": "93ffc8163b549b7149dc53ca7fd0c680e4d9605a",
+          "sourceFingerprint": "b886182ddc60dbe4b7ae0cfc18ea9706c26167dfdd955a2e9966e7acffde7c99",
+          "record": "Docs/Evidence/ConicPerimeter/After/Summary.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52995632703",
+          "scope": "Source-specific Linux bounded ellipse perimeter: 41 selected XCTest, 34 cases per helper and 23 native ABI controls. Current 38-case area combination and native UI remain unverified."
         }
       ]
     },
@@ -6508,6 +6515,13 @@
           "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
           "record": "Docs/Evidence/Cloud-ScopedVerification.json",
           "scope": "Validated checkout-scoped Git metadata and retained actual CI 47d098e."
+        },
+        {
+          "sourceCommit": "2db91f66e83f9e2dff4db6bac652095da089e939",
+          "sourceFingerprint": "8fc2573c7c49a600a6497dea80f4cf351a9fcc0c5f05df729f7cd9fde8833e29",
+          "record": "Docs/Evidence/ComplexMatrixSpaces-After-2db91f.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52996333964",
+          "scope": "Source-specific Linux exact QQ(i) rank and four vector-space operations: 78 selected XCTest and 48 fixed cases per helper. No current combined/native or full vector-space acceptance."
         }
       ]
     },
@@ -11057,17 +11071,17 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 76,
-    "branch": "codex/cloud-trial-main-20261231",
-    "implementationParent": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
-    "integrationParent": "e44439aa8ec74858713d8a0604ec8431f46d3503",
-    "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
+    "build": 77,
+    "branch": "codex/cloud-math-integration-20261231",
+    "implementationParent": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+    "integrationParent": "17686b24054d3799d23a1d11daf8c0e919aa5bb0",
+    "sourceFingerprint": "7cd14b8395ae308eb8ee3df0dd006fbdcdaa75f7ccbf035250c6d6a5f65f6bd0",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Evidence/ConicTransport75/Comparison.json",
+    "verificationRecord": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
-    "validation": "Before commit, reproduced the Build 75 conic scalar decoding bug and confirmed 38/38 per adapter on unchanged binaries and responses. 45 conic controls, 5 transport controls, 19 distribution controls, 16 release history tests and 9 installed guide checks passed. Full Build 76 results follow the commit.",
-    "ciStatus": "Build 76 has not yet run on GitHub. The original Build 75 Linux report is retained separately.",
+    "validation": "Math integration checkpoint before combined tests. Earlier results remain tied to the exact source and runner.",
+    "ciStatus": "Combined Build 77 has not yet run.",
     "sourceIdentity": "The fingerprint covers release sources. Check actual commit and tree from the matching workflow before use.",
     "releaseStatus": "Unpublished at this checkpoint. The first trial does not require a completed feature ledger or physical Mac testing.",
     "precedingMain": {
@@ -11194,6 +11208,16 @@
       "ownedChildControlsPassed": 4,
       "timeoutStillFails": true,
       "integratedVerification": "not-run"
+    },
+    "nativeRecognitionAndArcs": {
+      "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
+      "record": "Docs/Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json",
+      "nativeRecognitionMethods": 4,
+      "arcMethods": 27,
+      "wholeJobConclusion": "failure",
+      "physicalAcceptance": "pending",
+      "currentBuild76Validated": false
     }
   }
 }

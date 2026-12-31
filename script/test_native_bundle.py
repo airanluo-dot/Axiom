@@ -284,6 +284,8 @@ def main():
                 ('rational-integration', 'test_rational_partial_fractions_reference.py', 20),
                 ('conic-area', 'test_conic_area_reference.py', 38),
                 ('complex-rref', 'test_complex_matrix_rref_reference.py', 31),
+                ('complex-spaces', 'test_complex_matrix_spaces_reference.py', 48),
+                ('conic-perimeter', 'test_conic_perimeter_reference.py', 34),
             ):
                 result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
                 result_path.parent.mkdir(parents=True, exist_ok=True)

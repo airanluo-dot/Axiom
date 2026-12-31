@@ -1,0 +1,85 @@
+﻿2026-12-31T16:21:04.3656572Z Current runner version: '2.338.2'
+2026-12-31T16:21:04.3673530Z ##[group]Runner Image Provisioner
+2026-12-31T16:21:04.3674206Z Hosted Compute Agent
+2026-12-31T16:21:04.3674659Z Version: 20261111.635
+2026-12-31T16:21:04.3675388Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T16:21:04.3675921Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T16:21:04.3676443Z Worker ID: {edec0a57-a99c-4244-beff-2cce043e03d1}
+2026-12-31T16:21:04.3677070Z Region: us-west-2
+2026-12-31T16:21:04.3677499Z Cloud: AWS
+2026-12-31T16:21:04.3677888Z ##[endgroup]
+2026-12-31T16:21:04.3679036Z ##[group]Operating System
+2026-12-31T16:21:04.3679491Z Ubuntu
+2026-12-31T16:21:04.3679920Z 24.04.5
+2026-12-31T16:21:04.3680278Z LTS
+2026-12-31T16:21:04.3680652Z ##[endgroup]
+2026-12-31T16:21:04.3681033Z ##[group]Runner Image
+2026-12-31T16:21:04.3681470Z Image: ubuntu-24.04
+2026-12-31T16:21:04.3681860Z Version: 20261129.29.1
+2026-12-31T16:21:04.3682832Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T16:21:04.3683909Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T16:21:04.3684603Z ##[endgroup]
+2026-12-31T16:21:04.3685644Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T16:21:04.3687401Z Actions: write
+2026-12-31T16:21:04.3687800Z Contents: read
+2026-12-31T16:21:04.3688364Z Metadata: read
+2026-12-31T16:21:04.3688768Z ##[endgroup]
+2026-12-31T16:21:04.3690306Z Secret source: Actions
+2026-12-31T16:21:04.3690933Z Cache mode: write
+2026-12-31T16:21:04.3691385Z Prepare workflow directory
+2026-12-31T16:21:04.3917165Z Prepare all required actions
+2026-12-31T16:21:04.3996264Z Complete job name: stop-known-publication
+2026-12-31T16:21:04.4700483Z ##[group]Run python3 - <<'PY'
+2026-12-31T16:21:04.4701160Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T16:21:04.4701811Z [36;1mimport base64, hashlib, json, os, urllib.error, urllib.request[0m
+2026-12-31T16:21:04.4702400Z [36;1mrepo = "airanluo-dot/Axiom"[0m
+2026-12-31T16:21:04.4702932Z [36;1mrun_id = 52995052748[0m
+2026-12-31T16:21:04.4703458Z [36;1mexpected_head = "a500c36399d3317f949e3eb70e35623646c2ba52"[0m
+2026-12-31T16:21:04.4704111Z [36;1massert os.environ["GITHUB_REPOSITORY"] == repo[0m
+2026-12-31T16:21:04.4704774Z [36;1mheaders = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],[0m
+2026-12-31T16:21:04.4705654Z [36;1m           "Accept": "application/vnd.github+json",[0m
+2026-12-31T16:21:04.4706265Z [36;1m           "X-GitHub-Api-Version": "2022-11-28",[0m
+2026-12-31T16:21:04.4706908Z [36;1m           "User-Agent": "Axiom-full-scope-publication-guard"}[0m
+2026-12-31T16:21:04.4707480Z [36;1mdef request(path, method="GET"):[0m
+2026-12-31T16:21:04.4708076Z [36;1m    body = b"" if method == "POST" else None[0m
+2026-12-31T16:21:04.4708769Z [36;1m    req = urllib.request.Request("https://api.github.com/repos/" + repo + path,[0m
+2026-12-31T16:21:04.4709494Z [36;1m                                 data=body, headers=headers, method=method)[0m
+2026-12-31T16:21:04.4710195Z [36;1m    with urllib.request.urlopen(req, timeout=25) as response:[0m
+2026-12-31T16:21:04.4710794Z [36;1m        raw = response.read()[0m
+2026-12-31T16:21:04.4711350Z [36;1m        return response.status, json.loads(raw) if raw else None[0m
+2026-12-31T16:21:04.4711989Z [36;1m_, run = request("/actions/runs/" + str(run_id))[0m
+2026-12-31T16:21:04.4712601Z [36;1massert run["id"] == run_id and run["head_sha"] == expected_head[0m
+2026-12-31T16:21:04.4713247Z [36;1massert run["path"] == ".github/workflows/release.yml"[0m
+2026-12-31T16:21:04.4713837Z [36;1massert run["event"] == "workflow_dispatch"[0m
+2026-12-31T16:21:04.4714495Z [36;1m_, file = request("/contents/Docs/Coverage.json?ref=" + expected_head)[0m
+2026-12-31T16:21:04.4715393Z [36;1mcoverage = json.loads(base64.b64decode(file["content"], validate=False))[0m
+2026-12-31T16:21:04.4716140Z [36;1mpairs = sorted(({"id": x["id"], "requirement": x["requirement"]}[0m
+2026-12-31T16:21:04.4716808Z [36;1m                for x in coverage["requirements"]), key=lambda x: x["id"])[0m
+2026-12-31T16:21:04.4718042Z [36;1mdigest = hashlib.sha256(json.dumps(pairs, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[0m
+2026-12-31T16:21:04.4719097Z [36;1massert len(pairs) == 358 and digest == "781f662944d43901a613b226b0fd7031283da763b501fbdda01a01a9d0326bb1"[0m
+2026-12-31T16:21:04.4720093Z [36;1mpending = [x["id"] for x in coverage["requirements"] if x.get("acceptance") != "passed"][0m
+2026-12-31T16:21:04.4721064Z [36;1massert pending, "All original requirements have acceptance; cancellation is not authorized by this guard."[0m
+2026-12-31T16:21:04.4721993Z [36;1mreceipt = {"schemaVersion": 1, "targetRun": run_id, "head": expected_head,[0m
+2026-12-31T16:21:04.4722775Z [36;1m           "originalRequirements": len(pairs), "notAccepted": len(pending),[0m
+2026-12-31T16:21:04.4723547Z [36;1m           "statusBefore": run["status"], "conclusionBefore": run["conclusion"],[0m
+2026-12-31T16:21:04.4724197Z [36;1m           "attemptBefore": run["run_attempt"],[0m
+2026-12-31T16:21:04.4725345Z [36;1m           "scope": "Cancel only this prematurely dispatched publication; do not change files, tags, releases or other workflows."}[0m
+2026-12-31T16:21:04.4726351Z [36;1mif run["status"] in ("queued", "in_progress", "waiting", "pending", "requested"):[0m
+2026-12-31T16:21:04.4727152Z [36;1m    status, _ = request("/actions/runs/" + str(run_id) + "/cancel", "POST")[0m
+2026-12-31T16:21:04.4727860Z [36;1m    receipt["cancelHTTPStatus"] = status[0m
+2026-12-31T16:21:04.4728363Z [36;1m    receipt["cancelRequested"] = True[0m
+2026-12-31T16:21:04.4728852Z [36;1melse:[0m
+2026-12-31T16:21:04.4729390Z [36;1m    receipt["cancelRequested"] = False[0m
+2026-12-31T16:21:04.4729943Z [36;1m_, after = request("/actions/runs/" + str(run_id))[0m
+2026-12-31T16:21:04.4730562Z [36;1mreceipt["attemptAfterRequest"] = after["run_attempt"][0m
+2026-12-31T16:21:04.4731155Z [36;1mreceipt["statusAfterRequest"] = after["status"][0m
+2026-12-31T16:21:04.4731779Z [36;1mreceipt["conclusionAfterRequest"] = after["conclusion"][0m
+2026-12-31T16:21:04.4732484Z [36;1mprint("AXIOM_PUBLICATION_GUARD " + json.dumps(receipt, sort_keys=True))[0m
+2026-12-31T16:21:04.4733079Z [36;1m[0m
+2026-12-31T16:21:04.4733440Z [36;1mPY[0m
+2026-12-31T16:21:05.7203482Z shell: /usr/bin/bash -e {0}
+2026-12-31T16:21:05.7204580Z env:
+2026-12-31T16:21:05.7214205Z   GH_TOKEN: ***
+2026-12-31T16:21:05.7214919Z ##[endgroup]
+2026-12-31T16:21:07.3874667Z AXIOM_PUBLICATION_GUARD {"attemptAfterRequest": 2, "attemptBefore": 2, "cancelHTTPStatus": 202, "cancelRequested": true, "conclusionAfterRequest": null, "conclusionBefore": null, "head": "a500c36399d3317f949e3eb70e35623646c2ba52", "notAccepted": 358, "originalRequirements": 358, "schemaVersion": 1, "scope": "Cancel only this prematurely dispatched publication; do not change files, tags, releases or other workflows.", "statusAfterRequest": "in_progress", "statusBefore": "in_progress", "targetRun": 52995052748}
+2026-12-31T16:21:07.4073995Z Cleaning up orphan processes

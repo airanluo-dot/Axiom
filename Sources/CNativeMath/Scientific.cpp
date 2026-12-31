@@ -1,6 +1,8 @@
 #include "AxiomScientific.h"
 #include <mpfr.h>
 #include <flint/arb.h>
+#include <flint/acb.h>
+#include <flint/acb_elliptic.h>
 #include <flint/fmpq.h>
 #include <cmath>
 #include <new>
@@ -41,6 +43,14 @@ struct Ball {
     Ball &operator=(const Ball &) = delete;
 };
 
+struct ComplexBall {
+    acb_t value;
+    ComplexBall() { acb_init(value); }
+    ~ComplexBall() { acb_clear(value); }
+    ComplexBall(const ComplexBall &) = delete;
+    ComplexBall &operator=(const ComplexBall &) = delete;
+};
+
 struct SavedFlags {
     mpfr_flags_t value = mpfr_flags_save();
     ~SavedFlags() { mpfr_flags_restore(value, MPFR_FLAGS_ALL); }
@@ -67,6 +77,36 @@ AxiomNativeStatus evaluate(arb_t out, std::string_view op, const fmpq_t x,
                            const fmpq_t parameter, bool degrees, bool piShift, slong bits) {
     const int sign = fmpq_sgn(x);
     Ball a, b, c;
+    if (op == "ellipse_perimeter") {
+        if (sign <= 0 || fmpq_sgn(parameter) <= 0) return AXIOM_NATIVE_DOMAIN;
+        Fraction discriminant, four_product;
+        fmpq_mul(discriminant.value, x, x);
+        fmpq_add(four_product.value, parameter, parameter);
+        fmpq_add(four_product.value, four_product.value, four_product.value);
+        fmpq_sub(discriminant.value, discriminant.value, four_product.value);
+        if (fmpq_sgn(discriminant.value) < 0) return AXIOM_NATIVE_DOMAIN;
+
+        // Squared axes L >= S > 0. L=(T+sqrt(T²-4P))/2 has no cancellation;
+        // S=P/L keeps a very small positive axis instead of subtracting roots.
+        arb_set_fmpq(a.value, x, bits);
+        arb_set_fmpq(b.value, discriminant.value, bits);
+        arb_sqrt(b.value, b.value, bits);
+        arb_add(a.value, a.value, b.value, bits);
+        arb_mul_2exp_si(a.value, a.value, -1);
+        arb_set_fmpq(b.value, parameter, bits);
+        arb_div(b.value, b.value, a.value, bits);
+
+        ComplexBall zero, minor, major, perimeter;
+        acb_zero(zero.value);
+        acb_set_arb(minor.value, b.value);
+        acb_set_arb(major.value, a.value);
+        // E(m)=2 RG(0,1-m,1). Homogeneity gives perimeter=8 RG(0,S,L),
+        // so no binary64 m rounded to 1, axis, or scale is formed.
+        acb_elliptic_rg(perimeter.value, zero.value, minor.value, major.value, 0, bits);
+        if (!arb_contains_zero(acb_imagref(perimeter.value))) arb_indeterminate(out);
+        else arb_mul_2exp_si(out, acb_realref(perimeter.value), 3);
+        return AXIOM_NATIVE_SUCCESS;
+    }
     if (op == "log") {
         if (sign <= 0 || fmpq_sgn(parameter) <= 0 || fmpq_is_one(parameter))
             return AXIOM_NATIVE_DOMAIN;
@@ -194,7 +234,7 @@ extern "C" AxiomNativeStatus axiom_scientific_binary64(
                 return AXIOM_NATIVE_INVALID_ARGUMENT;
         }
         if (!x.read(input, input_length)) return AXIOM_NATIVE_INVALID_ARGUMENT;
-        if (op == "log" || op == "root" || piShift) {
+        if (op == "log" || op == "root" || op == "ellipse_perimeter" || piShift) {
             if (!y.read(parameter, parameter_length)) return AXIOM_NATIVE_INVALID_ARGUMENT;
         } else if (parameter_length) return AXIOM_NATIVE_INVALID_ARGUMENT;
         for (slong bits = 128; bits <= 32768; bits *= 2) {

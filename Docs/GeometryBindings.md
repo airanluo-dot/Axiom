@@ -173,3 +173,7 @@ verification.
 These describe public mathematical behavior. No proprietary implementation or
 resources are used. This document records implemented contracts and current
 limits; it is not a complete-coverage or native-test acceptance claim.
+
+## Complete bounded ellipse perimeter
+
+Ellipse primitives and bounded general-conic documents now expose perimeter through the shared typed and numerical geometry measurement paths. The fixed native FLINT elliptic-integral implementation retains exact axis invariants and projects only the final result; source-specific verification and remaining native acceptance are recorded in [ConicPerimeter.md](ConicPerimeter.md). Hyperbolas, parabolas and other unbounded loci retain explicit unsupported/domain results. The current exact proportional conic transformations and the 38-case area contract remain unchanged.

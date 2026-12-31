@@ -35,6 +35,12 @@ enum ScalarElementary {
         .real(try enclosed("pi_sqrt", square))
     }
 
+    /// Enclose the complete elliptic perimeter from rational axis invariants.
+    /// Neither a semiaxis nor a complementary elliptic parameter is narrowed.
+    static func ellipsePerimeter(squaredAxisSum: Rational, squaredAxisProduct: Rational) throws -> MathValue {
+        .real(try enclosed("ellipse_perimeter", squaredAxisSum, parameter: squaredAxisProduct))
+    }
+
     /// Two valid logarithms can each underflow before their quotient is formed.
     /// Unary natural, common and binary logs keep the shared MPFR projection.
     static func logarithm(_ value: Rational, base: Rational) throws -> MathValue {

@@ -214,6 +214,9 @@ enum GeometryFunctions {
             let rational = try SpatialMath.rational(area)
             return try SpatialMath.value(rational.numerator.isNegative ? -rational : rational, exact: area.isExact)
         case "perimeter", "length":
+            if let object, object.kind == .ellipse || object.kind == .conic {
+                return try GeometryMath.ellipsePerimeter(object)
+            }
             if let object, object.kind == .circle {
                 return try GeometryMath.piMultiple(2 * SpatialMath.rational(object.parameters[0]))
             }

@@ -1,0 +1,22 @@
+test_actual_git_tag_read_uses_its_old_canonical_version (__main__.ReleaseHistoryTests.test_actual_git_tag_read_uses_its_old_canonical_version) ... ok
+test_build_number_exceeds_all_published_builds (__main__.ReleaseHistoryTests.test_build_number_exceeds_all_published_builds) ... ok
+test_double_digit_beta_is_numeric_and_publication_ties_are_numeric (__main__.ReleaseHistoryTests.test_double_digit_beta_is_numeric_and_publication_ties_are_numeric) ... ok
+test_first_beta_is_one_and_has_an_initial_baseline (__main__.ReleaseHistoryTests.test_first_beta_is_one_and_has_an_initial_baseline) ... ok
+test_invalid_core_build_beta_and_tags_are_rejected (__main__.ReleaseHistoryTests.test_invalid_core_build_beta_and_tags_are_rejected) ... ok
+test_new_version_resets_beta_number_and_keeps_previous_beta_baseline (__main__.ReleaseHistoryTests.test_new_version_resets_beta_number_and_keeps_previous_beta_baseline) ... ok
+test_noncontiguous_old_beta_sequence_is_not_silently_skipped (__main__.ReleaseHistoryTests.test_noncontiguous_old_beta_sequence_is_not_silently_skipped) ... ok
+test_notes_declare_only_the_actual_same_channel_base (__main__.ReleaseHistoryTests.test_notes_declare_only_the_actual_same_channel_base) ... ok
+test_paginated_response_requires_one_or_more_complete_arrays (__main__.ReleaseHistoryTests.test_paginated_response_requires_one_or_more_complete_arrays) ... ok
+test_pagination_flags_publication_dates_and_duplicates_are_checked (__main__.ReleaseHistoryTests.test_pagination_flags_publication_dates_and_duplicates_are_checked) ... ok
+test_published_channel_must_match_tag (__main__.ReleaseHistoryTests.test_published_channel_must_match_tag) ... ok
+test_published_tag_requires_actual_matching_source (__main__.ReleaseHistoryTests.test_published_tag_requires_actual_matching_source) ... ok
+test_same_version_beta_advances_exactly_once (__main__.ReleaseHistoryTests.test_same_version_beta_advances_exactly_once) ... ok
+test_source_validation_is_not_removed_by_python_optimization (__main__.ReleaseHistoryTests.test_source_validation_is_not_removed_by_python_optimization) ... ok
+test_stable_compares_to_previous_stable_and_beta_cannot_follow_it (__main__.ReleaseHistoryTests.test_stable_compares_to_previous_stable_and_beta_cannot_follow_it) ... ok
+test_target_tag_and_release_cannot_be_reused_even_when_draft (__main__.ReleaseHistoryTests.test_target_tag_and_release_cannot_be_reused_even_when_draft) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.142s
+
+OK
+{"kind": "synthetic-release-history-controls", "testsRun": 16, "failures": 0, "errors": 0, "passed": true, "publishedAnyRelease": false, "fullReleaseGatePassed": false}

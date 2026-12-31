@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ef9530966b914d84278041de03ad146cc566e0f4",
+  "sourceFingerprint": "83ac7624d8d728c81d677d79ba4e4fd327fe24e8f6d4737e0250739b5c576b74",
+  "policy": "full-acceptance",
+  "actualCommands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "script/release_gate.py",
+        "--policy"
+      ],
+      "exitCode": 0,
+      "stdout": "full-acceptance\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "script/release_gate.py",
+        "--fingerprint"
+      ],
+      "exitCode": 0,
+      "stdout": "83ac7624d8d728c81d677d79ba4e4fd327fe24e8f6d4737e0250739b5c576b74\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "script/release_gate.py"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Release blocked: full scope lacks acceptance evidence: SCI-001, SCI-002, SCI-003, SCI-004, SCI-005, SCI-006, SCI-007, SCI-008, SCI-009, SCI-010, SCI-011, SCI-012, SCI-013, SCI-014, SCI-015, SCI-016, FN-001, FN-002, FN-003, FN-004, FN-005, FN-006, FN-007, FN-008, FN-009, FN-010, FN-011, FN-012, FN-013, FN-014, FN-015, FN-016, FN-017, FN-018, FN-019, FN-020, FN-021, FN-022, FN-023, FN-024, FN-025, FN-026, FN-027, FN-028, FN-029, FN-030, FN-031, FN-032, FN-033, FN-034, FN-035, FN-036, FN-037, FN-038, FN-039, FN-040, LIST-001, LIST-002, LIST-003, LIST-004, LIST-005, LIST-006, LIST-007, LIST-008, LIST-009, LIST-010, LIST-011, LIST-012, LIST-013, LIST-014, LIST-015, LIST-016, LIST-017, LIST-018, LIST-019, LIST-020, LIST-021, LIST-022, LIST-023, LIST-024, LIST-025, LIST-026, DIST-001, DIST-002, DIST-003, DIST-004, DIST-005, DIST-006, DIST-007, DIST-008, DIST-009, DIST-010, DIST-011, DIST-012, INFER-001, INFER-002, INFER-003, INFER-004, INFER-005, INFER-006, INFER-007, INFER-008, INFER-009, INFER-010, INFER-011, INFER-012, INFER-013, INFER-014, INFER-015, INFER-016, INFER-017, INFER-018, INFER-019, PLOT2-001, PLOT2-002, PLOT2-003, PLOT2-004, PLOT2-005, PLOT2-006, PLOT2-007, PLOT2-008, PLOT2-009, PLOT2-010, PLOT2-011, PLOT2-012, PLOT2-013, PLOT2-014, PLOT2-015, PLOT2-016, PLOT2-017, PLOT2-018, PLOT2-019, COLOR-001, COLOR-002, COLOR-003, COLOR-004, COLOR-005, PLOT3-001, PLOT3-002, PLOT3-003, PLOT3-004, PLOT3-005, PLOT3-006, PLOT3-007, PLOT3-008, PLOT3-009, PLOT3-010, PLOT3-011, PLOT3-012, PLOT3-013, PLOT3-014, PLOT3-015, PLOT3-016, PLOT3-017, PLOT3-018, PLOT3-019, GEO-001, GEO-002, GEO-003, GEO-004, GEO-005, GEO-006, GEO-007, GEO-008, GEO-009, GEO-010, GEO-011, GEO-012, GEO-013, GEO-014, GEO-015, GEO-016, GEO-017, GEO-018, GEO-019, GEO-020, GEO-021, GEO-022, GEO-023, GEO-024, GEO-025, GEO-026, GEO-027, GEO-028, GEO-029, GEO-030, GEO-031, GEO-032, GEO-033, GEO-034, GEO-035, GEO-036, GEO-037, CAS-001, CAS-002, CAS-003, CAS-004, CAS-005, CAS-006, CAS-007, CAS-008, CAS-009, CAS-010, CAS-011, CAS-012, CAS-013, CAS-014, CAS-015, CAS-016, CAS-017, MAT-001, MAT-002, MAT-003, MAT-004, MAT-005, MAT-006, MAT-007, MAT-008, MAT-009, MAT-010, MAT-011, MAT-012, MAT-013, MAT-014, MAT-015, MAT-016, MAT-017, WORK-001, WORK-002, WORK-003, WORK-004, WORK-005, WORK-006, WORK-007, WORK-008, WORK-009, WORK-010, WORK-011, WORK-012, WORK-013, WORK-014, WORK-015, WORK-016, INPUT-001, INPUT-002, INPUT-003, INPUT-004, INPUT-005, INPUT-006, INPUT-007, INPUT-008, INPUT-009, INPUT-010, INPUT-011, INPUT-012, INPUT-013, INPUT-014, LEARN-001, LEARN-002, LEARN-003, LEARN-004, LEARN-005, LEARN-006, LEARN-007, LEARN-008, LEARN-009, LEARN-010, LEARN-011, LEARN-012, LEARN-013, NATIVE-001, NATIVE-002, NATIVE-003, NATIVE-004, NATIVE-005, NATIVE-006, NATIVE-007, NATIVE-008, NATIVE-009, NATIVE-010, NATIVE-011, NATIVE-012, NATIVE-013, NATIVE-014, FILES-001, FILES-002, FILES-003, FILES-004, FILES-005, FILES-006, FILES-007, FILES-008, FILES-009, FILES-010, FILES-011, FILES-012, FILES-013, FILES-014, FILES-015, FILES-016, FILES-017, FILES-018, FILES-019, FILES-020, FILES-021, FILES-022, FILES-023, FILES-024, FILES-025, FILES-026, FILES-027, FILES-028, FILES-029, FILES-030, EXT-001, EXT-002, EXT-003, EXT-004, EXT-005, AGENT-001, AGENT-002, AGENT-003, AGENT-004, AGENT-005, AGENT-006, AGENT-007, AGENT-008, AGENT-009, AGENT-010, AGENT-011, AGENT-012, AGENT-013, AGENT-014, AGENT-015, AGENT-016, AGENT-017, AGENT-018, AGENT-019, AGENT-020, RELEASE-001, RELEASE-002, RELEASE-003, RELEASE-004, RELEASE-005, RELEASE-006, RELEASE-007, RELEASE-008, RELEASE-009, RELEASE-010, RELEASE-011, RELEASE-012, RELEASE-013, RELEASE-014, RELEASE-015, RELEASE-016, RELEASE-017, RELEASE-018, AUDIO-001\n"
+    }
+  ],
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 74,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "canonicalFields": {
+    "marketing": {
+      "value": "0.1.0",
+      "exitCode": 0
+    },
+    "semver": {
+      "value": "0.1.0-beta.1",
+      "exitCode": 0
+    },
+    "tag": {
+      "value": "v0.1.0-beta.1",
+      "exitCode": 0
+    },
+    "title": {
+      "value": "Axiom 0.1.0 Beta 1",
+      "exitCode": 0
+    },
+    "build": {
+      "value": "74",
+      "exitCode": 0
+    },
+    "channel": {
+      "value": "beta",
+      "exitCode": 0
+    }
+  },
+  "passed": true,
+  "scope": "Python-only actual release refusal and canonical version compatibility. No native/product acceptance or publication."
+}

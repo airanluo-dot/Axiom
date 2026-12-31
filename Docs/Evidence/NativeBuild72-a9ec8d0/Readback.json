@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "scope": "Root-created archive of exact decoded original log envelopes and the complete decoded original job log. Not the official Actions artifact ZIP; no product rerun.",
+  "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+  "sourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d",
+  "run": 52986161482,
+  "job": 164057117809,
+  "jobConclusion": "failure",
+  "archive": {
+    "bytes": 730705,
+    "sha256": "a34d1ca12a182c606e4d4ddd83f89a63891ce144bbf0b451bbeddf8e0634c190",
+    "members": 15
+  },
+  "originals": [
+    {
+      "path": "native-tests.xml",
+      "bytes": 254064,
+      "sha256": "6ae7846fe66619a1a3aa58449eee116b739177a4df5b9bfa94fd3e2bf339573f"
+    },
+    {
+      "path": "native-tests-swift-testing.xml",
+      "bytes": 19961,
+      "sha256": "d03be4f77186785f07cdf54cd9a952ff33fe09ad2f0ba878241e38ec2b8d3332"
+    },
+    {
+      "path": "NativeMethods.json",
+      "bytes": 5497,
+      "sha256": "786ebe0026d6c15ba2188e3f7e843eb7f99aec49bf44dcec444bc3d4b60c2f4e"
+    },
+    {
+      "path": "NativeStudentUIResults.json",
+      "bytes": 23337,
+      "sha256": "afd7429442f08c9cc7753fe2d49c43403b2709cfb81f0517f6b9f8bc9afeb8b7"
+    },
+    {
+      "path": "UIResults.json",
+      "bytes": 25669,
+      "sha256": "04a08d1a1a6eb8d54688c39c51a52bb5a376f0a5ab78e9debf2c9a11dac640ef"
+    },
+    {
+      "path": "StatisticalUIResults.json",
+      "bytes": 33822,
+      "sha256": "8f6a2f3ed97ca4f13c81469ab3e9e02f1c2b1c75e37878fcb1818ceb2567ed63"
+    },
+    {
+      "path": "StatisticalSettingsUIResults.json",
+      "bytes": 83602,
+      "sha256": "d54471af9e54cf8b56fda9ebba1997f342819767e951038dddfbf3fd9c212caa"
+    },
+    {
+      "path": "PointCoordinateCopy.json",
+      "bytes": 1123,
+      "sha256": "147a1fb7cb20cfc67da070a64a804b04c8ae9a611f424268f342ded7afd6eafa"
+    },
+    {
+      "path": "ReadbackResults.json",
+      "bytes": 160194,
+      "sha256": "9030335ba38586c42a7c493cb2ff9fa7986afa3fc3c2d1be20b58af0025253a4"
+    },
+    {
+      "path": "StatisticalReadbackResults.json",
+      "bytes": 190289,
+      "sha256": "872930eaf5145b5aee7a41da83437f5671abf94a2a887a2e7f1f55e3576c9538"
+    },
+    {
+      "path": "AutosaveResults.json",
+      "bytes": 7170,
+      "sha256": "90fc3f640b3c694293bde9c642fe06fa99c129fc430fdacb33b337a565b33ade"
+    },
+    {
+      "path": "Logs/test-without-building.log",
+      "bytes": 405372,
+      "sha256": "a9e2ed886ea9e6d8f2eacb168934af51086cf1da9918e797f63315b21d1d9f0b"
+    },
+    {
+      "path": "Logs/xcresult-summary.log",
+      "bytes": 1014,
+      "sha256": "19e91a152f5f5af2779e5e2aa3c1d7341abbacaa367522e7d7558ee311f79c0d"
+    },
+    {
+      "path": "Logs/read-only-cli-mcp.log",
+      "bytes": 136,
+      "sha256": "1933876206e82ec241078251d174339b69f143e361ca6730b19231cbdfc71b1b"
+    }
+  ],
+  "xml": {
+    "native-tests.xml": {
+      "testcases": 1578,
+      "uniqueIdentities": 1578,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "native-tests-swift-testing.xml": {
+      "testcases": 137,
+      "uniqueIdentities": 137,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "studentMethods": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "failures": [
+    "CLI and MCP interoperability",
+    "Verify Finder selection and real double-click of the UI-saved document"
+  ],
+  "physicalMacAcceptance": "pending",
+  "currentBuild75Validated": false
+}
