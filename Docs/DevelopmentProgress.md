@@ -23,7 +23,7 @@ Linux 为 1,108 项 XCTest 与 70 项 Swift Testing；Mac 为 1,138 项 XCTest �
 本次 Swift 测试将自身数据放到 `FileManager.default.temporaryDirectory` 的独立子目录，
 并在 XCTest teardown 中通过一个 keepAlways 的 JSON 附件保留原始结果、PNG、辅助功能树及
 仅在真实系统保存面板生成后才存在的文档字节。其应用操作、公式、交点、颜色、像素、
-保存重开和文件不变断言保持完整。Python 导出端正在独立分支准备；整合前不运行或声称完整 UI 通过。
+保存重开和文件不变断言保持完整。Python 导出端已从 `57d8b6c6dd3114217536f9f22db40eb7165644ae` 整合：只接受该测试组的一份原始附件，核对每个文件的大小、SHA256、路径和唯一性，保留 UI receipt 原始字节。实际 CLI/MCP 读回会重新读取原始 manifest 和附件来绑定导出副本；原文件路径不会被重写。新的 Linux 合成控制和 Mac 真实执行正在提交，尚无本次通过结论。
 下次使用同一已有 xcode-27 环境重建真实 ARM64 包并执行原生流程，先跑传输校验器的合成控制。
 
 矩阵边界的 [c6f21a7 实际复测](https://github.com/airanluo-dot/Axiom/actions/runs/52918451045)

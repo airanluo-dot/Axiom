@@ -4,7 +4,7 @@
 
 Build 64 的真实 XCUITest已执行一项，应用前台启动后，在写入首份 `UIResults.json` 时出现 NSCocoaErrorDomain 513 / EPERM；尚未到公式输入、系统保存和重开。参见[原始结果](Evidence/Build64-StudentUIOriginal.json)及[实际日志](Evidence/Build64-StudentUITestOriginal.log)。下文最初接入和 Build 60 的自测描述均为历史记录。
 
-Build 65 先把测试自身文件改到 `FileManager.default.temporaryDirectory` 的唯一子目录。teardown 通过公开的 `XCTAttachment(data:uniformTypeIdentifier:)` 保留原始 JSON、截图、辅助功能树及实际 UI 保存的文档。附件名为 `AxiomStudentUIEvidence`，使用 `public.json`。它只运输既有测试输出；文件路径、SHA256 和字节保持原样，不注入文档或期望答案。Python 导出与只读绑定尚在整合，本次改动未声称新原生执行通过。
+Build 65 先把测试自身文件改到 `FileManager.default.temporaryDirectory` 的唯一子目录。teardown 通过公开的 `XCTAttachment(data:uniformTypeIdentifier:)` 保留原始 JSON、截图、辅助功能树及实际 UI 保存的文档。附件名为 `AxiomStudentUIEvidence`，使用 `public.json`。它只运输既有测试输出；文件路径、SHA256 和字节保持原样，不注入文档或期望答案。Python 导出与只读绑定已整合；导出目录包含原始 `Attachments/manifest.json`、证据附件和字节一致的文件副本。读回校验器重新解析原始附件，并检查 receipt、文档和 Canvas PNG 的真实字节绑定。本次改动尚未声称新原生执行通过。
 
 应用和测试的权限配置不因此修改。原图形、交点、像素、系统面板、保存重开以及文件一致性检查均保留。完整 358 项目标和人工实机验收仍待完成。
 
@@ -175,3 +175,9 @@ python3 script/verify_native_student_document.py \
 正确颜色，背景处两种描边均须缺失。只读脚本还核对文档中的颜色、每个采样
 位置、曲线类型和文档内容，并由实际 CLI 与 MCP 分别比较按内容块自动发现的
 交点和显式指定的交点。上方 Build 60 的历史自测使用旧版本的默认样式。
+
+## 附件传输的独立控制
+
+`python3 script/test_native_student_evidence.py` 执行十个方法及其子例，验证原始字节保留、失败/未保存情况、路径越界、重复项、损坏的 base64/长度/哈希、已有文件保护，以及原始附件与读回副本的绑定。这些是明确标注的合成运输控制，不执行产品或 UI。真正的 XCUITest 仍必须恰好执行一项、无跳过、无预期失败，并完整通过原有数学和保存重开断言。
+
+专用 `.github/workflows/student-ui-validation.yml` 在同一源码上分别运行 Linux 运输控制和已有 xcode-27 Runner 的真实 ARM64 打包与 UI 流程。只有诊断和测试结果上传；安装包不在验收前发布。

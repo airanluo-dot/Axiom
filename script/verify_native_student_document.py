@@ -18,6 +18,7 @@ import sys
 import time
 
 from test_student_workflow import EXPRESSIONS, check_intersections
+from extract_native_student_evidence import verify_ui_document_binding
 
 ROOT = Path(__file__).resolve().parents[1]
 BOUNDS = {'xMin': -10, 'xMax': 10, 'yMin': -10, 'yMax': 10}
@@ -184,7 +185,7 @@ def main():
             ui_path = args.ui_receipt.resolve()
             ui = json.loads(ui_path.read_text())
             receipt['nativeUIReceipt'] = {'path': str(ui_path), 'sha256': digest(ui_path), 'status': ui.get('status')}
-            require(Path(ui['documentPath']).resolve() == document_path, 'UI receipt belongs to another file')
+            receipt['nativeUIFileBinding'] = verify_ui_document_binding(document_path, ui_path, ui)
             if ui.get('status') == 'passed':
                 require(ui.get('nativeUIExecuted') is True and ui.get('savedDocumentSHA256') == before_file and
                         ui.get('reopenedDocumentSHA256') == before_file, 'UI receipt does not bind the exact saved/reopened bytes')

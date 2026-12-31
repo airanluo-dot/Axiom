@@ -2,8 +2,9 @@
 """Run real macOS XCUITest, retain xcresult/screenshots, then read its saved file.
 
 The application must already be packaged from the checkout being tested.
-This script never prepares a formula, creates a workspace, or skips a failing
-UI step. It requires an authorized logged-in GUI session on Apple Silicon.
+This script never prepares a formula, generates a workspace, or skips a failing
+UI step. It exports the exact UI-saved bytes from XCTest attachments. It requires
+an authorized logged-in GUI session on Apple Silicon.
 """
 import argparse
 from datetime import datetime, timezone
@@ -18,6 +19,7 @@ import time
 import xml.etree.ElementTree as ET
 
 from verify_native_student_document import digest, require, source_metadata
+from extract_native_student_evidence import extract_exported_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = 'AxiomStudentUITests'
@@ -180,12 +182,27 @@ def main():
             'summary', '--path', test_result], required=False)
         if summary_code == 0:
             receipt['xcresultSummary'] = json.loads(summary)
+            summary_result = receipt['xcresultSummary']
+            if summary_result.get('totalTestCount') != 1 or summary_result.get('skippedTests') != 0:
+                receipt['verificationIssues'].append('The original student XCTest did not execute exactly once without skipping')
+            if code == 0 and (summary_result.get('passedTests') != 1 or
+                              summary_result.get('failedTests') != 0 or
+                              summary_result.get('expectedFailures') != 0):
+                receipt['verificationIssues'].append('Successful xcodebuild did not report one actual passing student XCTest')
         else:
             receipt['verificationIssues'].append('Unable to read the native xcresult summary')
         attachment_code, _ = run('xcresult-attachments', ['xcrun', 'xcresulttool', 'export', 'attachments',
             '--path', test_result, '--output-path', output/'Attachments'], required=False)
         if attachment_code != 0:
             receipt['verificationIssues'].append('Unable to export xcresult attachments; original xcresult remains available')
+        # The XCTest process writes within its own temporary directory. Its
+        # keepAlways attachment is exported by xcresulttool; the original UI
+        # receipt and saved document are copied byte for byte, never generated.
+        try:
+            receipt['evidenceTransport'] = extract_exported_evidence(
+                output/'Attachments', output, expected_app=app)
+        except Exception as error:
+            receipt['verificationIssues'].append('XCTest evidence export failed: '+str(error))
         ui_path = output/'UIResults.json'
         if ui_path.is_file():
             ui = json.loads(ui_path.read_text())

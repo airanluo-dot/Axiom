@@ -67,6 +67,7 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/check_native_raster_xunit.py --self-test
+          python3 script/test_native_student_evidence.py
           swift --version
           mkdir -p artifacts
           set -o pipefail
@@ -311,6 +312,7 @@ jobs:
             artifacts/native-student-ui/*-accessibility.txt
             artifacts/native-student-ui/Logs/
             artifacts/native-student-ui/Documents/
+            artifacts/native-student-ui/Attachments/*.json
             artifacts/native-student-ui/Attachments/*.txt
             artifacts/native-student-ui/Attachments/manifest.json
             artifacts/native-tests.xml

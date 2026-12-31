@@ -7725,7 +7725,7 @@
       "branch": "codex/native-diagnostics-20261231",
       "implementationParent": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
       "record": "Docs/Evidence/Build64-ActualCIResults.json",
-      "changes": "Move test-owned evidence to the standard temporary directory and retain it using XCTest attachments; Python export integration and a new real native run are pending.",
+      "changes": "Test-owned standard temporary directory; single XCTest attachment; exact manifest/payload/file validation; unchanged original document path; read-only helper binding to the original attachment. Linux synthetic controls and actual Mac UI validation pending.",
       "nativeValidation": "not-run-for-this-change",
       "fullAcceptance": "pending",
       "build": 65
