@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061",
+  "sourceFingerprint": "3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e",
+  "sourceWorktreeChanges": [],
+  "strictCandidateSource": "d34a1a86bf88fabc0b30913a3029b14193e53d0e",
+  "strictCandidateNativeRun": "not-run; subsequent integrated Build68 remains pending",
+  "runID": 52967414218,
+  "macJobID": 163994917289,
+  "gateJobID": 163994812064,
+  "origin": "https://github.com/airanluo-dot/Axiom/actions/runs/52967414218/job/163994917289",
+  "nativeExecution": "passed",
+  "passed": true,
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0"
+  },
+  "actualSummary": {
+    "totalTestCount": 3,
+    "passedTests": 3,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0
+  },
+  "actualTests": [
+    {
+      "identifier": "NativePointReadoutTests/testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes()",
+      "result": "Passed"
+    },
+    {
+      "identifier": "NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates()",
+      "result": "Passed"
+    },
+    {
+      "identifier": "NativePointReadoutTests/testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision()",
+      "result": "Passed"
+    }
+  ],
+  "verificationIssues": [],
+  "actualBuildSettingsVerified": true,
+  "probeChecks": {
+    "actualAXTraversals": 32,
+    "actualProbeWindows": 3,
+    "processIDs": [
+      6954
+    ],
+    "records": 42,
+    "ordinaryApplicationLifecycle": true,
+    "advertisedSelectionCopyPassed": true
+  },
+  "observations": {
+    "records": 42,
+    "processIDs": [
+      6954
+    ],
+    "bundleIDs": [
+      "io.github.airanluo-dot.Axiom"
+    ],
+    "bundlePaths": [
+      "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app"
+    ],
+    "executablePaths": [
+      "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/MacOS/Axiom"
+    ],
+    "runtimeValues": {
+      "applicationRunning": [
+        true
+      ],
+      "applicationActive": [
+        true
+      ],
+      "windowKey": [
+        true
+      ],
+      "windowVisible": [
+        true
+      ],
+      "windowOcclusionVisible": [
+        false
+      ],
+      "hostAXChildren": [
+        0
+      ],
+      "windowAXChildren": [
+        5
+      ]
+    },
+    "initial": {
+      "count": 16,
+      "visitedCounts": [
+        10
+      ],
+      "readoutCounts": [
+        1
+      ],
+      "publicHits": [
+        "NSHostingView<AnyView>"
+      ],
+      "publicParents": [
+        "HostingScrollView"
+      ]
+    },
+    "updated": {
+      "count": 16,
+      "visitedCounts": [
+        11
+      ],
+      "readoutCounts": [
+        2
+      ],
+      "publicHits": [
+        "NSHostingView<AnyView>"
+      ],
+      "publicParents": [
+        "HostingScrollView"
+      ]
+    },
+    "selection": [
+      {
+        "advertisedTypes": [
+          "NSStringPboardType"
+        ],
+        "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+        "bundlePath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+        "editorString": "(1, 2)",
+        "executablePath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/MacOS/Axiom",
+        "legacyString": "(1, 2)",
+        "pasteboardTypes": [
+          "public.utf8-plain-text",
+          "NSStringPboardType"
+        ],
+        "processID": 6954,
+        "processName": "Axiom",
+        "recordKind": "AXIOM_NATIVE_POINT_SELECTION",
+        "selection": "{0, 6}",
+        "stage": "advertised-native-selection",
+        "standardString": "(1, 2)",
+        "stringObjects": [
+          "(1, 2)"
+        ],
+        "writeSucceeded": true
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "build-for-testing",
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+        "-scheme",
+        "AxiomNativeComponentTests",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGN_STYLE=Manual",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Build.xcresult",
+        "build-for-testing"
+      ],
+      "stdout": "Logs/build-for-testing.stdout.log",
+      "stderr": "Logs/build-for-testing.stderr.log",
+      "processID": 1542,
+      "exitCode": 0,
+      "elapsedSeconds": 191.938878333,
+      "stdoutSHA256": "0cc244437121c2a9b469c08031934a8a9b1b6d3a91cd799b879459b658587bf6",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual-build-settings",
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+        "-scheme",
+        "AxiomNativeComponentTests",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGN_STYLE=Manual",
+        "build-for-testing",
+        "-quiet",
+        "-showBuildSettings",
+        "-json"
+      ],
+      "stdout": "Logs/actual-build-settings.stdout.log",
+      "stderr": "Logs/actual-build-settings.stderr.log",
+      "processID": 6646,
+      "exitCode": 0,
+      "elapsedSeconds": 10.98344937500002,
+      "stdoutSHA256": "9d5ce8193c939018ac3c9be1ed7757377c4ef19bba3f4a070dd211a3b794af23",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test-without-building",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/AxiomNativeComponent-Configured.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Tests.xcresult"
+      ],
+      "stdout": "Logs/test-without-building.stdout.log",
+      "stderr": "Logs/test-without-building.stderr.log",
+      "processID": 6939,
+      "exitCode": 0,
+      "elapsedSeconds": 12.982871916999954,
+      "stdoutSHA256": "128ae7f091bc137f571f260710b5e8059537c47acc7e92a65034c9b5bf5be57c",
+      "stderrSHA256": "c667e28f5f1434aa43b2bec85c51575955fa7fabcd6f7b055b6a5d3beebb6f16"
+    }
+  ],
+  "archive": {
+    "artifactID": 18331552304,
+    "publishedBytes": 351402,
+    "publishedSHA256": "4740c2e288fc8b0f18886adc3b3d6d26eb5c5637cfc8679c74a5cf1eee76d2ae",
+    "repositoryPath": "Docs/Evidence/Cloud-AppHost-ab1f004.zip",
+    "repositorySource": "060bce45c82bbb895c2b0dd64c36d2f49f9ad389",
+    "gitBlob": "4a0091851accb8ca7533921243ba64fb30e4b661",
+    "base64RetrievedBytes": 351402,
+    "verificationProvenance": "Reused the exact Git blob already saved by the parallel repository author. That source receipt records original SHA256 and per-file/command checks. This thread independently fetched the actual CI log, compared original Results and probe observations, retrieved the repository blob as base64 and verified its decoded byte length; it did not recompute SHA256 or rerun an artifact reader."
+  },
+  "evidence": {
+    "macJobLog": {
+      "path": "Docs/Evidence/NativeComponentHost-Mac-ab1f004.log",
+      "characters": 287527,
+      "utf8Bytes": 288501,
+      "origin": "Complete decoded original GitHub job log, unfiltered"
+    },
+    "results": "Docs/Evidence/NativeComponentHost-Results-ab1f004.json",
+    "probeLedger": "Docs/Evidence/NativeComponentHost-Probes-ab1f004.json",
+    "repositoryReceipt": "Docs/Evidence/Cloud-AppHost-ab1f004.json"
+  },
+  "limits": [
+    "Three real Debug app-hosted XCTest methods on the stated source only.",
+    "The prior be268 96 assertion failures remain unchanged and saved separately.",
+    "The direct NSHostingView AX children remained empty; actual public AX parents exposed the readouts. Hit-test results were the host itself, not a substitute manufactured field list.",
+    "The strict d34 test source is byte-identical to ab1, but its other scheme/runner/product context is not credited with ab1's whole-source result.",
+    "No physical VoiceOver or full 358-requirement acceptance; no release gate, original method, or SwiftPM gate was removed."
+  ]
+}
