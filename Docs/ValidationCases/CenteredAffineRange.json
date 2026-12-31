@@ -499,6 +499,86 @@
         ],
         "basis": "The saved binary64 point and dilation center are the same. Scaling around that center must retain its actual nonzero coordinate."
       }
+    },
+    {
+      "id": "conic-large-intermediate-translation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(0,1,0,0,0,0),(real(complex(2^1023,0)),0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "centered-conic",
+        "sourceCoefficients": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "3",
+            "0"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "translation": [
+          "-2^1024",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Exact inverse substitution of XY=0 gives XY/9 + 2^1024*Y/9. Both final nonzero coefficients are finite binary64 and their ratio is exactly 2^1024."
+      }
+    },
+    {
+      "id": "conic-subnormal-intermediate-translation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(0,1,0,0,0,0),(real(complex(2^(-1074),0)),0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "centered-conic",
+        "sourceCoefficients": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "translation": [
+          "2^-1075",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Exact inverse substitution gives 4XY - 2^-1073*Y, retaining the nonzero subnormal linear coefficient."
+      }
     }
   ]
 }

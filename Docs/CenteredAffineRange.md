@@ -10,7 +10,17 @@ Branch: `codex/centered-affine-range-20261231`.
 
 The first commit adds only fixed test inputs, independent reference checks,
 this record and an Ubuntu focused workflow. Product source files are unchanged.
-Actual results are pending until that workflow finishes.
+The completed run is [52978813563](https://github.com/airanluo-dot/Axiom/actions/runs/52978813563).
+Its raw result bundle is preserved in `Docs/Evidence/CenteredAffine-Before/`.
+The exact `Sources` tree is `4109dd9e5537f205ab44abfff255cb23f5451e7b`, identical
+to strict 0db. Swift 6.2.4 on Linux executed 156 selected XCTest methods: nine
+failed, zero XML errors or skips. Three failures belong to the shared evaluator
+and six to the direct document API. CLI and MCP each passed 7/12; both original
+circle inputs, negative scale and both stored requests failed with an explicit
+range diagnostic. The direct subnormal center instead became zero, and two
+required final underflow diagnostics were absent. The 14 conic-transform,
+152 planar and 24 arc controls passed. The native cache actually missed; native
+dependency verification and SwiftMath verification completed successfully.
 
 Two original shared-interface inputs are frozen in
 `Docs/ValidationCases/CenteredAffineRange.json`:
@@ -57,3 +67,24 @@ failure. It preserves original XML, full helper transcripts, source identity
 and result bytes through the existing evidence emitter. The original 14
 conic-transform, 152 planar and 24 arc requests remain separate controls.
 No extra Mac job is started.
+
+## Additional conic bridge baseline
+
+The original 12 requests and all original test method bodies remain unchanged.
+Two required conic bridge requests and three direct geometry methods were
+added before changing product sources. Their original source is still strict
+0db. The next focused run selects only the added conic class and the 14-request
+fixture; it does not rerun the already completed planar/conic/arc control suites.
+Those complete controls return for the product-fix verification.
+
+For XY=0, dilation about (2^1023,0) by 3 gives XY/9 + 2^1024*Y/9:
+the offset is unrepresentable, but both final coefficients are finite.
+Dilation about (2^-1074,0) by 1/2 gives 4XY - 2^-1073*Y, whose final
+nonzero linear coefficient is also representable. The independent Fraction
+inverse-substitution verifier checks these identities and all original
+homogeneous-ratio requirements. A finite-Double signed-zero control protects
+the existing coordinate sign when the checked exact result is zero.
+
+The baseline archives contain raw bytes recovered from complete verified
+evidence frames, not generated expectations. The original GitHub ZIP digest
+is recorded as API metadata; the ZIP was not downloaded. No native UI ran.
