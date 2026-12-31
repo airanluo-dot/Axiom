@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+  "tree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
+  "tag": "v0.1.0-beta.1",
+  "version": "0.1.0-beta.1",
+  "build": 79,
+  "publicRelease": "https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1",
+  "releaseID": 505694341,
+  "publishedAt": "2026-12-31T18:15:55Z",
+  "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
+  "artifact": {
+    "file": "ReleaseChecks.zip",
+    "id": 18349419441,
+    "run": 53012295730,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730/artifacts/18349419441",
+    "sha256": "343133912b4613b00b71b78615ff97a9fb9b5db38ade9ca0e05c76092df2e670",
+    "bytes": 700976
+  },
+  "files": [
+    {
+      "name": "Axiom-0.1.0-beta.1-macos-arm64.dmg",
+      "bytes": 202133621,
+      "sha256": "d811c7a6f5e6c2908451c9dc95c2f3ad08cd6e89097cf8a8946dcaf8374dc604"
+    },
+    {
+      "name": "Axiom-0.1.0-beta.1-macos-arm64.zip",
+      "bytes": 196091451,
+      "sha256": "ccc91fa882821ac44559900ff0f6a4a3397ee82f6d8c053d1241e20e5249067d"
+    }
+  ],
+  "verificationSummary": "Release gate passed under beta-trial. Anonymous downloads passed on the hosted Mac. All four public assets were independently downloaded again on Linux and compared with metadata and SHA256. No manual device sign-off is claimed.",
+  "checks": {
+    "BuildManifest.json": "13945d2a7ff86704ce0134a29b7259833a93fd61871baeb4665a31d081be84d7",
+    "ChannelReadback.json": "c9250e4c53f491103d7331dd7382e3976a1270c597599b57f834baed0d5d4982",
+    "CheckedRelease.json": "e6d3f9c34f5be2d9e9daa19fadfa8bdb556deb04f2c4aa5cbcb261ceee862186",
+    "ExampleReadback.zip": "970eaeeef2c168359419bd6ed5dc29dcabfafae32a4df80ff81bc660bbd76af0",
+    "Feed.json": "a0c48465165e1e3dc0f25e15c00e9d27331a12eca0bda21c4596222aee1c0ec6",
+    "PostPublicationGuard.log": "d9e156b2c055055794c094066c4a41a6a10fef85114bd29d54a56e3d95884aaa",
+    "PublicReadback.json": "85c1f82cadea283fd7a99bb70ba6ca121b2cdbf41e17476804b740d58528def7",
+    "PublicReadback79.py": "d7bae24666e4239894505d6d51939ae872ca6ed4fcf9e74ce543112908d2f131",
+    "PublicResources.json": "1f3761c61ddad8ba66ce829acb0a2963cf431743147adab1a4088e19d02afc64",
+    "PublishedChannel.swift.txt": "35a5b2b43078cdf2c43e2c5da2c24a336a4f8a673e5161ab33db17460c230964",
+    "PublishedMetadata.json": "9f6f73aed4557361d7c138ae2617a137051c809e5c9f27f5575a2cdac03f786e",
+    "ReleaseChecks.zip": "343133912b4613b00b71b78615ff97a9fb9b5db38ade9ca0e05c76092df2e670",
+    "SHA256SUMS.txt": "4688dac688d3b9ed31724c600b13e7627265f1c0aa583419a21da7c769303fe4",
+    "ZipVersion.json": "d3450ad7674afd69ceebffc18d358f4e13a9a1f35b2f400e5ee41bee17309a52",
+    "verifyPublicResources.py": "d329f6014ef70dfd1d8b020754fbdb73ed58cfaa8bd8e7bb827d5bbf9e73ce3f",
+    "ReadOriginalMacDocuments.py": "a7636a5de58bed3c9d6cade61d717c64cd81bf0fea90862b778294adde60c99f"
+  }
+}

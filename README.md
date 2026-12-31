@@ -1,17 +1,21 @@
 # Axiom · 公理
 
-A native macOS 27 mathematical computing, graphing and Agent workspace for Apple
-Silicon. **Axiom 0.1.0 Beta 1** (`v0.1.0-beta.1`) is intended for early
-testing. See [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases)
-for published binaries and [release checks](Docs/ReleaseValidation.md) for
-the artifact and signing policy. Use a copy of important work during testing.
+**[Axiom 0.1.0 Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)** · Apple Silicon · macOS 27 · Build 79
+
+[下载 DMG](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/Axiom-0.1.0-beta.1-macos-arm64.dmg) · [下载 ZIP](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/Axiom-0.1.0-beta.1-macos-arm64.zip) · [SHA256](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [构建清单](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/BuildManifest.json) · [发行说明](Docs/ReleaseNotes/v0.1.0-beta.1.md)
+
+公理是原生的离线数学工作区。输入或校正公式，绘制二维、三维图形，保存可编辑的数学文档，
+也可通过随附的 CLI 和 MCP 使用同一计算引擎。
+
+A native macOS 27 workspace for offline mathematics, plotting, documents and automation.
+The first public beta is available for Apple Silicon. [Release checks and hashes](Docs/Evidence/Release-0.1.0-beta.1/README.md).
 
 ## 开始试用
 
-公理运行在搭载 Apple Silicon 的 macOS 27 电脑上。请先阅读
-[Beta 1 安装说明、签名状态和试用限制](Docs/ReleaseNotes/v0.1.0-beta.1.md)，
-在 [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases) 查看可用的下载和校验文件。
-试用时请使用重要文档的副本。
+下载一种格式即可。打开 DMG 后把 Axiom 拖到「应用程序」，或解压 ZIP 后移动 Axiom.app。
+本版使用 ad-hoc 本地签名，没有 Developer ID 签名和已验证的随包公证票据，
+macOS 可能会阻止首次启动。请核对文件摘要并参考 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+试用时请保留重要文档的备份。有多个副本时，可先启动目标版本再按 ⌘O 打开文档。
 
 新建空白工作区，点击「试试抛物线与直线」。选中图线，右侧会列出交点
 **(−2, 0)** 和 **(4, 6)**。把 `y=x+2` 改为 `y=x+3` 观察变化，

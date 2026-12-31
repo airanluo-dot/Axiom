@@ -1,0 +1,129 @@
+{
+  "release": "https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1",
+  "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+  "archiveSHA256": "ccc91fa882821ac44559900ff0f6a4a3397ee82f6d8c053d1241e20e5249067d",
+  "checkerSHA256": "d329f6014ef70dfd1d8b020754fbdb73ed58cfaa8bd8e7bb827d5bbf9e73ce3f",
+  "helperSHA256": {
+    "axiom": "91fe35d6052844b041f9b454e69309ff7545abbb27b1e101924eba5412bcb5b0",
+    "axiom-mcp": "12c63f5ac5cf1086ddd09fa269d6cbdf542365d65d308ac77fc201b3978aec1e"
+  },
+  "scope": "The app payload was downloaded anonymously from GitHub. Mach-O headers, CRCs and original app resources are read directly on Linux. The embedded example was additionally opened and plotted with native Linux helpers built from the released tree. The separate workflow ran the packaged ARM64 programs on macOS.",
+  "archiveMembers": 135,
+  "documentTypes": {
+    "io.github.airanluo-dot.axiom.workspace": "Owner",
+    "public.json": "Alternate"
+  },
+  "offlineFiles": 40,
+  "bundledLibraries": [
+    "Contents/Frameworks/libgmp.10.dylib",
+    "Contents/Frameworks/libmpfr.6.dylib",
+    "Contents/Frameworks/libflint.24.0.dylib"
+  ],
+  "formulaFiles": 14,
+  "example": "Examples/ParabolaAndLine.axiom",
+  "exampleSHA256": "b2df03fb4c8e28981419f85a6217574ce1d30a79c304a7d37017c498a87446af",
+  "expressions": [
+    "y=(x²−4)/2",
+    "y=x+2"
+  ],
+  "checks": {
+    "CLI": {
+      "points": [
+        {
+          "exactX": "-2",
+          "exactY": "0",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": -2,
+          "y": 0
+        },
+        {
+          "exactX": "4",
+          "exactY": "6",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "curves": [
+        {
+          "pointCount": 65,
+          "segmentCount": 1,
+          "allSamplesMatchIndependentEquationExactly": true,
+          "geometrySHA256": "ddd3bb83faeda11402cf4724b51f1a0d431490d21c76d4b96db88f475772f059",
+          "evaluationCount": 257,
+          "warnings": [
+            "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+          ]
+        },
+        {
+          "pointCount": 65,
+          "segmentCount": 1,
+          "allSamplesMatchIndependentEquationExactly": true,
+          "geometrySHA256": "537ec8edf9e8bb8f051c1bd4722783d66da218806095d4d05a7847b5de2c78a9",
+          "evaluationCount": 257,
+          "warnings": [
+            "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+          ]
+        }
+      ],
+      "originalFileUnchanged": true
+    },
+    "MCP": {
+      "points": [
+        {
+          "exactX": "-2",
+          "exactY": "0",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": -2,
+          "y": 0
+        },
+        {
+          "exactX": "4",
+          "exactY": "6",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "curves": [
+        {
+          "pointCount": 65,
+          "segmentCount": 1,
+          "allSamplesMatchIndependentEquationExactly": true,
+          "geometrySHA256": "ddd3bb83faeda11402cf4724b51f1a0d431490d21c76d4b96db88f475772f059",
+          "evaluationCount": 257,
+          "warnings": [
+            "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+          ]
+        },
+        {
+          "pointCount": 65,
+          "segmentCount": 1,
+          "allSamplesMatchIndependentEquationExactly": true,
+          "geometrySHA256": "537ec8edf9e8bb8f051c1bd4722783d66da218806095d4d05a7847b5de2c78a9",
+          "evaluationCount": 257,
+          "warnings": [
+            "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+          ]
+        }
+      ],
+      "originalFileUnchanged": true
+    }
+  },
+  "transcriptsSHA256": "970eaeeef2c168359419bd6ed5dc29dcabfafae32a4df80ff81bc660bbd76af0",
+  "crossProtocolEqual": true,
+  "passed": true
+}

@@ -1,4 +1,8 @@
-# Axiom verification and Beta 1 trial readiness
+# Axiom verification and Beta 1 trial results
+
+[Build 79 was published as a prerelease](Evidence/Release-0.1.0-beta.1/README.md).
+The release job passed the first-trial policy and its public download checks.
+The original feature ledger and manual testing remain independent.
 
 The owner revised the publication criteria on 2026-12-31. For
 `v0.1.0-beta.1` only, assess whether the product is useful to try from
