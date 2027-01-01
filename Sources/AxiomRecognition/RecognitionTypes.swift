@@ -242,7 +242,12 @@ public enum RecognitionError: Error, LocalizedError, Sendable {
     case nativeFailure(RecognitionFailure)
     public var errorDescription: String? {
         switch self {
-        case .unsupportedPlatform: return "Native offline recognition requires macOS 27."
+        case .unsupportedPlatform:
+            #if os(Windows)
+            return "Windows recognition requires the bundled Axiom Vision x64 runtime and model files."
+            #else
+            return "Native offline recognition requires macOS 27."
+            #endif
         case .invalidImage: return "The supplied data is not a readable image."
         case .invalidDrawing(let message), .invalidLayout(let message), .resourceLimit(let message): return message
         case .unsupportedLanguage(let language): return "The installed recognition engine does not support language hint \(language)."

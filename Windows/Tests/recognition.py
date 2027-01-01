@@ -1,0 +1,171 @@
+"""Use actual, unlabelled input pixels and pen samples with the installed binaries."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'script'))
+from test_formula_context_reference import check_evaluation
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def invoke(directory, folder, protocol, requests):
+    exe=directory/('axiom-mcp.exe' if protocol=='MCP' else 'axiom.exe')
+    args=[exe,'--root',folder]
+    if protocol=='MCP':
+        stream=[dict(jsonrpc='2.0',id=0,method='initialize',params=dict(
+            protocolVersion='2025-11-25',capabilities={},clientInfo=dict(name='AxiomVision',version='1'))),
+            dict(jsonrpc='2.0',method='notifications/initialized')]
+        for i,(key,a) in enumerate(requests,1):
+            stream.append(dict(jsonrpc='2.0',id=i,method='tools/call',params=dict(name=key,arguments=a)))
+    elif protocol=='studio':
+        args+=['studio']
+        stream=[dict(op=key,arguments=a)for key,a in requests]
+    else:
+        args+=['serve']
+        stream=[dict(operation=key,arguments=a)for key,a in requests]
+    env=dict(os.environ)
+    env['PATH']=str(Path(env['SystemRoot'])/'System32')+';'+env['SystemRoot']
+    data=b''.join((json.dumps(x,ensure_ascii=False)+'\n').encode() for x in stream)
+    run=subprocess.run(args,cwd=folder,input=data,capture_output=True,env=env,timeout=480)
+    if run.returncode:
+        raise RuntimeError(f'{protocol} exit {run.returncode:#x}: {run.stderr.decode(errors="replace")[:1000]}')
+    output=[json.loads(line)for line in run.stdout.splitlines()]
+    replies=[]
+    if protocol=='MCP':
+        for i,row in enumerate(output[1:],1):
+            item=row.get('result',{})
+            if row.get('id')!=i or item.get('isError') is not False:
+                replies.append(dict(error=row))
+            else:
+                value=item['structuredContent']
+                if json.loads(item['content'][0]['text'])!=value:
+                    raise ValueError('MCP text and structured content differ')
+                replies.append(value)
+    else:
+        replies=[row['result'] if row.get('ok') else row for row in output]
+    if len(replies)!=len(requests):
+        raise ValueError('Incomplete recognition responses')
+    return replies
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--bin',type=Path,default=ROOT/'.windows/desktop/Release/bin')
+    parser.add_argument('--out',type=Path,default=ROOT/'.windows/reports/vision')
+    parser.add_argument('--installed',action='store_true')
+    args=parser.parse_args()
+    directory=args.bin.resolve()
+    report=args.out.resolve()
+    report.mkdir(parents=True,exist_ok=True)
+    expected=json.loads((ROOT/'Docs/ValidationCases/RecognizedLaTeX.json').read_bytes())
+    lock=ROOT/'Windows/Build/Vision.lock.json'
+    meta=json.loads(lock.read_bytes())
+    strokes=(ROOT/'Docs/ValidationCases/HandwritingFraction.strokes.json').read_bytes()
+    archive=ROOT/expected['sourceArchive']
+    if sha(archive.read_bytes())!=expected['sourceArchiveSHA256'] or sha(strokes)!='1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf':
+        raise ValueError('Original recognition evidence has changed')
+    results=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                 model=meta['revision'],installed=args.installed,checks=[],failures=[],passed=False)
+    def save():
+        (report/'Recognition.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    def verify(name,ok,detail=''):
+        results['checks'].append(dict(check=name,passed=bool(ok)))
+        if not ok:
+            results['failures'].append(dict(check=name,detail=str(detail)[:400]))
+            print('FAILED',name,str(detail)[:240],flush=True)
+        save()
+    with tempfile.TemporaryDirectory(prefix='Axiom Vision ') as tmp:
+        folder=Path(tmp)
+        inputs={}
+        with zipfile.ZipFile(archive) as z:
+            for n in sorted(z.namelist()):
+                if n.startswith('fixtures/') and n.endswith('.png'):
+                    inputs[Path(n).stem]=z.read(n)
+        if len(inputs)!=6:
+            raise ValueError('Expected all six archived inputs')
+        cases={}
+        for i,(name,raw) in enumerate(inputs.items()):
+            path=folder/(str(i)+'.png')
+            path.write_bytes(raw)
+            cases[name]=dict(path=path.name,imageMode='formula')
+        drawing=json.loads(strokes)
+        cases['drawing']=dict(drawing=drawing,imageMode='formula')
+        cases['limited']={**cases['swiftmath-fraction'],'maxSteps':1}
+        cases['plain']=dict(path=cases['printed-text']['path'])
+        if args.installed:
+            cases={name:cases[name] for name in ('swiftmath-fraction','drawing')}
+        for protocol in (['studio'] if args.installed else ['CLI','MCP']):
+            try:
+                replies=invoke(directory,folder,protocol,[('recognize',a)for a in cases.values()])
+                output=dict(zip(cases,replies))
+                (report/(protocol+'.json')).write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding='utf-8')
+                refs={f['caseID']:f for f in expected['cases']}
+                requests=[];answers=[]
+                for name,reply in output.items():
+                    key=protocol+' '+name
+                    if name=='plain':
+                        results['windowsText']=reply
+                        print(key,reply.get('text',str(reply)[:160]),flush=True)
+                        if 'error' not in reply:
+                            verify(key+' provenance',reply.get('source')=='windows-ocr' and 'formula' not in reply,reply)
+                        continue
+                    formula=reply.get('formula',{})
+                    verify(key+' real inference',formula.get('encoderCallCompleted') is True and
+                           formula.get('modelRevision')==meta['revision'] and formula.get('modelLockSHA256')==sha(lock.read_bytes()) and
+                           reply.get('requiresCorrection') is True and reply.get('text')==formula.get('rawLaTeX') and
+                           len(formula.get('tokenIDs',[]))==len(formula.get('rawTokenStrings',[]))>0,reply)
+                    if not formula:
+                        continue
+                    latex=formula['rawLaTeX']
+                    print(key,formula['termination'],latex[:140],flush=True)
+                    if name=='limited':
+                        verify(key+' decoder cutoff',formula['termination']=='maximum-steps' and not formula['isComplete'] and
+                               not reply.get('layoutCandidates'),formula)
+                        continue
+                    verify(key+' termination',formula['isComplete'] and formula['termination']=='end-token',formula)
+                    if name=='drawing':
+                        raster=reply.get('formulaDrawing',{})
+                        verify(key+' strokes',reply.get('sourceDrawing')==drawing and raster.get('pngSHA256')==formula['imageSHA256']
+                               and raster.get('strokeIDs')==[x['id'] for x in drawing['strokes']] and raster.get('pointCount')==27,raster)
+                        verify(key+' fraction',any(c.get('kind')=='fraction' for c in reply.get('layoutCandidates',[])),latex)
+                        if protocol!='studio':
+                            requests.append(('evaluate',dict(expression=latex)))
+                            answers.append((key+' typed value','value',{'exact':'1/2'}))
+                    else:
+                        verify(key+' original bytes',sha(inputs[name])==formula['imageSHA256'],formula['imageSHA256'])
+                    if name=='printed-two-dimensional':
+                        verify(key+' separate regions',formula.get('requiresRegionSelection') and not reply.get('layoutCandidates'),latex)
+                    if name in refs and protocol!='studio':
+                        ref=refs[name]['independentExpected']
+                        requests.append(('parse',dict(expression=latex)))
+                        answers.append((key+' structure','ast',ref['ast']))
+                        for i,(variables,wanted)in enumerate(ref['evaluations']):
+                            requests.append(('evaluate',dict(expression=latex,variables=variables)))
+                            answers.append((key+' result '+str(i),'value',wanted))
+                if requests:
+                    values=invoke(directory,folder,protocol,requests)
+                    (report/(protocol+'-math.json')).write_text(json.dumps(values,ensure_ascii=False,indent=2),encoding='utf-8')
+                    for (key,kind,wanted),actual in zip(answers,values):
+                        issues=check_evaluation(actual,wanted) if kind=='value' else ([] if actual==wanted else [actual])
+                        verify(key,not issues,issues)
+            except Exception as e:
+                verify(protocol+' run',False,repr(e))
+    results['passed']=not results['failures']
+    save()
+    print('Formula recognition',len(results['checks']),'checks,',len(results['failures']),'issues')
+    if results['failures']:
+        raise SystemExit(1)
+
+
+if __name__=='__main__':
+    main()

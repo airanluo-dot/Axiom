@@ -19,6 +19,8 @@ public extension AxiomRecognitionEngine {
         let result = try await CoreMLFormulaRecognition.shared.recognize(data, options: options, modelDirectory: modelDirectory)
         try Task.checkCancellation()
         return result
+        #elseif os(Windows)
+        return try await WindowsRecognition.shared.read(image: data, options: options)
         #else
         throw RecognitionError.unsupportedPlatform
         #endif

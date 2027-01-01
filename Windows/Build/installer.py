@@ -46,11 +46,16 @@ def payload(folder):
         if file.is_dir() or file.suffix.lower() in ('.pdb', '.ilk', '.lib', '.exp', '.obj', '.map', '.iobj', '.ipdb'):
             continue
         rel = file.relative_to(folder).as_posix()
+        # WinUI restores optional control projections transitively. The
+        # desktop uses neither a web view nor a browser engine.
+        if rel.lower().startswith('microsoft.web.webview2.'):
+            continue
         if '|' in rel or not rel.isascii() or len(rel)>184 or rel.lower() in files:
             raise ValueError(f'Invalid or duplicate installer path {rel}')
         files[rel.lower()] = dict(path=rel, size=file.stat().st_size, sha256=digest(file))
     for needed in ('Axiom.exe','Axiom.pri','Microsoft.UI.Xaml.dll','bin/axiom.exe','bin/axiom-mcp.exe',
-                   'bin/AxiomNative.dll','Examples/Intersections.axiom','Assets/Axiom.ico'):
+                   'bin/AxiomNative.dll','bin/vision/AxiomVision.dll','bin/vision/encoder.onnx','bin/vision/decoder.onnx',
+                   'bin/vision/tokens.txt','bin/vision/onnxruntime.dll','Examples/Intersections.axiom','Assets/Axiom.ico'):
         if needed.lower() not in files:
             raise ValueError('Missing '+needed)
     return list(files.values())

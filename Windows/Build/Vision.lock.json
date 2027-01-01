@@ -1,0 +1,42 @@
+{
+  "model": "PP-FormulaNet_plus-L",
+  "original": "https://huggingface.co/PaddlePaddle/PP-FormulaNet_plus-L",
+  "license": "Apache-2.0",
+  "repository": "https://huggingface.co/m92/pp-formulanet-plus-l-onnx",
+  "revision": "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+  "files": {
+    "encoder.onnx": {
+      "bytes": 405071785,
+      "sha256": "cdf2e28113f01e1ae8e2171ff46c17705c0c6fc67bfcb3cbf3b713477e0e8b98"
+    },
+    "decoder.onnx": {
+      "bytes": 327804553,
+      "sha256": "b65193ca86ad2193589f58da2b5fd6328de3dfd1eade7493b798e43bb03712ca"
+    },
+    "tokenizer.json": {
+      "bytes": 2240079,
+      "sha256": "23d8fa64d068f450b61d6581dac0fe234441770365d64ba39ba74e34079bc022"
+    },
+    "config.json": {
+      "bytes": 946,
+      "sha256": "828ec280c7d13eacb59ccee5026c341fc9a7171c194fe94a0e117fbf4e0039e2"
+    },
+    "LICENSE": {
+      "bytes": 1595,
+      "sha256": "474e8b8c19125a501bfc23f949955161f4119bbacf3c8ba6800b9ca4281c70f9"
+    }
+  },
+  "tokens": {
+    "path": "tokens.txt",
+    "bytes": 424069,
+    "sha256": "1ad57fdc1a3b0fa2545f9cd241f7caaffec92d73186afffcc3ec67547e2df321",
+    "url": "https://huggingface.co/MoraxCheng/ohmyshot-ppformulanet-plus-l-coreml/resolve/a994339cda5fe6ba90170981219395dfb025332b/tokens.txt"
+  },
+  "runtime": {
+    "license": "MIT",
+    "version": "1.32.0",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg",
+    "bytes": 184391411,
+    "sha256": "a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db"
+  }
+}

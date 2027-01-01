@@ -11,6 +11,8 @@ public enum AxiomRecognitionEngine {
     public static var isAvailable: Bool {
         #if os(macOS)
         if #available(macOS 27.0, *) { return true }
+        #elseif os(Windows)
+        if WindowsRecognition.available { return true }
         #endif
         return false
     }
@@ -58,6 +60,8 @@ public enum AxiomRecognitionEngine {
             operation.cancel()
             worker.cancel()
         }
+        #elseif os(Windows)
+        return try await WindowsRecognition.shared.read(image: data, languages: languages)
         #else
         throw RecognitionError.unsupportedPlatform
         #endif
@@ -96,6 +100,9 @@ public enum AxiomRecognitionEngine {
             try Task.checkCancellation()
             return result
         } onCancel: { worker.cancel() }
+        #elseif os(Windows)
+        return try await WindowsRecognition.shared.read(drawing: drawing.validated(), languages: languages,
+            options: FormulaRecognitionOptions())
         #else
         throw RecognitionError.unsupportedPlatform
         #endif

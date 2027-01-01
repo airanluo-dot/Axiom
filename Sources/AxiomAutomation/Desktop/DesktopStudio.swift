@@ -5,7 +5,7 @@ import AxiomPlot
 
 /// A private, sequential stdio session per native desktop window. The client
 /// sends edit intents, never a lossy reconstruction of the saved document.
-package final class DesktopStudio {
+package actor DesktopStudio {
     typealias Arguments = [String: JSONValue]
     private let service: AutomationService
     private let registry = WorkspaceSessionRegistry()
@@ -27,11 +27,22 @@ package final class DesktopStudio {
         var result: JSONValue?
     }
 
-    package func respond(_ line: String) throws -> Data {
+    package func respond(_ line: String) async throws -> Data {
         let args = try JSONDecoder().decode(Arguments.self, from: Data(line.utf8))
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.withoutEscapingSlashes]
-        var data = try encoder.encode(execute(args))
+        let reply: Response
+        if args["op"]?.stringValue == "recognize" {
+            var params = args["arguments"]?.objectValue ?? [:]
+            if args["asset"]?.boolValue == true {
+                guard let asset = try registry.get(current).document.blocks.first(where: { $0.id == selected })?.asset else {
+                    throw AutomationError.invalidArgument("Select an image attachment")
+                }
+                params["imageBase64"] = .string(asset.data.base64EncodedString())
+            }
+            reply = Response(result: try await service.executeAsync(.init(operation: "recognize", arguments: params)))
+        } else { reply = try execute(args) }
+        var data = try encoder.encode(reply)
         data.append(0x0a)
         return data
     }

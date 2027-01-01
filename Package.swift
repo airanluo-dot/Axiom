@@ -46,6 +46,7 @@ let package = Package(
     dependencies: [.package(path: "Vendor/SwiftMath")],
     targets: [
         nativeMathTarget,
+        .target(name: "CWindowsRecognition", path: "Windows/Bridge/Recognition", publicHeadersPath: "include"),
         .target(name: "CWindowsFiles", path: "Windows/Bridge/FileSystem", publicHeadersPath: "include"),
         .target(name: "AxiomResources"),
         .target(name: "AxiomVersion", dependencies: ["AxiomResources"], resources: [.process("Resources")]),
@@ -54,7 +55,7 @@ let package = Package(
         .target(name: "AxiomPlot"),
         .target(name: "AxiomGeometry", dependencies: ["AxiomMath", "AxiomNumerics"]),
         .target(name: "AxiomDocument", dependencies: ["AxiomResources", .target(name: "CWindowsFiles", condition: .when(platforms: [.windows]))], resources: [.process("Resources")]),
-        .target(name: "AxiomRecognition", dependencies: ["AxiomMath"]),
+        .target(name: "AxiomRecognition", dependencies: ["AxiomMath", .target(name: "CWindowsRecognition", condition: .when(platforms: [.windows]))]),
         .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),
         .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion", .product(name: "SwiftMath", package: "SwiftMath", condition: .when(platforms: [.macOS]))], exclude: ["AppIcon.icon"]),
         .executableTarget(name: "AxiomCLI", dependencies: ["AxiomAutomation", "AxiomVersion"], linkerSettings: nativeToolIdentity("CLI")),

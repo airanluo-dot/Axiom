@@ -20,7 +20,7 @@ jobs:
       PYTHONUTF8: 1
       AXIOM_ENGINE_CONFIG: release
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Inspect real x64 Windows and desktop
@@ -91,6 +91,26 @@ jobs:
       - name: Assemble the actual Windows window and offline engine
         shell: pwsh
         run: ./Windows/Build/Assemble.ps1
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: always() && !cancelled()
+        id: vision-cache
+        with:
+          path: .windows/downloads/vision
+          key: formula-win-x64-v1-${{ hashFiles('Windows/Build/Vision.lock.json') }}
+      - name: Build the native WIC, Direct2D and ONNX CPU backend
+        if: always() && !cancelled() && hashFiles('.windows/dependencies/json.hpp') != ''
+        id: vision
+        shell: pwsh
+        run: ./Windows/Build/Vision.ps1
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: always() && !cancelled() && steps.vision-cache.outputs.cache-hit != 'true' && hashFiles('.windows/downloads/vision/config.json') != ''
+        with:
+          path: .windows/downloads/vision
+          key: ${{ steps.vision-cache.outputs.cache-primary-key }}
+      - name: Run formula and handwriting fixtures with no transcript in the requests
+        id: recognition
+        shell: pwsh
+        run: python -u Windows/Tests/recognition.py 2>&1 | Tee-Object .windows/reports/recognition.log
       - name: Build a native per-user x64 MSI with an embedded offline cabinet
         id: installer
         shell: pwsh

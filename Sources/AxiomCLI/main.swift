@@ -44,7 +44,7 @@ do {
     } else if command == "studio" {
         let studio = try DesktopStudio(rootURL: root)
         while let line = readLine() {
-            do { FileHandle.standardOutput.write(try studio.respond(line)) }
+            do { FileHandle.standardOutput.write(try await studio.respond(line)) }
             catch { try write(.object(["ok": .bool(false), "error": AutomationService.errorValue(error)])) }
         }
     } else if command == "serve" {

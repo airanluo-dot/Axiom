@@ -106,3 +106,28 @@ TextChanged 延迟到属性设置返回后触发。改为比较控件的实际�
 
 [032843d 的编译记录](https://github.com/airanluo-dot/Axiom/actions/runs/53059895908) 发现新增配色快捷键使用了
 不存在的 VirtualKeyModifiers::Alt。改用 Ctrl+Shift+D 切换深色、Ctrl+Shift+L 切换浅色，同步键盘实测。
+
+## Windows x64 安装后窗口首次通过
+
+[运行 53060223841](https://github.com/airanluo-dot/Axiom/actions/runs/53060223841) 对应
+[3320f9a](https://github.com/airanluo-dot/Axiom/commit/3320f9acdb3993c42876a34e94dd53b29eaa5413)。
+[程序安装和卸载记录](Evidence/Window83/Verified/installation.json) 显示已验证 367 个文件，安装前后正常启动和退出。
+[窗口记录](Evidence/Window83/Verified/window.log) 显示未产生编辑、未保存或待处理标记。实际截图见
+[浅色](Evidence/Window83/Verified/Intersections.png)、[深色](Evidence/Window83/Verified/Dark.png)、
+[窄窗口](Evidence/Window83/Verified/Narrow.png)。已确认窄窗口表达式仅部分可见，深色标题按钮仍需提高对比度。
+此 MSI 为未公开的开发检查，未含下列识别模型。用户的雷蛇灵刃、物理触控笔和多显示器尚未实测。
+
+## 本地数学识别
+
+Windows 采用 [PaddlePaddle 的 PP-FormulaNet_plus-L](https://huggingface.co/PaddlePaddle/PP-FormulaNet_plus-L)
+和 [m92 的 ONNX 导出](https://huggingface.co/m92/pp-formulanet-plus-l-onnx/tree/cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1)，
+用 [ONNX Runtime 原生 C++](https://onnxruntime.ai/docs/get-started/with-cpp.html) 在本机 CPU 推理。
+来源、版本、许可证及校验值见 [Vision.lock.json](../Build/Vision.lock.json)。
+由词表按 id 生成的 50,000 个原始词元与 Mac 版 SHA256 完全相同。推理前检查实际加载的字节。
+Windows WIC 处理原图，Direct2D 栅格化真实笔迹。原始样本、笔迹标识、推理终止原因、候选和模型来源分开保存。
+普通图片文字由 Windows.Media.Ocr 处理，受系统已安装语言包限制。识别输出须由用户检查后再录入。
+
+本地用 g++ 编译 Windows/Vision/Model.cpp，在 Linux ONNX Runtime 1.32.0 上重放历史原生预处理的六个输入。
+[实际模型输出](Evidence/Window83/ModelReference-Linux.json) 中四个单公式与 Mac 存档的原始 LaTeX 相同。
+共享识别筛选测试通过 14 项 XCTest 和 46 项 Swift Testing，桌面会话另测 50 次请求。
+Windows 原图、手写和安装后验证以新作业为准，命令见 Windows/Tests/recognition.py。

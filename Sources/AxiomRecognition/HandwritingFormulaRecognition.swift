@@ -157,7 +157,7 @@ enum HandwritingFormulaRecovery {
             [bounds.x, bounds.y, bounds.width, bounds.height].allSatisfy(\.isFinite)
     }
 
-    private static func kind(of expression: MathExpression) -> String {
+    static func kind(of expression: MathExpression) -> String {
         switch expression {
         case .binary("/", _, _): return "fraction"
         case .binary("^", _, _): return "superscript"

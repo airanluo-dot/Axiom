@@ -68,6 +68,8 @@ public extension AxiomRecognitionEngine {
         result.formulaDrawing = raster.evidence
         result.notes.append("The original pen samples were rasterized by PencilKit and proposed as LaTeX by the explicit Core ML formula backend. PKStrokeRecognizer was not called on this path. Review and correct the raw proposal before insertion or calculation.")
         return result
+        #elseif os(Windows)
+        return try await WindowsRecognition.shared.read(drawing: source, options: options)
         #else
         throw RecognitionError.unsupportedPlatform
         #endif

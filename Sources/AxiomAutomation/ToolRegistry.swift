@@ -155,6 +155,9 @@ public enum ToolRegistry {
             "maxSteps": .object(["type": .string("integer"), "minimum": .number(1), "maximum": .number(1024), "default": .number(1024)]),
             "timeoutSeconds": .object(["type": .string("number"), "exclusiveMinimum": .number(0), "maximum": .number(120), "default": .number(120)])
         ], exactlyOne: ["path", "imageBase64", "drawing"])
+        #if os(Windows)
+        descriptor.description = "Offline Windows recognition. For imageMode formula, the bundled PP-FormulaNet_plus-L model proposes LaTeX from one image or the supplied original strokes. A drawing also uses the mathematical model in the default mode. Plain image text uses installed Windows OCR languages. Review and correct all output before use. A model deadline or token limit can return incomplete evidence. No operation evaluates a proposal."
+        #endif
         var input = descriptor.inputSchema.objectValue ?? [:]
         input["allOf"] = .array([
             .object([
