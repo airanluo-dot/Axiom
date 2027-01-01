@@ -15,6 +15,35 @@ static double complex make_complex(double real, double imaginary)
     return value;
 }
 
+/* Only the leaf transcendental provider varies. Axiom's domain checks,
+ * overflow reductions, inverse branches and scalar C ABI remain shared.
+ * UCRT loses components and cut signs in several complex functions even
+ * before Swift sees the values. MPC uses exact binary64 inputs and a wide
+ * exponent range. Narrow the components independently, including signed
+ * zeros and subnormals, without going through display strings. */
+#if defined(AXIOM_USE_MPC)
+#include <mpc.h>
+typedef int (*MPCUnary)(mpc_ptr, mpc_srcptr, mpc_rnd_t);
+
+static double complex mpc_component_result(MPCUnary operation, double complex value)
+{
+    mpc_t input, output;
+    mpc_init2(input, DBL_MANT_DIG);
+    mpc_init2(output, 160);
+    mpc_set_d_d(input, creal(value), cimag(value), MPC_RNDNN);
+    if (operation) operation(output, input, MPC_RNDNN);
+    else mpc_ui_div(output, 1, input, MPC_RNDNN);
+    const double real = mpfr_get_d(mpc_realref(output), MPFR_RNDN);
+    const double imaginary = mpfr_get_d(mpc_imagref(output), MPFR_RNDN);
+    mpc_clear(output);
+    mpc_clear(input);
+    return make_complex(real, imaginary);
+}
+#define AXIOM_UNARY(name, value) mpc_component_result(mpc_##name, (value))
+#else
+#define AXIOM_UNARY(name, value) c##name(value)
+#endif
+
 static int finite_complex(double complex value)
 {
     return isfinite(creal(value)) && isfinite(cimag(value));
@@ -35,7 +64,11 @@ static double complex reciprocal_complex(double complex value)
         return make_complex(1.0 / creal(value), -cimag(value));
     if (creal(value) == 0)
         return make_complex(creal(value), -1.0 / cimag(value));
+#if defined(AXIOM_USE_MPC)
+    return mpc_component_result(NULL, value);
+#else
     return 1.0 / value;
+#endif
 }
 
 /* Some platform ctanh implementations return a zero imaginary component
@@ -52,7 +85,7 @@ static double complex reciprocal_complex(double complex value)
 static double complex scaled_tanh(double complex value)
 {
     const double x = creal(value), y = cimag(value);
-    if (fabs(x) <= 20) return ctanh(value);
+    if (fabs(x) <= 20) return AXIOM_UNARY(tanh, value);
     const double sine = sin(y), cosine = cos(y), decay = exp(-fabs(x));
     const double squared_decay = decay * decay;
     const double fourth_decay = squared_decay * squared_decay;
@@ -73,9 +106,9 @@ static double complex scaled_tanh(double complex value)
 static double complex scaled_atanh(double complex value)
 {
     if (fmax(fabs(creal(value)), fabs(cimag(value))) < 0x1p28)
-        return catanh(value);
+        return AXIOM_UNARY(atanh, value);
     const double half_pi = 0x1.921fb54442d18p+0;
-    const double complex reduced = catanh(reciprocal_complex(value));
+    const double complex reduced = AXIOM_UNARY(atanh, reciprocal_complex(value));
     return make_complex(creal(reduced),
                         cimag(reduced) + copysign(half_pi, cimag(value)));
 }
@@ -98,7 +131,7 @@ static void two_sum(double a, double b, double *sum, double *error)
  */
 static double complex near_unit_logarithm(double complex value, double divisor)
 {
-    const double complex logarithm = clog(value);
+    const double complex logarithm = AXIOM_UNARY(log, value);
     const double complex ordinary = make_complex(creal(logarithm) / divisor,
                                                  cimag(logarithm) / divisor);
     const double x = fabs(creal(value)), y = fabs(cimag(value));
@@ -147,11 +180,11 @@ static double complex reciprocal_hyperbolic(double complex value, int sine)
 {
     const double original_real = creal(value);
     if (fabs(original_real) <= 20)
-        return reciprocal_complex(sine ? csinh(value) : ccosh(value));
+        return reciprocal_complex(sine ? AXIOM_UNARY(sinh, value) : AXIOM_UNARY(cosh, value));
 
     const double sign = signbit(original_real) ? -1.0 : 1.0;
     const double x = fabs(original_real), y = sign * cimag(value);
-    const double complex phase = cexp(make_complex(0, -y));
+    const double complex phase = AXIOM_UNARY(exp, make_complex(0, -y));
     const double decay = exp(-x), half_decay = exp(-0.5 * x);
     const double complex correction = (decay * decay) * (phase * phase);
     const double complex denominator = sine ? 1.0 - correction : 1.0 + correction;
@@ -173,7 +206,7 @@ static double complex inverse_overflowing_reciprocal(AxiomComplexFunction operat
 {
     const double log_two = 0x1.62e42fefa39efp-1;
     const double half_pi = 0x1.921fb54442d18p+0;
-    const double complex logarithm = clog(value);
+    const double complex logarithm = AXIOM_UNARY(log, value);
     if (operation == AXIOM_COMPLEX_ASECH)
         return make_complex(log_two - creal(logarithm), -cimag(logarithm));
     if (operation == AXIOM_COMPLEX_ACSCH) {
@@ -181,13 +214,15 @@ static double complex inverse_overflowing_reciprocal(AxiomComplexFunction operat
         const double angle = carg(make_complex(sign * creal(value), sign * cimag(value)));
         return make_complex(sign * (log_two - creal(logarithm)), -sign * angle);
     }
-    const double complex small = catanh(value);
+    const double complex small = AXIOM_UNARY(atanh, value);
     return make_complex(creal(small), cimag(small) - copysign(half_pi, cimag(value)));
 }
 
 const char *axiom_complex_backend(void)
 {
-#if defined(__APPLE__)
+#if defined(AXIOM_USE_MPC)
+    return "GNU MPC " MPC_VERSION_STRING " with MPFR, C99 complex representation";
+#elif defined(__APPLE__)
     return "Darwin libSystem C99 complex";
 #elif defined(__GLIBC__)
     return "glibc libm C99 complex";
@@ -207,8 +242,8 @@ AxiomNativeStatus axiom_complex_hyperbolic(AxiomComplexFunction operation,
     const double complex value = make_complex(real, imaginary);
     double complex result;
     switch (operation) {
-    case AXIOM_COMPLEX_SINH: result = csinh(value); break;
-    case AXIOM_COMPLEX_COSH: result = ccosh(value); break;
+    case AXIOM_COMPLEX_SINH: result = AXIOM_UNARY(sinh, value); break;
+    case AXIOM_COMPLEX_COSH: result = AXIOM_UNARY(cosh, value); break;
     case AXIOM_COMPLEX_TANH: result = scaled_tanh(value); break;
     case AXIOM_COMPLEX_SECH: result = reciprocal_hyperbolic(value, 0); break;
     case AXIOM_COMPLEX_CSCH:
@@ -217,8 +252,8 @@ AxiomNativeStatus axiom_complex_hyperbolic(AxiomComplexFunction operation,
     case AXIOM_COMPLEX_COTH:
         if (zero_complex(value)) return AXIOM_NATIVE_DOMAIN;
         result = reciprocal_complex(scaled_tanh(value)); break;
-    case AXIOM_COMPLEX_ASINH: result = casinh(value); break;
-    case AXIOM_COMPLEX_ACOSH: result = cacosh(value); break;
+    case AXIOM_COMPLEX_ASINH: result = AXIOM_UNARY(asinh, value); break;
+    case AXIOM_COMPLEX_ACOSH: result = AXIOM_UNARY(acosh, value); break;
     case AXIOM_COMPLEX_ATANH:
         if (fabs(real) == 1 && imaginary == 0) return AXIOM_NATIVE_DOMAIN;
         result = scaled_atanh(value); break;
@@ -234,8 +269,8 @@ AxiomNativeStatus axiom_complex_hyperbolic(AxiomComplexFunction operation,
                 return AXIOM_NATIVE_RESOURCE_LIMIT;
             result = inverse_overflowing_reciprocal(operation, value);
         } else {
-            result = operation == AXIOM_COMPLEX_ASECH ? cacosh(reciprocal)
-                   : operation == AXIOM_COMPLEX_ACSCH ? casinh(reciprocal)
+            result = operation == AXIOM_COMPLEX_ASECH ? AXIOM_UNARY(acosh, reciprocal)
+                   : operation == AXIOM_COMPLEX_ACSCH ? AXIOM_UNARY(asinh, reciprocal)
                    : scaled_atanh(reciprocal);
         }
         break;
@@ -258,8 +293,8 @@ static double complex inverse_circular_reciprocal(AxiomComplexElementaryFunction
 {
     const double complex reciprocal = reciprocal_complex(value);
     if (finite_complex(reciprocal))
-        return operation == AXIOM_COMPLEX_ELEMENTARY_ASEC ? cacos(reciprocal)
-                                                        : casin(reciprocal);
+        return operation == AXIOM_COMPLEX_ELEMENTARY_ASEC ? AXIOM_UNARY(acos, reciprocal)
+                                                        : AXIOM_UNARY(asin, reciprocal);
     if (fmax(fabs(creal(value)), fabs(cimag(value))) >= DBL_MIN)
         return make_complex(NAN, NAN);
     if (operation == AXIOM_COMPLEX_ELEMENTARY_ASEC) {
@@ -276,7 +311,7 @@ static double complex inverse_circular_reciprocal(AxiomComplexElementaryFunction
 
 static double complex scaled_tan(double complex value)
 {
-    if (fabs(cimag(value)) <= 20) return ctan(value);
+    if (fabs(cimag(value)) <= 20) return AXIOM_UNARY(tan, value);
     /* tan(z) = -i*tanh(i*z), using the same range repair as the hyperbolic path. */
     const double complex rotated = scaled_tanh(make_complex(-cimag(value), creal(value)));
     return make_complex(cimag(rotated), -creal(rotated));
@@ -284,7 +319,7 @@ static double complex scaled_tan(double complex value)
 
 static double complex scaled_atan(double complex value)
 {
-    if (fmax(fabs(creal(value)), fabs(cimag(value))) < 0x1p28) return catan(value);
+    if (fmax(fabs(creal(value)), fabs(cimag(value))) < 0x1p28) return AXIOM_UNARY(atan, value);
     /* atan(z) = -i*atanh(i*z); signed real zero selects the cut's side. */
     const double complex rotated = scaled_atanh(make_complex(-cimag(value), creal(value)));
     return make_complex(cimag(rotated), -creal(rotated));
@@ -319,8 +354,8 @@ AxiomNativeStatus axiom_complex_elementary(AxiomComplexElementaryFunction operat
     const double complex value = make_complex(real, imaginary);
     double complex result;
     switch (operation) {
-    case AXIOM_COMPLEX_ELEMENTARY_SIN: result = csin(value); break;
-    case AXIOM_COMPLEX_ELEMENTARY_COS: result = ccos(value); break;
+    case AXIOM_COMPLEX_ELEMENTARY_SIN: result = AXIOM_UNARY(sin, value); break;
+    case AXIOM_COMPLEX_ELEMENTARY_COS: result = AXIOM_UNARY(cos, value); break;
     case AXIOM_COMPLEX_ELEMENTARY_TAN: result = scaled_tan(value); break;
     case AXIOM_COMPLEX_ELEMENTARY_SEC:
         result = reciprocal_hyperbolic(make_complex(-imaginary, real), 0); break;
@@ -332,8 +367,8 @@ AxiomNativeStatus axiom_complex_elementary(AxiomComplexElementaryFunction operat
     case AXIOM_COMPLEX_ELEMENTARY_COT:
         if (zero_complex(value)) return AXIOM_NATIVE_DOMAIN;
         result = reciprocal_complex(scaled_tan(value)); break;
-    case AXIOM_COMPLEX_ELEMENTARY_ASIN: result = casin(value); break;
-    case AXIOM_COMPLEX_ELEMENTARY_ACOS: result = cacos(value); break;
+    case AXIOM_COMPLEX_ELEMENTARY_ASIN: result = AXIOM_UNARY(asin, value); break;
+    case AXIOM_COMPLEX_ELEMENTARY_ACOS: result = AXIOM_UNARY(acos, value); break;
     case AXIOM_COMPLEX_ELEMENTARY_ATAN:
         if (real == 0 && fabs(imaginary) == 1) return AXIOM_NATIVE_DOMAIN;
         result = scaled_atan(value); break;
@@ -344,7 +379,7 @@ AxiomNativeStatus axiom_complex_elementary(AxiomComplexElementaryFunction operat
     case AXIOM_COMPLEX_ELEMENTARY_ACOT:
         if (real == 0 && fabs(imaginary) == 1) return AXIOM_NATIVE_DOMAIN;
         result = inverse_cotangent(value); break;
-    case AXIOM_COMPLEX_ELEMENTARY_EXP: result = cexp(value); break;
+    case AXIOM_COMPLEX_ELEMENTARY_EXP: result = AXIOM_UNARY(exp, value); break;
     case AXIOM_COMPLEX_ELEMENTARY_LOG:
     case AXIOM_COMPLEX_ELEMENTARY_LOG10:
     case AXIOM_COMPLEX_ELEMENTARY_LOG2: {
@@ -354,7 +389,7 @@ AxiomNativeStatus axiom_complex_elementary(AxiomComplexElementaryFunction operat
         result = near_unit_logarithm(value, divisor);
         break;
     }
-    case AXIOM_COMPLEX_ELEMENTARY_SQRT: result = csqrt(value); break;
+    case AXIOM_COMPLEX_ELEMENTARY_SQRT: result = AXIOM_UNARY(sqrt, value); break;
     default: return AXIOM_NATIVE_UNSUPPORTED;
     }
     if (!finite_complex(result)) return AXIOM_NATIVE_RESOURCE_LIMIT;

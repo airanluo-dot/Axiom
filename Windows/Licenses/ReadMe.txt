@@ -13,7 +13,7 @@ The NuGet lock lists build dependencies as well as runtime components.
 
 Native math
 -----------
-GMP 6.3.0, MPFR 4.2.2 and FLINT 3.6.0 use replaceable dynamic libraries.
+GMP 6.3.0, MPFR 4.2.2, GNU MPC 1.4.1 and FLINT 3.6.0 are replaceable DLLs.
 See their LGPLv3 and GPL texts here. SymEngine 0.16.1 is statically linked
 into AxiomNative.dll and includes its MIT and BSD notices. OpenBLAS and the
 GCC runtimes, including libquadmath, are distributed as separate DLLs.

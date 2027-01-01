@@ -183,3 +183,16 @@ Windows 作业将额外加载实际 x64 AxiomNative.dll 测试 98 个双曲函�
 并暴露 10 个不同复数输入的错误。[原始数值和编译日志](Evidence/Window83/Numerics/UCRT-Before.zip) 同时记录
 Windows DLL 的十六进制分量和两个接口的原始结果。原生 88/98，两个接口各有 10 项复数失败，其余三组通过。
 该轮在界面编译失败后未运行公式推理，下次将独立执行。
+
+## 复数边界修正
+
+Windows 调用 GNU MPC 1.4.1 处理原 C 接口中的复数超越函数和非坐标轴倒数。Axiom 共用的定义域、
+主值选择、范围归约和错误码仍在 Sources/CNativeMath/Complex.c。输入由两个原始 binary64 分量直接构造，
+结果以 160 位计算，实部、虚部分别用 MPFR 最近舍入。原有 Mac 和 Linux 构建仍使用各自系统 C99 函数。
+[GNU MPC](https://www.multiprecision.org/mpc/) 和 [MSYS2 UCRT 包](https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-mpc)
+的原件摘要和源码映射已登记，动态库随包可替换。
+
+- 从匹配的源码包在 Linux 上构建 MPC，原库 75/75 通过。单独编译带 AXIOM_USE_MPC 的
+  [共享 C 桥](Evidence/Window83/Numerics/Linux-MPC.json)，98 项复数双曲、140 项复数初等函数和 8 项带符号零检查通过。
+- 默认 Linux C99 两套原生对照分别通过 98+11 和 140+11。现有 Linux 两个辅助程序各通过 377 个参考用例。
+  需在 Windows 上检查真实链接、CLI、MCP 和同一 DLL，继续保留 UCRT 失败样本和原容差。

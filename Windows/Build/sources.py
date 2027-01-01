@@ -33,6 +33,7 @@ def swift_notices(dest):
                 raise ValueError('Changed Swift notice: '+key)
             (dest/key).write_bytes(raw)
     shutil.copyfile(source/'Swift.json',dest/'Swift.json')
+    shutil.copyfile(source/'MPC-LGPL-3.0.txt',dest/'MPC-LGPL-3.0.txt')
     for path in (ROOT/'ThirdParty/Licenses').glob('*.txt'):
         if path.name.startswith(('flint-','gmp-','mpfr-','symengine-')):
             shutil.copyfile(path,dest/path.name)

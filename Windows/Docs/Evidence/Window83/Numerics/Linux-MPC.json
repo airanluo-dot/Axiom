@@ -1,0 +1,1986 @@
+{
+  "nativeLibrarySHA256": "325edbaf1feb1ac9cded5e7dadd122a916614733715df5f19ae8b50906ff8fa2",
+  "fixtures": {
+    "complex": "8a1c1f3c9cf1434a8c783805c142de008daf4ace6b0e6319614e2ff5f4e49c26",
+    "elementary": "f508c45f0121c2bab06edf260720df1a8e7b16fecf76ce15ff2ee16b4267465b",
+    "list": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7",
+    "precision": "587abceaf3bacdf153f7c17a9f2c569b6faed643563e3d2378e1624c1463af6e",
+    "matrix": "f98c7522aa596d9f76921caa6c6c48b5e910fee00a518165a978fde1709ecd48"
+  },
+  "native": [
+    {
+      "id": "sinh-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.4519fd8047f92p-1",
+      "imaginaryHex": "0x1.4c67b74f6cc4fp+0",
+      "passed": true
+    },
+    {
+      "id": "cosh-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.aadea96f4359ap-1",
+      "imaginaryHex": "0x1.fa50ccd2ae8f3p-1",
+      "passed": true
+    },
+    {
+      "id": "tanh-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.157bffca4a8bdp+0",
+      "imaginaryHex": "0x1.16464f4a33f88p-2",
+      "passed": true
+    },
+    {
+      "id": "sech-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.fe4c10027b2abp-2",
+      "imaginaryHex": "-0x1.2ea28a92c5988p-1",
+      "passed": true
+    },
+    {
+      "id": "csch-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.3739b040f03ecp-2",
+      "imaginaryHex": "-0x1.3e379c0b3e56ep-1",
+      "passed": true
+    },
+    {
+      "id": "coth-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.bc6c5988682d0p-1",
+      "imaginaryHex": "-0x1.bdb05f988d84ap-3",
+      "passed": true
+    },
+    {
+      "id": "asinh-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0fafb8f2f147fp+0",
+      "imaginaryHex": "0x1.551d55bbb8cedp-1",
+      "passed": true
+    },
+    {
+      "id": "acosh-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0fafb8f2f147fp+0",
+      "imaginaryHex": "0x1.cf2214ccccd44p-1",
+      "passed": true
+    },
+    {
+      "id": "atanh-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.9c041f7ed8d33p-2",
+      "imaginaryHex": "0x1.0468a8ace4df6p+0",
+      "passed": true
+    },
+    {
+      "id": "asech-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0fafb8f2f147fp-1",
+      "imaginaryHex": "-0x1.1e5730110f9c7p+0",
+      "passed": true
+    },
+    {
+      "id": "acsch-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0fafb8f2f147fp-1",
+      "imaginaryHex": "-0x1.cf2214ccccd44p-2",
+      "passed": true
+    },
+    {
+      "id": "acoth-one-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.9c041f7ed8d33p-2",
+      "imaginaryHex": "-0x1.1b6e192ebbe44p-1",
+      "passed": true
+    },
+    {
+      "id": "asinh-negative-real-upper",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.719218313d087p+0",
+      "imaginaryHex": "0x1.51e7b0a3a84f7p-68",
+      "passed": true
+    },
+    {
+      "id": "asinh-negative-real-lower",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.719218313d087p+0",
+      "imaginaryHex": "-0x1.51e7b0a3a84f7p-68",
+      "passed": true
+    },
+    {
+      "id": "acosh-negative-real-upper",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.5124271980435p+0",
+      "imaginaryHex": "0x1.921fb54442d18p+1",
+      "passed": true
+    },
+    {
+      "id": "acosh-negative-real-lower",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.5124271980435p+0",
+      "imaginaryHex": "-0x1.921fb54442d18p+1",
+      "passed": true
+    },
+    {
+      "id": "atanh-negative-real-upper",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.193ea7aad030bp-1",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-negative-real-lower",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.193ea7aad030bp-1",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "asech-negative-real-upper",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.b43bc898cd34fp-69",
+      "imaginaryHex": "-0x1.0c152382d7366p+1",
+      "passed": true
+    },
+    {
+      "id": "asech-negative-real-lower",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.b43bc898cd34fp-69",
+      "imaginaryHex": "0x1.0c152382d7366p+1",
+      "passed": true
+    },
+    {
+      "id": "acsch-negative-real-upper",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.ecc2caec5160ap-2",
+      "imaginaryHex": "-0x1.51e7b0a3a84f7p-69",
+      "passed": true
+    },
+    {
+      "id": "acsch-negative-real-lower",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.ecc2caec5160ap-2",
+      "imaginaryHex": "0x1.51e7b0a3a84f7p-69",
+      "passed": true
+    },
+    {
+      "id": "acoth-negative-real-upper",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.193ea7aad030bp-1",
+      "imaginaryHex": "-0x1.f7b816618582fp-69",
+      "passed": true
+    },
+    {
+      "id": "acoth-negative-real-lower",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.193ea7aad030bp-1",
+      "imaginaryHex": "0x1.f7b816618582fp-69",
+      "passed": true
+    },
+    {
+      "id": "cosh-imaginary-pi",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.0000000000000p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sinh-imaginary-half-pi",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "cosh-zero",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "asinh-zero",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acosh-one",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "asinh-branch-right",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.5124271980435p+0",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "asinh-branch-left",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.5124271980435p+0",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "acosh-cut-above",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.5124271980435p+0",
+      "imaginaryHex": "0x1.921fb54442d18p+1",
+      "passed": true
+    },
+    {
+      "id": "acosh-cut-below",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.5124271980435p+0",
+      "imaginaryHex": "-0x1.921fb54442d18p+1",
+      "passed": true
+    },
+    {
+      "id": "atanh-cut-above",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.193ea7aad030bp-1",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-cut-below",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.193ea7aad030bp-1",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "tanh-1000-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "coth-1000-plus-i",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "tanh-small-imaginary-component",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "tanh-large-imaginary-argument",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.aac8207e759fcp-1",
+      "imaginaryHex": "-0x1.7c6d539d3b81dp-3",
+      "passed": true
+    },
+    {
+      "id": "tanh-scaled-boundary",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x1.1d0a56d651bc7p-57",
+      "passed": true
+    },
+    {
+      "id": "tanh-lower-half-plane",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "-0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "tanh-negative-real",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.0000000000000p+0",
+      "imaginaryHex": "0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "tanh-negative-both",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.0000000000000p+0",
+      "imaginaryHex": "-0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "tanh-last-subnormal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "tanh-scaled-large-angle",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "-0x1.bfad47a373fa1p-1010",
+      "passed": true
+    },
+    {
+      "id": "coth-scaled-boundary",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "-0x1.1d0a56d651bc7p-57",
+      "passed": true
+    },
+    {
+      "id": "coth-lower-half-plane",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "coth-negative-real",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.0000000000000p+0",
+      "imaginaryHex": "-0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "coth-negative-both",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.0000000000000p+0",
+      "imaginaryHex": "0x1.f7a7fec56025fp-1010",
+      "passed": true
+    },
+    {
+      "id": "coth-last-subnormal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "coth-scaled-large-angle",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x1.bfad47a373fa1p-1010",
+      "passed": true
+    },
+    {
+      "id": "sinh-finite-components-above-real-overflow",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.1b64dbcb4d43dp+1023",
+      "imaginaryHex": "0x1.b95c271ad56bap+1023",
+      "passed": true
+    },
+    {
+      "id": "cosh-finite-components-above-real-overflow",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.1b64dbcb4d43dp+1023",
+      "imaginaryHex": "0x1.b95c271ad56bap+1023",
+      "passed": true
+    },
+    {
+      "id": "sech-710",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.37a6e49fe81e5p-1022",
+      "imaginaryHex": "-0x0.56ac38a7e2cecp-1022",
+      "passed": true
+    },
+    {
+      "id": "sech--710",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.37a6e49fe81e5p-1022",
+      "imaginaryHex": "-0x0.56ac38a7e2cecp-1022",
+      "passed": true
+    },
+    {
+      "id": "sech-745",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.0000000000001p-1022",
+      "imaginaryHex": "-0x0.0000000000001p-1022",
+      "passed": true
+    },
+    {
+      "id": "csch-710",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.37a6e49fe81e5p-1022",
+      "imaginaryHex": "-0x0.56ac38a7e2cecp-1022",
+      "passed": true
+    },
+    {
+      "id": "csch--710",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x0.37a6e49fe81e5p-1022",
+      "imaginaryHex": "0x0.56ac38a7e2cecp-1022",
+      "passed": true
+    },
+    {
+      "id": "csch-745",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.0000000000001p-1022",
+      "imaginaryHex": "-0x0.0000000000001p-1022",
+      "passed": true
+    },
+    {
+      "id": "asinh-large-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.631e32ef5c834p+9",
+      "imaginaryHex": "0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "acosh-large-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.631e32ef5c834p+9",
+      "imaginaryHex": "0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-reduction-boundary",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p-28",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-before-reduction",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.0000000000000p-28",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-negative-real",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-lower-half-plane",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-negative-both",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-unbalanced-real",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-unbalanced-imaginary",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.730d67819e8d2p-1022",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-cut-above",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.730d67819e8d2p-1022",
+      "imaginaryHex": "0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-large-cut-below",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.730d67819e8d2p-1022",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "sinh-tiny-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "tanh-tiny-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "asinh-tiny-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "atanh-tiny-finite",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "asech-overflowing-reciprocal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.70963f8d8c473p+9",
+      "imaginaryHex": "-0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "asech-negative-overflowing-reciprocal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.70963f8d8c473p+9",
+      "imaginaryHex": "-0x1.2d97c7f3321d2p+1",
+      "passed": true
+    },
+    {
+      "id": "asech-large-finite-input",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "acsch-overflowing-reciprocal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x1.70963f8d8c473p+9",
+      "imaginaryHex": "-0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "acsch-negative-overflowing-reciprocal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x1.70963f8d8c473p+9",
+      "imaginaryHex": "-0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "acsch-large-finite-input",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "acoth-overflowing-reciprocal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "acoth-negative-overflowing-reciprocal",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "-0x0.00000000007e8p-1022",
+      "imaginaryHex": "-0x1.921fb54442d18p+0",
+      "passed": true
+    },
+    {
+      "id": "acoth-large-finite-input",
+      "family": "hyperbolic",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "csch-zero-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "coth-zero-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "asech-zero-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acsch-zero-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acoth-zero-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-positive-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "atanh-negative-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acoth-positive-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acoth-negative-pole",
+      "family": "hyperbolic",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sinh-outside-range",
+      "family": "hyperbolic",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "cosh-outside-range",
+      "family": "hyperbolic",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sech-nonzero-underflow",
+      "family": "hyperbolic",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "csch-nonzero-underflow",
+      "family": "hyperbolic",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "coth-reciprocal-outside-range",
+      "family": "hyperbolic",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "hyperbolic-signed-zero-sinh",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "hyperbolic-signed-zero-tanh",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "hyperbolic-signed-zero-asinh",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "hyperbolic-signed-zero-atanh",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sin-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.4c67b74f6cc4fp+0",
+      "imaginaryHex": "0x1.4519fd8047f92p-1",
+      "passed": true
+    },
+    {
+      "id": "sin-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.4c67b74f6cc4fp+0",
+      "imaginaryHex": "-0x1.4519fd8047f92p-1",
+      "passed": true
+    },
+    {
+      "id": "cos-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.aadea96f4359ap-1",
+      "imaginaryHex": "-0x1.fa50ccd2ae8f3p-1",
+      "passed": true
+    },
+    {
+      "id": "cos-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.aadea96f4359ap-1",
+      "imaginaryHex": "-0x1.fa50ccd2ae8f3p-1",
+      "passed": true
+    },
+    {
+      "id": "tan-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.16464f4a33f88p-2",
+      "imaginaryHex": "0x1.157bffca4a8bdp+0",
+      "passed": true
+    },
+    {
+      "id": "tan-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.16464f4a33f88p-2",
+      "imaginaryHex": "-0x1.157bffca4a8bdp+0",
+      "passed": true
+    },
+    {
+      "id": "sec-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.fe4c10027b2abp-2",
+      "imaginaryHex": "0x1.2ea28a92c5988p-1",
+      "passed": true
+    },
+    {
+      "id": "sec-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.fe4c10027b2abp-2",
+      "imaginaryHex": "0x1.2ea28a92c5988p-1",
+      "passed": true
+    },
+    {
+      "id": "csc-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.3e379c0b3e56ep-1",
+      "imaginaryHex": "-0x1.3739b040f03ecp-2",
+      "passed": true
+    },
+    {
+      "id": "csc-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.3e379c0b3e56ep-1",
+      "imaginaryHex": "0x1.3739b040f03ecp-2",
+      "passed": true
+    },
+    {
+      "id": "cot-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.bdb05f988d84ap-3",
+      "imaginaryHex": "-0x1.bc6c5988682d0p-1",
+      "passed": true
+    },
+    {
+      "id": "cot-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.bdb05f988d84ap-3",
+      "imaginaryHex": "0x1.bc6c5988682d0p-1",
+      "passed": true
+    },
+    {
+      "id": "asin-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.551d55bbb8cedp-1",
+      "imaginaryHex": "0x1.0fafb8f2f147fp+0",
+      "passed": true
+    },
+    {
+      "id": "asin-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.551d55bbb8cedp-1",
+      "imaginaryHex": "-0x1.0fafb8f2f147fp+0",
+      "passed": true
+    },
+    {
+      "id": "acos-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.cf2214ccccd44p-1",
+      "imaginaryHex": "-0x1.0fafb8f2f147fp+0",
+      "passed": true
+    },
+    {
+      "id": "acos-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.1e5730110f9c7p+1",
+      "imaginaryHex": "0x1.0fafb8f2f147fp+0",
+      "passed": true
+    },
+    {
+      "id": "atan-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0468a8ace4df6p+0",
+      "imaginaryHex": "0x1.9c041f7ed8d33p-2",
+      "passed": true
+    },
+    {
+      "id": "atan-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.0468a8ace4df6p+0",
+      "imaginaryHex": "-0x1.9c041f7ed8d33p-2",
+      "passed": true
+    },
+    {
+      "id": "asec-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.1e5730110f9c7p+0",
+      "imaginaryHex": "0x1.0fafb8f2f147fp-1",
+      "passed": true
+    },
+    {
+      "id": "asec-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.02f41d3bbb035p+1",
+      "imaginaryHex": "-0x1.0fafb8f2f147fp-1",
+      "passed": true
+    },
+    {
+      "id": "acsc-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.cf2214ccccd44p-2",
+      "imaginaryHex": "-0x1.0fafb8f2f147fp-1",
+      "passed": true
+    },
+    {
+      "id": "acsc-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.cf2214ccccd44p-2",
+      "imaginaryHex": "0x1.0fafb8f2f147fp-1",
+      "passed": true
+    },
+    {
+      "id": "acot-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.1b6e192ebbe44p-1",
+      "imaginaryHex": "-0x1.9c041f7ed8d33p-2",
+      "passed": true
+    },
+    {
+      "id": "acot-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.4b442ef893d87p+1",
+      "imaginaryHex": "0x1.9c041f7ed8d33p-2",
+      "passed": true
+    },
+    {
+      "id": "exp-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.77fc5377c5a96p+0",
+      "imaginaryHex": "0x1.24c80edc62064p+1",
+      "passed": true
+    },
+    {
+      "id": "exp-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.9712afbbed822p-3",
+      "imaginaryHex": "-0x1.3cfd439855f55p-2",
+      "passed": true
+    },
+    {
+      "id": "ln-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.62e42fefa39efp-2",
+      "imaginaryHex": "0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "ln-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.62e42fefa39efp-2",
+      "imaginaryHex": "-0x1.2d97c7f3321d2p+1",
+      "passed": true
+    },
+    {
+      "id": "sqrt-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.19435caffa9f9p+0",
+      "imaginaryHex": "0x1.d203138f6c828p-2",
+      "passed": true
+    },
+    {
+      "id": "sqrt-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.d203138f6c828p-2",
+      "imaginaryHex": "-0x1.19435caffa9f9p+0",
+      "passed": true
+    },
+    {
+      "id": "log10-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.34413509f79fep-3",
+      "imaginaryHex": "0x1.5d47c4cb2fba0p-2",
+      "passed": true
+    },
+    {
+      "id": "log10-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.34413509f79fep-3",
+      "imaginaryHex": "-0x1.05f5d39863cb8p+0",
+      "passed": true
+    },
+    {
+      "id": "log2-one-plus-i",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0000000000000p-1",
+      "imaginaryHex": "0x1.22123045b5decp+0",
+      "passed": true
+    },
+    {
+      "id": "log2-negative-both",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0000000000000p-1",
+      "imaginaryHex": "-0x1.b31b486890ce1p+1",
+      "passed": true
+    },
+    {
+      "id": "asin-cut-2-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asin-cut-2-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asin-cut--2-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asin-cut--2-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acos-cut-2-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acos-cut-2-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acos-cut--2-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+1",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acos-cut--2-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+1",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asec-cut-0.5-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asec-cut-0.5-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asec-cut--0.5-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+1",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "asec-cut--0.5-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+1",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acsc-cut-0.5-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acsc-cut-0.5-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acsc-cut--0.5-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "acsc-cut--0.5-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x1.5124271980435p+0",
+      "passed": true
+    },
+    {
+      "id": "atan-cut-2-real-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "atan-cut-2-real-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "atan-cut--2-real-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "atan-cut--2-real-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "acot-cut-2-real-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "-0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "acot-cut-2-real-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+1",
+      "imaginaryHex": "-0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "acot-cut--2-real-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "acot-cut--2-real-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+1",
+      "imaginaryHex": "0x1.193ea7aad030bp-1",
+      "passed": true
+    },
+    {
+      "id": "ln-negative-axis-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.62e42fefa39efp+0",
+      "imaginaryHex": "0x1.921fb54442d18p+1",
+      "passed": true
+    },
+    {
+      "id": "ln-negative-axis-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.62e42fefa39efp+0",
+      "imaginaryHex": "-0x1.921fb54442d18p+1",
+      "passed": true
+    },
+    {
+      "id": "log10-negative-axis-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.34413509f79fep-1",
+      "imaginaryHex": "0x1.5d47c4cb2fba0p+0",
+      "passed": true
+    },
+    {
+      "id": "log10-negative-axis-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.34413509f79fep-1",
+      "imaginaryHex": "-0x1.5d47c4cb2fba0p+0",
+      "passed": true
+    },
+    {
+      "id": "log2-negative-axis-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+1",
+      "imaginaryHex": "0x1.22123045b5decp+2",
+      "passed": true
+    },
+    {
+      "id": "log2-negative-axis-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+1",
+      "imaginaryHex": "-0x1.22123045b5decp+2",
+      "passed": true
+    },
+    {
+      "id": "sqrt-negative-axis-imaginary-positive",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.0000000000000p+1",
+      "passed": true
+    },
+    {
+      "id": "sqrt-negative-axis-imaginary-negative",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "-0x1.0000000000000p+1",
+      "passed": true
+    },
+    {
+      "id": "sin-finite-above-hyperbolic-overflow",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.b95c271ad56bap+1023",
+      "imaginaryHex": "0x1.1b64dbcb4d43dp+1023",
+      "passed": true
+    },
+    {
+      "id": "cos-finite-above-hyperbolic-overflow",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.1b64dbcb4d43dp+1023",
+      "imaginaryHex": "-0x1.b95c271ad56bap+1023",
+      "passed": true
+    },
+    {
+      "id": "tan-scaled-1-350",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.f7a7fec56025fp-1010",
+      "imaginaryHex": "0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "tan-scaled--1--350",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.f7a7fec56025fp-1010",
+      "imaginaryHex": "-0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "tan-scaled-1-1000",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "tan-scaled-1e308-350",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.bfad47a373fa1p-1010",
+      "imaginaryHex": "0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "cot-scaled-1-350",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.f7a7fec56025fp-1010",
+      "imaginaryHex": "-0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "cot-scaled--1--350",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.f7a7fec56025fp-1010",
+      "imaginaryHex": "0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "cot-scaled-1-1000",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "-0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "cot-scaled-1e308-350",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.bfad47a373fa1p-1010",
+      "imaginaryHex": "-0x1.0000000000000p+0",
+      "passed": true
+    },
+    {
+      "id": "sec-scaled-1-710",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.37a6e49fe81e5p-1022",
+      "imaginaryHex": "0x0.56ac38a7e2cecp-1022",
+      "passed": true
+    },
+    {
+      "id": "sec-scaled-1-745",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0000000000001p-1022",
+      "imaginaryHex": "0x0.0000000000001p-1022",
+      "passed": true
+    },
+    {
+      "id": "sec-scaled--1--710",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.37a6e49fe81e5p-1022",
+      "imaginaryHex": "0x0.56ac38a7e2cecp-1022",
+      "passed": true
+    },
+    {
+      "id": "csc-scaled-1-710",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.56ac38a7e2cecp-1022",
+      "imaginaryHex": "-0x0.37a6e49fe81e5p-1022",
+      "passed": true
+    },
+    {
+      "id": "csc-scaled-1-745",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0000000000001p-1022",
+      "imaginaryHex": "-0x0.0000000000001p-1022",
+      "passed": true
+    },
+    {
+      "id": "csc-scaled--1--710",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x0.56ac38a7e2cecp-1022",
+      "imaginaryHex": "0x0.37a6e49fe81e5p-1022",
+      "passed": true
+    },
+    {
+      "id": "asin-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p-1",
+      "imaginaryHex": "0x1.631e32ef5c834p+9",
+      "passed": true
+    },
+    {
+      "id": "acos-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p-1",
+      "imaginaryHex": "-0x1.631e32ef5c834p+9",
+      "passed": true
+    },
+    {
+      "id": "atan-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "acot-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "ln-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.62c579e3609a5p+9",
+      "imaginaryHex": "0x1.921fb54442d18p-1",
+      "passed": true
+    },
+    {
+      "id": "log10-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.34268826a13efp+8",
+      "imaginaryHex": "0x1.5d47c4cb2fba0p-2",
+      "passed": true
+    },
+    {
+      "id": "log2-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.ffd3b176658a5p+9",
+      "imaginaryHex": "0x1.22123045b5decp+0",
+      "passed": true
+    },
+    {
+      "id": "sqrt-large-finite",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.a38d1f21aa181p+511",
+      "imaginaryHex": "0x1.5b9150ea5fa22p+510",
+      "passed": true
+    },
+    {
+      "id": "sin-subnormal-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "tan-subnormal-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "asin-subnormal-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "atan-subnormal-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.00000000007e8p-1022",
+      "imaginaryHex": "0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "sqrt-subnormal-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.8b6db940a2479p-532",
+      "imaginaryHex": "0x1.479572ead9137p-533",
+      "passed": true
+    },
+    {
+      "id": "asec-subnormal-reciprocal",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p-1",
+      "imaginaryHex": "0x1.70963f8d8c473p+9",
+      "passed": true
+    },
+    {
+      "id": "asec-negative-subnormal-reciprocal",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.2d97c7f3321d2p+1",
+      "imaginaryHex": "0x1.70963f8d8c473p+9",
+      "passed": true
+    },
+    {
+      "id": "asec-large-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "acsc-subnormal-reciprocal",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p-1",
+      "imaginaryHex": "-0x1.70963f8d8c473p+9",
+      "passed": true
+    },
+    {
+      "id": "acsc-negative-subnormal-reciprocal",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "-0x1.921fb54442d18p-1",
+      "imaginaryHex": "-0x1.70963f8d8c473p+9",
+      "passed": true
+    },
+    {
+      "id": "acsc-large-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "acot-subnormal-reciprocal",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "acot-negative-subnormal-reciprocal",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x0.00000000007e8p-1022",
+      "passed": true
+    },
+    {
+      "id": "acot-large-input",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.3986b3c0cf469p-1022",
+      "imaginaryHex": "-0x0.3986b3c0cf469p-1022",
+      "passed": true
+    },
+    {
+      "id": "ln-near-unit-magnitude",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.999999999999ap-56",
+      "imaginaryHex": "0x1.dac670561bb50p-1",
+      "passed": true
+    },
+    {
+      "id": "ln-tiny-finite-real-part",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.56e1fc2f8f359p-998",
+      "imaginaryHex": "0x1.a2fe76a3f9475p-499",
+      "passed": true
+    },
+    {
+      "id": "log10-near-unit-magnitude",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.63c62775250d8p-57",
+      "imaginaryHex": "0x1.9c626bc5dcb74p-2",
+      "passed": true
+    },
+    {
+      "id": "log10-tiny-finite-real-part",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.29d2fd3734f0ap-999",
+      "imaginaryHex": "0x1.6beefdf206d2fp-500",
+      "passed": true
+    },
+    {
+      "id": "log2-near-unit-magnitude",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.2776c50ef9bffp-55",
+      "imaginaryHex": "0x1.567a563ced901p+0",
+      "passed": true
+    },
+    {
+      "id": "log2-tiny-finite-real-part",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.eeacdd22425a8p-998",
+      "imaginaryHex": "0x1.2e3d8314fae24p-498",
+      "passed": true
+    },
+    {
+      "id": "exp-finite-components-above-real-overflow",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.bb49e08465b44p+1023",
+      "imaginaryHex": "0x1.c86d50ec5a801p+1023",
+      "passed": true
+    },
+    {
+      "id": "exp-subnormal-output",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0000000000001p-1022",
+      "imaginaryHex": "0x0.0000000000001p-1022",
+      "passed": true
+    },
+    {
+      "id": "sin-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "tan-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "asin-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "atan-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sqrt-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "cos-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "exp-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.0000000000000p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acot-zero",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x1.921fb54442d18p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "ln-one",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "log10-one",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "log2-one",
+      "family": "elementary",
+      "status": 0,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "csc-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "cot-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "asec-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acsc-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "ln-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "log10-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "log2-zero-pole",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "atan-pole-1",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "atan-pole--1",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acot-pole-1",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "acot-pole--1",
+      "family": "elementary",
+      "status": 2,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sin-outside-range",
+      "family": "elementary",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "cos-outside-range",
+      "family": "elementary",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "sec-underflow",
+      "family": "elementary",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "csc-underflow",
+      "family": "elementary",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "exp-outside-range-1000",
+      "family": "elementary",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "exp-outside-range--1000",
+      "family": "elementary",
+      "status": 3,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "elementary-signed-zero-sin",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "elementary-signed-zero-tan",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "elementary-signed-zero-asin",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    },
+    {
+      "id": "elementary-signed-zero-atan",
+      "status": 0,
+      "realHex": "-0x0.0p+0",
+      "imaginaryHex": "-0x0.0p+0",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "platform": "Linux x86_64",
+  "provider": "GNU MPC 1.4.1",
+  "scope": "Direct C ABI only, compiled with -DAXIOM_USE_MPC=1. The normal Linux product continues using glibc.",
+  "complexC_SHA256": "f3afeb9d2606c5383dfa28971285ee5792deb688ad8aa99572073111e812d6bd",
+  "packageCheck": [
+    "# TOTAL: 75",
+    "# PASS:  75",
+    "# SKIP:  0",
+    "# XFAIL: 0",
+    "# FAIL:  0",
+    "# XPASS: 0",
+    "# ERROR: 0"
+  ]
+}

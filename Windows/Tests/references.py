@@ -1,8 +1,10 @@
 """Replay existing mathematical references against the actual installed adapters."""
 from pathlib import Path
 import argparse
+import contextlib
 from decimal import localcontext
 import ctypes
+import math
 import hashlib
 import json
 import os
@@ -12,6 +14,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'script'))
 import test_complex_hyperbolic_reference as hyperbolic
+import test_complex_elementary_reference as elementary
 import test_linear_algebra_reference as linear
 import test_precision_reference as precision
 import test_list_control_reference as lists
@@ -55,27 +58,34 @@ def verify(case,value,error):
     return [] if fn(expectation,value,error) else ['Outside fixed reference']
 
 
-def native(directory, cases):
-    with os.add_dll_directory(str(directory)):
-        lib=ctypes.CDLL(str(directory/'AxiomNative.dll'))
-        call=lib.axiom_complex_hyperbolic
+def native(library, api, family):
+    with os.add_dll_directory(str(library.parent)) if os.name=='nt' else contextlib.nullcontext():
+        lib=ctypes.CDLL(str(library))
+        call=getattr(lib,'axiom_complex_'+api)
+        cases=json.loads(family.FIXTURE.read_bytes())['cases']
         out=ctypes.POINTER(ctypes.c_double)
         call.argtypes=[ctypes.c_int,ctypes.c_double,ctypes.c_double,out,out]
         call.restype=ctypes.c_int
         for case in cases:
             re,im=ctypes.c_double(10),ctypes.c_double(20)
-            status=call(hyperbolic.OPERATIONS.index(case['function']),float(case['input']['real']),
+            status=call(family.OPERATIONS.index(case['function']),float(case['input']['real']),
                         float(case['input']['imaginary']),ctypes.byref(re),ctypes.byref(im))
             if 'expectedError'in case:
                 code={'division_by_zero':2,'domain_error':2,'unsupported_operation':3}[case['expectedError']]
                 valid=status==code and re.value==0 and im.value==0
             else:
                 valid=status==0 and hyperbolic.expected_components(case,re.value,im.value)
-            yield dict(id=case['id'],status=status,realHex=re.value.hex(),imaginaryHex=im.value.hex(),passed=valid)
+            yield dict(id=case['id'],family=api,status=status,realHex=re.value.hex(),imaginaryHex=im.value.hex(),passed=valid)
+        for index in (0,2,6,8):
+            re,im=ctypes.c_double(),ctypes.c_double()
+            code=call(index,-0.,-0.,ctypes.byref(re),ctypes.byref(im))
+            yield dict(id=api+'-signed-zero-'+family.OPERATIONS[index],status=code,realHex=re.value.hex(),imaginaryHex=im.value.hex(),
+                       passed=(not code and re.value==im.value==0 and math.copysign(1,re.value)<0 and math.copysign(1,im.value)<0))
 
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument('--native-library',type=Path,help='Also verify an explicitly built shared C ABI on the host')
     parser.add_argument('--bin',type=Path,default=ROOT/'.windows/engine')
     parser.add_argument('--out',type=Path,default=ROOT/'.windows/reports/reference')
     args=parser.parse_args()
@@ -84,12 +94,12 @@ def main():
     dest.mkdir(exist_ok=True,parents=True)
     report={'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'fixtures':{},'results':[]}
     cases=[]
-    for group,fixture in [('complex',hyperbolic.FIXTURE),('list',lists.FIXTURE),('precision',precision.FIXTURE),('matrix',linear.FIXTURE)]:
+    for group,fixture in [('complex',hyperbolic.FIXTURE),('elementary',elementary.FIXTURE),('list',lists.FIXTURE),('precision',precision.FIXTURE),('matrix',linear.FIXTURE)]:
         raw=fixture.read_bytes()
         inputs=json.loads(raw)
         report['fixtures'][group]=hashlib.sha256(raw).hexdigest()
         for spec in inputs['cases']:
-            if group=='complex' and 'expression' not in spec:
+            if group in ('complex','elementary') and 'expression' not in spec:
                 continue # the direct ABI still exercises signed-zero-only inputs
             request=spec.get('request')or dict(operation='evaluate',arguments={
                 k:spec[k]for k in ('expression','digits')if k in spec})
@@ -114,13 +124,18 @@ def main():
         if (a,e)!=(b,f):
             bi+=['CLI and MCP disagree']
         report['results'].append(dict(id=case['id'],group=case['group'],cli=ai,mcp=bi))
-    if os.name=='nt' and os.environ.get('PROCESSOR_ARCHITECTURE','').lower()=='amd64':
-        report['native']=list(native(folder,json.loads(hyperbolic.FIXTURE.read_bytes())['cases']))
+    library=args.native_library
+    if library is None and os.name=='nt' and os.environ.get('PROCESSOR_ARCHITECTURE','').lower()=='amd64':
+        library=folder/'AxiomNative.dll'
+    if library:
+        library=library.resolve()
+        report['nativeLibrarySHA256']=hashlib.sha256(library.read_bytes()).hexdigest()
+        report['native']=list(native(library,'hyperbolic',hyperbolic))+list(native(library,'elementary',elementary))
     failed=[r['id']for r in report['results']if r['cli'] or r['mcp']]
     failed+=[r['id']for r in report.get('native',[])if not r['passed']]
     report['failed']=failed
     (dest/'Results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print(len(cases),'cases through each helper,',len(report.get('native',[])),'native DLL cases, failed:',failed)
+    print(len(cases),'cases through each helper,',len(report.get('native',[])),'native DLL checks including axis signs, failed:',failed)
     if failed:
         raise SystemExit(1)
 

@@ -22,11 +22,11 @@ typedef enum AxiomComplexFunction {
     AXIOM_COMPLEX_ACOTH = 11
 } AxiomComplexFunction;
 
-/* The platform's C99 complex runtime, not a separately downloaded library. */
+/* Reports the library used for the C99 principal-value operations. */
 const char *axiom_complex_backend(void) AXIOM_NATIVE_NOEXCEPT;
 
 /* Finite binary64 inputs; principal inverse branches retain signed zero.
- * No allocations, mutable global state, unbounded loops, or Swift complex ABI.
+ * Windows uses local MPC/MPFR temporaries. No Swift complex ABI crosses this boundary.
  * DOMAIN: nonfinite input or a pole (including a zero reciprocal argument).
  * RESOURCE_LIMIT: nonfinite output, or an entirely underflowed nonzero sech/
  * csch result. Individual components may round to zero in a finite result.

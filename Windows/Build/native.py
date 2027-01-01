@@ -86,6 +86,10 @@ def verify(symbols):
         bridge=C.CDLL(str(NATIVE/'AxiomNative.dll'))
         for name in symbols:
             getattr(bridge,name)
+        complex_backend=bridge.axiom_complex_backend
+        complex_backend.restype=C.c_char_p
+        backend=complex_backend().decode()
+        require('GNU MPC 1.4.1' in backend,'Unexpected complex backend: '+backend)
         version=bridge.axiom_bigint_backend_version
         version.restype=C.c_char_p
         observed=version().decode()
@@ -102,7 +106,7 @@ def verify(symbols):
             finally:
                 bridge.axiom_native_free(p)
                 bridge.axiom_bigint_destroy(v)
-    report=dict(gmp=observed,exportCount=len(symbols),exports=symbols,
+    report=dict(gmp=observed,complex=backend,exportCount=len(symbols),exports=symbols,
                 runtime={p.name:digest(p) for p in NATIVE.glob('*.dll')},integerBoundaryChecks=4,passed=True)
     (REPORTS/'math.json').write_text(json.dumps(report,indent=2)+'\n')
     print('Executed DLL',observed,len(symbols),flush=True)
@@ -130,7 +134,7 @@ def build():
         run('cmake','--build',output,'--parallel','4',env=env)
         run('cmake','--install',output,env=env)
     require(outlib.is_file(),'Missing SymEngine static archive')
-    flags=['-O2','-fno-fast-math','-I'+str(BRIDGE/'include'),'-I'+str(inc)]
+    flags=['-O2','-fno-fast-math','-DAXIOM_USE_MPC=1','-I'+str(BRIDGE/'include'),'-I'+str(inc)]
     def compile_one(path):
         is_c = path.suffix=='.c'
         obj=BUILD/(path.name+'.o')
@@ -147,7 +151,7 @@ def build():
     definition.write_text('LIBRARY AxiomNative.dll\nEXPORTS\n'+'\n'.join(symbols)+'\n',encoding='ascii')
     dll=NATIVE/'AxiomNative.dll'
     run(gcc/'g++.exe','-shared','-o',dll,definition,*objects,outlib,
-        lib/'libflint.dll.a',lib/'libmpfr.dll.a',lib/'libgmp.dll.a','-lm',env=env)
+        lib/'libflint.dll.a',lib/'libmpc.dll.a',lib/'libmpfr.dll.a',lib/'libgmp.dll.a','-lm',env=env)
     run('lib.exe','/nologo','/machine:x64','/def:'+str(definition),'/out:'+str(NATIVE/'AxiomNative.lib'))
     licenses=NATIVE/'Licenses'
     shutil.copytree(DEPS/'share/licenses',licenses,dirs_exist_ok=True)

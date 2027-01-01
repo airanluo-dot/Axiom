@@ -58,7 +58,7 @@ def stage(binary, out):
                 if not target.exists():shutil.copyfile(dep,target)
                 queue.append(target)
     require((out/'AxiomNative.dll').is_file(),'Swift did not link the C API')
-    for name in ['libgmp-10.dll','libmpfr-6.dll','libflint-24.dll']:
+    for name in ['libgmp-10.dll','libmpfr-6.dll','libmpc-3.dll','libflint-24.dll']:
         require((out/name).is_file(),name+' is not in the import graph')
     shutil.copytree(NATIVE/'Licenses',out/'Licenses',dirs_exist_ok=True)
     for p in runtime:
