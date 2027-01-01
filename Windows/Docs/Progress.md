@@ -196,3 +196,18 @@ Windows 调用 GNU MPC 1.4.1 处理原 C 接口中的复数超越函数和非坐
   [共享 C 桥](Evidence/Window83/Numerics/Linux-MPC.json)，98 项复数双曲、140 项复数初等函数和 8 项带符号零检查通过。
 - 默认 Linux C99 两套原生对照分别通过 98+11 和 140+11。现有 Linux 两个辅助程序各通过 377 个参考用例。
   需在 Windows 上检查真实链接、CLI、MCP 和同一 DLL，继续保留 UCRT 失败样本和原容差。
+
+## 原生编辑器回读和统计图边界
+
+[62eac10 的 Windows 窗口](https://github.com/airanluo-dot/Axiom/actions/runs/53064037164) 通过了 UI Automation。
+[38 个事件、可访问性树、9 份文件和原图](Evidence/Window83/Editor/Window.zip) 中，输入 y=x^2-4 后，
+[另一个交点变为 (3,5)](Evidence/Window83/Editor/EditedReopened.png)，撤销和重做都保持正确。
+还原原式后[重开得到 (4,6)](Evidence/Window83/Editor/RestoredReopened.png)。
+[三维曲面](Evidence/Window83/Editor/Waves.png)、[精确计算](Evidence/Window83/Editor/Exact.png)
+和[滑块示例](Evidence/Window83/Editor/Motion.png)来自同一桌面。该轮操作使用暂存目录的程序。
+[Linux 读回](Evidence/Window83/Editor/Linux-Readback.json) 使用上述真正由 Windows 保存的 9 个文件。
+
+该轮完整作业仍失败。统计示例的箱线图高度为 2，中心在 -3，原示例 yMin=-1，已将示例范围改成 [-5,5]，
+增加每个标记均在范围内的检查。保留 Mac 原始配置和原始失败截图。识别脚本把 Windows 的环境变量复制成了
+大小写敏感的字典，在取 SystemRoot 时报错，未进行推理。现从 os.environ 读取 SYSTEMROOT 后再设置最小 PATH。
+已在共享环境用真实程序重跑桌面会话和新的坐标断言。

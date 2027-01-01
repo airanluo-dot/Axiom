@@ -34,7 +34,9 @@ def invoke(directory, folder, protocol, requests):
         args+=['serve']
         stream=[dict(operation=key,arguments=a)for key,a in requests]
     env=dict(os.environ)
-    env['PATH']=str(Path(env['SystemRoot'])/'System32')+';'+env['SystemRoot']
+    if os.name=='nt':
+        system=Path(os.environ['SYSTEMROOT'])
+        env['PATH']=os.pathsep.join((str(system/'System32'),str(system)))
     data=b''.join((json.dumps(x,ensure_ascii=False)+'\n').encode() for x in stream)
     run=subprocess.run(args,cwd=folder,input=data,capture_output=True,env=env,timeout=480)
     if run.returncode:

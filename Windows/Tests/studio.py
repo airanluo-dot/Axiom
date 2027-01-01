@@ -106,6 +106,16 @@ def run(binary, output):
                     saved = json.loads(dest.read_bytes())
                     check({**saved,'revision':original['revision']} == original, 'A document field was lost: '+name)
                     check(not send('open',path=str(dest))['dirty'], 'Saved file did not reopen')
+                sample = ROOT/'Windows/Examples/Distributions.axiom'
+                (path/sample.name).write_bytes(sample.read_bytes())
+                w = send('example', path=sample.name)
+                bounds = w['settings']
+                check(len(w['layers'])==3,'Missing a statistics layer')
+                for layer in w['layers']:
+                    check(layer['lines'],'Missing statistical marks')
+                    for line in layer['lines']+layer['fills']:
+                        check(all(bounds['xMin']<=x<=bounds['xMax'] and bounds['yMin']<=y<=bounds['yMax']
+                                  for x,y in zip(line[::2],line[1::2])),'A mark falls outside the example viewport')
                 print('Mac round trips, chart options, points and intersections passed',flush=True)
 
                 send('new',title='精确数学')

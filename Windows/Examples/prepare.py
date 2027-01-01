@@ -17,7 +17,7 @@ def prepare(program):
     with tempfile.TemporaryDirectory() as td:
         commands = []
         for key, src, title, limits in [('Intersections', 'StudentWorkflow', '抛物线与直线', (-6,8,-4,8)),
-                                          ('Distributions', 'ConfiguredStatisticalWorkflow', '分布与离群值', (-10,11,-1,5))]:
+                                          ('Distributions', 'ConfiguredStatisticalWorkflow', '分布与离群值', (-10,11,-5,5))]:
             doc = files[src]
             for block, color in zip(doc['blocks'],['#0072C5','#DC532F','#00876C']):
                 block['style'].update(color=color, lineWidth=2.75)
