@@ -62,12 +62,12 @@ void MainWindow::beginInk(input::PointerRoutedEventArgs const& e) {
     if(current.Properties().IsRightButtonPressed()) return;
     if(current.Properties().IsEraser()) {
         auto pos=current.Position();
-        auto near=[&](Stroke const& line){
+        auto touchesPen=[&](Stroke const& line){
             return std::any_of(line.points.begin(),line.points.end(),[&](Sample const& sample) {
                 return std::hypot(sample.x-pos.X,sample.y-pos.Y)<14;
             });
         };
-        auto found=std::find_if(ink.rbegin(),ink.rend(),near);
+        auto found=std::find_if(ink.rbegin(),ink.rend(),touchesPen);
         if(found!=ink.rend()) {ink.erase(std::next(found).base());inkDirty=!ink.empty();paintInk();}
         return;
     }

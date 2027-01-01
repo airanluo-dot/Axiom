@@ -111,14 +111,19 @@ jobs:
           key: ${{ steps.vision-cache.outputs.cache-primary-key }}
       - name: Run formula and handwriting fixtures with no transcript in the requests
         id: recognition
+        if: always() && !cancelled() && steps.vision.outcome == 'success' && hashFiles('.windows/engine/axiom.exe') != ''
         shell: pwsh
-        run: python -u Windows/Tests/recognition.py 2>&1 | Tee-Object .windows/reports/recognition.log
+        run: |
+          $bin = '.windows/desktop/Release/bin'
+          if (!(Test-Path "$bin/axiom.exe")) { Copy-Item '.windows/engine/*' $bin -Recurse -Force }
+          python -u Windows/Tests/recognition.py --bin $bin 2>&1 | Tee-Object .windows/reports/recognition.log
+          if ($LASTEXITCODE) { throw 'Recognition evidence failed' }
       - name: Build a native per-user x64 MSI with an embedded offline cabinet
         id: installer
         shell: pwsh
         run: ./Windows/Build/Installer.ps1
       - name: Launch in the interactive Windows session and capture the window
-        if: always() && !cancelled() && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
+        if: always() && !cancelled() && hashFiles('.windows/desktop/Release/Axiom.exe') != '' && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
         shell: pwsh
         run: ./Windows/Tests/Window.ps1
       - name: Install, hash every installed file, exercise the installed app and remove it
@@ -126,7 +131,7 @@ jobs:
         shell: pwsh
         run: ./Windows/Tests/Install.ps1
       - name: Exercise the built window independently if packaging failed
-        if: always() && !cancelled() && steps.installer.outcome != 'success' && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
+        if: always() && !cancelled() && steps.installer.outcome != 'success' && hashFiles('.windows/desktop/Release/Axiom.exe') != '' && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
         shell: pwsh
         run: |
           & powershell.exe -NoProfile -STA -File Windows/Tests/Interaction.ps1 -Folder "$pwd\.windows\desktop\Release" -Destination "$pwd\.windows\reports\ui" *> .windows/reports/ui.log

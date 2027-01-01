@@ -174,3 +174,12 @@ CLI 和 MCP 各 94/94，另有高精度 95、列表 32、矩阵 16 个独立用�
 Windows/Tests/references.py 复用上述四套固定输入与参考比较函数，矩阵使用 Decimal100。
 本地运行了每接口 237 个用例，修正新脚本将 MCP 最小二乘向量误当标量的拆包错误后全部通过。
 Windows 作业将额外加载实际 x64 AxiomNative.dll 测试 98 个双曲函数输入。
+
+[0bc826c 的 Windows 构建](https://github.com/airanluo-dot/Axiom/actions/runs/53061836780) 已通过共享引擎、
+两种外部接口和桌面会话。Windows SDK 会展开旧宏 near，导致 Ink.cpp 橡皮擦命中测试的局部变量声明失败。
+改为 touchesPen，并拆开识别验证和桌面编译的结果记账。即使界面构建失败，也继续用实际程序推理，作业保持失败。
+
+[329db53](https://github.com/airanluo-dot/Axiom/actions/runs/53063363659) 保留相同编译错误，
+并暴露 10 个不同复数输入的错误。[原始数值和编译日志](Evidence/Window83/Numerics/UCRT-Before.zip) 同时记录
+Windows DLL 的十六进制分量和两个接口的原始结果。原生 88/98，两个接口各有 10 项复数失败，其余三组通过。
+该轮在界面编译失败后未运行公式推理，下次将独立执行。
