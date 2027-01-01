@@ -231,3 +231,23 @@ Drawing.cpp、Formula.cpp、Swift AST、分段几何、网格和相机。文件�
 工作区会话额外保留最近读入或保存的原始文档。在同一个写锁内比较明确修订号及解码后的内容。
 外部编辑器只改公式却保留修订号时，拒绝覆盖并允许另存副本。仅改变 JSON 排版不会制造冲突。
 共享环境的 4 项会话测试和实际 studio 往返均通过，包括原修订号有变和无变两种外部写入。
+
+## 首次 Windows 原图与笔迹结果
+
+[57a5dd7 的原生数值修复](https://github.com/airanluo-dot/Axiom/actions/runs/53064344861) 在 Windows 原生
+x64 上已实际链接 libmpc-3.dll，两个辅助程序各 377 个数学用例、DLL 246 项检查均通过。
+[Windows DLL、引用与两个接口的原始输出](Evidence/Window83/Numerics/MPC-Windows.zip) 同时保留当次
+旧识别脚本环境变量错误。此结论只适用于数值和已观察的窗口步骤。
+
+[70ef98d 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53065123402) 的
+[图像、原始识别结果、PDF 和失败记录](Evidence/Window83/Review/BeforeReview.zip) 显示：
+- Windows.Media.Ocr 识别普通文本，数学模型在两接口都实际读出原始笔迹 2/3。
+  旧 Windows 检查误把单独将分母 3 改成 4 后的值 1/2 当成原始值。对照既有的
+  script/test_formula_recognition_bundle.py 第 540 至 620 行，恢复原始 2/3 的结构、精确值和独立校正检查。
+- MCP 并发结果必须按 ID 关联。首次检查器错配了返回顺序，重读原件时按 ID 取出的四个单公式
+  原始 LaTeX 与 Mac 存档一致。增加缺失、重复、协议号和文本与结构不符的检查。
+- 同一图片的三个分离公式确实被模型输出成一个序列。增加原始像素空白带检测，将相互分离的区间随
+  预处理记录返回。对多区域输出拒绝自动候选，必须选取或校正。Linux 使用 C++ 检测器重放六张原图，
+  组合图找到 3 个区间，单公式和文字对照均未切割。此规则不会找到所有布局。
+- Windows 实际生成 1836 × 2376 PNG、单页 PDF 和三页 PDF，导出检查通过。窗口操作及两个接口
+  数学对照均通过。整轮由于识别项失败，未生成该提交的 MSI，下一轮重验。

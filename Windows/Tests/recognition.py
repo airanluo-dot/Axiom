@@ -1,5 +1,7 @@
 """Use actual, unlabelled input pixels and pen samples with the installed binaries."""
 import argparse
+import base64
+import threading
 import hashlib
 import json
 import os
@@ -44,9 +46,15 @@ def invoke(directory, folder, protocol, requests):
     output=[json.loads(line)for line in run.stdout.splitlines()]
     replies=[]
     if protocol=='MCP':
-        for i,row in enumerate(output[1:],1):
+        by_id={row.get('id'):row for row in output}
+        if len(by_id)!=len(output) or set(by_id)!=set(range(len(requests)+1)):
+            raise ValueError('Missing or duplicated MCP response IDs')
+        if by_id[0].get('result',{}).get('protocolVersion')!='2025-11-25':
+            raise ValueError('Unexpected MCP protocol negotiation')
+        for i in range(1,len(requests)+1):
+            row=by_id[i]
             item=row.get('result',{})
-            if row.get('id')!=i or item.get('isError') is not False:
+            if item.get('isError') is not False:
                 replies.append(dict(error=row))
             else:
                 value=item['structuredContent']
@@ -58,6 +66,52 @@ def invoke(directory, folder, protocol, requests):
     if len(replies)!=len(requests):
         raise ValueError('Incomplete recognition responses')
     return replies
+
+
+def review(binary,folder,original,report):
+    """Only a confirmed edit may create a block. Check its persisted provenance."""
+    with subprocess.Popen([binary,'--root',folder,'studio'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE,cwd=folder) as app:
+        guard=threading.Timer(200,app.kill)
+        guard.start()
+        try:
+            def command(op,ok=True,**arguments):
+                app.stdin.write((json.dumps(dict(op=op,**arguments))+'\n').encode())
+                app.stdin.flush()
+                response=json.loads(app.stdout.readline())
+                if response.get('ok') is not ok:
+                    raise ValueError((op,response.get('error','Unexpected success')))
+                return response
+            observed=command('recognize',arguments=dict(drawing=original,imageMode='formula'))['result']
+            uid=observed.pop('recognitionID')
+            latex=observed['text']
+            at=latex.rfind('3')
+            if at<0:raise ValueError('The original denominator is unavailable for correction')
+            edit=latex[:at]+'4'+latex[at+1:]
+            command('adopt',False,recognitionID=uid,reviewed=False,kind='expression',source=latex)
+            command('adopt',False,recognitionID='outdated',reviewed=True,kind='expression',source=edit)
+            if command('state')['workspace']['rows']:
+                raise ValueError('Unconfirmed input entered the live document')
+            inserted=command('adopt',recognitionID=uid,reviewed=True,kind='expression',source=edit)['workspace']
+            if inserted['rows'][0]['value']!='1/2' or not inserted['rows'][0]['exact']:
+                raise ValueError('Incorrect result after explicit denominator correction')
+            command('adopt',False,recognitionID=uid,reviewed=True,kind='expression',source=edit)
+            path=folder/'InkEdited.axiom'
+            command('save',path=str(path))
+            reopened=command('open',path=str(path))['workspace']
+            block=json.loads(path.read_bytes())['blocks'][0]
+            evidence=json.loads(base64.b64decode(block['asset']['data'],validate=True))
+            if evidence['sourceResult']!=observed or observed['sourceDrawing']!=original or \
+               evidence['reviewedSource']!=edit or block['source']!=edit or reopened['rows'][0]['value']!='1/2':
+                raise ValueError('Saved recognition receipt, strokes or correction changed')
+            target=report.parent/'Interop'
+            target.mkdir(exist_ok=True,parents=True)
+            (target/path.name).write_bytes(path.read_bytes())
+            return dict(observed=latex,corrected=edit,documentSHA256=sha(path.read_bytes()),value='1/2')
+        finally:
+            guard.cancel()
+            app.stdin.close()
+            app.wait(timeout=10)
 
 
 def main():
@@ -143,12 +197,29 @@ def main():
                                and raster.get('strokeIDs')==[x['id'] for x in drawing['strokes']] and raster.get('pointCount')==27,raster)
                         verify(key+' fraction',any(c.get('kind')=='fraction' for c in reply.get('layoutCandidates',[])),latex)
                         if protocol!='studio':
+                            # The immutable pen input has a 2 above a 3. Only
+                            # the separate user correction changes 3 into 4.
+                            # See script/test_formula_recognition_bundle.py.
+                            fraction={'kind':'binary','operation':'/',
+                                      'left':{'kind':'number','value':{'numerator':'2','denominator':'1'}},
+                                      'right':{'kind':'number','value':{'numerator':'3','denominator':'1'}}}
+                            requests.append(('parse',dict(expression=latex)))
+                            answers.append((key+' original structure','ast',fraction))
                             requests.append(('evaluate',dict(expression=latex)))
-                            answers.append((key+' typed value','value',{'exact':'1/2'}))
+                            answers.append((key+' original value','value',{'exact':'2/3'}))
+                            at=latex.rfind('3')
+                            verify(key+' editable denominator',at>=0,latex)
+                            if at>=0:
+                                changed=latex[:at]+'4'+latex[at+1:]
+                                requests.append(('evaluate',dict(expression=changed)))
+                                answers.append((key+' corrected value','value',{'exact':'1/2'}))
                     else:
                         verify(key+' original bytes',sha(inputs[name])==formula['imageSHA256'],formula['imageSHA256'])
                     if name=='printed-two-dimensional':
-                        verify(key+' separate regions',formula.get('requiresRegionSelection') and not reply.get('layoutCandidates'),latex)
+                        verify(key+' separate regions',formula.get('requiresRegionSelection') and not reply.get('layoutCandidates')
+                               and len(formula['preprocessing'].get('separatedRegions',[]))==3,latex)
+                    if name in refs:
+                        verify(key+' single region',not formula.get('requiresRegionSelection'),formula.get('regionSelectionReasons'))
                     if name in refs and protocol!='studio':
                         ref=refs[name]['independentExpected']
                         requests.append(('parse',dict(expression=latex)))
@@ -164,6 +235,12 @@ def main():
                         verify(key,not issues,issues)
             except Exception as e:
                 verify(protocol+' run',False,repr(e))
+        if args.installed:
+            try:
+                results['review']=review(directory/'axiom.exe',folder,drawing,report)
+                verify('studio review, correction and evidence',True)
+            except Exception as e:
+                verify('studio review, correction and evidence',False,repr(e))
     results['passed']=not results['failures']
     save()
     print('Formula recognition',len(results['checks']),'checks,',len(results['failures']),'issues')

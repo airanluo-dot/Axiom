@@ -1,4 +1,5 @@
 #include "Vision.h"
+#include "Whitespace.h"
 #include <windows.h>
 #include <unknwn.h>
 #include <wincodec.h>
@@ -115,9 +116,11 @@ std::vector<float> prepare(RGB& image,Json& evidence) {
     int lo=255,hi=0;
     for(size_t i=0;i<size_t(w)*h;i++) { int g=gray(i);lo=std::min(lo,g);hi=std::max(hi,g); }
     if(hi<=lo) throw std::runtime_error("No visible ink or contrast in the input");
+    std::vector<unsigned> columns(w),rows(h);
     unsigned left=w,right=0,top=h,bottom=0;
     for(unsigned y=0;y<h;y++) for(unsigned x=0;x<w;x++) {
         if ((gray(y*w+x)-lo)*255 < 200*(hi-lo)) {
+            ++columns[x]; ++rows[y];
             left=std::min(left,x);right=std::max(right,x);
             top=std::min(top,y);bottom=std::max(bottom,y);
         }
@@ -147,6 +150,8 @@ std::vector<float> prepare(RGB& image,Json& evidence) {
         {"resizeStage1",{firstW,firstH}},{"resizeStage2",{tw,th}},{"paddingLeftTop",{dx,dy}},
         {"rawPixelPadding",0},{"interpolation",{"WIC linear","WIC Fant"}},{"torchvisionPixelParityVerified",false},
         {"preparedRGBSHA256",sha256(padded)},{"tensorStorageSHA256",sha256({reinterpret_cast<uint8_t*>(tensor.data()),tensor.size()*sizeof(float)})}};
+    auto regions=separatedRegions(columns,rows,{left,top,cw,ch});
+    if(regions.size()>1)evidence["separatedRegions"]=regions;
     return tensor;
 }
 

@@ -44,7 +44,10 @@ actor WindowsRecognition {
             let ordinary = zip(tokenIDs, rawTokenStrings).compactMap { id, token in id >= 23 ? token : nil }
             let decoded = try FormulaByteTokenizer.decodeByteTokens(ordinary)
             let unexpected = tokenIDs.filter { $0 < 23 && $0 != 2 }
-            let regions = FormulaImageReviewPolicy.regionSelectionReasons(in: decoded.text)
+            var regions = FormulaImageReviewPolicy.regionSelectionReasons(in: decoded.text)
+            if let boxes = preprocessing.separatedRegions, boxes.count >= 2 {
+                regions.append("separated-ink-regions")
+            }
             let within = elapsedMilliseconds < timeout * 1000
             let complete = termination == .endToken && tokenIDs.last == 2 && decoded.validUTF8 && !decoded.text.isEmpty &&
                 within && unexpected.isEmpty && failure == nil && encoderCallCompleted

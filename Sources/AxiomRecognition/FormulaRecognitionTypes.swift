@@ -46,9 +46,12 @@ public struct FormulaImagePreprocessing: Codable, Equatable, Sendable {
     public var torchvisionPixelParityVerified: Bool
     public var preparedRGBSHA256: String
     public var tensorStorageSHA256: String
+    /// Multiple disjoint ink spans, when detected. Each entry stores x, y,
+    /// width, height in original upright pixels. Never a token alignment.
+    public var separatedRegions: [[Int]]? = nil
 }
 
-/// A proposal produced by the locked Core ML model. Raw tokens and incomplete
+/// A proposal produced by a locked local model. Raw tokens and incomplete
 /// output survive model errors; no text here is silently normalized or solved.
 public struct FormulaRecognitionResult: Codable, Equatable, Sendable {
     public var rawLaTeX: String
