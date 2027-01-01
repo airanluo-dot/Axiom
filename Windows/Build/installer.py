@@ -139,7 +139,7 @@ def build(folder,out,report):
         ('ARPCONTACT','Axiom contributors')])
     m.add_data(db,'Icon',[('Axiom.ico',m.Binary(str(folder/'Assets/Axiom.ico')))])
     m.add_data(db,'LaunchCondition',[
-        ('Installed OR (VersionNT64 AND NOT ARM64)','Axiom requires Windows 11 on an x64 processor.'),
+        ('Installed OR VersionNT64','Axiom requires Windows with x64 application support.'),
         ('Installed OR NOT NEWERAXIOM','A newer build of Axiom is already installed.')])
     m.add_data(db,'Upgrade',[
         (UPGRADE_CODE,None,version_msi,None,1,None,'OLDERAXIOM'),

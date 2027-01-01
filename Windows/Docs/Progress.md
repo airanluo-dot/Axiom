@@ -131,3 +131,19 @@ Windows WIC 处理原图，Direct2D 栅格化真实笔迹。原始样本、笔�
 [实际模型输出](Evidence/Window83/ModelReference-Linux.json) 中四个单公式与 Mac 存档的原始 LaTeX 相同。
 共享识别筛选测试通过 14 项 XCTest 和 46 项 Swift Testing，桌面会话另测 50 次请求。
 Windows 原图、手写和安装后验证以新作业为准，命令见 Windows/Tests/recognition.py。
+
+## 书写区和实窗交互
+
+- 从 Windows 指针事件保留每笔的 ID、点、时间与压力。可单独导出原始笔迹。WIC 图片预览、拖放和本地识别共用同一通道。
+  用户检查后，校正内容作为可编辑行写入，原始结构化结果及校正保存在该行的标准 DocumentAsset。
+  旧的观察 ID、未确认的结果、未修改的多区域或截断结果不能静默写入。
+- 根据第一次实拍调整深色标题按钮。在 530 到 799 DIP 宽度下，下方列表和输入改为并排，更窄时提供显式切换。
+- Windows/Tests/Interaction.ps1 在一次性 Windows 账号通过 UI Automation 修改第一行、检查交点、保存、撤销重做、
+  重开和恢复原式，还会使用真实窗口打开三维、分布、分数和滑块示例。通过与否须检查脚本的 UI.json 和对应原始截图。
+- x64 原生安装和交互成功后，再将同一 MSI 交给
+  [GitHub 的 Windows 11 Arm 标准运行器](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)，
+  通过 [Windows 的 x64 兼容运行](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation)
+  复核实际 Windows 11 桌面。两个作业分别记录 OS、架构、提交和安装包摘要。
+- 新功能提交前 Linux 端重新构建 axiom，50 次基础会话往返和工程 XML、工作流校验通过。先看
+  [8e7aac5 的 Windows 识别作业](https://github.com/airanluo-dot/Axiom/actions/runs/53060790911)，
+  再核对本次 UI 作业的编译、识别、安装、截图和保存结果。

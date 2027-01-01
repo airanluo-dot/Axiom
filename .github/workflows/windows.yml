@@ -123,10 +123,55 @@ jobs:
         if: always() && !cancelled() && steps.installer.outcome == 'success'
         shell: pwsh
         run: ./Windows/Tests/Install.ps1
+      - name: Exercise the built window independently if packaging failed
+        if: always() && !cancelled() && steps.installer.outcome != 'success' && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
+        shell: pwsh
+        run: |
+          & powershell.exe -NoProfile -STA -File Windows/Tests/Interaction.ps1 -Folder "$pwd\.windows\desktop\Release" -Destination "$pwd\.windows\reports\ui" *> .windows/reports/ui.log
+          if ($LASTEXITCODE) { throw 'Window interaction failed' }
+      - name: Retain the tested x64 cabinet and hashes for Windows 11
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Axiom-win-msi-${{ github.sha }}
+          path: |
+            .windows/distribution/
+            .windows/reports/installer.json
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: Axiom-win-engine-${{ github.sha }}
+          path: .windows/reports/
+          include-hidden-files: true
+          retention-days: 14
+
+  windows11:
+    name: Verify the same x64 MSI on Windows 11 Arm using Windows emulation
+    needs: engine
+    runs-on: windows-11-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: Axiom-win-msi-${{ github.sha }}
+          path: .windows
+      - name: Confirm Windows 11, check source identity and use Windows Installer
+        shell: pwsh
+        run: |
+          $info = Get-CimInstance Win32_OperatingSystem
+          if ($info.Caption -notmatch 'Windows 11') { throw 'This machine does not run Windows 11' }
+          $candidate = Get-Content .windows/reports/installer.json -Raw | ConvertFrom-Json
+          if ($candidate.commit -ne $env:GITHUB_SHA -or $candidate.tree -ne (git rev-parse 'HEAD^{tree}')) { throw 'Installer source mismatch' }
+          ./Windows/Tests/Install.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: Axiom-win-11-${{ github.sha }}
           path: .windows/reports/
           include-hidden-files: true
           retention-days: 14

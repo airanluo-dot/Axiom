@@ -13,6 +13,7 @@ package actor DesktopStudio {
     private var pristine: UUID
     private var selected: UUID?
     private var scene: DesktopScene?
+    private var recognition: (id: UUID, payload: JSONValue)?
 
     package init(rootURL: URL? = nil) throws {
         service = AutomationService(rootURL: rootURL)
@@ -34,13 +35,22 @@ package actor DesktopStudio {
         let reply: Response
         if args["op"]?.stringValue == "recognize" {
             var params = args["arguments"]?.objectValue ?? [:]
+            let original = try registry.get(current).document
+            let sourceID = try Self.identifier(args, in: original, fallback: selected)
             if args["asset"]?.boolValue == true {
-                guard let asset = try registry.get(current).document.blocks.first(where: { $0.id == selected })?.asset else {
+                guard let asset = original.blocks.first(where: { $0.id == sourceID && $0.kind == .image })?.asset else {
                     throw AutomationError.invalidArgument("Select an image attachment")
                 }
                 params["imageBase64"] = .string(asset.data.base64EncodedString())
             }
-            reply = Response(result: try await service.executeAsync(.init(operation: "recognize", arguments: params)))
+            let record = try await service.executeAsync(.init(operation: "recognize", arguments: params))
+            let id = UUID()
+            var captured: Arguments = ["sourceResult": record]
+            if args["asset"]?.boolValue == true, let sourceID { captured["imageBlockID"] = .string(sourceID.uuidString) }
+            recognition = (id, .object(captured))
+            var result = record.objectValue ?? [:]
+            result["recognitionID"] = .string(id.uuidString)
+            reply = Response(result: .object(result))
         } else { reply = try execute(args) }
         var data = try encoder.encode(reply)
         data.append(0x0a)
@@ -78,7 +88,7 @@ package actor DesktopStudio {
             let next = try registry.open(incoming, at: file)
             try registry.close(current, discardUnsaved: true)
             current = next.id; pristine = incoming.revision
-            snapshot = next; focus = incoming.blocks.first?.id; scene = nil
+            snapshot = next; focus = incoming.blocks.first?.id; scene = nil; recognition = nil
         case "save":
             let location = try a["path"].map { _ in try service.resolvedURL(a.string("path")) }
             snapshot = try registry.save(current, to: location)
@@ -106,6 +116,35 @@ package actor DesktopStudio {
                 }
                 return after
             }
+        case "adopt":
+            guard let observation = recognition, observation.id.uuidString == a["recognitionID"]?.stringValue else {
+                throw AutomationError.invalidArgument("The source proposal changed. Review the current observation first.")
+            }
+            let corrected = try a.string("source")
+            let raw = observation.payload["sourceResult"]
+            let formula = raw["formula"]
+            let requiresSelection = formula != .null && (formula["isComplete"].boolValue != true ||
+                formula["requiresRegionSelection"].boolValue == true)
+            guard a["reviewed"]?.boolValue == true, !corrected.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  !requiresSelection || raw["text"].stringValue != corrected else {
+                throw AutomationError.invalidArgument("Review and select or correct a complete expression before adopting it.")
+            }
+            guard let kind = BlockKind(rawValue: try a.string("kind")), [.expression,.plot2D,.plot3D,.note].contains(kind) else {
+                throw AutomationError.invalidArgument("Choose a formula, graph or note for the reviewed input.")
+            }
+            var fields = observation.payload.objectValue ?? [:]
+            fields["reviewedSource"] = .string(corrected)
+            let data = try JSONEncoder().encode(JSONValue.object(fields))
+            let asset = DocumentAsset(name: "Recognition-" + observation.id.uuidString + ".json",
+                mimeType: "application/vnd.axiom.recognition+json", data: data)
+            snapshot = try registry.edit(current, expectedRevision: doc.revision) { before in
+                var after = before
+                let block = MathBlock(kind: kind, source: corrected,
+                    style: .init(color: Self.palette[after.blocks.count % Self.palette.count], lineWidth: 2.6), asset: asset)
+                after.blocks.append(block); focus = block.id
+                return after
+            }
+            recognition = nil
         case "asset":
             guard let asset = doc.blocks.first(where: { $0.id == requested })?.asset else {
                 throw AutomationError.invalidArgument("Select an image block")

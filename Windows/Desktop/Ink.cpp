@@ -1,0 +1,287 @@
+#include "pch.h"
+#include "MainWindow.xaml.h"
+
+namespace winrt::Axiom::implementation {
+using studio::text;
+using studio::member;
+using studio::flag;
+using studio::number;
+using Auto=ux::Automation::AutomationProperties;
+using V=ux::Visibility;
+namespace data=Windows::ApplicationModel::DataTransfer;
+namespace {
+std::string strokeID() {
+    GUID guid{};
+    check_hresult(CoCreateGuid(&guid));
+    wchar_t buffer[40]{};
+    if(StringFromGUID2(guid,buffer,40)!=39) throw hresult_error(E_FAIL);
+    return to_string(std::wstring_view(buffer+1,36));
+}
+bool picture(Path const& file) {
+    auto ext=file.extension().wstring();
+    for(auto const* supported:{L".png",L".jpg",L".jpeg",L".tiff"}) if(!_wcsicmp(ext.c_str(),supported)) return true;
+    return false;
+}
+}
+void MainWindow::inkEvents() {
+    InkUndo().Click([this](auto&&,auto&&){
+        if(!ink.empty()) { ink.pop_back(); inkDirty=!ink.empty(); safe([this]{paintInk();}); }
+    });
+    InkReset().Click([this](auto&&,auto&&){ safe([this]{resetInk();}); });
+    Picture().Click([this](auto&&,auto&&){
+        safe([this]{
+            auto file=choose(false);
+            if(file.empty())return;
+            if(!picture(file)) {error(L"请选择 PNG、JPEG 或 TIFF 图片。");return;}
+            importHere(file);
+        });
+    });
+    ReadPicture().Click([this](auto&&,auto&&){safe([this]{recognize();});});
+    Root().DragOver([](auto&&,ux::DragEventArgs const& args){
+        if(args.DataView().Contains(data::StandardDataFormats::StorageItems())) {
+            args.AcceptedOperation(data::DataPackageOperation::Copy); args.Handled(true);
+        }
+    });
+    Root().Drop([this](auto&&,ux::DragEventArgs const& args){dropped(args);});
+    addMenu(Insert(),L"手写公式…",[this]{show(Page::Ink);});
+    addMenu(Tools(),L"识别图片或手写公式…",[this]{show(Page::Ink);});
+    addMenu(Tools(),L"识别所选图片中的文字…",[this]{
+        if(text(selected(),"kind")!="image"){error(L"请先导入并选中一张图片。");return;}
+        show(Page::Ink);recognize(false);
+    });
+    addMenu(Tools(),L"查看识别原始结果…",[this]{readEvidence();});
+}
+void MainWindow::resetInk() {
+    if(!ink.empty() && MessageBoxW(hwnd,L"清空手写区？已录入工作表的内容将保留。",L"Axiom",MB_OKCANCEL|MB_ICONQUESTION)!=IDOK) return;
+    ink.clear();inkDirty=false;imageBlock.clear(); PictureImage().Source(nullptr);penDown=false;
+    paintInk();
+}
+void MainWindow::beginInk(input::PointerRoutedEventArgs const& e) {
+    if (penDown || recognizing || !imageBlock.empty()) return;
+    auto current=e.GetCurrentPoint(CanvasImage());
+    if(current.Properties().IsRightButtonPressed()) return;
+    if(current.Properties().IsEraser()) {
+        auto pos=current.Position();
+        auto near=[&](Stroke const& line){
+            return std::any_of(line.points.begin(),line.points.end(),[&](Sample const& sample) {
+                return std::hypot(sample.x-pos.X,sample.y-pos.Y)<14;
+            });
+        };
+        auto found=std::find_if(ink.rbegin(),ink.rend(),near);
+        if(found!=ink.rend()) {ink.erase(std::next(found).base());inkDirty=!ink.empty();paintInk();}
+        return;
+    }
+    if (ink.size()>=10000) {status(L"已达到单次书写的笔画数量上限。");return;}
+    contact=current.PointerId();
+    penStart=current.Timestamp();
+    penDown=CanvasImage().CapturePointer(e.Pointer());
+    if(!penDown) return;
+    auto pos=current.Position();
+    auto force=std::clamp(current.Properties().Pressure(),0.f,1.f);
+    inkDirty=true;
+    ink.push_back({strokeID(),{{pos.X,pos.Y,0,force}}});
+    e.Handled(true);paintInk();
+}
+void MainWindow::appendInk(input::PointerRoutedEventArgs const& e,bool finalPoint) {
+    if(!penDown || e.Pointer().PointerId()!=contact || ink.empty()) return;
+    auto samples=e.GetIntermediatePoints(CanvasImage());
+    auto& points=ink.back().points;
+    for(auto index=samples.Size();index>0;--index) {
+        auto p=samples.GetAt(index-1);
+        auto coords=p.Position();
+        if(p.Timestamp()<penStart) continue;
+        auto seconds=double(p.Timestamp()-penStart)/1000000.;
+        if(seconds<points.back().time || (coords.X==points.back().x && coords.Y==points.back().y)) continue;
+        if(points.size()>=200000) break;
+        points.push_back({coords.X,coords.Y,seconds,std::clamp(p.Properties().Pressure(),0.f,1.f)});
+    }
+    if(finalPoint) {penDown=false;CanvasImage().ReleasePointerCapture(e.Pointer());}
+    e.Handled(true);paintInk();
+}
+Json MainWindow::drawingData() {
+    Json lines=Json::array();
+    for(auto const& stroke:ink) {
+        Json points=Json::array();
+        for(auto const& p:stroke.points) points.push_back({{"x",p.x},{"y",p.y},{"time",p.time},{"force",p.pressure}});
+        lines.push_back({{"id",stroke.id},{"points",std::move(points)}});
+    }
+    return {{"schemaVersion",1},{"coordinateUnit","points"},{"origin","topLeft"},{"strokes",std::move(lines)}};
+}
+void MainWindow::paintInk() {
+    if(page!=Page::Ink) return;
+    bool image=!imageBlock.empty();
+    PicturePanel().Visibility(image?V::Visible:V::Collapsed);
+    CanvasImage().Visibility(image?V::Collapsed:V::Visible);
+    InkUndo().IsEnabled(!image && !ink.empty() && !recognizing);
+    InkReset().IsEnabled(!recognizing); Picture().IsEnabled(!recognizing);
+    ReadPicture().IsEnabled((image || !ink.empty()) && !recognizing);
+    AnalysisHeading().Text(image?L"本地图片":L"手写区");
+    Inspect().Content(box_value(hstring(image?L"识别文字":L"导出笔迹")));
+    Inspect().IsEnabled(!recognizing && (image || !ink.empty()));
+    if(recognizing) Readout().Text(L"本机识别中，请稍候…");
+    else if(image) Readout().Text(L"请使用只含一个公式的图片");
+    else if(ink.empty()) Readout().Text(L"用笔、手指或鼠标写下一个公式");
+    else Readout().Text(std::to_wstring(ink.size())+L" 笔   ·   识别后可以校正");
+    if(image) return;
+    auto w=static_cast<float>(Viewport().ActualWidth()),h=static_cast<float>(Viewport().ActualHeight());
+    if(w<2 || h<2) return;
+    studio::Surface surface(w,h,raster(),theme());
+    for(auto const& stroke:ink) {
+        std::optional<Sample> previous;
+        for(auto const& p:stroke.points) {
+            float r=.9f+.65f*p.pressure;
+            if(previous) surface.line({previous->x,previous->y},{p.x,p.y},surface.theme.foreground,r+.9f+.65f*previous->pressure);
+            surface.dot({p.x,p.y},r,surface.theme.foreground);
+            previous=p;
+        }
+    }
+    CanvasImage().Source(surface.image());
+    Auto::SetName(CanvasImage(),L"手写区，"+std::to_wstring(ink.size())+L" 笔");
+}
+void MainWindow::saveInk() {
+    if(ink.empty()) return;
+    auto path=choose(true,L"json",L"手写公式.strokes.json");
+    if(path.empty())return;
+    if(_wcsicmp(path.extension().c_str(),L".json")!=0) {error(L"请保存为 .json 文件。");return;}
+    auto source=drawingData().dump(2);
+    std::ofstream file(path,std::ios::binary|std::ios::trunc);
+    file.write(source.data(),static_cast<std::streamsize>(source.size()));
+    file.close();
+    if(!file) throw hresult_error(E_FAIL,L"无法写入笔迹文件。");
+    inkDirty=false;
+    status(L"笔迹已保存到 "+path.wstring());
+}
+void MainWindow::importHere(Path const& file) {
+    if(!discard())return;
+    request({{"op","import"},{"path",to_string(file.wstring())}},true,[this](Json const&){
+        if(text(selected(),"kind")=="image") originalImage();
+        else if(text(selected(),"kind")=="table") show(Page::Statistics);
+    });
+}
+fire_and_forget MainWindow::dropped(ux::DragEventArgs event) {
+    auto lifetime=get_strong();
+    auto pending=event.GetDeferral();
+    event.Handled(true);
+    try {
+        auto data=event.DataView();
+        if(data.Contains(winrt::Windows::ApplicationModel::DataTransfer::StandardDataFormats::StorageItems())) {
+            auto items=co_await data.GetStorageItemsAsync();
+            for(auto const& entry:items) {
+                if(!entry.IsOfType(Windows::Storage::StorageItemTypes::File)) continue;
+                auto path=Path(entry.Path().c_str());
+                if(path.empty())continue;
+                if(!_wcsicmp(path.extension().c_str(),L".axiom")) studio::newWindow(path);
+                else importHere(path);
+            }
+        }
+    } catch(hresult_error const& e) {if(active)error(std::wstring(e.message()));}
+      catch(std::exception const& e){if(active)error(std::wstring(to_hstring(e.what())));}
+    pending.Complete();
+}
+void MainWindow::originalImage() {
+    auto id=editing;
+    if(text(selected(),"kind")!="image") return;
+    request({{"op","asset"},{"id",id}},false,[this,id](Json const& asset){
+        if(id!=editing) return;
+        auto mime=text(asset,"mimeType");
+        if(mime!="image/png" && mime!="image/jpeg" && mime!="image/tiff") {
+            status(L"附件原件已保留。当前图片识别支持 PNG、JPEG 和 TIFF。");return;
+        }
+        displayPicture(text(asset,"data"),id);
+    });
+}
+fire_and_forget MainWindow::displayPicture(std::string bytes,std::string id) {
+    auto lifetime=get_strong();
+    try {
+        using namespace Windows::Storage::Streams;
+        InMemoryRandomAccessStream stream;
+        auto buffer=Windows::Security::Cryptography::CryptographicBuffer::DecodeFromBase64String(to_hstring(bytes));
+        co_await stream.WriteAsync(buffer);
+        stream.Seek(0);
+        ux::Media::Imaging::BitmapImage image;
+        image.DecodePixelWidth(2048);
+        co_await image.SetSourceAsync(stream);
+        if(!active || id!=editing) co_return;
+        imageBlock=id;
+        PictureImage().Source(image);
+        show(Page::Ink);
+    }catch(hresult_error const& e){ if(active)error(std::wstring(e.message())); }
+}
+void MainWindow::recognize(bool math) {
+    if(recognizing || !discard()) return;
+    bool image=!imageBlock.empty();
+    if(!image && ink.empty()) {status(L"请先写下公式或导入图片。");return;}
+    Json arguments={{"imageMode",math?"formula":"text"}};
+    if(!image) arguments["drawing"]=drawingData();
+    Json command={{"op","recognize"},{"arguments",std::move(arguments)},{"asset",image}};
+    if(image) command["id"]=imageBlock;
+    recognizing=true;paintInk();
+    status(L"正在本机识别，请检查返回的内容。");
+    request(std::move(command),false,[this](Json const& result){ review(result); });
+}
+fire_and_forget MainWindow::review(Json observation) {
+    auto lifetime=get_strong();
+    try {
+        auto raw=to_hstring(text(observation,"text"));
+        auto const& formula=member(observation,"formula");
+        bool math=!formula.is_null();
+        bool partial=math && (!flag(formula,"isComplete") || flag(formula,"requiresRegionSelection"));
+        ui::ContentDialog box;
+        box.XamlRoot(Root().XamlRoot()); box.RequestedTheme(Root().ActualTheme());
+        box.Title(box_value(hstring(math?L"核对识别出的公式":L"核对文字")));
+        box.PrimaryButtonText(L"添加到工作表"); box.CloseButtonText(L"取消");
+        ui::StackPanel form;form.Spacing(9);
+        ui::Image original;
+        original.Source(imageBlock.empty()?CanvasImage().Source():PictureImage().Source());
+        original.MaxHeight(135); original.Stretch(ux::Media::Stretch::Uniform);
+        Auto::SetName(original,L"识别原件");
+        form.Children().Append(original);
+        ui::TextBlock source;
+        source.Text(to_hstring(text(observation,"source")+" · "+text(observation,"engineVersion")));
+        source.FontSize(12);source.Opacity(.76);source.TextWrapping(ux::TextWrapping::Wrap);
+        form.Children().Append(source);
+        ui::TextBlock hint;
+        hint.Text(partial?L"识别不完整或有多个区域，请选择并校正一个公式。":
+                  L"请与原件逐项核对。确认后，原始结果和你的校正将一同保存在文档中。");
+        hint.TextWrapping(ux::TextWrapping::Wrap);
+        form.Children().Append(hint);
+        ui::TextBox corrected;
+        corrected.Text(raw);corrected.TextWrapping(ux::TextWrapping::Wrap);
+        corrected.MaxHeight(144);corrected.AcceptsReturn(!math);corrected.IsSpellCheckEnabled(false);
+        Auto::SetName(corrected,L"校正识别结果"); Auto::SetAutomationId(corrected,L"RecognitionCorrection");
+        form.Children().Append(corrected);
+        ui::ComboBox target;
+        for(auto title:{L"算式",L"二维图形",L"三维曲面",L"笔记"})target.Items().Append(box_value(hstring(title)));
+        target.SelectedIndex(math?0:3);target.HorizontalAlignment(ux::HorizontalAlignment::Stretch);
+        Auto::SetName(target,L"将结果添加为"); form.Children().Append(target);
+        box.Content(form);
+        if(co_await box.ShowAsync()!=ui::ContentDialogResult::Primary || !active) co_return;
+        auto value=to_string(corrected.Text());
+        std::array<std::string,4> choices={"expression","plot2D","plot3D","note"};
+        auto kind=choices.at(target.SelectedIndex());
+        if (value.empty() || (partial && corrected.Text()==raw)) {
+            error(L"请先核对并校正不完整的识别结果。");co_return;
+        }
+        request({{"op","adopt"},{"recognitionID",text(observation,"recognitionID")},{"kind",kind},
+                 {"source",value},{"reviewed",true}},true,[this,kind](Json const&){
+            if(imageBlock.empty())inkDirty=false;
+            show(kind=="plot3D"?Page::Space:kind=="plot2D"?Page::Plane:Page::Calculate);
+            status(L"已保留原始识别结果。可在工具菜单查看。");
+        });
+    } catch(hresult_error const& e){if(active)error(std::wstring(e.message()));}
+      catch(std::exception const& e){if(active)error(std::wstring(to_hstring(e.what())));}
+}
+void MainWindow::readEvidence() {
+    if(!selected().contains("assetName")) {status(L"当前行没有识别记录。");return;}
+    request({{"op","asset"},{"id",editing}},false,[this](Json const& asset){
+        if(text(asset,"mimeType")!="application/vnd.axiom.recognition+json") {originalImage();return;}
+        auto bytes=Windows::Security::Cryptography::CryptographicBuffer::DecodeFromBase64String(to_hstring(text(asset,"data")));
+        auto evidence=Json::parse(bytes.data(),bytes.data()+bytes.Length());
+        auto const& raw=member(evidence,"sourceResult");
+        std::string report=text(raw,"source")+"\n"+text(raw,"engineVersion")+
+            "\n\n原始结果\n"+text(raw,"text")+"\n\n首次校正\n"+text(evidence,"reviewedSource");
+        if(raw.contains("sourceDrawing")) report+="\n\n笔画数  "+std::to_string(raw["sourceDrawing"]["strokes"].size());
+        info(L"识别记录",std::wstring(to_hstring(report)));
+    });
+}
+}

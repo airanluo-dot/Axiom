@@ -16,7 +16,7 @@
             </Grid.ColumnDefinitions>
             <Image Source="ms-appx:///Assets/Axiom.png" Width="22" Height="22"/>
             <TextBlock Grid.Column="1" Text="Axiom" VerticalAlignment="Center" FontWeight="SemiBold"/>
-            <TextBlock Grid.Column="2" x:Name="Caption" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+            <TextBlock Grid.Column="2" x:Name="Caption" AutomationProperties.AutomationId="Caption" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="7,0,0,0" FontSize="13"/>
         </Grid>
         <Grid Grid.Row="1" Margin="8,0,10,8" ColumnSpacing="6">
@@ -39,13 +39,13 @@
                 <Button x:Name="OpenFile" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="打开文档 (Ctrl+O)" AutomationProperties.Name="打开文档">
                     <FontIcon Glyph="&#xE8E5;" FontSize="16"/>
                 </Button>
-                <Button x:Name="SaveFile" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="保存 (Ctrl+S)" AutomationProperties.Name="保存">
+                <Button x:Name="SaveFile" AutomationProperties.AutomationId="SaveFile" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="保存 (Ctrl+S)" AutomationProperties.Name="保存">
                     <FontIcon Glyph="&#xE74E;" FontSize="16"/>
                 </Button>
-                <Button x:Name="Undo" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="撤销 (Ctrl+Z)" AutomationProperties.Name="撤销">
+                <Button x:Name="Undo" AutomationProperties.AutomationId="Undo" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="撤销 (Ctrl+Z)" AutomationProperties.Name="撤销">
                     <FontIcon Glyph="&#xE7A7;" FontSize="16"/>
                 </Button>
-                <Button x:Name="Redo" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="重做 (Ctrl+Y)" AutomationProperties.Name="重做">
+                <Button x:Name="Redo" AutomationProperties.AutomationId="Redo" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="重做 (Ctrl+Y)" AutomationProperties.Name="重做">
                     <FontIcon Glyph="&#xE7A6;" FontSize="16"/>
                 </Button>
             </StackPanel>
@@ -76,6 +76,10 @@
             <Border Grid.Column="1" x:Name="Sheet" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="9">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition x:Name="EditorColumn" Width="0"/>
+                    </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
@@ -87,6 +91,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
+                        <Button x:Name="CompactSwitch" Visibility="Collapsed" Content="查看列表" AutomationProperties.Name="切换工作表与输入"/>
                         <TextBlock x:Name="SheetTitle" Text="工作表" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         <Button x:Name="FindBlock" Grid.Column="1" Style="{StaticResource QuietButton}" AutomationProperties.Name="搜索工作表" ToolTipService.ToolTip="搜索工作表 (Ctrl+F)">
                             <FontIcon Glyph="&#xE721;" FontSize="15"/>
@@ -98,7 +103,7 @@
                             </StackPanel>
                         </DropDownButton>
                     </Grid>
-                    <ListView x:Name="Rows" Grid.Row="1" SelectionMode="Single" Padding="5,0,5,5"
+                    <ListView x:Name="Rows" AutomationProperties.AutomationId="Rows" Grid.Row="1" SelectionMode="Single" Padding="5,0,5,5"
                               ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="文档内容">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
@@ -110,15 +115,16 @@
                             </Style>
                         </ListView.ItemContainerStyle>
                     </ListView>
-                    <Border Grid.Row="2" Padding="11,10,11,12" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
-                        <StackPanel Spacing="7">
+                    <Border x:Name="EditorPanel" Grid.Row="2" Padding="11,10,11,12" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="EditorContents" Spacing="7">
                             <Grid ColumnSpacing="5">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <ComboBox x:Name="Kind" HorizontalAlignment="Stretch" AutomationProperties.Name="输入类型"/>
-                                <Button Grid.Column="1" x:Name="AddNext" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="新建一行 (Ctrl+Enter)" AutomationProperties.Name="新建一行">
+                                <ComboBox x:Name="Kind" AutomationProperties.AutomationId="Kind" HorizontalAlignment="Stretch" AutomationProperties.Name="输入类型"/>
+                                <Button Grid.Column="1" x:Name="AddNext" AutomationProperties.AutomationId="AddNext" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="新建一行 (Ctrl+Enter)" AutomationProperties.Name="新建一行">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <FontIcon Glyph="&#xE710;" FontSize="14"/>
                                         <TextBlock Text="新行"/>
@@ -145,6 +151,7 @@
                                 <Button Grid.Column="1" x:Name="Apply" Content="应用" MinWidth="74" Style="{StaticResource AccentButtonStyle}" AutomationProperties.AutomationId="ApplyFormula"/>
                             </Grid>
                         </StackPanel>
+                        </ScrollViewer>
                     </Border>
                 </Grid>
             </Border>
@@ -162,6 +169,16 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="BoardTitle" Text="二维图形" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" x:Name="InkButtons" Visibility="Collapsed">
+                            <Button x:Name="InkUndo" AutomationProperties.AutomationId="InkUndo" AutomationProperties.Name="撤销笔画" ToolTipService.ToolTip="撤销笔画" Style="{StaticResource QuietButton}">
+                                <FontIcon Glyph="&#xE7A7;" FontSize="16"/>
+                            </Button>
+                            <Button x:Name="InkReset" AutomationProperties.Name="新建书写区" ToolTipService.ToolTip="新建书写区" Style="{StaticResource QuietButton}">
+                                <FontIcon Glyph="&#xE75C;" FontSize="16"/>
+                            </Button>
+                            <Button x:Name="Picture" AutomationProperties.AutomationId="Picture" Content="导入图片" AutomationProperties.Name="导入图片"/>
+                            <Button x:Name="ReadPicture" Content="识别公式" AutomationProperties.AutomationId="RecognizeFormula" Style="{StaticResource AccentButtonStyle}"/>
+                        </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" x:Name="PlotButtons">
                             <Button x:Name="ZoomOut" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="缩小" AutomationProperties.Name="缩小">
                                 <FontIcon Glyph="&#xE738;" FontSize="15"/>
@@ -183,6 +200,9 @@
                     <Grid x:Name="Viewport" Grid.Row="1" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
                         <Image x:Name="CanvasImage" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                AutomationProperties.Name="数学画布" AutomationProperties.AutomationId="MathGraph"/>
+                        <Border x:Name="PicturePanel" Background="White" Visibility="Collapsed" Padding="8">
+                            <Image x:Name="PictureImage" Stretch="Uniform" AutomationProperties.Name="识别原图"/>
+                        </Border>
                         <ScrollViewer x:Name="DetailScroll" Visibility="Collapsed" Background="{ThemeResource LayerFillColorDefaultBrush}" Padding="18,10,18,14">
                             <StackPanel x:Name="Detail" Spacing="12"/>
                         </ScrollViewer>
@@ -199,7 +219,7 @@
                                            AutomationProperties.AutomationId="MathReadout" AutomationProperties.LiveSetting="Polite" />
                             </ScrollViewer>
                         </StackPanel>
-                        <Button x:Name="Inspect" Grid.Column="1" Content="详情" VerticalAlignment="Center"/>
+                        <Button x:Name="Inspect" AutomationProperties.AutomationId="Inspect" Grid.Column="1" Content="详情" VerticalAlignment="Center"/>
                     </Grid>
                 </Grid>
             </Border>
@@ -209,7 +229,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="Status" FontSize="12" Text="正在连接本地引擎…" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+            <TextBlock x:Name="Status" AutomationProperties.AutomationId="Status" FontSize="12" Text="正在连接本地引擎…" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
             <TextBlock x:Name="Coordinates" Grid.Column="1" FontSize="12" MaxWidth="220" TextTrimming="CharacterEllipsis"
                        VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>

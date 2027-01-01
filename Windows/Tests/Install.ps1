@@ -15,7 +15,8 @@ if ((Test-Path $installed) -or (Test-Path $shortcut) -or (Test-Path $registry) -
     throw 'A preexisting Axiom installation was detected. No changes made.'
 }
 if ((Get-FileHash $package).Hash -ne $meta.sha256) { throw 'MSI digest mismatch' }
-$result = [ordered]@{ commit=$meta.commit; sha256=$meta.sha256; installed=$false; verifiedFiles=0; launched=$false; uninstalled=$false }
+$os = Get-CimInstance Win32_OperatingSystem
+$result = [ordered]@{ platform=$os.Caption; version=$os.Version; architecture=$env:PROCESSOR_ARCHITECTURE; payload='x64'; commit=$meta.commit; sha256=$meta.sha256; installed=$false; verifiedFiles=0; launched=$false; uninstalled=$false }
 function Save-InstallState {
     $result | ConvertTo-Json -Depth 4 | Set-Content "$reports\installation.json"
 }
@@ -53,6 +54,8 @@ try {
     python.exe -u Windows/Tests/recognition.py --bin "$installed\bin" --out "$reports\installed\vision" --installed 2>&1 | Tee-Object "$reports\installed\recognition.log"
     if ($LASTEXITCODE) { throw 'Installed formula recognition failed' }
     & "$PSScriptRoot\Window.ps1" -Folder $installed -Destination "$reports\installed"
+    & powershell.exe -NoProfile -STA -File "$PSScriptRoot\Interaction.ps1" -Folder $installed -Destination "$reports\installed\ui" *> "$reports\installed\ui.log"
+    if ($LASTEXITCODE) { throw 'Interactive UI Automation tests failed' }
     $result.launched = $true
     Save-InstallState
 } catch {

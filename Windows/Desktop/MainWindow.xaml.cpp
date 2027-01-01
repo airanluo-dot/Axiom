@@ -72,6 +72,17 @@ MainWindow::MainWindow() {
     InitializeComponent();
     ux::Window window=*this;
     check_hresult(window.as<IWindowNative>()->get_WindowHandle(&hwnd));
+    SetWindowSubclass(hwnd,[](HWND host, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR, DWORD_PTR) -> LRESULT {
+        if (message==WM_GETMINMAXINFO) {
+            auto info=reinterpret_cast<MINMAXINFO*>(lParam);
+            auto result=DefSubclassProc(host,message,wParam,lParam);
+            auto dpi=GetDpiForWindow(host);
+            info->ptMinTrackSize.x=MulDiv(392,dpi,96);
+            info->ptMinTrackSize.y=MulDiv(525,dpi,96);
+            return result;
+        }
+        return DefSubclassProc(host,message,wParam,lParam);
+    },1,0);
     ExtendsContentIntoTitleBar(true);
     SetTitleBar(TitleDrag());
     auto icon=LoadIconW(GetModuleHandleW(nullptr),MAKEINTRESOURCEW(101));
@@ -89,6 +100,11 @@ MainWindow::MainWindow() {
                  ", pending="+std::to_string(outstanding));
         if (acceptingClose) return;
         if(outstanding>0) { args.Cancel(true); status(L"正在处理文档，请稍后关闭。"); return; }
+        if(inkDirty && !ink.empty()) {
+            int choice=MessageBoxW(hwnd,L"有尚未保留的手写笔迹。先导出原始笔迹吗？",L"Axiom",MB_YESNOCANCEL|MB_ICONQUESTION);
+            if(choice==IDCANCEL){args.Cancel(true);return;}
+            if(choice==IDYES){safe([this]{saveInk();});if(inkDirty){args.Cancel(true);return;}}
+        }
         if(drafting || flag(state(),"dirty")) {
             int choice=MessageBoxW(hwnd,L"要保存对文档的更改吗？",L"Axiom",MB_YESNOCANCEL|MB_ICONQUESTION);
             if(choice!=IDNO) args.Cancel(true);
@@ -150,13 +166,14 @@ void MainWindow::initialize() {
     });
     Root().SizeChanged([this](auto&&,auto&&){layout();});
     Root().XamlRoot().Changed([this](auto&&,auto&&){ if(active) resizeTimer.Start(); });
-    Root().ActualThemeChanged([this](auto&&,auto&&){ if(active) resizeTimer.Start(); });
+    Root().ActualThemeChanged([this](auto&&,auto&&){ if(active) { titleColors(); resizeTimer.Start(); } });
+    titleColors();
     Viewport().SizeChanged([this](auto&&,auto&&){ resizeTimer.Start(); });
     previewTimer=ux::DispatcherTimer(); previewTimer.Interval(185ms);
     previewTimer.Tick([this](auto&&,auto&&){ previewTimer.Stop(); safe([this]{refreshPreview();}); });
     playTimer=ux::DispatcherTimer(); playTimer.Interval(85ms);
     playTimer.Tick([this](auto&&,auto&&){ if(outstanding==0 && active) request({{"op","state"}},false); });
-    controls(); menus(); keys(); gestures(); layout();
+    controls(); menus(); keys(); gestures(); inkEvents(); layout();
     int argc=0;
     auto args=CommandLineToArgvW(GetCommandLineW(),&argc);
     std::wstring arg=argc>1?args[1]:L"", arg2=argc>2?args[2]:L"";
@@ -177,6 +194,7 @@ void MainWindow::request(Json intent,bool replaceEditor,std::function<void(Json 
         if(!self || !self->active) return;
         self->safe([&] {
             if(--self->outstanding==0) self->Busy().Visibility(V::Collapsed);
+            if(op=="recognize") { self->recognizing=false; self->paintInk(); }
             if(op=="preview" && (self->editSerial!=serial || !self->drafting)) return;
             if(!flag(*reply,"ok")) {
                 auto message=value(member(*reply,"error"),"message");
@@ -210,10 +228,24 @@ void MainWindow::layout() {
     GraphColumn().Width(narrow?px(0):star());
     ui::Grid::SetColumn(Board(),narrow?1:2);
     ui::Grid::SetRow(Sheet(),narrow?1:0);
+    bool sideBySide=narrow && width>=530;
+    bool compact=narrow && !sideBySide;
     ExtraRow().Height(narrow?star(1):px(0));
     MainRow().Height(narrow?star(1.12):star());
     Sheet().Visibility(V::Visible);
-    FormScroll().Visibility(narrow || height<610?V::Collapsed:V::Visible);
+    EditorColumn().Width(sideBySide?star(1.12):px(0));
+    ui::Grid::SetColumn(EditorPanel(),sideBySide?1:0);
+    ui::Grid::SetRow(EditorPanel(),sideBySide?0:compact?1:2);
+    ui::Grid::SetRowSpan(EditorPanel(),sideBySide?3:1);
+    EditorPanel().BorderThickness(sideBySide?ux::Thickness{1,0,0,0}:ux::Thickness{0,1,0,0});
+    EditorPanel().MaxHeight(narrow?1000.:std::max(200.,height-330.));
+    EditorPanel().Visibility(!compact || compactEditor?V::Visible:V::Collapsed);
+    Rows().Visibility(compact && compactEditor?V::Collapsed:V::Visible);
+    CompactSwitch().Visibility(compact?V::Visible:V::Collapsed);
+    CompactSwitch().Content(box_value(hstring(compactEditor?L"查看列表":L"编辑内容")));
+    SheetTitle().Visibility(compact?V::Collapsed:V::Visible);
+    FormScroll().Visibility(height<620 || (narrow && height<655)?V::Collapsed:V::Visible);
+    if(narrow) PreviewScroll().Visibility(V::Collapsed);
     Coordinates().Visibility(width>580?V::Visible:V::Collapsed);
     resizeTimer.Start();
 }
@@ -273,6 +305,7 @@ void MainWindow::controls() {
     auto bind=[this](auto const& button,std::function<void()> fn) {
         button.Click([this,fn](auto&&,auto&&){ safe(fn); });
     };
+    bind(CompactSwitch(),[this]{ compactEditor=!compactEditor; layout(); });
     bind(OpenFile(),[this]{open();});
     bind(SaveFile(),[this]{save();});
     bind(Undo(),[this]{history(false);});
@@ -281,7 +314,11 @@ void MainWindow::controls() {
     bind(AddNext(),[this]{ if(drafting) apply(true); else add(kinds.at(std::max(Kind().SelectedIndex(),0)).first); });
     bind(FindBlock(),[this]{search();});
     bind(Preferences(),[this]{settings(false);});
-    bind(Inspect(),[this]{details();});
+    bind(Inspect(),[this]{
+        if(page!=Page::Ink) details();
+        else if(!imageBlock.empty()) recognize(false);
+        else saveInk();
+    });
     bind(ZoomIn(),[this]{zoom(graph.bounds.width/2,graph.bounds.height/2,.8);});
     bind(ZoomOut(),[this]{zoom(graph.bounds.width/2,graph.bounds.height/2,1.25);});
     bind(HomeView(),[this] {
@@ -318,6 +355,7 @@ void MainWindow::controls() {
     rail(Page::Space,L"\uF158",L"三维");
     rail(Page::Geometry,L"\uEEA3",L"几何");
     rail(Page::Statistics,L"\uE9D9",L"统计");
+    rail(Page::Ink,L"\uEDC6",L"识别");
     auto symbol=[this](wchar_t const* title,wchar_t const* fragment,int back,int count,wchar_t const* name) {
         ui::Button button;
         button.MinWidth(36); button.MinHeight(32); button.Padding({6,2,6,3});
@@ -352,10 +390,15 @@ void MainWindow::show(Page value) {
     page=value; graph.focus.reset(); graph.selectedNodes.clear();
     for(size_t i=0;i<modes.size();++i) modes[i].IsChecked(i==static_cast<size_t>(page));
     BoardTitle().Text(page==Page::Calculate?L"计算结果":page==Page::Space?L"三维图形":
-        page==Page::Geometry?L"几何构造":page==Page::Statistics?L"统计图":L"二维图形");
+        page==Page::Geometry?L"几何构造":page==Page::Statistics?L"统计图":page==Page::Ink?L"手写与图片":L"二维图形");
     bool calc=page==Page::Calculate;
     DetailScroll().Visibility(calc?V::Visible:V::Collapsed);
-    PlotButtons().Visibility(calc?V::Collapsed:V::Visible);
+    PlotButtons().Visibility(calc || page==Page::Ink?V::Collapsed:V::Visible);
+    InkButtons().Visibility(page==Page::Ink?V::Visible:V::Collapsed);
+    if(page!=Page::Ink) {
+        PicturePanel().Visibility(V::Collapsed);
+        Inspect().Content(box_value(L"详情"));Inspect().IsEnabled(true);
+    }
     CanvasImage().Visibility(calc?V::Collapsed:V::Visible);
     render();
 }
@@ -393,13 +436,23 @@ void MainWindow::editor(Json const& row) {
 void MainWindow::select(std::string const& id) {
     if(id==editing && !drafting) return;
     if(drafting && !discard()) { display(); return; }
-    request({{"op","select"},{"id",id}});
+    compactEditor=true; layout();
+    request({{"op","select"},{"id",id}},true,[this](Json const&){
+        auto kind=text(selected(),"kind");
+        if(kind=="image") originalImage();
+        else if(kind=="plot3D") show(Page::Space);
+        else if(kind=="geometry") show(Page::Geometry);
+        else if(kind=="table" || selected().contains("chart")) show(Page::Statistics);
+        else if(kind=="plot2D" && page!=Page::Plane) show(Page::Plane);
+        else if(kind=="expression" && page==Page::Ink) show(Page::Calculate);
+    });
 }
 bool MainWindow::discard() {
     return !drafting || MessageBoxW(hwnd,L"放弃尚未应用的输入？",L"Axiom",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)==IDYES;
 }
 void MainWindow::add(std::string kind) {
     if(!discard()) return;
+    compactEditor=true; layout();
     updating=true; editing.clear(); Rows().SelectedIndex(-1);
     editor(Json{{"kind",kind}}); updating=false;
     if(kind=="plot2D" && page!=Page::Geometry && page!=Page::Statistics) show(Page::Plane);
@@ -468,7 +521,7 @@ void MainWindow::display() {
         auto formula=written(source.empty()?L"空行":source,kind=="note"?14:19);
         if(kind!="note") formula.FontFamily(ux::Media::FontFamily(L"Cambria Math, Microsoft YaHei UI"));
         formula.MaxLines(3); formula.TextTrimming(ux::TextTrimming::CharacterEllipsis);
-        float allowed=std::max(90.f,static_cast<float>(Sheet().ActualWidth())-90);
+        float allowed=std::max(90.f,static_cast<float>(Rows().ActualWidth())-90);
         auto structure=studio::formula(member(row,"ast"),source,20,allowed,raster(),colors);
         if(structure) content.Children().Append(structure);
         else content.Children().Append(formula);
@@ -508,6 +561,7 @@ void MainWindow::render() {
     auto colors=theme();
     auto w=static_cast<float>(Viewport().ActualWidth()), h=static_cast<float>(Viewport().ActualHeight());
     if(w<4 || h<4) return;
+    if(page==Page::Ink) {paintInk();return;}
     if(page==Page::Calculate) {
         Detail().Children().Clear();
         auto append=[this](std::wstring const& line,double size,bool strong=false){
@@ -608,12 +662,14 @@ void MainWindow::zoom(float x,float y,double factor) {
 void MainWindow::gestures() {
     auto view=CanvasImage();
     view.PointerWheelChanged([this](auto&&,input::PointerRoutedEventArgs const& e) {
+        if(page==Page::Ink)return;
         auto p=e.GetCurrentPoint(CanvasImage());
         if(p.Properties().IsHorizontalMouseWheel()) return;
         e.Handled(true);
         zoom(p.Position().X,p.Position().Y,std::pow(.84,p.Properties().MouseWheelDelta()/120.));
     });
     view.PointerPressed([this](auto&&,input::PointerRoutedEventArgs const& e){
+        if(page==Page::Ink){safe([&]{beginInk(e);});return;}
         auto point=e.GetCurrentPoint(CanvasImage());
         if(point.Properties().IsRightButtonPressed()) return;
         anchor={point.Position().X,point.Position().Y};
@@ -623,6 +679,7 @@ void MainWindow::gestures() {
         e.Handled(true);
     });
     view.PointerMoved([this](auto&&,input::PointerRoutedEventArgs const& e){
+        if(page==Page::Ink){safe([&]{appendInk(e,false);});return;}
         auto p=e.GetCurrentPoint(CanvasImage()).Position();
         if(page!=Page::Space) Coordinates().Text(L"x   "+decimal(graph.bounds.x(p.X))+L"       y   "+decimal(graph.bounds.y(p.Y)));
         if(!dragging || page==Page::Space || (captured && captured->movable)) return;
@@ -630,6 +687,7 @@ void MainWindow::gestures() {
         safe([&]{render();});
     });
     view.PointerReleased([this](auto&&,input::PointerRoutedEventArgs const& e){
+        if(page==Page::Ink){safe([&]{appendInk(e,true);});return;}
         if(!dragging) return;
         auto p=e.GetCurrentPoint(CanvasImage()).Position();
         float dx=p.X-anchor.x, dy=p.Y-anchor.y;
@@ -670,12 +728,16 @@ void MainWindow::gestures() {
         });
     });
     view.PointerCaptureLost([this](auto&&,auto&&){
+        penDown=false;
         if(dragging) {dragging=false;safe([this]{render();});}
     });
     view.PointerExited([this](auto&&,auto&&){ Coordinates().Text(L""); });
     view.RightTapped([this](auto&&,input::RightTappedRoutedEventArgs const& e) {
         auto flyout=ui::MenuFlyout();
-        if(page==Page::Geometry) {
+        if(page==Page::Ink) {
+            flyout.Items().Append(item(L"识别公式",[this]{recognize();}));
+            flyout.Items().Append(item(L"导出原始笔迹",[this]{saveInk();}));
+        } else if(page==Page::Geometry) {
             for(auto [name,kind]:std::vector<std::pair<std::wstring,std::string>>{{L"线段","segment"},{L"直线","line"},
                 {L"向量","vector"},{L"中点","midpoint"},{L"以第一点为圆心作圆","circle"},{L"圆弧","arc"},
                 {L"三角形或多边形","polygon"},{L"角","angle"},{L"外接圆","circumcircle"},{L"垂直平分线","bisector"}})
@@ -728,8 +790,10 @@ void MainWindow::launch(Path const& path,bool exampleFile) {
     if(path.empty()) q["title"]="未命名";
     else q["path"]=utf8(path.wstring());
     request(q,true,[this](Json const&){
+        imageBlock.clear(); PictureImage().Source(nullptr);
         auto kind=text(selected(),"kind");
-        if(kind=="plot3D") show(Page::Space);
+        if(kind=="image") originalImage();
+        else if(kind=="plot3D") show(Page::Space);
         else if(kind=="table" || selected().contains("chart")) show(Page::Statistics);
         else if(kind=="geometry") show(Page::Geometry);
         else if(kind=="plot2D" || !member(state(),"layers").empty()) show(Page::Plane);
@@ -745,7 +809,7 @@ void MainWindow::example(std::wstring const& name) {
 void MainWindow::open(bool append) {
     auto file=choose(false);
     if(file.empty()) return;
-    if(append) request({{"op","import"},{"path",utf8(file.wstring())}},true);
+    if(append) importHere(file);
     else launch(file);
 }
 void MainWindow::save(bool as,bool close) {
@@ -769,6 +833,7 @@ void MainWindow::exportAs(std::wstring ext) {
     if(target.empty()) return;
     if(_wcsicmp(target.extension().c_str(),(L"."+ext).c_str())!=0) {error(L"文件扩展名与格式不匹配。");return;}
     if(ext==L"png") {
+        if (page==Page::Ink || page==Page::Calculate) { error(L"请先切换到图形视图。");return; }
         studio::Surface surface(graph.bounds.width,graph.bounds.height,std::max(2.f,raster()),theme());
         graph.draw(surface,state(),page==Page::Space);
         surface.save(target);
@@ -895,6 +960,7 @@ void MainWindow::keys() {
     shortcut(Key::Z,Mods::Control,[this]{if(drafting && Source().CanUndo()) Source().Undo();else history(false);});
     shortcut(Key::Y,Mods::Control,[this]{if(drafting && Source().CanRedo()) Source().Redo();else history(true);});
     shortcut(Key::Z,Mods::Control|Mods::Shift,[this]{history(true);});
+    shortcut(Key::I,Mods::Control,[this]{show(Page::Ink);});
     shortcut(Key::Number1,Mods::Control,[this]{show(Page::Calculate);});
     shortcut(Key::Number2,Mods::Control,[this]{show(Page::Plane);});
     shortcut(Key::Number3,Mods::Control,[this]{show(Page::Space);});
@@ -906,8 +972,23 @@ void MainWindow::keys() {
     shortcut(Key::L,Mods::Control|Mods::Shift,[this]{setTheme(ux::ElementTheme::Light);});
     shortcut(Key::F6,Mods::None,[this]{Source().Focus(ux::FocusState::Keyboard);});
 }
+void MainWindow::titleColors() {
+    auto colors=theme();
+    auto bar=AppWindow().TitleBar();
+    if (!Microsoft::UI::Windowing::AppWindowTitleBar::IsCustomizationSupported()) return;
+    if (colors.contrast) {
+        bar.ButtonForegroundColor(nullptr);bar.ButtonInactiveForegroundColor(nullptr);
+        bar.ButtonHoverForegroundColor(nullptr);bar.ButtonPressedForegroundColor(nullptr);
+    } else {
+        auto foreground=paint(colors.foreground).Color();
+        bar.ButtonForegroundColor(foreground);
+        bar.ButtonInactiveForegroundColor(paint(colors.muted).Color());
+        bar.ButtonHoverForegroundColor(foreground);
+        bar.ButtonPressedForegroundColor(foreground);
+    }
+}
 void MainWindow::setTheme(ux::ElementTheme value) {
-    Root().RequestedTheme(value); display(); render();
+    Root().RequestedTheme(value); titleColors(); display(); render();
     diagnose("Theme "+std::to_string(static_cast<int>(value)));
 }
 void MainWindow::settings(bool bounds) {
