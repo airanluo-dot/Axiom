@@ -243,8 +243,27 @@ std::optional<Hit> Graph::nearest(Point p,float radius) const {
     }
     return best;
 }
+std::optional<Hit> Graph::geometryAt(Point p,float radius) const {
+    // Segment distance is only for hit testing. The construction uses node
+    // references in the authoritative geometry model, never screen samples.
+    std::optional<Hit> closest;
+    float best=radius*radius;
+    for(auto const& edge:edges) {
+        float x=edge.end.x-edge.start.x,y=edge.end.y-edge.start.y;
+        float norm=x*x+y*y;
+        if(!(norm>0))continue;
+        float t=std::clamp(((p.x-edge.start.x)*x+(p.y-edge.start.y)*y)/norm,0.f,1.f);
+        Point tip{edge.start.x+t*x,edge.start.y+t*y};
+        float dx=p.x-tip.x,dy=p.y-tip.y;
+        if(float distance=dx*dx+dy*dy;distance<best) {
+            best=distance;
+            closest=Hit{tip,bounds.x(tip.x),bounds.y(tip.y),{{"id",edge.id},{"node",edge.node}},""};
+        }
+    }
+    return closest;
+}
 void Graph::draw(Surface& surface,Json const& state,bool spatial,bool showLabels) {
-    hits.clear(); theme=surface.theme;
+    hits.clear(); edges.clear(); theme=surface.theme;
     showGrid=flag(member(state,"settings"),"showGrid",true);
     if (spatial) space(surface,state);
     else { grid(surface); plane(surface,state,showLabels); }
@@ -336,7 +355,7 @@ void Graph::plane(Surface& s,Json const& state,bool showLabels) {
         }
         bool chart=row.contains("chart");
         if (theme.contrast) stroke=std::max(stroke,3.f);
-        if (active) {color=theme.accent;stroke+=1.5f;}
+        if (active) {color=theme.accent;stroke+=2.5f;}
         size_t offset=0;
         for (auto key:{"fills","lines"}) {
             bool fill=key[0]=='f';
@@ -346,6 +365,9 @@ void Graph::plane(Surface& s,Json const& state,bool showLabels) {
                 points.reserve(segment.size()/2);
                 for (size_t i=0;i+1<segment.size();i+=2)
                     points.push_back(bounds.point(segment[i].get<double>(),segment[i+1].get<double>()));
+                if (!fill && !node.empty()) {
+                    for(size_t i=1;i<points.size();++i) edges.push_back({points[i-1],points[i],id,node});
+                }
                 auto rgb=pointColor(theme,layer,offset,color);
                 if (!fill && points.size()==1) {
                     Point p=points.front();
@@ -427,7 +449,7 @@ struct Face {
 };
 }
 void Graph::space(Surface& s,Json const& state) {
-    auto const& camera=member(state,"camera");
+    auto const& camera=cameraPreview?*cameraPreview:member(state,"camera");
     auto const& settings=member(state,"settings");
     auto const& q=member(camera,"orientation");
     Vec position=Vec::read(member(camera,"position")), axis=Vec::read(q);
@@ -532,5 +554,21 @@ void Graph::space(Surface& s,Json const& state) {
     }
     s.target->SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
     for(auto const& line:strokes) s.shape(line.line,line.color,line.stroke,line.alpha,false);
+    // A small orientation reference stays legible when the surface occludes
+    // the world axes. Project it from the same camera basis as the mesh.
+    if(s.width>240 && s.height>150) {
+        Point origin{49,s.height-48};
+        s.dot(origin,41,theme.background,.91f);
+        auto basis=[&](Vec unit,wchar_t const* name,uint32_t color){
+            double dx=unit.dot(right),dy=-unit.dot(up);
+            Point end{origin.x+float(dx)*25,origin.y+float(dy)*25};
+            s.line(origin,end,color,2);s.dot(end,2.8f,color);
+            s.label(name,{origin.x+float(dx)*36-4,origin.y+float(dy)*36-8},13,color,true,true);
+        };
+        basis({1,0,0},L"x",theme.color("#BF4633"));
+        basis({0,1,0},L"y",theme.color("#148379"));
+        basis({0,0,1},L"z",theme.color("#6652C4"));
+        s.dot(origin,3.5f,theme.foreground);
+    }
 }
 }

@@ -51,7 +51,43 @@ def prepare(program):
                 (OUTPUT/file.name).write_bytes(file.read_bytes())
 
 
+def geometry(program):
+    # Use working construction IDs from one real editing session. Neither
+    # point positions after a drag nor any derived values are stored by hand.
+    with tempfile.TemporaryDirectory() as td, subprocess.Popen([program,'studio'],stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,stderr=subprocess.PIPE) as app:
+        def send(op,**kw):
+            app.stdin.write((json.dumps(dict(op=op,**kw))+'\n').encode())
+            app.stdin.flush()
+            reply=json.loads(app.stdout.readline())
+            if not reply['ok']:
+                raise ValueError(reply)
+            scene=reply['workspace']
+            if any(r.get('error')for r in scene['rows']):
+                raise ValueError(scene['rows'])
+            return scene
+        send('new',title='三角形与外接圆')
+        send('settings',xMin=-7,xMax=7,yMin=-5.5,yMax=5.5)
+        points=[]
+        for x,y in [(-3.5,-2),(3.5,-2),(.75,3.5)]:
+            state=send('construct',kind='point',x=x,y=y)
+            points.append(state['layers'][-1]['node'])
+        send('construct',kind='polygon',nodes=points)
+        send('construct',kind='circumcircle',nodes=points)
+        midpoint=send('construct',kind='midpoint',nodes=points[:2],label='M')['layers'][-1]['node']
+        send('construct',kind='segment',nodes=[points[2],midpoint])
+        destination=Path(td)/'Geometry.axiom'
+        state=send('save',path=str(destination))
+        if len(state['layers'])!=7:
+            raise ValueError('Incomplete geometry output')
+        (OUTPUT/destination.name).write_bytes(destination.read_bytes())
+        app.stdin.close()
+        if app.wait(timeout=5):raise RuntimeError('Session termination failed')
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('program',type=Path)
-    prepare(parser.parse_args().program.resolve())
+    exe=parser.parse_args().program.resolve()
+    prepare(exe)
+    geometry(exe)

@@ -58,6 +58,18 @@ private:
     Json const& selected() const;
     float raster();
     studio::Theme theme();
+    ux::DispatcherTimer recoveryTimer{nullptr};
+    Path recoveryPath;
+    std::string recoveryRevision;
+    std::filesystem::file_time_type recoveryTime{};
+    bool checkingUpdates=false,betaUpdates=AXIOM_PRERELEASE;
+    void preferenceChanged(wchar_t const*,DWORD);
+    void storage();
+    void scheduleRecovery();
+    void checkpoint();
+    void clearRecovery();
+    void recover();
+    winrt::fire_and_forget checkUpdates();
     void initialize();
     void controls();
     void menus();
@@ -65,6 +77,8 @@ private:
     void gestures();
     void layout();
     void show(Page value);
+    void mathMenus();
+    winrt::fire_and_forget report(std::wstring title,std::wstring explanation,bool allowNote);
     void tool(std::string name);
     void render();
     void display();

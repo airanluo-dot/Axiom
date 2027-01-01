@@ -1,5 +1,12 @@
 # Axiom development continuation
 
+## Windows 11 x64 · Build 84 候选
+
+分支 `codex/windows-11-x64-20270101`。查看 [Windows 日志与接续步骤](../Windows/Docs/Progress.md)。
+已加入修订号未变的外部改动保护、非破坏性恢复副本、Windows 更新筛选、原生数学工具、几何选择和相机预览。
+数值、界面与模型检查分开保存。
+当前候选尚未发布，不能用 Build 83 结果代表 Build 84。
+
 ## Windows 11 x64 · Build 83
 
 当前开发分支为 `codex/windows-11-x64-20270101`，起点为 main 4c5e0af。

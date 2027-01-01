@@ -2,6 +2,7 @@ import Foundation
 import AxiomDocument
 import AxiomMath
 import AxiomPlot
+import AxiomVersion
 
 /// A private, sequential stdio session per native desktop window. The client
 /// sends edit intents, never a lossy reconstruction of the saved document.
@@ -66,6 +67,24 @@ package actor DesktopStudio {
         let snapshot: WorkspaceSessionSnapshot
         var result: JSONValue?
         switch command {
+        case "updates":
+            guard let channel = UpdateChannel(rawValue: try a.string("channel")),
+                  let records = a["releases"]?.arrayValue else {
+                throw AutomationError.invalidArgument("Choose a stable or beta release feed.")
+            }
+            let releases = records.compactMap { raw -> ReleaseCandidate? in
+                guard raw["draft"].boolValue == false, let tag = raw["tag_name"].stringValue,
+                      let prerelease = raw["prerelease"].boolValue, let location = raw["html_url"].stringValue,
+                      let url = URL(string: location) else { return nil }
+                return .init(tag: tag, prerelease: prerelease, url: url)
+            }
+            let candidate = UpdateSelector.newestWindows(releases, installed: ReleaseVersion.current.semanticVersion, channel: channel)
+            return Response(result: try .from(candidate))
+        case "orbitPreview":
+            let preview = try WorkspaceCameras.move(in: doc, horizontalDegrees: a.number("dx"), verticalDegrees: a.number("dy"))
+            var orientation = try WorkspaceCameras.get(in: preview).camera
+            orientation.orientation = try WorkspaceCameras.orientation(for: orientation)
+            return Response(result: try .from(orientation))
         case "new", "open", "example":
             guard !old.dirty || doc.revision == pristine || a["discard"]?.boolValue == true else {
                 throw AutomationError.invalidArgument("Save or discard the current changes before opening another document.")
@@ -145,6 +164,20 @@ package actor DesktopStudio {
                 return after
             }
             recognition = nil
+        case "checkpoint":
+            // Recovery writes preserve the active document and revision in
+            // memory. Saving the actual document remains an explicit action.
+            let url = try service.resolvedURL(a.string("path"))
+            guard url.pathExtension.lowercased() == "axiom", url.path != old.path else {
+                throw AutomationError.invalidArgument("Use a separate recovery file.")
+            }
+            let regular = try a["recoveryRevision"]?.decode(UUID.self)
+            var recovery = doc
+            if let draft = a["draft"]?.stringValue, !draft.isEmpty {
+                recovery.blocks.append(MathBlock(kind: .note, title: "草稿 · 未应用", source: draft))
+            }
+            let saved = try DocumentStore().save(recovery, to: url, expectedRevision: regular)
+            return Response(result: .object(["revision": .string(saved.revision.uuidString)]))
         case "asset":
             guard let asset = doc.blocks.first(where: { $0.id == requested })?.asset else {
                 throw AutomationError.invalidArgument("Select an image block")
@@ -153,6 +186,8 @@ package actor DesktopStudio {
         case "tool":
             let name = try a.string("name")
             guard ["evaluate","parse","natural","natural.interpret","simplify","expand","factor","solve",
+                   "explain.solve","explain.algebra","limit.analyze","integrate.improper","ode","statistics.diagram",
+                   "regression.fit","statistics.chart","series","series.analyze",
                    "analyze","differentiate","explain.differentiate","integrate","limit","learning.terms",
                    "matrix","convert","statistics","regression","distribution","solve.system","licenses"].contains(name) else {
                 throw AutomationError.unknownOperation(name)
@@ -160,6 +195,18 @@ package actor DesktopStudio {
             var parameters = a["arguments"]?.objectValue ?? [:]
             for key in ["path","destination","plugins","functions","document"] { parameters.removeValue(forKey: key) }
             parameters["document"] = try .from(doc)
+            if let input = a["tableColumns"] {
+                guard let table = doc.blocks.first(where: { $0.id == requested && $0.kind == .table })?.table,
+                      let positions = input.arrayValue, (1...2).contains(positions.count),
+                      name == "statistics" || name == "regression" else {
+                    throw AutomationError.invalidArgument("Select one or two numeric table columns.")
+                }
+                let keys = positions.count == 1 ? ["data"] : ["x","y"]
+                for (key, position) in zip(keys,positions) {
+                    let index = try ["column":position].integer("column", range: 1...10000)
+                    parameters[key] = try .from(table.numericColumn(index - 1))
+                }
+            }
             if let source = a["source"]?.stringValue {
                 parameters[name.hasPrefix("natural") ? "text" : "expression"] = .string(source)
             }

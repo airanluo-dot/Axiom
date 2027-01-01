@@ -119,8 +119,24 @@ def run(binary, output):
                 print('Mac round trips, chart options, points and intersections passed',flush=True)
 
                 send('new',title='精确数学')
+                def release(tag, beta=True, draft=False):
+                    return dict(tag_name=tag,prerelease=beta,draft=draft,
+                                html_url='https://github.com/airanluo-dot/Axiom/releases/tag/'+tag)
+                feed=[release('v5.0.0',False),release('windows-v0.1.0-beta.2'),
+                      release('windows-v0.1.0-beta.10'),release('windows-v9.0.0',False,True)]
+                best=send('updates',channel='beta',releases=feed)
+                check(best['tag']=='windows-v0.1.0-beta.10','Numeric Windows release selection')
+                check(send('updates',channel='stable',releases=feed) is None,'Stable channel accepted a Beta')
                 w = send('add',kind='expression',source='1/3+1/6')
                 check(w['rows'][0]['value']=='1/2' and w['rows'][0]['exact'], 'Exact arithmetic')
+                recovery = send('checkpoint',path='草稿.axiom',draft='x+')
+                copied = json.loads((path/'草稿.axiom').read_bytes())
+                check(copied['blocks'][-1]['kind']=='note' and copied['blocks'][-1]['source']=='x+', 'Draft was lost')
+                check(copied['revision']==recovery['revision'] and copied['revision']!=w['revision'], 'Recovery revision')
+                check(send('state')['revision']==w['revision'] and send('state')['dirty'], 'Recovery changed live state')
+                send('checkpoint',path='草稿.axiom',fail=True)
+                send('checkpoint',path='草稿.axiom',recoveryRevision=recovery['revision'])
+                check(len(json.loads((path/'草稿.axiom').read_bytes())['blocks'])==1,'Stale draft carried over')
                 ast = send('preview', source='sqrt(2)/3')['ast']
                 check(ast['operation']=='/' and ast['left']['name']=='sqrt','Structured formula')
                 check(send('tool',name='solve',source='x^2-4=0')['exactRoots']==['-2','2'],'Solve')
@@ -153,6 +169,14 @@ def run(binary, output):
                 check(w['layers'][0]['lines'][0][:2]==[-10,-30], 'Variable did not update')
                 w = send('add',kind='table',source='u\tv\n1\t2\n2\t3\n3\t3\n')
                 check(w['rows'][-1]['table']['columns']==['u','v'],'Table')
+                summary = send('tool',name='statistics',arguments={'op':'summary'},tableColumns=[1])
+                check(summary['mean']==2 and summary['sampleStandardDeviation']==1 and summary['count']==3,'Column statistics')
+                send('tool',name='statistics',arguments={'op':'summary'},tableColumns=[0],fail=True)
+                regression = send('tool',name='regression',arguments={'op':'linear'},tableColumns=[1,2])
+                check(math.isclose(regression['coefficients'][1],.5,abs_tol=1e-12),'Column regression')
+                check(send('tool',name='convert',arguments={'value':100,'from':'cm','to':'m'})['value']==1,'Unit conversion')
+                check(send('tool',name='explain.solve',source='x^2-4=0')['solution']['exactRoots']==['-2','2'],'Solving steps')
+                check(send('tool',name='matrix',source='matrix([[1,2],[3,4]])',arguments={'op':'det'})['text']=='-2','Exact matrix')
                 w = send('chart',kind='histogram',width=1,column=1)
                 check([b['count'] for b in w['rows'][-1]['chart']['histogram']['bins']]==[1,2],'Histogram counts')
                 send('export',path='table.csv')
@@ -181,6 +205,8 @@ def run(binary, output):
                 pts = layer['vertices']
                 for x,y,z in zip(pts[::3],pts[1::3],pts[2::3]):
                     check(abs(z-math.sin(x)*math.cos(y))<1e-12,'Surface values')
+                preview=send('orbitPreview',dx=18,dy=-12)
+                check(preview!=w['camera'] and send('state')['revision']==w['revision'],'Orbit preview polluted undo history')
                 moved = send('orbit',dx=18,dy=-12,zoom=.9)
                 check(moved['layers']==w['layers'] and moved['camera']!=w['camera'],'Camera movement')
                 send('save',path='3D.axiom')

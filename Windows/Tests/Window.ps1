@@ -31,6 +31,8 @@ try {
         [void][AxiomScreen]::SetWindowPos($process.MainWindowHandle,[IntPtr]::Zero,42,5,690,712,4)
         Start-Sleep -Milliseconds 600
         Save-WindowImage $process.MainWindowHandle 'Narrow'
+        [System.Windows.Forms.SendKeys]::SendWait('^+l')
+        Start-Sleep -Milliseconds 550
     }
     if (!$process.CloseMainWindow() -or !$process.WaitForExit(12000)) {
         Save-WindowImage $process.MainWindowHandle 'CloseFailure'

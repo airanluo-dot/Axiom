@@ -145,7 +145,7 @@ Check-Window 'EditReopen' {
     Copy-Item -LiteralPath $sample -Destination (Join-Path (Split-Path $Destination) 'Interop\UI.axiom')
     Close-Window
 }
-foreach($case in @('Waves','Distributions','Exact','Motion')) {
+foreach($case in @('Waves','Distributions','Exact','Motion','Geometry')) {
     Check-Window $case {
         Open-Window ('--example '+$case)
         Save-WindowImage $script:app.MainWindowHandle $case

@@ -11496,14 +11496,14 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 83,
+    "build": 84,
     "branch": "codex/windows-11-x64-20270101",
     "continuation": "Windows/Docs/Progress.md",
-    "implementationCommit": "1bd9800bc3c08bbb2bcd0cfbdd138d4288be04f8",
-    "sourceTree": "96ba229cde3d940b5e0c64e2ac19745036201bd9",
+    "implementationCommit": "2f11e1291e441a2875bed044c63bbaf40b3531a0",
+    "sourceTree": "25ed894c5ee254cd22621aef49e7ef7769696ddf",
     "verificationRecord": "Windows/Docs/Progress.md",
-    "validation": "Shared Linux checks passed for 1628 XCTest and 75 Swift Testing cases. Separate Windows x64 MSI install test passed on 3320f9a. Model integration and UI Automation need their own results.",
-    "ciStatus": "See component-specific runs. The first recognition test stopped before inference at a checkout digest mismatch.",
+    "validation": "Build 83 had separate x64 UI and numeric successes and unresolved region handling. Build 84 is the next Windows candidate.",
+    "ciStatus": "Native verification is tied to each source SHA. See Windows/Docs/Progress.md.",
     "windowsDesktop": {
       "sourceCommit": "3320f9acdb3993c42876a34e94dd53b29eaa5413",
       "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53060223841",
@@ -11604,6 +11604,13 @@
         "Docs/Evidence/MacWindow82/Integrated/Main/Outcome.json",
         "Docs/Evidence/MacWindow82/Integrated/Main/HostedUI.json"
       ]
+    },
+    "windowsMath": {
+      "sourceCommit": "57a5dd70792b8e5e871339b8881d4f63889ddc78",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53064344861",
+      "checksPerAdapter": 377,
+      "directDLLChecks": 246,
+      "record": "Windows/Docs/Evidence/Window83/Numerics/MPC-Windows.zip"
     }
   }
 }

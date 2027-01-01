@@ -90,7 +90,13 @@ public struct ReleaseVersion: Codable, Sendable {
     }()
     public var marketingVersion: String { "\(major).\(minor).\(patch)" }
     public var semver: String { marketingVersion + (prerelease.isEmpty ? "" : "-" + prerelease.joined(separator: ".")) }
-    public var tag: String { "v" + semver }
+    public var tag: String {
+        #if os(Windows)
+        return "windows-v" + semver
+        #else
+        return "v" + semver
+        #endif
+    }
     public var buildNumber: String { String(build) }
     public var channel: UpdateChannel { prerelease.isEmpty ? .stable : .beta }
     public var displayName: String {
@@ -108,6 +114,24 @@ public struct ReleaseCandidate: Codable, Sendable {
 }
 
 public enum UpdateSelector {
+    /// Compare only the Windows tag namespace. Keep the original release URL
+    /// and require a canonical tag under this repository before offering it.
+    public static func newestWindows(_ releases: [ReleaseCandidate], installed: SemanticVersion,
+                                     channel: UpdateChannel) -> ReleaseCandidate? {
+        let root = "https://github.com/airanluo-dot/Axiom/releases/tag/"
+        let candidates = releases.compactMap { item -> ReleaseCandidate? in
+            guard item.tag.hasPrefix("windows-v"),
+                  item.url.absoluteString == root + item.tag else { return nil }
+            let tag = String(item.tag.dropFirst("windows-".count))
+            guard let version = try? SemanticVersion(tag), version.metadata.isEmpty,
+                  tag == "v" + version.description else { return nil }
+            return .init(tag: tag, prerelease: item.prerelease, url: item.url)
+        }
+        guard var selected = newest(candidates, installed: installed, channel: channel) else { return nil }
+        selected.tag = "windows-" + selected.tag
+        return selected
+    }
+
     public static func newest(_ releases: [ReleaseCandidate], installed: SemanticVersion, channel: UpdateChannel) -> ReleaseCandidate? {
         releases.compactMap { release -> (ReleaseCandidate, SemanticVersion)? in
             guard let version = try? SemanticVersion(release.tag), release.prerelease == version.isPrerelease,

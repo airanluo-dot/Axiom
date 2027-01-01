@@ -1,0 +1,35 @@
+{
+  "blocks" : [
+    {
+      "enabled" : true,
+      "id" : "AE38B59B-0B8C-4003-B837-2289ECF8D01C",
+      "kind" : "geometry",
+      "source" : "{\n  \"constraints\" : [\n\n  ],\n  \"nodes\" : [\n    {\n      \"construction\" : {\n        \"freePoint\" : {\n          \"_0\" : {\n            \"x\" : -3.5,\n            \"y\" : -2\n          }\n        }\n      },\n      \"id\" : \"B3DA9282-D34A-4156-B86B-682F1FF0C93B\",\n      \"label\" : \"A\"\n    },\n    {\n      \"construction\" : {\n        \"freePoint\" : {\n          \"_0\" : {\n            \"x\" : 3.5,\n            \"y\" : -2\n          }\n        }\n      },\n      \"id\" : \"11F5797E-F9BC-4B5B-921E-B9DCD27E3BA7\",\n      \"label\" : \"B\"\n    },\n    {\n      \"construction\" : {\n        \"freePoint\" : {\n          \"_0\" : {\n            \"x\" : 0.75,\n            \"y\" : 3.5\n          }\n        }\n      },\n      \"id\" : \"DCB82A80-D570-4754-B66F-2CB87F90D948\",\n      \"label\" : \"C\"\n    },\n    {\n      \"construction\" : {\n        \"polygon\" : {\n          \"_0\" : [\n            \"B3DA9282-D34A-4156-B86B-682F1FF0C93B\",\n            \"11F5797E-F9BC-4B5B-921E-B9DCD27E3BA7\",\n            \"DCB82A80-D570-4754-B66F-2CB87F90D948\"\n          ]\n        }\n      },\n      \"id\" : \"10F3F977-697D-46BB-8CFA-AA89C25838A7\",\n      \"label\" : \"D\"\n    },\n    {\n      \"construction\" : {\n        \"circumcircle\" : {\n          \"_0\" : \"B3DA9282-D34A-4156-B86B-682F1FF0C93B\",\n          \"_1\" : \"11F5797E-F9BC-4B5B-921E-B9DCD27E3BA7\",\n          \"_2\" : \"DCB82A80-D570-4754-B66F-2CB87F90D948\"\n        }\n      },\n      \"id\" : \"4A2EEA43-AE94-4A64-91B0-3ECFA9495E55\",\n      \"label\" : \"E\"\n    },\n    {\n      \"construction\" : {\n        \"midpoint\" : {\n          \"_0\" : \"B3DA9282-D34A-4156-B86B-682F1FF0C93B\",\n          \"_1\" : \"11F5797E-F9BC-4B5B-921E-B9DCD27E3BA7\"\n        }\n      },\n      \"id\" : \"B88E1A5B-21E7-4876-BD12-59D159295D7E\",\n      \"label\" : \"M\"\n    },\n    {\n      \"construction\" : {\n        \"segment\" : {\n          \"from\" : \"DCB82A80-D570-4754-B66F-2CB87F90D948\",\n          \"to\" : \"B88E1A5B-21E7-4876-BD12-59D159295D7E\"\n        }\n      },\n      \"id\" : \"59E35712-3ED4-492B-BD49-5955BAE3E1C1\",\n      \"label\" : \"G\"\n    }\n  ]\n}",
+      "style" : {
+        "color" : "#0A84FF",
+        "lineWidth" : 2,
+        "opacity" : 1
+      },
+      "title" : ""
+    }
+  ],
+  "id" : "2A73C39E-631E-411A-AF8C-2B73F5F45A34",
+  "mode" : "learning",
+  "revision" : "EA8D26AF-D60A-4FAA-9EF0-115B29153B51",
+  "schemaVersion" : 1,
+  "settings" : {
+    "angleMode" : "radians",
+    "precision" : 15,
+    "showGrid" : true,
+    "xMax" : 7,
+    "xMin" : -7,
+    "yMax" : 5.5,
+    "yMin" : -5.5,
+    "zMax" : 10,
+    "zMin" : -10
+  },
+  "title" : "三角形与外接圆",
+  "variables" : {
+
+  }
+}

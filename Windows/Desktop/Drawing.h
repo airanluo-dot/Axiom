@@ -72,6 +72,10 @@ struct Graph {
     std::vector<Hit> hits;
     std::vector<std::string> selectedNodes;
     std::optional<Hit> focus;
+    std::optional<Json> cameraPreview;
+    struct Edge { Point start,end; std::string id, node; };
+    std::vector<Edge> edges;
+    std::optional<Hit> geometryAt(Point p, float radius) const;
     bool showGrid=true;
     void draw(Surface&, Json const& state, bool spatial, bool showLabels=true);
     void grid(Surface&);
