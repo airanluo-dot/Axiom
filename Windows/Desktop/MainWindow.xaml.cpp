@@ -902,8 +902,8 @@ void MainWindow::keys() {
         if(drafting) {updating=true;editor(selected());updating=false;setTitle();}
         graph.selectedNodes.clear();graph.focus.reset();render();
     });
-    shortcut(Key::D,Mods::Control|Mods::Alt,[this]{setTheme(ux::ElementTheme::Dark);});
-    shortcut(Key::L,Mods::Control|Mods::Alt,[this]{setTheme(ux::ElementTheme::Light);});
+    shortcut(Key::D,Mods::Control|Mods::Shift,[this]{setTheme(ux::ElementTheme::Dark);});
+    shortcut(Key::L,Mods::Control|Mods::Shift,[this]{setTheme(ux::ElementTheme::Light);});
     shortcut(Key::F6,Mods::None,[this]{Source().Focus(ux::FocusState::Keyboard);});
 }
 void MainWindow::setTheme(ux::ElementTheme value) {

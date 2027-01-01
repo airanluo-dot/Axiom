@@ -103,3 +103,6 @@ TextChanged 延迟到属性设置返回后触发。改为比较控件的实际�
 
 更正提交边界：44ae6bc 仅记录前一轮失败证据，写入脚本语法错误导致代码与证据分开提交。
 实际改动在紧随其后的代码提交。仅 Windows/Docs 的记录变化不再触发桌面构建。
+
+[032843d 的编译记录](https://github.com/airanluo-dot/Axiom/actions/runs/53059895908) 发现新增配色快捷键使用了
+不存在的 VirtualKeyModifiers::Alt。改用 Ctrl+Shift+D 切换深色、Ctrl+Shift+L 切换浅色，同步键盘实测。

@@ -63,7 +63,7 @@ try {
     if ($process.MainWindowHandle) { Save-WindowImage $process.MainWindowHandle 'Intersections' }
     if (!$ready -or !$process.MainWindowHandle) { throw 'No ready Axiom desktop window' }
     if ($Destination.EndsWith('installed')) {
-        [System.Windows.Forms.SendKeys]::SendWait('^%d')
+        [System.Windows.Forms.SendKeys]::SendWait('^+d')
         Start-Sleep -Milliseconds 600
         if (!(Select-String -Path $env:AXIOM_DESKTOP_LOG -Pattern "$($process.Id) Theme 2")) { throw 'Dark keyboard command failed' }
         Save-WindowImage $process.MainWindowHandle 'Dark'
