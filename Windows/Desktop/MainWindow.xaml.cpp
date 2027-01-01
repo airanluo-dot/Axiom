@@ -471,8 +471,8 @@ void MainWindow::display() {
             slider.Minimum(number(data,"minimum")); slider.Maximum(number(data,"maximum"));
             slider.StepFrequency(number(data,"step")); slider.Value(number(data,"value"));
             Auto::SetName(slider,source);
-            slider.ValueChanged([this,id](auto&& control,auto&&){
-                if(!updating) request({{"op","slider"},{"id",id},{"value",control.Value()}},false);
+            slider.ValueChanged([this,id](auto&&,ui::Primitives::RangeBaseValueChangedEventArgs const& event){
+                if(!updating) request({{"op","slider"},{"id",id},{"value",event.NewValue()}},false);
             });
             content.Children().Append(slider);
         }

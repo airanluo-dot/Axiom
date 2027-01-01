@@ -83,3 +83,10 @@ Windows/Examples/prepare.py 生成的 5 份可编辑示例。窗口是否通过�
 保留本次 NuGet 解析出的直接与间接依赖、内容摘要及锁定模式。修正这两处和 GetCurrentTime 宏冲突。
 公式预览和行内排版读取 Swift 返回的 AST，以 DirectWrite 和 Direct2D 绘制根号、分数、上下标、矩阵和分段结构。
 源文本在可编辑的 TextBox 中保留，图像的辅助功能名称也包含原公式。
+
+[第二次 MSBuild](https://github.com/airanluo-dot/Axiom/actions/runs/53058705362) 已消除上一轮错误，
+发现 Windows SDK 的 small 宏与脚本字号函数重名，以及滑块发送者的静态类型为 IInspectable。
+已将字号函数改名，滑块取值改用 RangeBaseValueChangedEventArgs.NewValue。
+新增单用户 x64 MSI 构建和一次性 Windows 运行器的安装、逐文件摘要、启动、读写、卸载检查。
+安装路径为当前账户的 LocalAppData\Programs\Axiom，使用开始菜单和 .axiom 的打开方式列表，不强制更换默认应用。
+待实际 MSI 和窗口作业出结果。

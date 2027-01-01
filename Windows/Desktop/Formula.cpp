@@ -33,7 +33,7 @@ struct Box {
         paste(std::move(b),start,offset);
     }
 };
-float small(float em) { return std::max(10.5f,em*.74f); }
+float scriptSize(float em) { return std::max(10.5f,em*.74f); }
 std::wstring wide(std::string const& s) {return std::wstring(winrt::to_hstring(s));}
 std::wstring pretty(std::string const& token) {
     if(token=="*")return L"·";
@@ -159,7 +159,7 @@ public:
         if(kind=="symbol") {
             auto i=name.find('_');
             if(i!=std::string::npos && i && i+1<name.size())
-                return script(literal(pretty(name.substr(0,i)),em),literal(pretty(name.substr(i+1)),small(em)),em,true);
+                return script(literal(pretty(name.substr(0,i)),em),literal(pretty(name.substr(i+1)),scriptSize(em)),em,true);
             return literal(pretty(name),em);
         }
         if(kind=="unary") {
@@ -174,7 +174,7 @@ public:
             if(op=="/") return fraction(compose(l,std::max(11.f,em*.9f),0,depth+1),
                 compose(r,std::max(11.f,em*.9f),0,depth+1),em);
             auto b=compose(l,em,op=="^"?6:level,depth+1);
-            if(op=="^") b=script(std::move(b),compose(r,small(em),0,depth+1),em,false);
+            if(op=="^") b=script(std::move(b),compose(r,scriptSize(em),0,depth+1),em,false);
             else {
                 b.next(literal(pretty(op),em),em*.2f);
                 b.next(compose(r,em,level+(op=="-" || op=="%" || level==1),depth+1),em*.2f);

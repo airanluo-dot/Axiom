@@ -90,9 +90,18 @@ jobs:
       - name: Assemble the actual Windows window and offline engine
         shell: pwsh
         run: ./Windows/Build/Assemble.ps1
+      - name: Build a native per-user x64 MSI with an embedded offline cabinet
+        id: installer
+        shell: pwsh
+        run: ./Windows/Build/Installer.ps1
       - name: Launch in the interactive Windows session and capture the window
+        if: always() && !cancelled() && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
         shell: pwsh
         run: ./Windows/Tests/Window.ps1
+      - name: Install, hash every installed file, exercise the installed app and remove it
+        if: always() && !cancelled() && steps.installer.outcome == 'success'
+        shell: pwsh
+        run: ./Windows/Tests/Install.ps1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
