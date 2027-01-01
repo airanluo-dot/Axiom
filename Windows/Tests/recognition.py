@@ -72,8 +72,10 @@ def main():
     meta=json.loads(lock.read_bytes())
     strokes=(ROOT/'Docs/ValidationCases/HandwritingFraction.strokes.json').read_bytes()
     archive=ROOT/expected['sourceArchive']
-    if sha(archive.read_bytes())!=expected['sourceArchiveSHA256'] or sha(strokes)!='1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf':
-        raise ValueError('Original recognition evidence has changed')
+    if sha(archive.read_bytes())!=expected['sourceArchiveSHA256']:
+        raise ValueError('Original model probe archive changed: '+sha(archive.read_bytes()))
+    if sha(strokes)!='1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf':
+        raise ValueError(f'Original drawing changed: {len(strokes)} bytes, SHA256 {sha(strokes)}')
     results=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                  model=meta['revision'],installed=args.installed,checks=[],failures=[],passed=False)
     def save():

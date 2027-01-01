@@ -1,0 +1,6 @@
+# The native evidence and model lock are authenticated byte-for-byte on both
+# platforms. Never apply a checkout-dependent line ending conversion.
+Docs/ValidationCases/HandwritingFraction.strokes.json text eol=lf
+Windows/Build/Vision.lock.json text eol=lf
+Windows/Licenses/*.json text eol=lf
+ThirdParty/Licenses/*.txt text eol=lf

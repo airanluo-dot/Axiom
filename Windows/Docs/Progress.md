@@ -147,3 +147,10 @@ Windows 原图、手写和安装后验证以新作业为准，命令见 Windows/
 - 新功能提交前 Linux 端重新构建 axiom，50 次基础会话往返和工程 XML、工作流校验通过。先看
   [8e7aac5 的 Windows 识别作业](https://github.com/airanluo-dot/Axiom/actions/runs/53060790911)，
   再核对本次 UI 作业的编译、识别、安装、截图和保存结果。
+
+[8e7aac5 的 Windows 编译](https://github.com/airanluo-dot/Axiom/actions/runs/53060790911) 已产出
+[本地识别 DLL 和完整模型摘要](Evidence/Window83/RecognitionBuild/vision-files.json)，
+[用例前置检查失败](Evidence/Window83/RecognitionBuild/recognition.log)，尚未执行推理。
+同一 Windows 检出的模型锁摘要为 4a1b6267…，与 CRLF 转换精确一致。用 .gitattributes 固定笔迹和模型锁的 LF。
+在 Linux 强制 core.autocrlf=true 后用 git cat-file --filters 验证笔迹仍为 1d6d0394…，模型锁为 fab66793…。
+没有更改原始笔迹、预期公式和检查值。
