@@ -131,6 +131,10 @@ jobs:
         run: |
           & powershell.exe -NoProfile -STA -File Windows/Tests/Interaction.ps1 -Folder "$pwd\.windows\desktop\Release" -Destination "$pwd\.windows\reports\ui" *> .windows/reports/ui.log
           if ($LASTEXITCODE) { throw 'Window interaction failed' }
+      - name: Replay high precision, complex, list and scaling references with the real binaries
+        if: always() && !cancelled() && hashFiles('.windows/engine/axiom.exe') != ''
+        shell: pwsh
+        run: python -u Windows/Tests/references.py 2>&1 | Tee-Object .windows/reports/adapter-references.log
       - name: Retain the tested x64 cabinet and hashes for Windows 11
         if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
