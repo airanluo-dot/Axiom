@@ -93,6 +93,15 @@ jobs:
       - name: Assemble the actual Windows window and offline engine
         shell: pwsh
         run: ./Windows/Build/Assemble.ps1
+      - name: Compile the native document renderer with pinned libHaru and zlib
+        id: renderer
+        if: always() && !cancelled() && hashFiles('.windows/dependencies/json.hpp') != ''
+        shell: pwsh
+        run: ./Windows/Build/Render.ps1
+      - name: Check PNG, lossless PDF, multiple pages and shared 3D samples
+        if: always() && !cancelled() && steps.renderer.outcome == 'success' && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
+        shell: pwsh
+        run: python -u Windows/Tests/export.py 2>&1 | Tee-Object .windows/reports/render-test.log
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         if: always() && !cancelled()
         id: vision-cache

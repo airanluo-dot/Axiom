@@ -1,7 +1,6 @@
 #pragma once
+#include "Presentation.h"
 namespace studio {
-using Json = nlohmann::json;
-using Path = std::filesystem::path;
 using Reply = std::shared_ptr<Json const>;
 using Callback = std::function<void(Reply)>;
 
@@ -9,10 +8,6 @@ Path executable();
 std::wstring environment(wchar_t const* name);
 void diagnose(std::string const& message) noexcept;
 void newWindow(Path const& path = {});
-std::string text(Json const& item, char const* key, std::string fallback = {});
-double number(Json const& item, char const* key, double fallback = 0);
-bool flag(Json const& item, char const* key, bool fallback = false);
-Json const& member(Json const& item, char const* key);
 
 /// A single worker serializes a window's edits. Only the dispatcher touches
 /// XAML. The inheritable handles are limited to the three private streams.

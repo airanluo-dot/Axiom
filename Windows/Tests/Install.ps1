@@ -51,6 +51,8 @@ try {
     if ($LASTEXITCODE) { throw 'Installed CLI or MCP verification failed' }
     python.exe -u Windows/Tests/studio.py --bin "$installed\bin" --out "$reports\installed" 2>&1 | Tee-Object "$reports\installed\studio.log"
     if ($LASTEXITCODE) { throw 'Installed studio verification failed' }
+    python.exe -u Windows/Tests/export.py --bin "$installed\bin" --out "$reports\installed\exports" 2>&1 | Tee-Object "$reports\installed\exports.log"
+    if ($LASTEXITCODE) { throw 'Installed native PDF or PNG export failed' }
     python.exe -u Windows/Tests/recognition.py --bin "$installed\bin" --out "$reports\installed\vision" --installed 2>&1 | Tee-Object "$reports\installed\recognition.log"
     if ($LASTEXITCODE) { throw 'Installed formula recognition failed' }
     & "$PSScriptRoot\Window.ps1" -Folder $installed -Destination "$reports\installed"

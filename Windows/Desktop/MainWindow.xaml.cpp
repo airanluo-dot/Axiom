@@ -832,8 +832,8 @@ void MainWindow::exportAs(std::wstring ext) {
     auto target=choose(true,ext,value(state(),"title")+L"."+ext);
     if(target.empty()) return;
     if(_wcsicmp(target.extension().c_str(),(L"."+ext).c_str())!=0) {error(L"文件扩展名与格式不匹配。");return;}
-    if(ext==L"png") {
-        if (page==Page::Ink || page==Page::Calculate) { error(L"请先切换到图形视图。");return; }
+    if(ext==L"png" && page!=Page::Calculate) {
+        if (page==Page::Ink) { error(L"手写区可使用“导出笔迹”保存原始点。");return; }
         studio::Surface surface(graph.bounds.width,graph.bounds.height,std::max(2.f,raster()),theme());
         graph.draw(surface,state(),page==Page::Space);
         surface.save(target);
@@ -886,7 +886,7 @@ void MainWindow::menus() {
     addMenu(Files(),L"另存为…",[this]{save(true);},L"Ctrl+Shift+S");
     addMenu(Files(),L"导入到当前文档…",[this]{open(true);});
     ui::MenuFlyoutSubItem exports; exports.Text(L"导出");
-    for(auto const& ext:{L"json",L"md",L"tex",L"mathml",L"csv",L"tsv",L"svg",L"png"}) {
+    for(auto const& ext:{L"json",L"md",L"tex",L"mathml",L"csv",L"tsv",L"svg",L"png",L"pdf"}) {
         exports.Items().Append(item(std::wstring(L".")+ext,[this,ext]{exportAs(ext);}));
     }
     Files().Items().Append(exports);

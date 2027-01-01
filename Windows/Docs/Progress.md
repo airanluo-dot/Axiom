@@ -211,3 +211,17 @@ Windows 调用 GNU MPC 1.4.1 处理原 C 接口中的复数超越函数和非坐
 增加每个标记均在范围内的检查。保留 Mac 原始配置和原始失败截图。识别脚本把 Windows 的环境变量复制成了
 大小写敏感的字典，在取 SystemRoot 时报错，未进行推理。现从 os.environ 读取 SYSTEMROOT 后再设置最小 PATH。
 已在共享环境用真实程序重跑桌面会话和新的坐标断言。
+
+## Windows 文档输出
+
+新增 Windows/Export、CWindowsCanvas 与共享 PlotRendering 的 Windows 分支。WinUI 和文件输出共用
+Drawing.cpp、Formula.cpp、Swift AST、分段几何、网格和相机。文件写入仍由共享的 export 服务处理。
+[libHaru 2.4.6](https://github.com/libharu/libharu/releases/tag/v2.4.6) 和
+[zlib 1.4](https://github.com/madler/zlib/releases/tag/v1.4) 的源码和摘要见
+[Render.lock.json](../Build/Render.lock.json)。目前 PDF 为按页无损压缩的位图，不能直接选择公式或正文。
+单页 PNG 超出范围会提示改用 PDF。编辑时请保留 .axiom。内嵌 SVG 仍需先转为 PNG 才能加入 PDF。
+
+- Linux 用锁定源码构建了两个静态库。单独编译 Paper.cpp 输出双页文件，pdfinfo 检查为 2 页、PDF 1.3。
+  界面、Direct2D、Windows 成品输出另由 Windows/Tests/export.py 调用实际辅助程序验证。
+- 共享 CLI、MCP 各复核 377 个数学输入，通过。另一个直接编译的 Linux MPC 桥通过 246 项检查，
+  Linux 系统复数初等函数的实际回归为原生 140、ABI 11、CLI 140、MCP 140 全通过。

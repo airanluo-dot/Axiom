@@ -43,24 +43,6 @@ void newWindow(Path const& path) {
     CloseHandle(process.hProcess);
 }
 
-Json const& member(Json const& item, char const* key) {
-    static Json const empty;
-    auto found = item.find(key);
-    return found == item.end() ? empty : *found;
-}
-std::string text(Json const& item, char const* key, std::string fallback) {
-    auto const& value = member(item,key);
-    return value.is_string() ? value.get<std::string>() : fallback;
-}
-double number(Json const& item, char const* key, double fallback) {
-    auto const& value = member(item,key);
-    return value.is_number() ? value.get<double>() : fallback;
-}
-bool flag(Json const& item, char const* key, bool fallback) {
-    auto const& value = member(item,key);
-    return value.is_boolean() ? value.get<bool>() : fallback;
-}
-
 Engine::Engine(Microsoft::UI::Dispatching::DispatcherQueue const& queue) : dispatcher(queue) {
     start();
     worker = std::thread([this] { loop(); });

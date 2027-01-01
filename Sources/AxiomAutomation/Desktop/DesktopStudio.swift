@@ -96,7 +96,7 @@ package actor DesktopStudio {
         case "export":
             let destination = try a.string("path")
             let format = try a.string("format", default: URL(fileURLWithPath: destination).pathExtension).lowercased()
-            guard ["tex","latex","md","markdown","svg","mathml","mml","csv","tsv","json"].contains(format) else {
+            guard ["tex","latex","md","markdown","svg","mathml","mml","csv","tsv","json","pdf","png"].contains(format) else {
                 throw AutomationError.invalidArgument("Unknown export format")
             }
             var options: Arguments = ["document": try .from(doc), "destination": .string(destination),

@@ -47,3 +47,10 @@ runs locally with the CPU provider. Review each proposal before use.
 
 Repository and source: https://github.com/airanluo-dot/Axiom
 MSYS2 package sources: https://repo.msys2.org/mingw/sources/
+
+Document export
+---------------
+The native document renderer uses libHaru 2.4.6 and zlib 1.4. The exact
+archives are identified by bin\Licenses\Render.lock.json. Their licenses are
+included next to that file. The renderer stores losslessly compressed page
+images in PDF. Keep the original .axiom file for editing and structured data.

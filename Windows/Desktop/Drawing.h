@@ -54,7 +54,16 @@ public:
     void label(std::wstring const& text, Point p, float fontSize, uint32_t color, bool math=false, bool strong=false);
     void finish();
     void save(Path const& destination);
+    std::vector<uint8_t> rgb();
+    std::vector<uint8_t> png();
+    void drawBitmap(IWICBitmapSource* source,Rect frame);
+    void embed(Surface& source,Rect frame);
+    void encode(IStream* stream);
+    unsigned pixelWidth() const {return pixelsX;}
+    unsigned pixelHeight() const {return pixelsY;}
+#if !defined(AXIOM_RENDER_LIBRARY)
     winrt::Microsoft::UI::Xaml::Media::Imaging::WriteableBitmap image();
+#endif
 };
 
 struct Graph {

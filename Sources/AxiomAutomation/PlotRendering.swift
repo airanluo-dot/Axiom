@@ -356,6 +356,9 @@ public enum PlotRendering {
         CGImageDestinationAddImage(destination, image, nil)
         guard CGImageDestinationFinalize(destination) else { throw AutomationError.invalidArgument("PNG encoding failed") }
         return output as Data
+        #elseif os(Windows)
+        return try WindowsDocumentRenderer.render(format: format, document: document, expression: expression,
+                                                  bounds: bounds, selected: selected, mathModules: mathModules)
         #else
         throw AutomationError.notSupported("PNG/PDF rendering uses the native macOS Core Graphics runtime. SVG and editable exports are available in the portable core.")
         #endif

@@ -148,9 +148,13 @@ void Surface::save(Path const& path) {
     com_ptr<IWICStream> stream;
     check_hresult(images->CreateStream(stream.put()));
     check_hresult(stream->InitializeFromFilename(path.c_str(),GENERIC_WRITE));
+    encode(stream.get());
+}
+void Surface::encode(IStream* stream) {
+    finish();
     com_ptr<IWICBitmapEncoder> encoder;
     check_hresult(images->CreateEncoder(GUID_ContainerFormatPng,nullptr,encoder.put()));
-    check_hresult(encoder->Initialize(stream.get(),WICBitmapEncoderNoCache));
+    check_hresult(encoder->Initialize(stream,WICBitmapEncoderNoCache));
     com_ptr<IWICBitmapFrameEncode> frame;
     check_hresult(encoder->CreateNewFrame(frame.put(),nullptr));
     check_hresult(frame->Initialize(nullptr));
@@ -165,6 +169,39 @@ void Surface::save(Path const& path) {
     check_hresult(frame->Commit());
     check_hresult(encoder->Commit());
 }
+std::vector<uint8_t> Surface::png() {
+    com_ptr<IStream> stream;
+    check_hresult(CreateStreamOnHGlobal(nullptr,TRUE,stream.put()));
+    encode(stream.get());
+    STATSTG stat{};
+    check_hresult(stream->Stat(&stat,STATFLAG_NONAME));
+    if(stat.cbSize.QuadPart>512*1024*1024) throw std::length_error("Image exceeds the export size limit");
+    std::vector<uint8_t> result(static_cast<size_t>(stat.cbSize.QuadPart));
+    check_hresult(stream->Seek({},STREAM_SEEK_SET,nullptr));
+    ULONG n=0;
+    check_hresult(stream->Read(result.data(),static_cast<ULONG>(result.size()),&n));
+    if(n!=result.size()) throw std::runtime_error("Incomplete PNG stream");
+    return result;
+}
+std::vector<uint8_t> Surface::rgb() {
+    finish();
+    com_ptr<IWICFormatConverter> converter;
+    check_hresult(images->CreateFormatConverter(converter.put()));
+    check_hresult(converter->Initialize(bitmap.get(),GUID_WICPixelFormat24bppRGB,WICBitmapDitherTypeNone,nullptr,0,WICBitmapPaletteTypeCustom));
+    std::vector<uint8_t> out(pixelsX*pixelsY*3);
+    check_hresult(converter->CopyPixels(nullptr,3*pixelsX,static_cast<UINT>(out.size()),out.data()));
+    return out;
+}
+void Surface::drawBitmap(IWICBitmapSource* source,Rect frame) {
+    com_ptr<ID2D1Bitmap> image;
+    check_hresult(target->CreateBitmapFromWicBitmap(source,nullptr,image.put()));
+    target->DrawBitmap(image.get(),frame,1,D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+}
+void Surface::embed(Surface& source,Rect frame) {
+    source.finish();
+    drawBitmap(source.bitmap.get(),frame);
+}
+#if !defined(AXIOM_RENDER_LIBRARY)
 Microsoft::UI::Xaml::Media::Imaging::WriteableBitmap Surface::image() {
     finish();
     Microsoft::UI::Xaml::Media::Imaging::WriteableBitmap output(pixelsX,pixelsY);
@@ -173,6 +210,8 @@ Microsoft::UI::Xaml::Media::Imaging::WriteableBitmap Surface::image() {
     output.Invalidate();
     return output;
 }
+
+#endif
 
 Bounds Bounds::from(Json const& state,float w,float h) {
     auto const& s=member(state,"settings");

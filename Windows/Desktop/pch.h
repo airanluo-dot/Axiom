@@ -1,4 +1,7 @@
 #pragma once
+#if defined(AXIOM_RENDER_LIBRARY)
+#include "../Export/Native.h"
+#else
 #include <windows.h>
 #include <unknwn.h>
 #include <shellapi.h>
@@ -62,3 +65,4 @@
 #include <json.hpp>
 #include "Version.h"
 #include "Engine.h"
+#endif
