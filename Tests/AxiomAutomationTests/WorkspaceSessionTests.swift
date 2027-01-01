@@ -3,6 +3,33 @@ import AxiomDocument
 @testable import AxiomAutomation
 
 final class WorkspaceSessionTests: XCTestCase {
+    func testAnExternalEditWithoutANewRevisionDoesNotGetOverwritten() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent("跨端修改.axiom")
+        let registry = WorkspaceSessionRegistry(), store = DocumentStore()
+        let doc = try store.save(WorkspaceDocument(blocks: [.init(source: "1/3")]), to: file)
+        let session = try registry.open(doc, at: file)
+        _ = try registry.edit(session.id) { original in
+            var edited = original
+            edited.blocks[0].source = "2/3"
+            return edited
+        }
+        var external = doc
+        external.blocks[0].source = "3/4"
+        let bytes = try JSONEncoder().encode(external)
+        try bytes.write(to: file, options: .atomic)
+        XCTAssertThrowsError(try registry.save(session.id))
+        XCTAssertEqual(try Data(contentsOf: file), bytes)
+        XCTAssertTrue(try registry.get(session.id).dirty)
+        let copy = directory.appendingPathComponent("copy.axiom")
+        let saved = try registry.save(session.id, to: copy)
+        XCTAssertEqual(saved.document.blocks[0].source, "2/3")
+        try JSONEncoder().encode(saved.document).write(to: copy, options: .atomic)
+        XCTAssertNoThrow(try registry.save(session.id))
+        XCTAssertEqual(try Data(contentsOf: file), bytes)
+    }
+
     func testAgentSessionUsesRealUndoRedoAndDiskConflictDetection() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }

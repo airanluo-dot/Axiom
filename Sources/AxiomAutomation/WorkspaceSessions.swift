@@ -28,6 +28,7 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         var history: DocumentHistory
         var url: URL?
         var diskRevision: UUID?
+        var original: WorkspaceDocument?
         var timer: DispatchSourceTimer?
         var timerToken: UUID?
         var actionClock: WorkspaceActionClock?
@@ -72,7 +73,8 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
     public func open(_ document: WorkspaceDocument, at url: URL? = nil) throws -> WorkspaceSessionSnapshot {
         let valid = try document.validated()
         lock.lock(); defer { lock.unlock() }
-        let id = UUID(), entry = Entry(history: DocumentHistory(valid), url: url, diskRevision: url == nil ? nil : valid.revision)
+        let id = UUID(), entry = Entry(history: DocumentHistory(valid), url: url, diskRevision: url == nil ? nil : valid.revision,
+                                      original: url == nil ? nil : valid)
         entries[id] = entry
         return snapshot(id, entry)
     }
@@ -108,9 +110,10 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         var entry = try entry(id)
         guard let url = destination ?? entry.url else { throw AutomationError.invalidArgument("A new session needs a destination path to save") }
         let expected = expectedDiskRevision ?? (url == entry.url ? entry.diskRevision : nil)
-        let saved = try DocumentStore().save(entry.history.current, to: url, expectedRevision: expected)
+        let saved = try DocumentStore().save(entry.history.current, to: url, expectedRevision: expected,
+                                             original: url == entry.url ? entry.original : nil)
         entry.history.acknowledgeSave(revision: saved.revision)
-        entry.url = url; entry.diskRevision = saved.revision
+        entry.url = url; entry.diskRevision = saved.revision; entry.original = saved
         entries[id] = entry; return snapshot(id, entry)
     }
     public func close(_ id: UUID, discardUnsaved: Bool = false) throws {

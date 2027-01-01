@@ -133,7 +133,12 @@ def run(binary, output):
                 send('update',source='2^100')
                 w = send('save')
                 check(json.loads(saved.read_bytes())['blocks'][0]['source']=='2^100','Update existing document')
-                outside = {**json.loads(saved.read_bytes()),'revision':str(uuid.uuid4()).upper(),'title':'外部修改'}
+                baseline = json.loads(saved.read_bytes())
+                manually_edited = {**baseline,'title':'手工编辑，修订号未变'}
+                saved.write_text(json.dumps(manually_edited,ensure_ascii=False),encoding='utf-8')
+                send('save',fail=True)
+                check(json.loads(saved.read_bytes())==manually_edited, 'Same revision external edit was lost')
+                outside = {**baseline,'revision':str(uuid.uuid4()).upper(),'title':'外部修改'}
                 saved.write_text(json.dumps(outside, ensure_ascii=False),encoding='utf-8')
                 send('update',source='1/0')
                 send('save',fail=True)

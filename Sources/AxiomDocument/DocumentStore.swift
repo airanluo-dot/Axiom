@@ -85,28 +85,40 @@ public struct DocumentStore: Sendable {
     }
     /// Serializes cooperating process writers; expected revision protects against lost edits.
     @discardableResult public func save(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID? = nil) throws -> WorkspaceDocument {
+        try save(document, to: url, expectedRevision: expectedRevision, original: nil)
+    }
+
+    /// A long-lived session also holds the decoded version it opened. Check
+    /// it under the same writer lock in case an external text editor changed
+    /// the JSON without renewing the revision. Formatting alone is harmless.
+    package func save(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID?,
+                      original: WorkspaceDocument?) throws -> WorkspaceDocument {
         let parent = url.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
         #if os(macOS)
         var result: Result<WorkspaceDocument, Error>?
         var coordinationError: NSError?
         NSFileCoordinator().coordinate(writingItemAt: url, options: .forReplacing, error: &coordinationError) { coordinatedURL in
-            result = Result { try saveLocked(document, to: coordinatedURL, expectedRevision: expectedRevision) }
+            result = Result { try saveLocked(document, to: coordinatedURL, expectedRevision: expectedRevision, original: original) }
         }
         if let result { return try result.get() }
         throw coordinationError ?? NSError(domain: "Axiom.DocumentStore", code: 2, userInfo: [NSLocalizedDescriptionKey: "Document write was not coordinated"])
         #else
-        return try saveLocked(document, to: url, expectedRevision: expectedRevision)
+        return try saveLocked(document, to: url, expectedRevision: expectedRevision, original: original)
         #endif
     }
     /// The OS coordinator notifies native document presenters. The advisory lock also
     /// serializes command-line writers on systems without a file coordinator.
-    private func saveLocked(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID?) throws -> WorkspaceDocument {
+    private func saveLocked(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID?,
+                            original: WorkspaceDocument?) throws -> WorkspaceDocument {
         return try DocumentWriterLocks.withLocks(at: [url]) {
             if FileManager.default.fileExists(atPath: url.path) {
                 let existing = try DocumentCodec.decode(Data(contentsOf: url))
                 guard let expectedRevision else { throw DocumentError.exists(url.path) }
                 guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
+                if let original, original.revision == expectedRevision, existing != original {
+                    throw DocumentError.invalid("External changes detected without a revision change. Reload or save a separate copy.")
+                }
             } else if expectedRevision != nil { throw DocumentError.missing(url.path) }
             var saved = document; saved.revision = UUID()
             try DocumentCodec.encode(saved).write(to: url, options: .atomic)
