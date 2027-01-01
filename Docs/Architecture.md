@@ -16,6 +16,21 @@ algorithms.
 | AxiomVersion | The single release source and numerical SemVer/channel selection |
 | AxiomResources | Correct installed App/CLI/MCP resource roots, with SwiftPM fallback only for development products |
 | AxiomApp | SwiftUI document windows, AppKit editing, native graphics, accessibility and optional local explanations |
+| Windows/Desktop | C++/WinRT and WinUI 3. DirectWrite typesets Swift syntax trees. Direct2D projects retained curves and meshes. |
+| Windows/Vision | Windows Imaging Component decodes images. Direct2D rasterizes original ink. ONNX Runtime performs offline image-to-LaTeX inference. |
+
+## Native Windows client
+
+The [Windows client](../Windows/Docs/Progress.md) starts one private x64 `bin/axiom.exe studio` process per window.
+An explicit handle list confines its input and output streams. A worker dispatches ordered UTF-8 JSON requests and hands
+responses to the window's DispatcherQueue. Swift owns the WorkspaceSessionRegistry, including undo, animation, revisions
+and file conflicts. Only typed edit commands and presentation data cross this boundary. Opening a file does not start a timer.
+AxiomDocument stores the editable workspace. Display coordinates, bitmap pixels and triangles are never substituted for source.
+
+The same recognition entry points serve the native desktop, CLI and MCP. The Windows bridge resolves a bundled DLL beside
+the program. It loads verified model bytes locally, with new decoder state per input. A reviewed result can be stored in
+the existing DocumentAsset field with its unchanged model observation and corrected text. The portable stroke format
+preserves the original timestamped points and pressure. Windows handwriting does not claim a PencilKit transcription.
 
 ## Evaluation
 

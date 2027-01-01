@@ -11496,93 +11496,114 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 82,
-    "branch": "main",
-    "implementationParent": "aa996780c47ff9fe73211b6b4d58b71780bbf224",
-    "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
-    "verificationRecord": "Docs/Evidence/MacWindow82/Integrated/README.md",
-    "validation": "Prior proposal failed the two new geometry checks. After correction, 64 selected XCTest, 5 Swift Testing, full 1628 XCTest and 75 Swift Testing, both student file directions and statistical persistence 17/17 per interface passed on Linux.",
-    "ciStatus": "Build 82 verified. Both PR 7 and merged main Linux and native jobs succeeded after the initial main Mac runner allocation timeout. Verified all original UI and Finder cases, 12 visible layouts, 57 student and 246 statistical probes, 5 actual workspaces per helper per run. No physical device sign-off implied.",
-    "releaseStatus": "Build 79 remains public and immutable at v0.1.0-beta.1. Build 82 is the independently verified source correction without a new release.",
-    "previousSource": {
-      "implementationCommit": "37af388820bf66659d4b46559880b205f6a73965",
-      "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
-      "sourceTree": "feaab2b1922a45c903f572f778b31f3a82fddf65",
-      "ciStatus": "The hosted Mac retry passed packaging, math, offline and helper checks. Actual student canvas measured 532 by 322, below the original height of 350. No student document was saved. Finder did not run.",
-      "nativeRecords": [
-        "Docs/Evidence/MacWindow81/Integrated/PR7/SourceIndex.json",
-        "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json"
-      ],
-      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065",
-      "localReceipt": "Docs/Evidence/MacWindow81/Integrated/Cloud-verified81-Results.json"
+    "build": 83,
+    "branch": "codex/windows-11-x64-20270101",
+    "continuation": "Windows/Docs/Progress.md",
+    "implementationCommit": "1bd9800bc3c08bbb2bcd0cfbdd138d4288be04f8",
+    "sourceTree": "96ba229cde3d940b5e0c64e2ac19745036201bd9",
+    "verificationRecord": "Windows/Docs/Progress.md",
+    "validation": "Shared Linux checks passed for 1628 XCTest and 75 Swift Testing cases. Separate Windows x64 MSI install test passed on 3320f9a. Model integration and UI Automation need their own results.",
+    "ciStatus": "See component-specific runs. The first recognition test stopped before inference at a checkout digest mismatch.",
+    "windowsDesktop": {
+      "sourceCommit": "3320f9acdb3993c42876a34e94dd53b29eaa5413",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53060223841",
+      "evidence": "Windows/Docs/Evidence/Window83/Verified/installation.json",
+      "host": "Windows Server 2025 x64",
+      "modelBundled": false
     },
-    "continuation": "Docs/DevelopmentProgress.md",
+    "releaseStatus": "Windows x64 development branch. No Windows tag yet. Mac Build 79 remains public and unchanged.",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
-    "sourceIdentity": "Actual tested commit and tree are saved with each individual workflow or local receipt.",
-    "nativeUIFailureReadback": {
-      "record": "Docs/Evidence/NativeUIFailures-69-70/RootReadback.json",
-      "sourceSpecific": true,
-      "productChanged": false,
-      "productExecuted": false,
-      "build69Student": {
-        "passed": 1,
-        "failed": 1
-      },
-      "build70Student": {
-        "passed": 2,
-        "failed": 0
-      },
-      "finder": "failed on both original runs; activation target not yet diagnosed",
-      "physicalMacAcceptance": "pending"
-    },
-    "nativeFileManagement": {
-      "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
-      "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
-      "record": "Docs/Evidence/NativeFileManagementA69-Readback.json",
-      "nativeFileMethodsPassed": 31,
-      "fileOperationsPerHelper": 36,
-      "listingsPerHelper": 14,
-      "actualTrashOperations": 2,
-      "restoredSyntheticFiles": 2,
-      "integratedVerification": "not-run",
-      "physicalAcceptance": "pending"
-    },
-    "nativeRecognitionAndArcs": {
-      "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
-      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
-      "record": "Docs/Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json",
-      "nativeRecognitionMethods": 4,
-      "arcMethods": 27,
-      "wholeJobConclusion": "failure",
-      "physicalAcceptance": "pending",
-      "currentBuild76Validated": false
-    },
-    "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "featureAndPhysicalAcceptanceRequired": false,
-    "localReceipt": "Docs/Evidence/MacWindow82/Integrated/Cloud-verified82-Results.json",
-    "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
-    "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
-    "releaseID": 505694341,
-    "releaseTag": "v0.1.0-beta.1",
-    "releaseURL": "https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1",
-    "releasePublishedAt": "2026-12-31T18:15:55Z",
-    "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
-    "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
-    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/7",
-    "implementationCommit": "34d13b0be2ed769d8be80cd60d111564c839e440",
-    "mergedSource": "321c309bc895759cabbdd3b633520c6f2760d5fe",
-    "sourceTree": "03f11cc6a07414fb175982d533df81d812cbab76",
-    "verificationBranch": "codex/mac-verified-20270101",
-    "prMerge": "e504850736ed01f393d14f38b209519a9e0d337e",
-    "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53042135230",
-    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53033503537",
-    "nativeRecords": [
-      "Docs/Evidence/MacWindow82/Integrated/PR7/Outcome.json",
-      "Docs/Evidence/MacWindow82/Integrated/PR7/HostedUI.json",
-      "Docs/Evidence/MacWindow82/Integrated/Main/Outcome.json",
-      "Docs/Evidence/MacWindow82/Integrated/Main/HostedUI.json"
-    ]
+    "macOSCheckpoint": {
+      "build": 82,
+      "branch": "main",
+      "implementationParent": "aa996780c47ff9fe73211b6b4d58b71780bbf224",
+      "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+      "verificationRecord": "Docs/Evidence/MacWindow82/Integrated/README.md",
+      "validation": "Prior proposal failed the two new geometry checks. After correction, 64 selected XCTest, 5 Swift Testing, full 1628 XCTest and 75 Swift Testing, both student file directions and statistical persistence 17/17 per interface passed on Linux.",
+      "ciStatus": "Build 82 verified. Both PR 7 and merged main Linux and native jobs succeeded after the initial main Mac runner allocation timeout. Verified all original UI and Finder cases, 12 visible layouts, 57 student and 246 statistical probes, 5 actual workspaces per helper per run. No physical device sign-off implied.",
+      "releaseStatus": "Build 79 remains public and immutable at v0.1.0-beta.1. Build 82 is the independently verified source correction without a new release.",
+      "previousSource": {
+        "implementationCommit": "37af388820bf66659d4b46559880b205f6a73965",
+        "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
+        "sourceTree": "feaab2b1922a45c903f572f778b31f3a82fddf65",
+        "ciStatus": "The hosted Mac retry passed packaging, math, offline and helper checks. Actual student canvas measured 532 by 322, below the original height of 350. No student document was saved. Finder did not run.",
+        "nativeRecords": [
+          "Docs/Evidence/MacWindow81/Integrated/PR7/SourceIndex.json",
+          "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json"
+        ],
+        "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065",
+        "localReceipt": "Docs/Evidence/MacWindow81/Integrated/Cloud-verified81-Results.json"
+      },
+      "continuation": "Docs/DevelopmentProgress.md",
+      "publicationPolicy": "beta-trial",
+      "fullAcceptanceRequiredForTrial": false,
+      "sourceIdentity": "Actual tested commit and tree are saved with each individual workflow or local receipt.",
+      "nativeUIFailureReadback": {
+        "record": "Docs/Evidence/NativeUIFailures-69-70/RootReadback.json",
+        "sourceSpecific": true,
+        "productChanged": false,
+        "productExecuted": false,
+        "build69Student": {
+          "passed": 1,
+          "failed": 1
+        },
+        "build70Student": {
+          "passed": 2,
+          "failed": 0
+        },
+        "finder": "failed on both original runs; activation target not yet diagnosed",
+        "physicalMacAcceptance": "pending"
+      },
+      "nativeFileManagement": {
+        "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+        "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+        "record": "Docs/Evidence/NativeFileManagementA69-Readback.json",
+        "nativeFileMethodsPassed": 31,
+        "fileOperationsPerHelper": 36,
+        "listingsPerHelper": 14,
+        "actualTrashOperations": 2,
+        "restoredSyntheticFiles": 2,
+        "integratedVerification": "not-run",
+        "physicalAcceptance": "pending"
+      },
+      "nativeRecognitionAndArcs": {
+        "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
+        "record": "Docs/Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json",
+        "nativeRecognitionMethods": 4,
+        "arcMethods": 27,
+        "wholeJobConclusion": "failure",
+        "physicalAcceptance": "pending",
+        "currentBuild76Validated": false
+      },
+      "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
+      "featureAndPhysicalAcceptanceRequired": false,
+      "localReceipt": "Docs/Evidence/MacWindow82/Integrated/Cloud-verified82-Results.json",
+      "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
+      "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+      "releaseID": 505694341,
+      "releaseTag": "v0.1.0-beta.1",
+      "releaseURL": "https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1",
+      "releasePublishedAt": "2026-12-31T18:15:55Z",
+      "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
+      "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
+      "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
+      "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/7",
+      "implementationCommit": "34d13b0be2ed769d8be80cd60d111564c839e440",
+      "mergedSource": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+      "sourceTree": "03f11cc6a07414fb175982d533df81d812cbab76",
+      "verificationBranch": "codex/mac-verified-20270101",
+      "prMerge": "e504850736ed01f393d14f38b209519a9e0d337e",
+      "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53042135230",
+      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53033503537",
+      "nativeRecords": [
+        "Docs/Evidence/MacWindow82/Integrated/PR7/Outcome.json",
+        "Docs/Evidence/MacWindow82/Integrated/PR7/HostedUI.json",
+        "Docs/Evidence/MacWindow82/Integrated/Main/Outcome.json",
+        "Docs/Evidence/MacWindow82/Integrated/Main/HostedUI.json"
+      ]
+    }
   }
 }

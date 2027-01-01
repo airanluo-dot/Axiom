@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## Windows 11 x64 · Build 83
+
+当前开发分支为 `codex/windows-11-x64-20270101`，起点为 main 4c5e0af。
+详见[Windows 接续记录](../Windows/Docs/Progress.md)，包括实际运行器、依赖哈希、失败、复跑命令和原始屏幕截图。
+[3320f9a](https://github.com/airanluo-dot/Axiom/actions/runs/53060223841) 在 Windows Server 2025 x64
+完成了首个基础 MSI 的安装、367 份文件核对、启动、主题切换、缩窄窗口、正常退出与卸载。
+该结果不覆盖随后增加的模型、手写、图片和校正界面。尚未发布 Windows 包，Mac 公开版本保持不变。
+Windows 使用相同的 Swift 库、文档和两个辅助程序。原生 C++/WinRT 只实现 UI、绘制、系统输入和本地平台接口。
+当前重点为识别原件、实际窗口的编辑回读、Windows 11 兼容运行及跨端文件验证。不可沿用旧构建的测试结果。
+Linux 的 1bd9800 在 Swift 6.2 上执行了 1,628 项 XCTest 和 75 项 Swift Testing，全部通过。
+同步记录 Build 83 后，元数据检查和 16 个覆盖控制通过，358 项参考内容和 Mac 检查点均做过逐字段核对。
+
 ## Build 82 · 发布后修复已合入 main
 
 [321c309](https://github.com/airanluo-dot/Axiom/commit/321c309bc895759cabbdd3b633520c6f2760d5fe)
