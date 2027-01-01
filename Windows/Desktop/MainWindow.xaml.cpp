@@ -85,6 +85,8 @@ MainWindow::MainWindow() {
     SetWindowPos(hwnd,nullptr,mi.rcWork.left+(ww-w)/2,mi.rcWork.top+(wh-h)/2,w,h,SWP_NOZORDER|SWP_NOACTIVATE);
     Root().Loaded([this](auto&&,auto&&){ safe([this]{initialize();}); });
     AppWindow().Closing([this](auto&&,auto const& args){
+        diagnose("Close requested, drafts="+std::to_string(drafting)+", edited="+std::to_string(flag(state(),"dirty"))+
+                 ", pending="+std::to_string(outstanding));
         if (acceptingClose) return;
         if(outstanding>0) { args.Cancel(true); status(L"正在处理文档，请稍后关闭。"); return; }
         if(drafting || flag(state(),"dirty")) {
@@ -175,7 +177,7 @@ void MainWindow::request(Json intent,bool replaceEditor,std::function<void(Json 
         if(!self || !self->active) return;
         self->safe([&] {
             if(--self->outstanding==0) self->Busy().Visibility(V::Collapsed);
-            if(op=="preview" && self->editSerial!=serial) return;
+            if(op=="preview" && (self->editSerial!=serial || !self->drafting)) return;
             if(!flag(*reply,"ok")) {
                 auto message=value(member(*reply,"error"),"message");
                 if(op=="preview") {
@@ -197,6 +199,7 @@ void MainWindow::layout() {
     auto width=Root().ActualWidth(),height=Root().ActualHeight();
     if(width<1 || height<1) return;
     narrow=width<800;
+    diagnose("Size "+std::to_string(int(width))+"x"+std::to_string(int(height)));
     Quick().Visibility(width>790?V::Visible:V::Collapsed);
     Mode().Visibility(width>610?V::Visible:V::Collapsed);
     Degrees().Visibility(width>555?V::Visible:V::Collapsed);
@@ -245,7 +248,7 @@ void MainWindow::controls() {
     Kind().SelectedIndex(0);
     Kind().SelectionChanged([this](auto&&,auto&&){
         if(updating) return;
-        drafting=true; ++editSerial; setTitle();
+        updateDraft();
         int index=Kind().SelectedIndex();
         Source().AcceptsReturn(index==4 || index==5);
         Source().Focus(ux::FocusState::Programmatic);
@@ -254,9 +257,9 @@ void MainWindow::controls() {
     Source().TextCompositionEnded([this](auto&&,auto&&){ime=false; previewTimer.Start();});
     Source().TextChanged([this](auto&&,auto&&){
         if(updating) return;
-        drafting=true; ++editSerial; setTitle();
+        updateDraft();
         previewTimer.Stop();
-        if(!ime) previewTimer.Start();
+        if(!ime && drafting) previewTimer.Start();
     });
     Source().KeyDown([this](auto&&,input::KeyRoutedEventArgs const& args){
         if(ime || args.Key()!=Key::Enter || Source().AcceptsReturn()) return;
@@ -355,6 +358,17 @@ void MainWindow::show(Page value) {
     PlotButtons().Visibility(calc?V::Collapsed:V::Visible);
     CanvasImage().Visibility(calc?V::Collapsed:V::Visible);
     render();
+}
+void MainWindow::updateDraft() {
+    // WinUI can deliver TextChanged after the assignment has returned. Track
+    // an actual difference from the presented row, not the event itself.
+    auto index=Kind().SelectedIndex();
+    auto type=index>=0?kinds.at(index).first:initialKind;
+    bool changed=type!=initialKind || std::wstring_view(Source().Text())!=initialSource;
+    if(changed || drafting) ++editSerial;
+    drafting=changed;
+    if(!changed) PreviewScroll().Visibility(V::Collapsed);
+    setTitle();
 }
 void MainWindow::editor(Json const& row) {
     drafting=false; ++editSerial;
@@ -888,10 +902,13 @@ void MainWindow::keys() {
         if(drafting) {updating=true;editor(selected());updating=false;setTitle();}
         graph.selectedNodes.clear();graph.focus.reset();render();
     });
+    shortcut(Key::D,Mods::Control|Mods::Alt,[this]{setTheme(ux::ElementTheme::Dark);});
+    shortcut(Key::L,Mods::Control|Mods::Alt,[this]{setTheme(ux::ElementTheme::Light);});
     shortcut(Key::F6,Mods::None,[this]{Source().Focus(ux::FocusState::Keyboard);});
 }
 void MainWindow::setTheme(ux::ElementTheme value) {
     Root().RequestedTheme(value); display(); render();
+    diagnose("Theme "+std::to_string(static_cast<int>(value)));
 }
 void MainWindow::settings(bool bounds) {
     auto const& s=member(state(),"settings");

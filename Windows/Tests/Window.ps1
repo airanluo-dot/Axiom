@@ -18,6 +18,7 @@ public static class AxiomScreen {
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr handle,IntPtr insertAfter,int x,int y,int w,int h,uint flags);
     [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
     [DllImport("dwmapi.dll")] public static extern int DwmFlush();
+    [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr handle,int what,out RECT rect,int bytes);
 }
 '@
 [void][AxiomScreen]::SetThreadDpiAwarenessContext([IntPtr](-4))
@@ -26,7 +27,7 @@ function Save-WindowImage([IntPtr]$Handle,[string]$Name) {
     [void][AxiomScreen]::DwmFlush()
     Start-Sleep -Milliseconds 900
     $rect = New-Object AxiomScreen+RECT
-    if (![AxiomScreen]::GetWindowRect($Handle,[ref]$rect)) { throw "No HWND for $Name" }
+    if ([AxiomScreen]::DwmGetWindowAttribute($Handle,9,[ref]$rect,16) -ne 0 -and ![AxiomScreen]::GetWindowRect($Handle,[ref]$rect)) { throw "No HWND for $Name" }
     $width = $rect.right-$rect.left
     $height = $rect.bottom-$rect.top
     $bitmap = [System.Drawing.Bitmap]::new($width,$height)
@@ -61,7 +62,19 @@ try {
     $process.Refresh()
     if ($process.MainWindowHandle) { Save-WindowImage $process.MainWindowHandle 'Intersections' }
     if (!$ready -or !$process.MainWindowHandle) { throw 'No ready Axiom desktop window' }
-    if (!$process.CloseMainWindow() -or !$process.WaitForExit(12000)) { throw 'Window failed to close' }
+    if ($Destination.EndsWith('installed')) {
+        [System.Windows.Forms.SendKeys]::SendWait('^%d')
+        Start-Sleep -Milliseconds 600
+        if (!(Select-String -Path $env:AXIOM_DESKTOP_LOG -Pattern "$($process.Id) Theme 2")) { throw 'Dark keyboard command failed' }
+        Save-WindowImage $process.MainWindowHandle 'Dark'
+        [void][AxiomScreen]::SetWindowPos($process.MainWindowHandle,[IntPtr]::Zero,42,5,690,712,4)
+        Start-Sleep -Milliseconds 600
+        Save-WindowImage $process.MainWindowHandle 'Narrow'
+    }
+    if (!$process.CloseMainWindow() -or !$process.WaitForExit(12000)) {
+        Save-WindowImage $process.MainWindowHandle 'CloseFailure'
+        throw 'Window failed to close'
+    }
     if ($process.ExitCode -ne 0) { throw "Desktop exited $($process.ExitCode)" }
 } catch {
     $_ | Out-String | Set-Content "$Destination\window-error.txt"

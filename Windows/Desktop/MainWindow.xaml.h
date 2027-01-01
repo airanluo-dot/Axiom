@@ -45,6 +45,7 @@ private:
     void tool(std::string name);
     void render();
     void display();
+    void updateDraft();
     void editor(Json const& row);
     void load(Json const& state, bool replaceEditor);
     void add(std::string kind);

@@ -4,6 +4,7 @@ on:
     branches: [codex/windows-11-x64-20270101]
     paths:
       - 'Windows/**'
+      - '!Windows/Docs/**'
       - 'Sources/**'
       - 'Tests/**'
       - 'Package.swift'
