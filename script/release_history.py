@@ -28,14 +28,21 @@ def parse_tag(tag):
     return tuple(int(match[i]) for i in (1, 2, 3)), (int(match[4]) if match[4] else None)
 
 
-def canonical_tag(value):
+def platform_tag(tag):
+    if isinstance(tag, str) and tag.startswith("windows-v"):
+        return "windows", *parse_tag(tag[len("windows-"):])
+    return "macos", *parse_tag(tag)
+
+
+def canonical_tag(value, *, platform="macos"):
+    require(platform in ("macos", "windows"), "Unknown release platform")
     try:
         validated_source(value)
     except ValueError as error:
         raise ReleaseHistoryError(str(error)) from error
     pre = value["prerelease"]
     core = ".".join(str(value[k]) for k in ("major", "minor", "patch"))
-    return "v" + core + ("-beta." + pre[1] if pre else "")
+    return ("windows-v" if platform == "windows" else "v") + core + ("-beta." + pre[1] if pre else "")
 
 
 def decode_pages(text):
@@ -89,10 +96,10 @@ def published_time(value):
     return result
 
 
-def validate_history(candidate, tags, pages, source_versions):
+def validate_history(candidate, tags, pages, source_versions, *, platform="macos"):
     """Validate actual published versions, while treating existing tags as immutable."""
-    target = canonical_tag(candidate)
-    target_core, target_beta = parse_tag(target)
+    target = canonical_tag(candidate, platform=platform)
+    _, target_core, target_beta = platform_tag(target)
     require(isinstance(tags, (list, tuple, set)) and all(isinstance(t, str) for t in tags),
             "Invalid Git tag snapshot")
     records = release_records(pages)
@@ -106,25 +113,28 @@ def validate_history(candidate, tags, pages, source_versions):
         if release["draft"]:
             continue
         tag = release.get("tag_name")
-        core, beta = parse_tag(tag)
+        release_platform, core, beta = platform_tag(tag)
         require(tag not in seen, "Duplicate published tag in release snapshot: " + tag)
         seen.add(tag)
         require(release["prerelease"] == (beta is not None), "Release channel disagrees with its tag: " + tag)
         require(tag in tags, "Published release has no corresponding Git tag: " + tag)
         require(tag in source_versions, "Missing canonical Version.json at published tag: " + tag)
         old_version = source_versions[tag]
-        require(canonical_tag(old_version) == tag, "Published tag disagrees with its source version: " + tag)
-        published.append({"tag": tag, "core": core, "beta": beta,
+        require(canonical_tag(old_version, platform=release_platform) == tag, "Published tag disagrees with its source version: " + tag)
+        published.append({"tag": tag, "platform": release_platform, "core": core, "beta": beta,
                           "build": old_version["build"], "published": published_time(release.get("published_at"))})
     maximum_build = max((r["build"] for r in published), default=0)
     require(candidate["build"] > maximum_build, "Build number must exceed every previously published build")
-    same_core = [r for r in published if r["core"] == target_core]
+    # Both platforms share one increasing build counter. Compare Betas and
+    # notes within a platform so the first Windows build leaves Mac tags intact.
+    for_platform = [r for r in published if r["platform"] == platform]
+    same_core = [r for r in for_platform if r["core"] == target_core]
     if target_beta is not None:
         require(not any(r["beta"] is None for r in same_core), "A Beta cannot follow its version's Stable release")
         numbers = sorted(r["beta"] for r in same_core if r["beta"] is not None)
         require(numbers == list(range(1, len(numbers) + 1)), "Existing same-version Beta history is not contiguous")
         require(target_beta == len(numbers) + 1, "Beta sequence must advance by one; a new version starts at Beta 1")
-    same_channel = [r for r in published if (r["beta"] is not None) == (target_beta is not None)]
+    same_channel = [r for r in for_platform if (r["beta"] is not None) == (target_beta is not None)]
     previous = max(same_channel, key=lambda r: (r["published"], r["core"], r["beta"] or 0))["tag"] if same_channel else None
     return {
         "schemaVersion": 1, "target": target, "build": candidate["build"],
@@ -152,7 +162,7 @@ def git_output(root, *arguments):
     return result.stdout
 
 
-def inspect_repository_history(releases_path, *, root=ROOT, candidate=None):
+def inspect_repository_history(releases_path, *, root=ROOT, candidate=None, platform="macos"):
     """Read tag versions through Git, never infer old builds from tag text."""
     root = Path(root).resolve()
     candidate = json.loads((root/"Sources/AxiomVersion/Resources/Version.json").read_text()) if candidate is None else candidate
@@ -164,7 +174,7 @@ def inspect_repository_history(releases_path, *, root=ROOT, candidate=None):
         if item["draft"]:
             continue
         tag = item.get("tag_name")
-        parse_tag(tag)
+        platform_tag(tag)
         if tag not in tags:
             continue
         data = git_output(root, "show", "refs/tags/" + tag + ":Sources/AxiomVersion/Resources/Version.json")
@@ -172,7 +182,7 @@ def inspect_repository_history(releases_path, *, root=ROOT, candidate=None):
             source_versions[tag] = json.loads(data)
         except ValueError as error:
             raise ReleaseHistoryError("Invalid canonical version at " + tag) from error
-    report = validate_history(candidate, tags, records, source_versions)
+    report = validate_history(candidate, tags, records, source_versions, platform=platform)
     report["sourceCommit"] = git_output(root, "rev-parse", "HEAD").strip()
     report["releaseSnapshot"] = str(Path(releases_path).resolve())
     return report
@@ -181,12 +191,13 @@ def inspect_repository_history(releases_path, *, root=ROOT, candidate=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--releases", required=True, type=Path)
+    parser.add_argument("--platform", choices=("macos", "windows"), default="macos")
     parser.add_argument("--capture-from", help="Read all GitHub release pages for OWNER/REPO into --releases")
     parser.add_argument("--output", type=Path, default=ROOT/"artifacts/ReleaseHistoryValidation.json")
     args = parser.parse_args()
     if args.capture_from:
         capture_pages(args.capture_from, args.releases)
-    report = inspect_repository_history(args.releases)
+    report = inspect_repository_history(args.releases, platform=args.platform)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(report, ensure_ascii=False))

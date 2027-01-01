@@ -142,6 +142,7 @@ Check-Window 'EditReopen' {
     Open-Window ('"'+$sample+'"')
     Check-Points '(4, 6)'
     Save-WindowImage $script:app.MainWindowHandle 'RestoredReopened'
+    Copy-Item -LiteralPath $sample -Destination (Join-Path (Split-Path $Destination) 'Interop\UI.axiom')
     Close-Window
 }
 foreach($case in @('Waves','Distributions','Exact','Motion')) {

@@ -24,6 +24,8 @@ def check(value, message):
 def run(binary, output):
     sys.stdout.reconfigure(encoding='utf-8')
     output.mkdir(exist_ok=True, parents=True)
+    exchange = output/'Interop'
+    exchange.mkdir(exist_ok=True)
     log = {'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
            'system': sys.platform, 'sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
            'events': [], 'passed': False}
@@ -100,6 +102,7 @@ def run(binary, output):
                         w = send('undo')
                     dest = path/('副本 '+name)
                     send('save', path=str(dest))
+                    (exchange/name).write_bytes(dest.read_bytes())
                     saved = json.loads(dest.read_bytes())
                     check({**saved,'revision':original['revision']} == original, 'A document field was lost: '+name)
                     check(not send('open',path=str(dest))['dirty'], 'Saved file did not reopen')
@@ -139,6 +142,8 @@ def run(binary, output):
                 check([b['count'] for b in w['rows'][-1]['chart']['histogram']['bins']]==[1,2],'Histogram counts')
                 send('export',path='table.csv')
                 check('1,2' in (path/'table.csv').read_text(), 'CSV export')
+                send('save',path='Data.axiom')
+                (exchange/'Data.axiom').write_bytes((path/'Data.axiom').read_bytes())
                 send('export',path='document.md')
                 send('open',path='document.md',discard=True)
                 print('Edits, conflicts, undo, math, sliders, table and imports passed',flush=True)
@@ -152,6 +157,8 @@ def run(binary, output):
                 w = send('drag',node=ids[1],x=1,y=0)
                 circle = w['layers'][2]['lines'][0]
                 check(len(circle)>30 and all(abs(x*x+y*y-1)<1e-10 for x,y in zip(circle[::2],circle[1::2])),'Dependent circle')
+                send('save',path='Construction.axiom')
+                (exchange/'Construction.axiom').write_bytes((path/'Construction.axiom').read_bytes())
                 send('new',discard=True)
                 w = send('add',kind='plot3D',source='z=sin(x)*cos(y)')
                 layer = w['layers'][0]
@@ -162,6 +169,7 @@ def run(binary, output):
                 moved = send('orbit',dx=18,dy=-12,zoom=.9)
                 check(moved['layers']==w['layers'] and moved['camera']!=w['camera'],'Camera movement')
                 send('save',path='3D.axiom')
+                (exchange/'Camera.axiom').write_bytes((path/'3D.axiom').read_bytes())
                 check(send('open',path='3D.axiom')['camera']==moved['camera'],'Camera was not saved')
                 check(all((path/n).read_bytes()==b for n,b in originals.items()),'Mac originals changed')
                 print('Dynamic geometry and 3D mesh, orbit, save and reopen passed',flush=True)

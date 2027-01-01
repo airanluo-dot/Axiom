@@ -9,6 +9,8 @@ on:
       - 'Tests/**'
       - 'Package.swift'
       - 'script/version.py'
+      - 'script/release_history.py'
+      - '.gitattributes'
       - '.github/workflows/windows.yml'
       - 'ThirdParty/**'
   workflow_dispatch:
@@ -149,9 +151,41 @@ jobs:
           include-hidden-files: true
           retention-days: 14
 
+  mac-reader:
+    name: Open and edit Windows documents with the published Mac Build 79
+    needs: engine
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: Axiom-win-engine-${{ github.sha }}
+          path: .windows/from-windows
+      - name: Read the immutable ARM64 distribution and check its original digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .windows/mac-return
+          sw_vers > .windows/mac-return/platform.txt
+          test "$(uname -m)" = arm64
+          curl -fsSL --retry 3 -o .windows/mac.zip https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/Axiom-0.1.0-beta.1-macos-arm64.zip
+          echo 'ccc91fa882821ac44559900ff0f6a4a3397ee82f6d8c053d1241e20e5249067d  .windows/mac.zip' | shasum -a 256 --check
+          ditto -x -k .windows/mac.zip .windows/mac
+          codesign --verify --deep --strict .windows/mac/Axiom.app
+          python3 Windows/Tests/interop.py --bin .windows/mac/Axiom.app/Contents/Helpers --input .windows/from-windows/installed/Interop --output .windows/mac-return --build 79 2>&1 | tee .windows/mac-return/check.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: Axiom-win-mac79-${{ github.sha }}
+          path: .windows/mac-return
+          include-hidden-files: true
+          retention-days: 14
+
   windows11:
     name: Verify the same x64 MSI on Windows 11 Arm using Windows emulation
-    needs: engine
+    needs: [engine, mac-reader]
+    if: always() && !cancelled() && needs.engine.result == 'success'
     runs-on: windows-11-arm
     timeout-minutes: 45
     steps:
@@ -160,6 +194,11 @@ jobs:
         with:
           name: Axiom-win-msi-${{ github.sha }}
           path: .windows
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: needs.mac-reader.result == 'success'
+        with:
+          name: Axiom-win-mac79-${{ github.sha }}
+          path: .windows/mac-return
       - name: Confirm Windows 11, check source identity and use Windows Installer
         shell: pwsh
         run: |

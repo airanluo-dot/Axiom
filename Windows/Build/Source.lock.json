@@ -1,0 +1,68 @@
+{
+  "packages": {
+    "mingw-w64-gmp": {
+      "archive": "mingw-w64-gmp-6.3.0-3.src.tar.zst",
+      "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gmp-6.3.0-3.src.tar.zst",
+      "sha256": "b6c3b65a1d7139fd143b1bc5dd210e59cf5ec8b846692a044732bddfcfe24770",
+      "bytes": 2097857,
+      "pkgbuild_sha256": "13b4ba7895516d398b6d5be58a84a3710b58275febfdc274b0472f6f832e0c4f",
+      "packages": [
+        "mingw-w64-ucrt-x86_64-gmp"
+      ]
+    },
+    "mingw-w64-mpfr": {
+      "archive": "mingw-w64-mpfr-4.2.2-5.src.tar.zst",
+      "url": "https://repo.msys2.org/mingw/sources/mingw-w64-mpfr-4.2.2-5.src.tar.zst",
+      "sha256": "29769a8d022bca1bf2a0b51b5d54c256f0178864cc7c44dc652dfd8c9e8e6df3",
+      "bytes": 1509865,
+      "pkgbuild_sha256": "46d0947ffd8fe77b60f69b5e3400dd74c77299a59c3f8fdca245b3219f77659a",
+      "packages": [
+        "mingw-w64-ucrt-x86_64-mpfr"
+      ]
+    },
+    "mingw-w64-flint": {
+      "archive": "mingw-w64-flint-3.6.0-3.src.tar.zst",
+      "url": "https://repo.msys2.org/mingw/sources/mingw-w64-flint-3.6.0-3.src.tar.zst",
+      "sha256": "1b3f64da66a068e82abaa355850f88090eb7b74f6f2b2cc32acdf80c0478ee52",
+      "bytes": 6567587,
+      "pkgbuild_sha256": "5efa3adfd3534261c959e0f5267fbbec77ce625cb04f1a8d468429227a96ea1b",
+      "packages": [
+        "mingw-w64-ucrt-x86_64-flint"
+      ]
+    },
+    "mingw-w64-openblas": {
+      "archive": "mingw-w64-openblas-0.3.34-1.src.tar.zst",
+      "url": "https://repo.msys2.org/mingw/sources/mingw-w64-openblas-0.3.34-1.src.tar.zst",
+      "sha256": "a7f4bd8f36063b1058c9ce289e2b0fb7adfd870438996885408fd298da29abea",
+      "bytes": 23191477,
+      "pkgbuild_sha256": "aafb4f068d4a57875a8488317f33294bb40374bf83e28cb113e729cdd8426768",
+      "packages": [
+        "mingw-w64-ucrt-x86_64-openblas"
+      ]
+    },
+    "mingw-w64-gcc": {
+      "archive": "mingw-w64-gcc-16.2.0-9.src.tar.zst",
+      "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-9.src.tar.zst",
+      "sha256": "6792c1ac9ce1eced76344571f495713f02beb0df87a8eed50e779fdcfd4f211f",
+      "bytes": 107251427,
+      "pkgbuild_sha256": "14976d9a87ffd9edb7f0cf34c9c0de17d280ffa987422b2a055a8c8eb4b15f3b",
+      "packages": [
+        "mingw-w64-ucrt-x86_64-libgcc",
+        "mingw-w64-ucrt-x86_64-libgfortran",
+        "mingw-w64-ucrt-x86_64-libgomp",
+        "mingw-w64-ucrt-x86_64-libquadmath",
+        "mingw-w64-ucrt-x86_64-libstdc++"
+      ]
+    },
+    "mingw-w64-winpthreads-git": {
+      "archive": "mingw-w64-winpthreads-git-12.0.0.r747.g1a99f8514-1.src.tar.zst",
+      "url": "https://repo.msys2.org/mingw/sources/mingw-w64-winpthreads-git-12.0.0.r747.g1a99f8514-1.src.tar.zst",
+      "sha256": "28cbbe4f031c50f07f714c973c2c5cf8745ccdef12b79ef59a9d3f8a3d3f13a1",
+      "bytes": 50421565,
+      "pkgbuild_sha256": "405349dc4855169b7075756dc982586dcf150ea535ec46d9e835a756bb642d2d",
+      "packages": [
+        "mingw-w64-ucrt-x86_64-libwinpthread-git"
+      ]
+    }
+  }
+}

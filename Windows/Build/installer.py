@@ -16,6 +16,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'script'))
 from version import version
+from release_history import canonical_tag
 
 UPGRADE_CODE = '{9B21D719-5F22-4F62-9446-7A0EDCDF8D5B}'
 NAMESPACE = uuid.UUID(UPGRADE_CODE)
@@ -111,6 +112,7 @@ def build(folder,out,report):
     if not m.AMD64 or sys.version_info[:2]!=(3,12):
         raise ValueError('Build with the x64 Windows CPython 3.12 toolchain')
     v=version()
+    v['tag']=canonical_tag(v,platform='windows')
     if v['build']>65535 or max(v['major'],v['minor'])>255:
         raise ValueError('Version is outside the MSI range')
     files=payload(folder)

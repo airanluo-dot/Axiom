@@ -56,6 +56,11 @@ try {
     & "$PSScriptRoot\Window.ps1" -Folder $installed -Destination "$reports\installed"
     & powershell.exe -NoProfile -STA -File "$PSScriptRoot\Interaction.ps1" -Folder $installed -Destination "$reports\installed\ui" *> "$reports\installed\ui.log"
     if ($LASTEXITCODE) { throw 'Interactive UI Automation tests failed' }
+    if (Test-Path "$root\.windows\mac-return\Readback.json") {
+        python.exe Windows/Tests/interop.py --bin "$installed\bin" --input "$root\.windows\mac-return" --output "$reports\installed\windows-return" --build $meta.version.build *> "$reports\installed\exchange.log"
+        if ($LASTEXITCODE) { throw 'Reopening the edited Mac documents failed' }
+        $result.macReadback = $true
+    }
     $result.launched = $true
     Save-InstallState
 } catch {

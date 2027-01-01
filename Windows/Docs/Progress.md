@@ -154,3 +154,15 @@ Windows 原图、手写和安装后验证以新作业为准，命令见 Windows/
 同一 Windows 检出的模型锁摘要为 4a1b6267…，与 CRLF 转换精确一致。用 .gitattributes 固定笔迹和模型锁的 LF。
 在 Linux 强制 core.autocrlf=true 后用 git cat-file --filters 验证笔迹仍为 1d6d0394…，模型锁为 fab66793…。
 没有更改原始笔迹、预期公式和检查值。
+
+## 发行元数据、源码和互通验证
+
+- Windows 发布标签采用 windows-v0.1.0-beta.1。保留现有 Mac 标签。各自比较同平台同渠道记录，
+  构建号必须超过两平台所有已发布版本。18 个版本历史控制通过，实际只读查询确认当前公开记录只有 Build 79。
+- 验证 [Source.lock.json](../Build/Source.lock.json) 的 6 个 MSYS2 源码包中的 PKGBUILD 与已使用 10 个二进制包
+  内 .BUILDINFO 记录的 SHA256 一致，另附 SymEngine 源码。Windows/Build/sources.py 创建独立的 MathSources.zip，
+  读回每项核对 SHA256。安装目录附 Swift、数值依赖及模型许可与替换说明。
+- Windows/Tests/interop.py 用两个实际程序检查打开、重命名、保存和只读重开。9 份测试输入在 Linux 做过协议自检。
+  正式 Windows 作业以安装后实际保存的 UI、曲线、相机、统计、滑块和几何文件为输入。
+  Mac 作业只读下载原版 Build 79、校验原 ZIP 与应用签名，用已发布 CLI/MCP 编辑回存。
+  Windows 11 作业再用同一 x64 MSI 的程序打开 Mac 写回件。不得把本地自检当成操作系统之间的实测。

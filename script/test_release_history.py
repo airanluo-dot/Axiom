@@ -32,6 +32,36 @@ class ReleaseHistoryTests(unittest.TestCase):
         records = [published(tag,value,when) for tag,value,when in entries]
         return validate_history(candidate, tags, [records], versions)
 
+    def test_windows_and_mac_keep_distinct_tags_and_same_platform_baselines(self):
+        old = source(build=79)
+        mac, pc = "v0.1.0-beta.1", "windows-v0.1.0-beta.1"
+        first = validate_history(source(build=83), [mac], [published(mac, old)],
+                                 {mac:old}, platform="windows")
+        self.assertEqual(first["target"], pc)
+        self.assertEqual(first["notesComparisonBase"], "initial")
+        versions = {mac:old, pc:source(build=83)}
+        data = [published(k,v) for k,v in versions.items()]
+        for target,platform in ((pc,"windows"),(mac,"macos")):
+            report = validate_history(source(beta=2,build=84), list(versions), data,
+                                      versions, platform=platform)
+            self.assertEqual(report["notesComparisonBase"],target)
+            self.assertEqual(report["maximumPublishedBuild"],83)
+            with self.assertRaisesRegex(ReleaseHistoryError,"must exceed"):
+                validate_history(source(beta=2,build=83), list(versions), data,
+                                 versions, platform=platform)
+        with self.assertRaisesRegex(ReleaseHistoryError,"cannot be reused"):
+            validate_history(source(build=84),list(versions),data,versions,platform="windows")
+        with self.assertRaisesRegex(ReleaseHistoryError,"disagrees"):
+            validate_history(source(beta=2,build=84),list(versions),data,
+                             {**versions,pc:source(beta=2,build=83)})
+
+    def test_reject_ambiguous_platform_names(self):
+        for tag in ("win-v0.1.0","windows-0.1.0","windows-windows-v0.1.0","windows-v0.1.0-beta.0"):
+            with self.subTest(tag=tag),self.assertRaises(ReleaseHistoryError):
+                validate_history(source(build=83),[tag],[published(tag,source())],{tag:source()})
+        with self.assertRaisesRegex(ReleaseHistoryError,"Unknown release platform"):
+            canonical_tag(source(),platform="x64")
+
     def test_first_beta_is_one_and_has_an_initial_baseline(self):
         result = self.check(source(build=1))
         self.assertEqual(result["notesComparisonBase"], "initial")
