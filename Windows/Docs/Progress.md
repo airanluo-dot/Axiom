@@ -90,3 +90,13 @@ Windows/Examples/prepare.py 生成的 5 份可编辑示例。窗口是否通过�
 新增单用户 x64 MSI 构建和一次性 Windows 运行器的安装、逐文件摘要、启动、读写、卸载检查。
 安装路径为当前账户的 LocalAppData\Programs\Axiom，使用开始菜单和 .axiom 的打开方式列表，不强制更换默认应用。
 待实际 MSI 和窗口作业出结果。
+
+## 首次桌面启动与关闭缺陷
+
+[eebb3e1 的真实 Windows 运行](https://github.com/airanluo-dot/Axiom/actions/runs/53059072680) 成功编译
+[WinUI x64 程序](Evidence/Window83/desktop.json)、构建 MSI，安装到当前用户，并核对
+[367 份文件、快捷方式、打开方式与卸载](Evidence/Window83/installation.json)。
+安装前和安装后均返回两条曲线和两个正确交点，随后关闭超时，整体检查失败。记录里的 launched 只有正常退出后才写 true。
+[窗口记录](Evidence/Window83/window.log) 显示没有人工输入却执行了 preview，标题也有未保存标记。
+TextChanged 延迟到属性设置返回后触发。改为比较控件的实际输入及类型与最后一次展示的源文本。
+下一轮直接检查正常退出，额外通过系统键盘切换深色和缩小原窗口，采集 DWM 可见窗口边界内的真实屏幕内容。
