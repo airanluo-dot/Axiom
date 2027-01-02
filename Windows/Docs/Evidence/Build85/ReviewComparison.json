@@ -1,0 +1,311 @@
+{
+  "scope": "Build 84 installed review failure compared with the completed Build 85 installed diagnostics; the historical underlying cause is unresolved.",
+  "build84": {
+    "commit": "a00e5bd0ab1fe519a715456177d13bf3c46e41b1",
+    "runID": 53067073946,
+    "jobID": 164325577818,
+    "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53067073946/job/164325577818",
+    "artifact": {
+      "id": 18372798816,
+      "bytes": 1717291,
+      "sha256": "b7d9b8572587b22292cd258f1ee46f6ec74e251a5f99f5d73a39912ac4e01ad3"
+    },
+    "recognitionReport": "installed/vision/Recognition.json",
+    "installedChecks": {
+      "total": 9,
+      "failed": 1
+    },
+    "failure": {
+      "check": "studio review, correction and evidence",
+      "detail": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+    },
+    "logTimes": {
+      "lastPrecedingDrawingResultUTC": "2027-01-01T01:30:21.0217943Z",
+      "failureUTC": "2027-01-01T01:33:40.5359989Z",
+      "gapSeconds": 199.5142046
+    },
+    "originalGuardSeconds": 200,
+    "missingFailureEvidence": [
+      "active command",
+      "raw response bytes",
+      "stderr",
+      "process exit code",
+      "guard-fired record",
+      "per-command timings",
+      "process CPU and memory",
+      "host available memory",
+      "crash or Windows event logs"
+    ],
+    "precedingInstalledBatch": {
+      "path": "installed/vision/studio.json",
+      "note": "Successful separate subprocess.run invocation; these are not the failed review process timings.",
+      "results": [
+        {
+          "input": "swiftmath-fraction",
+          "modelLoadMilliseconds": 2001.2618,
+          "encoderMilliseconds": 3309.8521,
+          "elapsedMilliseconds": 5506.5013
+        },
+        {
+          "input": "drawing",
+          "modelLoadMilliseconds": 0.004,
+          "encoderMilliseconds": 3332.4338,
+          "elapsedMilliseconds": 3497.1769
+        }
+      ]
+    },
+    "warning": "installed/studio-stderr.log belongs to an earlier successful studio.py process; it is not the failed review stderr."
+  },
+  "build85": {
+    "commit": "10c6e06f08e0a13b44e702c32a72dfeb7b549093",
+    "tree": "6fbb1cb2efbc8173f79afe0e4de8898d651a2825",
+    "runID": 53272392420,
+    "jobID": 164975916124,
+    "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53272392420/job/164975916124",
+    "artifact": {
+      "id": 18456730841,
+      "bytes": 2388965,
+      "sha256": "71c152c2c1eecf6b5ab8fc7fe2f7ee041a524995bf18c207984b1c215c2715f9"
+    },
+    "msi": {
+      "artifactID": 18455349236,
+      "name": "Axiom-0.1.0-beta.1-Windows-x64-85.msi",
+      "bytes": 801030144,
+      "sha256": "768ef21278a80015aa8ae0ad68ecbdea12eb70043b9cb55df68096da7694a140"
+    },
+    "installedHelperSHA256": "0d2ba3ef3ee6c09855145ef2e12fbcb09c10a311da1b547007ab4b96d6ae7df5",
+    "cases": [
+      {
+        "name": "inheritedPathDelayedPipe",
+        "path": "installed/diagnostic-vision/review-probe",
+        "environment": "inherited",
+        "stderrMode": "delayed-pipe-reader",
+        "sessionTimeoutSeconds": 200,
+        "passed": true,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "elapsedMilliseconds": 6318.994,
+        "commands": [
+          {
+            "index": 1,
+            "op": "recognize",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 6036.299,
+            "responseBytes": 8098
+          },
+          {
+            "index": 2,
+            "op": "adopt",
+            "expectedOK": false,
+            "classification": "response",
+            "elapsedMilliseconds": 4.51,
+            "responseBytes": 131
+          },
+          {
+            "index": 3,
+            "op": "adopt",
+            "expectedOK": false,
+            "classification": "response",
+            "elapsedMilliseconds": 4.429,
+            "responseBytes": 127
+          },
+          {
+            "index": 4,
+            "op": "state",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 10.019,
+            "responseBytes": 736
+          },
+          {
+            "index": 5,
+            "op": "adopt",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 10.099,
+            "responseBytes": 1246
+          },
+          {
+            "index": 6,
+            "op": "adopt",
+            "expectedOK": false,
+            "classification": "response",
+            "elapsedMilliseconds": 4.034,
+            "responseBytes": 127
+          },
+          {
+            "index": 7,
+            "op": "save",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 16.886,
+            "responseBytes": 1340
+          },
+          {
+            "index": 8,
+            "op": "open",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 13.01,
+            "responseBytes": 1341
+          },
+          {
+            "index": 9,
+            "op": "tool",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 9.214,
+            "responseBytes": 110
+          }
+        ],
+        "modelTimings": {
+          "modelLoadMilliseconds": 2161.7286,
+          "encoderMilliseconds": 3629.4947,
+          "preprocessingMilliseconds": 37.971,
+          "elapsedMilliseconds": 5990.9533
+        },
+        "stderrResume": {
+          "milliseconds": 6196.375,
+          "requestedDelaySeconds": 20,
+          "releasedForShutdown": true,
+          "bufferedBytes": 0,
+          "processExit": null,
+          "command": null,
+          "phase": null
+        }
+      },
+      {
+        "name": "minimalPathFileStderr",
+        "path": "installed/vision/review",
+        "environment": "installed-minimal-path",
+        "stderrMode": "file",
+        "sessionTimeoutSeconds": 200,
+        "passed": true,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "elapsedMilliseconds": 36220.98,
+        "commands": [
+          {
+            "index": 1,
+            "op": "recognize",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 35897.1,
+            "responseBytes": 8114
+          },
+          {
+            "index": 2,
+            "op": "adopt",
+            "expectedOK": false,
+            "classification": "response",
+            "elapsedMilliseconds": 6.921,
+            "responseBytes": 131
+          },
+          {
+            "index": 3,
+            "op": "adopt",
+            "expectedOK": false,
+            "classification": "response",
+            "elapsedMilliseconds": 3.654,
+            "responseBytes": 127
+          },
+          {
+            "index": 4,
+            "op": "state",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 17.985,
+            "responseBytes": 736
+          },
+          {
+            "index": 5,
+            "op": "adopt",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 17.76,
+            "responseBytes": 1246
+          },
+          {
+            "index": 6,
+            "op": "adopt",
+            "expectedOK": false,
+            "classification": "response",
+            "elapsedMilliseconds": 4.454,
+            "responseBytes": 127
+          },
+          {
+            "index": 7,
+            "op": "save",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 29.599,
+            "responseBytes": 1334
+          },
+          {
+            "index": 8,
+            "op": "open",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 29.899,
+            "responseBytes": 1335
+          },
+          {
+            "index": 9,
+            "op": "tool",
+            "expectedOK": true,
+            "classification": "response",
+            "elapsedMilliseconds": 9.207,
+            "responseBytes": 110
+          }
+        ],
+        "modelTimings": {
+          "modelLoadMilliseconds": 31966.1205,
+          "encoderMilliseconds": 3654.1517,
+          "preprocessingMilliseconds": 36.3642,
+          "elapsedMilliseconds": 35846.9707
+        }
+      }
+    ],
+    "confirmedDocument": {
+      "path": "installed/Interop/InkEdited.axiom",
+      "sha256": "c9051a0c59759786ab637a0e47507ab9c51da92f45f24673093c788b0380bd41",
+      "originalExact": "2/3",
+      "confirmedCorrection": "2/4",
+      "correctedExact": "1/2",
+      "reopenedExact": "1/2",
+      "originalDrawingAndReceiptPreserved": true,
+      "installedWindowReadout": "1/2",
+      "fileDigestUnchangedAfterWindow": true,
+      "windowEvidence": [
+        "installed/ui/UI.json",
+        "installed/ui/InkEditedReopened.png"
+      ]
+    }
+  },
+  "environment": {
+    "os": "Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "architecture": "native AMD64/x64",
+    "cores": 4,
+    "memoryGiB": 16,
+    "python": "3.12.10",
+    "display": "1024 x 768",
+    "userRazerWindows11Tested": false
+  },
+  "conclusions": [
+    "The roughly 200-second historical gap is consistent with the original watchdog. A JSONDecodeError at character zero alone does not prove an empty response, a kill, or a particular blocking operation.",
+    "Build 85 did not reproduce the historical failure. Both real review processes completed with exit code zero and zero stderr bytes.",
+    "The delayed-pipe probe completed before its planned 20-second drain. It released stderr for shutdown, with zero bytes available and no active request, so this success did not depend on relieving stderr backpressure.",
+    "The slower normal review spent about 32 seconds inside recorded model load/init; its total recognition time was about 36 seconds. The reason for this slower initialization is not established.",
+    "Artificial full-pipe regressions establish the channel mechanism and its mitigation only; they cannot establish the cause of the historical Build 84 failure.",
+    "The model, token and ONNX Runtime payload digests match across Builds 84 and 85; newly built application binaries are not claimed byte-identical.",
+    "Model time-budget checks do not interrupt an in-progress model initialization or native inference call. The external 200-second session watchdog remains the hard process boundary; this code limitation does not locate the historical hang."
+  ],
+  "followup": {
+    "status": "prepared, not yet executed",
+    "workflow": ".github/workflows/windows-review-diagnostic.yml",
+    "script": ".github/scripts/diagnose_windows_review.py",
+    "plan": "Reuse the exact verified Build 85 MSI. Replay the immutable Build 84 eight-command review twice in new processes with inherited PATH and stderr unconsumed throughout the session, the same 200-second guard, one-second non-consuming pipe/CPU/memory snapshots, then run the current minimal-PATH file-stderr control. Always preserve reports and uninstall."
+  }
+}

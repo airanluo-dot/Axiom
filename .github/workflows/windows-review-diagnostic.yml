@@ -1,0 +1,45 @@
+name: Axiom Windows review diagnosis
+on:
+  push:
+    branches: [codex/windows-11-x64-20270101]
+    paths:
+      - '.github/scripts/diagnose_windows_review.py'
+      - '.github/workflows/windows-review-diagnostic.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original-review:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Read the immutable review and the candidate source identity
+        shell: pwsh
+        run: |
+          git fetch --no-tags --depth=1 origin a00e5bd0ab1fe519a715456177d13bf3c46e41b1 10c6e06f08e0a13b44e702c32a72dfeb7b549093
+          if ($LASTEXITCODE) { throw 'Could not read original source commits' }
+          New-Item -ItemType Directory -Force .review-diagnostic/reports | Out-Null
+          python -u .github/scripts/diagnose_windows_review.py --check
+          if ($LASTEXITCODE) { throw 'Original review or diagnostic ABI check failed' }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: Axiom-win-msi-10c6e06f08e0a13b44e702c32a72dfeb7b549093
+          run-id: 53272392420
+          github-token: ${{ github.token }}
+          path: .review-diagnostic/package
+      - name: Install the verified MSI and replay the original review twice
+        shell: pwsh
+        run: |
+          python -u .github/scripts/diagnose_windows_review.py 2>&1 | Tee-Object .review-diagnostic/reports/diagnostic.log
+          if ($LASTEXITCODE) { throw 'Review diagnosis recorded a failure; preserve the original evidence' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: Axiom-Windows-Review-Diagnostic-${{ github.run_id }}
+          path: .review-diagnostic/reports/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
