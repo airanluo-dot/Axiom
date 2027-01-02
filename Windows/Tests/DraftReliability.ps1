@@ -32,14 +32,6 @@ function Apply-Current {
 function Binary64-Hex($Value) {
     [BitConverter]::DoubleToInt64Bits([double]$Value).ToString('X16')
 }
-function Find-NativePrompt([string]$Text) {
-    $condition=[System.Windows.Automation.AndCondition]::new(
-        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id),
-        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'#32770'))
-    foreach($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)) {
-        if(!$window.Current.IsOffscreen -and $window.Current.IsEnabled -and (Find-Control $Text -Name -Within $window -Optional)){return $window}
-    }
-}
 function Wait-SaveOnClose {
     $choice=@{prompt=$null;exited=$false;exitCode=$null}
     Wait-For {
@@ -64,9 +56,10 @@ Scenario 'TableDraftActions' {
     Summary-Dialog
     Field '列号' '0'
     Click (Find-Control '确定' -Name)
-    Wait-For {Find-Control '1' -Optional} 'An invalid table column was not rejected'
-    Click (Find-Control '1')
-    Record 'Invalid table column keeps the unapplied draft' ((Normalize-Text (Text-Value 'MathInput'))-ceq $draft -and (Read-Document $document).blocks[0].table.rows[2][0]-eq '3') @{}
+    $rejection=@{notice=$null}
+    Wait-For {$rejection.notice=Find-NativeNotice;[bool]$rejection.notice} 'An invalid table column was not rejected'
+    Click $rejection.notice.button
+    Record 'Invalid table column keeps the unapplied draft' ((Normalize-Text (Text-Value 'MathInput'))-ceq $draft -and (Read-Document $document).blocks[0].table.rows[2][0]-eq '3') @{message=$rejection.notice.message}
     Summary-Dialog
     Click (Find-Control '确定' -Name)
     $summary=Summary-Text
@@ -92,9 +85,10 @@ Scenario 'TableDraftActions' {
     Menu '工具' '表格 · 直方图'
     Field '列号' '15.9'
     Click (Find-Control '确定' -Name)
-    Wait-For {Find-Control '1' -Optional} 'A fractional column index was not rejected'
-    Click (Find-Control '1')
-    Record 'Invalid histogram input does not swallow the table draft' ((Normalize-Text (Text-Value 'MathInput'))-ceq $draft) @{}
+    $rejection=@{notice=$null}
+    Wait-For {$rejection.notice=Find-NativeNotice;[bool]$rejection.notice} 'A fractional column index was not rejected'
+    Click $rejection.notice.button
+    Record 'Invalid histogram input does not swallow the table draft' ((Normalize-Text (Text-Value 'MathInput'))-ceq $draft) @{message=$rejection.notice.message}
     $old=Operation-Count 'chart'
     Menu '工具' '表格 · 直方图'
     Field '列号' '1';Field '组距' '1'
@@ -245,7 +239,11 @@ Scenario 'PendingApplySelectionAndStatistics' {
         outcome=$outcome;earlyForm=$earlyLabel;toolRequests=(Operation-Count 'tool')-$tools;expectedAMean=4;wrongBMean=92}
     Save-WindowImage $script:app.MainWindowHandle 'PendingTableToolOutcome'
     if($outcome.kind-eq 'result'){Close-Report}
-    if($outcome.kind-eq 'cancelled'){Click (Find-Control '1' -Within $cancellation.dialog)}
+    if($outcome.kind-eq 'cancelled'){
+        $notice=Find-NativeNotice $outcome.text
+        if(!$notice){throw 'The explicit tool-cancellation notice has no native OK action'}
+        Click $notice.button
+    }
     Wait-For {(Normalize-Text (Text-Value 'MathInput')).TrimEnd()-ceq "beta_a`tbeta_b`n91`t92`n93`t94"} 'The queued B selection was not preserved after the tool outcome'
     Save-Document $document
     $saved=Read-Document $document
@@ -521,7 +519,7 @@ Scenario 'ReopenOwnRecoveryAndSave' {
     Open-Dialog $copy.path '打开自动恢复副本'
     Wait-For {Find-NativePrompt '当前文档有未保存的更改，继续将放弃这些更改。'} 'Opening the recovery copy did not ask to switch the unsaved document'
     $switchPrompt=Find-NativePrompt '当前文档有未保存的更改，继续将放弃这些更改。'
-    Click (Find-Control '1' -Within $switchPrompt)
+    Click (Find-NativeButton $switchPrompt 'OK')
     Wait-For {
         @(Select-String $env:AXIOM_DESKTOP_LOG -Pattern " $($script:app.Id) Workspace ready").Count-gt $readies -and
         (Text-Value 'MathInput')-ceq '8+7' -and (Find-Control 'MathReadout').Current.Name-eq '15'

@@ -1,0 +1,445 @@
+{
+    "baseline":  false,
+    "system":  "Microsoft Windows Server 2025 Datacenter",
+    "architecture":  "AMD64",
+    "binary":  "4037AE3FEBEEFC976AD28CF415C32F03686CAC464CE60F6E0A1FD9EE43D9DF40",
+    "checks":  [
+                   {
+                       "name":  "Cancel statistics keeps the unapplied table draft",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "Typing remains possible while Apply and Save await a reply",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "Save intent survives duplicate Apply and newer typing",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "One draft creates exactly one row with the latest 2+4 input",
+                       "passed":  true,
+                       "details":  {
+                                       "editor":  "2+4",
+                                       "rows":  [
+                                                    {
+                                                        "id":  "EA40E216-32DD-440E-AF9F-0DEDE2A5C92D",
+                                                        "source":  "2+4"
+                                                    }
+                                                ]
+                                   }
+                   },
+                   {
+                       "name":  "An intentional new equal-valued row remains a separate row",
+                       "passed":  true,
+                       "details":  {
+                                       "rows":  [
+                                                    {
+                                                        "id":  "EA40E216-32DD-440E-AF9F-0DEDE2A5C92D",
+                                                        "source":  "2+4"
+                                                    },
+                                                    {
+                                                        "id":  "BC314E1D-E13D-4FC7-8C9D-30A013A700A2",
+                                                        "source":  "2+4"
+                                                    }
+                                                ]
+                                   }
+                   },
+                   {
+                       "name":  "Statistics form names and numbers follow the unapplied reordered column draft",
+                       "passed":  true,
+                       "details":  {
+                                       "label":  "列号   1 renamed_b   2 renamed_a",
+                                       "committedColumns":  [
+                                                                "alpha_a",
+                                                                "alpha_b"
+                                                            ],
+                                       "draft":  "renamed_b\trenamed_a\n12\t11\n14\t13"
+                                   }
+                   },
+                   {
+                       "name":  "Inspecting and cancelling draft column names does not submit the draft",
+                       "passed":  true,
+                       "details":  {
+                                       "updateRequests":  0,
+                                       "editor":  "renamed_b\trenamed_a\r12\t11\r14\t13"
+                                   }
+                   },
+                   {
+                       "name":  "Column one statistics uses the renamed reordered values 12 and 14",
+                       "passed":  true,
+                       "details":  "样本量    2\n均值    13\n中位数    13\n总和    26\n最小值    12\n第一四分位数    12.5\n第三四分位数    13.5\n最大值    14\n样本标准差    1.414213562373095\n总体标准差    1\n样本方差    2\n总体方差    1\n"
+                   },
+                   {
+                       "name":  "Saving preserves the reordered names and values without changing table B",
+                       "passed":  true,
+                       "details":  {
+                                       "rows":  [
+                                                    [
+                                                        "12",
+                                                        "11"
+                                                    ],
+                                                    [
+                                                        "14",
+                                                        "13"
+                                                    ]
+                                                ],
+                                       "columns":  [
+                                                       "renamed_b",
+                                                       "renamed_a"
+                                                   ],
+                                       "otherTable":  {
+                                                          "columns":  [
+                                                                          "beta_a",
+                                                                          "beta_b"
+                                                                      ],
+                                                          "rows":  [
+                                                                       [
+                                                                           "91",
+                                                                           "92"
+                                                                       ],
+                                                                       [
+                                                                           "93",
+                                                                           "94"
+                                                                       ]
+                                                                   ]
+                                                      }
+                                   }
+                   },
+                   {
+                       "name":  "Statistics requested from pending A uses A or explicitly cancels after queued selection B",
+                       "passed":  true,
+                       "details":  {
+                                       "outcome":  {
+                                                       "lateForm":  "",
+                                                       "text":  "表格草稿或选择已改变，请重新打开工具。",
+                                                       "kind":  "cancelled"
+                                                   },
+                                       "earlyForm":  "",
+                                       "wrongBMean":  92,
+                                       "toolRequests":  0,
+                                       "expectedAMean":  4
+                                   }
+                   },
+                   {
+                       "name":  "Styling B preserves the explicitly selected A editor",
+                       "passed":  true,
+                       "details":  "alpha_a\talpha_b\r11\t12\r13\t14\r"
+                   },
+                   {
+                       "name":  "csv exports A after B style changed engine selection",
+                       "passed":  true,
+                       "details":  {
+                                       "content":  "alpha_a,alpha_b\n11,12\n13,14",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\SelectedA.csv"
+                                   }
+                   },
+                   {
+                       "name":  "tsv exports A after B style changed engine selection",
+                       "passed":  true,
+                       "details":  {
+                                       "content":  "alpha_a\talpha_b\n11\t12\n13\t14",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\SelectedA.tsv"
+                                   }
+                   },
+                   {
+                       "name":  "Only B received the requested line width",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "Styling B preserves the explicitly selected A editor",
+                       "passed":  true,
+                       "details":  "y=x"
+                   },
+                   {
+                       "name":  "SVG contains the selected A diagonal geometry after styling B",
+                       "passed":  true,
+                       "details":  {
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\SelectedGraphA.svg",
+                                       "polylines":  1,
+                                       "points":  1025,
+                                       "verticalExtent":  900
+                                   }
+                   },
+                   {
+                       "name":  "Selecting B binds its editor before the delayed select reply",
+                       "passed":  true,
+                       "details":  "y=3"
+                   },
+                   {
+                       "name":  "Typing before the B selection reply edits only saved B",
+                       "passed":  true,
+                       "details":  {
+                                       "editor":  "y=7",
+                                       "rows":  [
+                                                    {
+                                                        "id":  "3233475F-B8BE-4C5E-B2ED-982C7DE590F0",
+                                                        "title":  "plot2D A",
+                                                        "source":  "y=x"
+                                                    },
+                                                    {
+                                                        "id":  "3126E121-520B-4573-81C2-1D6A33CDADFD",
+                                                        "title":  "plot2D B",
+                                                        "source":  "y=7"
+                                                    }
+                                                ]
+                                   }
+                   },
+                   {
+                       "name":  "The late selection reply cannot overwrite the newer editor text",
+                       "passed":  true,
+                       "details":  "y=7"
+                   },
+                   {
+                       "name":  "Fast A then B selection remains B after both delayed replies",
+                       "passed":  true,
+                       "details":  {
+                                       "acknowledgedSelections":  2,
+                                       "editor":  "y=3"
+                                   }
+                   },
+                   {
+                       "name":  "Unchanged coordinate dialog preserves both distinct binary64 minima",
+                       "passed":  true,
+                       "details":  {
+                                       "xMinBits":  "3FF0000000000001",
+                                       "displayedX":  "1.0000000000000002",
+                                       "displayedY":  "1.0000000000000004",
+                                       "yMinBits":  "3FF0000000000002",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\UntouchedPrecision.axiom",
+                                       "expected":  {
+                                                        "xMin":  "3FF0000000000001",
+                                                        "yMin":  "3FF0000000000002",
+                                                        "lineWidth":  "3FF0000000000001",
+                                                        "opacity":  "3FEFFFFFFFFFFFFE"
+                                                    }
+                                   }
+                   },
+                   {
+                       "name":  "Unchanged style dialog preserves line width and opacity binary64 values",
+                       "passed":  true,
+                       "details":  {
+                                       "displayedOpacity":  "0.9999999999999998",
+                                       "lineWidthBits":  "3FF0000000000001",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\UntouchedPrecision.axiom",
+                                       "displayedWidth":  "1.0000000000000002",
+                                       "expected":  {
+                                                        "xMin":  "3FF0000000000001",
+                                                        "yMin":  "3FF0000000000002",
+                                                        "lineWidth":  "3FF0000000000001",
+                                                        "opacity":  "3FEFFFFFFFFFFFFE"
+                                                    },
+                                       "opacityBits":  "3FEFFFFFFFFFFFFE"
+                                   }
+                   },
+                   {
+                       "name":  "A setting can be submitted while close-save awaits a reply without changing Source",
+                       "passed":  true,
+                       "details":  {
+                                       "requestedXMin":  -8,
+                                       "recovery":  "C:\\Users\\runneradmin\\AppData\\Local\\Axiom\\Recovery\\Axiom-1723319A-AE3B-43AB-973B-31A358ADF364.axiom",
+                                       "editor":  "8+7"
+                                   }
+                   },
+                   {
+                       "name":  "The old close-save reply cannot close the window over a newer setting",
+                       "passed":  true,
+                       "details":  {
+                                       "requestedXMin":  -8,
+                                       "settingReplies":  1,
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\CloseSaveSettings.axiom",
+                                       "saveReplies":  1,
+                                       "exited":  false,
+                                       "savedXMin":  -10,
+                                       "remaining":  "Window remains open"
+                                   }
+                   },
+                   {
+                       "name":  "The save reply preserves the existing recovery path for the newer unsaved setting",
+                       "passed":  true,
+                       "details":  {
+                                       "exists":  true,
+                                       "path":  "C:\\Users\\runneradmin\\AppData\\Local\\Axiom\\Recovery\\Axiom-1723319A-AE3B-43AB-973B-31A358ADF364.axiom"
+                                   }
+                   },
+                   {
+                       "name":  "The newer coordinate setting remains active after the delayed save response",
+                       "passed":  true,
+                       "details":  {
+                                       "displayedXMin":  "-8"
+                                   }
+                   },
+                   {
+                       "name":  "A second confirmed close-save persists both the expression and newer setting",
+                       "passed":  true,
+                       "details":  {
+                                       "xMin":  -8,
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\CloseSaveSettings.axiom",
+                                       "sha256":  "4F407C414DE36261E2EF6F6E80F1356645980245B2B044C822D285F638F76997",
+                                       "exitCode":  0,
+                                       "source":  "8+7"
+                                   }
+                   },
+                   {
+                       "name":  "Applied but unsaved edit creates a readable recovery copy without changing the formal document",
+                       "passed":  true,
+                       "details":  {
+                                       "formal":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\BeforeRecovery.axiom",
+                                       "recovery":  "C:\\Users\\runneradmin\\AppData\\Local\\Axiom\\Recovery\\Axiom-0BEB776A-6D00-4645-82E6-BCA9288DECA3.axiom",
+                                       "recoverySHA256":  "9C645DE3AB37F6C70295360E9A25A328A7A973AF209871876E5338DEC6EA8DAE",
+                                       "formalSHA256":  "BF2BAFC600ACCE7AD2057621D347E8072B33DF0345DAE71D46AF7F93F818A1CB"
+                                   }
+                   },
+                   {
+                       "name":  "Cancel returns while the real engine is suspended and retains typing",
+                       "passed":  true,
+                       "details":  {
+                                       "milliseconds":  1553
+                                   }
+                   },
+                   {
+                       "name":  "Cancel writes a readable recovery copy without waiting behind the hung request",
+                       "passed":  true,
+                       "details":  {
+                                       "document":  {
+                                                        "blocks":  [
+                                                                       {
+                                                                           "enabled":  true,
+                                                                           "id":  "A20F664C-BECC-4CC1-9BFE-5417960F96F1",
+                                                                           "kind":  "expression",
+                                                                           "source":  "2+3",
+                                                                           "style":  {
+                                                                                         "color":  "#0078D4",
+                                                                                         "lineWidth":  2.6,
+                                                                                         "opacity":  1
+                                                                                     },
+                                                                           "title":  ""
+                                                                       },
+                                                                       {
+                                                                           "enabled":  true,
+                                                                           "id":  "84E03050-5830-4917-974A-CBC39D53F97A",
+                                                                           "kind":  "note",
+                                                                           "source":  "8+7",
+                                                                           "style":  {
+                                                                                         "color":  "#0078D4",
+                                                                                         "lineWidth":  2.6,
+                                                                                         "opacity":  1
+                                                                                     },
+                                                                           "title":  "草稿 · 未应用"
+                                                                       }
+                                                                   ],
+                                                        "id":  "3A4573A2-6337-48E3-95AF-4C14980F2F82",
+                                                        "mode":  "learning",
+                                                        "revision":  "D36F2EAB-3B13-4E29-80BD-B6FF606FFE72",
+                                                        "schemaVersion":  1,
+                                                        "settings":  {
+                                                                         "angleMode":  "radians",
+                                                                         "precision":  15,
+                                                                         "showGrid":  true,
+                                                                         "xMax":  10,
+                                                                         "xMin":  -10,
+                                                                         "yMax":  10,
+                                                                         "yMin":  -10,
+                                                                         "zMax":  10,
+                                                                         "zMin":  -10
+                                                                     },
+                                                        "title":  "未命名",
+                                                        "variables":  {
+
+                                                                      }
+                                                    },
+                                       "files":  [
+                                                     "C:\\Users\\runneradmin\\AppData\\Local\\Axiom\\Recovery\\Axiom-5127FE46-1EF4-43CF-9A42-89363A11F5FE.axiom"
+                                                 ]
+                                   }
+                   },
+                   {
+                       "name":  "Restart keeps the draft and does not replay the unconfirmed write",
+                       "passed":  true,
+                       "details":  {
+                                       "editor":  "8+7",
+                                       "readout":  "5"
+                                   }
+                   },
+                   {
+                       "name":  "Typing and saving after restart updates one row with the new input",
+                       "passed":  true,
+                       "details":  {
+                                       "blocks":  [
+                                                      {
+                                                          "enabled":  true,
+                                                          "id":  "A20F664C-BECC-4CC1-9BFE-5417960F96F1",
+                                                          "kind":  "expression",
+                                                          "source":  "8+8",
+                                                          "style":  {
+                                                                        "color":  "#0078D4",
+                                                                        "lineWidth":  2.6,
+                                                                        "opacity":  1
+                                                                    },
+                                                          "title":  ""
+                                                      }
+                                                  ],
+                                       "id":  "3A4573A2-6337-48E3-95AF-4C14980F2F82",
+                                       "mode":  "learning",
+                                       "revision":  "AB574141-3752-4A7C-A767-8EC075320CF7",
+                                       "schemaVersion":  1,
+                                       "settings":  {
+                                                        "angleMode":  "radians",
+                                                        "precision":  15,
+                                                        "showGrid":  true,
+                                                        "xMax":  10,
+                                                        "xMin":  -10,
+                                                        "yMax":  10,
+                                                        "yMin":  -10,
+                                                        "zMax":  10,
+                                                        "zMin":  -10
+                                                    },
+                                       "title":  "未命名",
+                                       "variables":  {
+
+                                                     }
+                                   }
+                   },
+                   {
+                       "name":  "Recovery and restart leave the previously saved document unchanged",
+                       "passed":  true,
+                       "details":  {
+                                       "sha256":  "97EB0D330A34E7DAB6C86E3A158DB38FDFF24B5424092C92500E553515D93442",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\BeforeHang.axiom"
+                                   }
+                   }
+               ],
+    "issues":  [
+                   {
+                       "scenario":  "TableDraftActions",
+                       "message":  "An invalid table column was not rejected\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:154 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (An invalid table column was not rejected:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : An invalid table column was not rejected\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 154\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 67\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 374\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 53"
+                   },
+                   {
+                       "scenario":  "PendingApplySelectionAndStatistics",
+                       "message":  "Visible control not found: 1\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:185 char:22\r\n+     if (!$Optional) {throw \"Visible control not found: $Value\"}\r\n+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (Visible control not found: 1:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : Visible control not found: 1\r\n \r\n",
+                       "where":  "at Find-Control, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 185\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 248\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 374\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 202"
+                   },
+                   {
+                       "scenario":  "ReopenOwnRecoveryAndSave",
+                       "message":  "The native open dialog did not become ready\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:154 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (The native open...ot become ready:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : The native open dialog did not become ready\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 154\r\nat Submit-FileDialog, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 340\r\nat Open-Dialog, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 359\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 521\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 374\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 487"
+                   }
+               ],
+    "notApplicable":  [
+
+                      ],
+    "passed":  false
+}

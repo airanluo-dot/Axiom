@@ -109,13 +109,28 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Verify real Win32 deadlines, cancellation, old replies and atomic export failures
+        id: native-reliability
         if: always() && !cancelled() && hashFiles('.windows/dependencies/json.hpp') != ''
         shell: pwsh
         run: |
           ./Windows/Tests/NativeReliability.ps1
           & powershell.exe -NoProfile -File Windows/Tests/ReadSharing.ps1 -Destination .windows/reports/ReadSharing
           if ($LASTEXITCODE) { throw 'Windows PowerShell file sharing control failed' }
+      - name: Preserve failed native reliability diagnostics immediately
+        if: failure() && !cancelled() && steps.native-reliability.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-win-native-failure-${{ github.sha }}
+          path: |
+            .windows/reports/NativeReliability/
+            .windows/reports/ReadSharing/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
       - name: Assemble the actual Windows window and offline engine
+        # Continue independent window/rendering diagnostics after a failed native
+        # gate. Installer creation and MSI upload still require every gate green.
+        if: always() && !cancelled() && steps.desktop.outcome == 'success' && hashFiles('.windows/engine/axiom.exe') != ''
         shell: pwsh
         run: ./Windows/Build/Assemble.ps1
       - name: Verify shared-parser formula glyphs, exact numeric edits and narrow-axis labels

@@ -50,6 +50,18 @@ tests; the real stdio replay passes **120 events**. See Windows progress for the
 and pending Windows confirmation. These changes remain Windows-branch work only, not a release.
 
 
+Fourth Windows run [53291258102](https://github.com/airanluo-dot/Axiom/actions/runs/53291258102),
+source `4ccf385`, passed 24 native failure cases, 120 studio events, 88 recognition checks, 41 original
+interaction events, and 33 draft plus 14 ink assertions. New real-window passes include TSV/SVG
+selection, exact style editing, Save/close/new-settings, full cancel/restart, and saving ink before a
+clean document switch. The workflow still failed: a new sharing control assumed an unsupported
+ordinary open-target replacement contract, and several native dialog variants were not recognized by
+the UI driver. Original reports, actual code-5 refusal/retry evidence and precise unexecuted paths are
+preserved in Windows progress. Follow-up corrects diagnostics and control matching; it does not change
+production protection or permit packaging with a failed gate. Recovery picker completion, original
+mean-4/histogram UI sequence and ink error/dirty follow-up still await the next actual run.
+
+
 ## Windows 11 x64 · Build 85 已发布
 
 2027-01-02 从远端 Build 84 `a00e5bd` 恢复，保留全部 23 个 Windows 提交。

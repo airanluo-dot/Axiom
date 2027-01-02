@@ -1,0 +1,513 @@
+{
+  "baselineCommit": "68392fb9e619c49550d0fcc84bab7cf10560dfd7",
+  "cases": [
+    {
+      "details": {
+        "blockedCall": "ReadFile",
+        "bounded": false,
+        "source": "68392fb9e619c49550d0fcc84bab7cf10560dfd7",
+        "watchdogMs": 375
+      },
+      "elapsedMs": 375,
+      "name": "before: original ReadFile has no deadline",
+      "passed": true
+    },
+    {
+      "details": {
+        "blockedCall": "WriteFile",
+        "bounded": false,
+        "source": "68392fb9e619c49550d0fcc84bab7cf10560dfd7",
+        "watchdogMs": 390
+      },
+      "elapsedMs": 390,
+      "name": "before: original WriteFile has no deadline",
+      "passed": true
+    },
+    {
+      "details": {
+        "elapsedMs": 297,
+        "responses": [
+          {
+            "error": {
+              "code": 258,
+              "generation": 1,
+              "kind": "timeout",
+              "message": "计算进程未在期限内回复；草稿已保留，可以恢复计算进程。",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 1,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 1,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 2,
+              "kind": "unavailable",
+              "message": "计算进程需要恢复；此请求尚未发送。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 344,
+      "name": "after: blocked read rejects queued writes once",
+      "passed": true
+    },
+    {
+      "details": {
+        "elapsedMs": 313,
+        "responses": [
+          {
+            "error": {
+              "code": 258,
+              "generation": 3,
+              "kind": "timeout",
+              "message": "计算进程未在期限内回复；草稿已保留，可以恢复计算进程。",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 3,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 3,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 4,
+              "kind": "unavailable",
+              "message": "计算进程需要恢复；此请求尚未发送。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 344,
+      "name": "after: blocked write respects deadline",
+      "passed": true
+    },
+    {
+      "details": {
+        "elapsedMs": 31,
+        "responses": [
+          {
+            "error": {
+              "code": 42,
+              "generation": 5,
+              "kind": "exited",
+              "message": "计算进程已退出；草稿已保留，请恢复计算进程。",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 5,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 5,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 6,
+              "kind": "unavailable",
+              "message": "计算进程需要恢复；此请求尚未发送。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 62,
+      "name": "after: early exit keeps real exit code",
+      "passed": true
+    },
+    {
+      "details": {
+        "elapsedMs": 63,
+        "responses": [
+          {
+            "error": {
+              "code": 259,
+              "generation": 7,
+              "kind": "stream_closed",
+              "message": "计算进程关闭了通信管道；草稿已保留，请恢复计算进程。",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 7,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 7,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 8,
+              "kind": "unavailable",
+              "message": "计算进程需要恢复；此请求尚未发送。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 94,
+      "name": "after: stream closure differs from process exit",
+      "passed": true
+    },
+    {
+      "details": {
+        "elapsedMs": 31,
+        "responses": [
+          {
+            "error": {
+              "code": 0,
+              "generation": 9,
+              "kind": "protocol",
+              "message": "计算进程返回了无效 JSON：[json.exception.parse_error.101] parse error at line 1, column 2: syntax error while parsing value - invalid literal; last read: 'no'",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 9,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 9,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 10,
+              "kind": "unavailable",
+              "message": "计算进程需要恢复；此请求尚未发送。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 63,
+      "name": "after: malformed JSON faults session",
+      "passed": true
+    },
+    {
+      "details": {
+        "responses": [
+          {
+            "error": {
+              "code": 1223,
+              "generation": 11,
+              "kind": "cancelled",
+              "message": "操作已取消；未确认的更改不会自动重试。",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 11,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 62,
+      "name": "after: cancellation fails active and queued requests once",
+      "passed": true
+    },
+    {
+      "details": {
+        "error": {
+          "code": 1223,
+          "generation": 13,
+          "kind": "cancelled",
+          "message": "旧计算会话的回复已丢弃，草稿未被覆盖。",
+          "outcomeUnknown": true
+        },
+        "ok": false,
+        "transportFailure": true
+      },
+      "elapsedMs": 31,
+      "name": "after: old success already in UI queue cannot apply",
+      "passed": true
+    },
+    {
+      "details": {
+        "configuredLimitBytes": 4096,
+        "responses": [
+          {
+            "error": {
+              "code": 111,
+              "generation": 15,
+              "kind": "response_limit",
+              "message": "计算进程的回复超过本窗口的容量限制，原文件和当前草稿未被覆盖；可以保留恢复副本后重启。",
+              "outcomeUnknown": true
+            },
+            "ok": false,
+            "transportFailure": true
+          },
+          {
+            "error": {
+              "code": 0,
+              "generation": 15,
+              "kind": "not_sent",
+              "message": "计算会话已停止；此排队操作尚未发送，不会自动重试。",
+              "outcomeUnknown": false
+            },
+            "ok": false,
+            "transportFailure": true
+          }
+        ]
+      },
+      "elapsedMs": 16,
+      "name": "after: oversized response is a recoverable session error",
+      "passed": true
+    },
+    {
+      "details": {
+        "closeMs": 15,
+        "response": {
+          "error": {
+            "code": 1223,
+            "generation": 17,
+            "kind": "cancelled",
+            "message": "操作已取消；未确认的更改不会自动重试。",
+            "outcomeUnknown": true
+          },
+          "ok": false,
+          "transportFailure": true
+        }
+      },
+      "elapsedMs": 31,
+      "name": "after: close interrupted session without waiting for deadline",
+      "passed": true
+    },
+    {
+      "details": {
+        "explicitRequests": 2
+      },
+      "elapsedMs": 63,
+      "name": "after: restart only performs newly requested work",
+      "passed": true
+    },
+    {
+      "details": {
+        "stderrBytesWritten": 2097152
+      },
+      "elapsedMs": 15,
+      "name": "after: stderr burst does not block reply",
+      "passed": true
+    },
+    {
+      "details": {
+        "oldBytesPreserved": false,
+        "writtenBytes": 7
+      },
+      "elapsedMs": 0,
+      "name": "before: truncate loses old bytes on mid-write failure",
+      "passed": true
+    },
+    {
+      "details": {
+        "oldBytesPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: incomplete writer preserves original and cleans temporary",
+      "passed": true
+    },
+    {
+      "details": {
+        "errorCode": 112,
+        "injectedWriteCalls": 2,
+        "oldBytesPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: partial OS write then disk-full preserves original",
+      "passed": true
+    },
+    {
+      "details": {
+        "errorCode": 29,
+        "injectedWriteCalls": 0,
+        "oldBytesPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: flush failure preserves original",
+      "passed": true
+    },
+    {
+      "details": {
+        "errorCode": 29,
+        "injectedWriteCalls": 0,
+        "oldBytesPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: close failure preserves original",
+      "passed": true
+    },
+    {
+      "details": {
+        "oldBytesPreserved": true,
+        "reportedSuccess": false
+      },
+      "elapsedMs": 0,
+      "name": "after: sharing violation preserves original",
+      "passed": true
+    },
+    {
+      "details": {
+        "newcomerPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: target appearing during write is not overwritten",
+      "passed": true
+    },
+    {
+      "details": {
+        "externalChangePreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: externally replaced original is not overwritten",
+      "passed": true
+    },
+    {
+      "details": {
+        "linkPreserved": true,
+        "referentPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: existing symbolic link is rejected without following it",
+      "passed": true
+    },
+    {
+      "details": {
+        "linkPreserved": true,
+        "referentPreserved": true
+      },
+      "elapsedMs": 0,
+      "name": "after: symbolic link appearing during write is preserved",
+      "passed": true
+    },
+    {
+      "details": {
+        "existingBytes": 131073,
+        "newBytes": 15
+      },
+      "elapsedMs": 0,
+      "name": "after: complete commit replaces exact bytes",
+      "passed": true
+    }
+  ],
+  "failures": 0,
+  "passed": true,
+  "platform": "Win32 x64"
+}

@@ -1,0 +1,193 @@
+{
+    "baseline":  true,
+    "system":  "Microsoft Windows Server 2025 Datacenter",
+    "architecture":  "AMD64",
+    "binary":  "E86F6217D4D4564A0BB95E344439A7985FB1A559E1AC5F5F9468B11EDF6CE91C",
+    "checks":  [
+                   {
+                       "name":  "Real mouse input draws the fraction fixture curves before recognition",
+                       "passed":  true,
+                       "details":  {
+                                       "reference":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeRecognition-FixtureReference.png",
+                                       "input":  "SendInput MOVE | MOVE_NOCOALESCE | ABSOLUTE | VIRTUALDESK",
+                                       "fixture":  "1D6D0394B290B6B5E860CEA7F7425F8660E895DBD5059A88E54A4DD6CCFBEEBF",
+                                       "actual":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeRecognition.png",
+                                       "points":  [
+                                                      12,
+                                                      2,
+                                                      13
+                                                  ],
+                                       "coverage":  [
+                                                        1,
+                                                        1
+                                                    ]
+                                   }
+                   },
+                   {
+                       "name":  "Review uses captured handwriting after switching to 2D",
+                       "passed":  false,
+                       "details":  {
+                                       "before":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeRecognition.png",
+                                       "coverage":  [
+                                                        0.098837209302325577,
+                                                        0.3888888888888889
+                                                    ],
+                                       "review":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\ReviewOriginal.png"
+                                   }
+                   },
+                   {
+                       "name":  "Adopting recognition preserves input typed while recognition was pending",
+                       "passed":  false,
+                       "details":  "2/4"
+                   },
+                   {
+                       "name":  "Saving retains both the newer editor draft and the recognized row",
+                       "passed":  false,
+                       "details":  {
+                                       "editor":  "2/4",
+                                       "sources":  [
+                                                       "1/3 + 1/6",
+                                                       "(2+3i)*(2-3i)",
+                                                       "2^100",
+                                                       "det(matrix([[2,1],[1,3]]))",
+                                                       "sqrt(9)+2^3",
+                                                       "2/4"
+                                                   ]
+                                   }
+                   },
+                   {
+                       "name":  "Saved correction retains every original curve landmark and unmodified recognition result",
+                       "passed":  true,
+                       "details":  {
+                                       "rawText":  "\\frac { 2 } { 3 }",
+                                       "receipt":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\SavedRecognitionReceipt.json",
+                                       "savedRawText":  "\\frac { 2 } { 3 }",
+                                       "shape":  {
+                                                     "complete":  true,
+                                                     "strokes":  [
+                                                                     {
+                                                                         "expectedPoints":  12,
+                                                                         "actualPoints":  12,
+                                                                         "retainedLandmarks":  12,
+                                                                         "pointsOnFixtureCurve":  12,
+                                                                         "complete":  true
+                                                                     },
+                                                                     {
+                                                                         "expectedPoints":  2,
+                                                                         "actualPoints":  2,
+                                                                         "retainedLandmarks":  2,
+                                                                         "pointsOnFixtureCurve":  2,
+                                                                         "complete":  true
+                                                                     },
+                                                                     {
+                                                                         "expectedPoints":  13,
+                                                                         "actualPoints":  13,
+                                                                         "retainedLandmarks":  13,
+                                                                         "pointsOnFixtureCurve":  13,
+                                                                         "complete":  true
+                                                                     }
+                                                                 ],
+                                                     "actualCounts":  [
+                                                                          12,
+                                                                          2,
+                                                                          13
+                                                                      ]
+                                                 },
+                                       "reviewedSource":  "2/4"
+                                   }
+                   },
+                   {
+                       "name":  "Reopen retains the independent editor draft that was later saved",
+                       "passed":  false,
+                       "details":  {
+                                       "value":  "1/2",
+                                       "editor":  "1/3 + 1/6"
+                                   }
+                   },
+                   {
+                       "name":  "Reopen retains exact 1/2 and byte-identical evidence file",
+                       "passed":  true,
+                       "details":  {
+                                       "value":  "1/2",
+                                       "sha256":  "204C61D61641E942FC9CD48B78BA07CD3AFCCC1B1235FFAD7130F1A1696F1B7D"
+                                   }
+                   },
+                   {
+                       "name":  "Text OCR after Clear reads the explicitly selected image",
+                       "passed":  false,
+                       "details":  {
+                                       "text":  "",
+                                       "image":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\SelectedWords.png"
+                                   }
+                   },
+                   {
+                       "name":  "Real mouse input draws the fraction fixture curves before recognition",
+                       "passed":  true,
+                       "details":  {
+                                       "reference":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeSwitch-FixtureReference.png",
+                                       "input":  "SendInput MOVE | MOVE_NOCOALESCE | ABSOLUTE | VIRTUALDESK",
+                                       "fixture":  "1D6D0394B290B6B5E860CEA7F7425F8660E895DBD5059A88E54A4DD6CCFBEEBF",
+                                       "actual":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeSwitch.png",
+                                       "points":  [
+                                                      12,
+                                                      2,
+                                                      13
+                                                  ],
+                                       "coverage":  [
+                                                        1,
+                                                        1
+                                                    ]
+                                   }
+                   },
+                   {
+                       "name":  "Document switch offers Cancel for unsaved handwriting",
+                       "passed":  false,
+                       "details":  {
+                                       "source":  "1/3 + 1/6"
+                                   }
+                   },
+                   {
+                       "name":  "Successful document switch clears the previous document canvas",
+                       "passed":  false,
+                       "details":  "手写区，3 笔"
+                   },
+                   {
+                       "name":  "Real mouse input draws the fraction fixture curves before recognition",
+                       "passed":  true,
+                       "details":  {
+                                       "reference":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeInkWriteFailure-FixtureReference.png",
+                                       "input":  "SendInput MOVE | MOVE_NOCOALESCE | ABSOLUTE | VIRTUALDESK",
+                                       "fixture":  "1D6D0394B290B6B5E860CEA7F7425F8660E895DBD5059A88E54A4DD6CCFBEEBF",
+                                       "actual":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeInkWriteFailure.png",
+                                       "points":  [
+                                                      12,
+                                                      2,
+                                                      13
+                                                  ],
+                                       "coverage":  [
+                                                        1,
+                                                        1
+                                                    ]
+                                   }
+                   }
+               ],
+    "issues":  [
+                   {
+                       "scenario":  "InkWriteFailure",
+                       "message":  "The file picker did not ask before replacing the occupied destination\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:144 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (The file picker...ied destination:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : The file picker did not ask before replacing the occupied destination\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 144\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\InkReliability.ps1: line 231\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 328\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\InkReliability.ps1: line 218"
+                   }
+               ],
+    "notApplicable":  [
+
+                      ],
+    "passed":  false,
+    "recognitionResults":  [
+                               {
+                                   "phase":  "review before manual correction",
+                                   "text":  "\\frac { 2 } { 3 }",
+                                   "baseline":  true,
+                                   "original":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\baseline85\\InkReliability\\BeforeRecognition.png"
+                               }
+                           ]
+}

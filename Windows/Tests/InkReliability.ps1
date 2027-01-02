@@ -231,10 +231,13 @@ Scenario 'InkWriteFailure' {
         Save-Dialog $target
         Wait-For {Find-Control '6' -Optional} 'The file picker did not ask before replacing the occupied destination'
         Click (Find-Control '6')
-        $reported=$false
-        try {Wait-For {Find-Control '1' -Optional} 'The failed pen-file write was not reported' 4;$reported=$true}catch{}
-        Record 'Occupied pen-file replacement reports an error instead of success' $reported @{}
-        if($reported){Save-WindowImage $script:app.MainWindowHandle 'InkWriteFailure';Click (Find-Control '1')}
+        $reported=$false;$failure=@{notice=$null}
+        try {Wait-For {$failure.notice=Find-NativeNotice;[bool]$failure.notice} 'The failed pen-file write was not reported' 4;$reported=$true}catch{}
+        $status=Find-Control 'Status' -Optional
+        $errorDetails=@{message=if($reported){$failure.notice.message}else{''};status=if($status){$status.Current.Name}else{''};
+            buttonId=if($reported){$failure.notice.button.Current.AutomationId}else{''}}
+        Record 'Occupied pen-file replacement reports an error instead of success' $reported $errorDetails
+        if($reported){Save-WindowImage $script:app.MainWindowHandle 'InkWriteFailure';Click $failure.notice.button}
         Record 'Occupied pen-file failure leaves old bytes unchanged' ((Get-FileHash $target).Hash-eq $before) @{path=$target;sha256=$before}
         [void]$script:app.CloseMainWindow()
         $preserved=$false

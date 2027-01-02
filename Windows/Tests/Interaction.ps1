@@ -113,7 +113,7 @@ function Save-Checked([string]$Source) {
     $failures=Save-ReplyCount 'error'
     Invoke-ItemById 'SaveFile'
     # Observe the actual engine receipt before reopening the destination. A
-    # polling Get-Content handle can deny DELETE sharing during atomic rename;
+    # polling Get-Content handle can block ordinary replacement of an open file;
     # the observer must not become an unrequested occupied-file fault injector.
     Wait-Until {
         if((Save-ReplyCount 'error')-gt $failures) {

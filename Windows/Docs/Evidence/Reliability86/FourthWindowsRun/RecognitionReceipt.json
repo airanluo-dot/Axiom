@@ -1,0 +1,573 @@
+{
+    "reviewedSource":  "2/4",
+    "sourceResult":  {
+                         "notes":  [
+                                       "Review the original input and correct the proposal before insertion. This is local CPU inference.",
+                                       "The LaTeX is the unmodified byte-decoded proposal. A successful parse does not establish recognition accuracy."
+                                   ],
+                         "lines":  [
+                                       {
+                                           "text":  "\\frac { 2 } { 3 }",
+                                           "alternatives":  [
+
+                                                            ]
+                                       }
+                                   ],
+                         "formula":  {
+                                         "termination":  "end-token",
+                                         "requiresRegionSelection":  false,
+                                         "isComplete":  true,
+                                         "preprocessing":  {
+                                                               "sourceHeight":  1016,
+                                                               "rawPixelPadding":  0,
+                                                               "inverted":  false,
+                                                               "sourceWidth":  632,
+                                                               "preparedRGBSHA256":  "a77c7c74102f372297e3aabd508697197a46b07e5a5ae37e54f5d9b4e0d6db1c",
+                                                               "resizeStage2":  [
+                                                                                    445,
+                                                                                    768
+                                                                                ],
+                                                               "interpolation":  [
+                                                                                     "WIC linear",
+                                                                                     "WIC Fant"
+                                                                                 ],
+                                                               "cropRectangle":  [
+                                                                                     51,
+                                                                                     51,
+                                                                                     530,
+                                                                                     914
+                                                                                 ],
+                                                               "tensorStorageSHA256":  "89df15d4cff2647fa9c9345a77faea0cf19934bb60903a6446ccd2d60dacc80a",
+                                                               "torchvisionPixelParityVerified":  false,
+                                                               "borderMeanGray":  254,
+                                                               "resizeStage1":  [
+                                                                                    768,
+                                                                                    1324
+                                                                                ],
+                                                               "alphaComposite":  "white",
+                                                               "paddingLeftTop":  [
+                                                                                      161,
+                                                                                      0
+                                                                                  ],
+                                                               "orientation":  1
+                                                           },
+                                         "regionSelectionReasons":  [
+
+                                                                    ],
+                                         "modelLoadMilliseconds":  7452.5981,
+                                         "rawLaTeX":  "\\frac { 2 } { 3 }",
+                                         "elapsedMilliseconds":  10638.3411,
+                                         "decoderStepMilliseconds":  [
+                                                                         14.1928,
+                                                                         13.8361,
+                                                                         11.6407,
+                                                                         16.1214,
+                                                                         14.5269,
+                                                                         14.9253,
+                                                                         16.0789,
+                                                                         15.9063,
+                                                                         16.0565,
+                                                                         13.4257,
+                                                                         12.158,
+                                                                         12.0688,
+                                                                         11.3898,
+                                                                         12.0037,
+                                                                         12.2747
+                                                                     ],
+                                         "modelName":  "PP-FormulaNet_plus-L",
+                                         "modelRevision":  "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+                                         "computeUnits":  "cpuOnly",
+                                         "rawUTF8Valid":  true,
+                                         "unexpectedSpecialTokenIDs":  [
+
+                                                                       ],
+                                         "rawTokenStrings":  [
+                                                                 "\\",
+                                                                 "frac",
+                                                                 "Ġ",
+                                                                 "{",
+                                                                 "Ġ",
+                                                                 "2",
+                                                                 "Ġ",
+                                                                 "}",
+                                                                 "Ġ",
+                                                                 "{",
+                                                                 "Ġ",
+                                                                 "3",
+                                                                 "Ġ",
+                                                                 "}",
+                                                                 "\u003c/s\u003e"
+                                                             ],
+                                         "decoderCallsAttempted":  15,
+                                         "preprocessingMilliseconds":  70.421,
+                                         "encoderCallAttempted":  true,
+                                         "encoderMilliseconds":  2907.8618,
+                                         "modelLockSHA256":  "fab66793fabccbdfdcc7d4ba0fe13d70aa03986c6305980d2aa0f19f4895d8c0",
+                                         "withinTimeBudget":  true,
+                                         "imageSHA256":  "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+                                         "tokenIDs":  [
+                                                          82,
+                                                          707,
+                                                          243,
+                                                          113,
+                                                          243,
+                                                          40,
+                                                          243,
+                                                          115,
+                                                          243,
+                                                          113,
+                                                          243,
+                                                          41,
+                                                          243,
+                                                          115,
+                                                          2
+                                                      ],
+                                         "encoderCallCompleted":  true
+                                     },
+                         "imageByteCount":  13506,
+                         "recognitionLevel":  "formula",
+                         "engineVersion":  "ONNX Runtime CPU 1.32.0",
+                         "sourceDrawing":  {
+                                               "origin":  "topLeft",
+                                               "schemaVersion":  1,
+                                               "coordinateUnit":  "points",
+                                               "strokes":  [
+                                                               {
+                                                                   "points":  [
+                                                                                  {
+                                                                                      "time":  0,
+                                                                                      "x":  162,
+                                                                                      "y":  97,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  167,
+                                                                                      "force":  0.5,
+                                                                                      "y":  84,
+                                                                                      "time":  0.209798
+                                                                                  },
+                                                                                  {
+                                                                                      "time":  0.381686,
+                                                                                      "x":  177,
+                                                                                      "y":  79,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "x":  188,
+                                                                                      "time":  0.539723,
+                                                                                      "y":  79
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "x":  198,
+                                                                                      "time":  0.698583,
+                                                                                      "y":  84
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "time":  0.856877,
+                                                                                      "y":  92,
+                                                                                      "x":  203
+                                                                                  },
+                                                                                  {
+                                                                                      "time":  1.015857,
+                                                                                      "x":  203,
+                                                                                      "y":  102,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "y":  112,
+                                                                                      "force":  0.5,
+                                                                                      "x":  198,
+                                                                                      "time":  1.174085
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "x":  190,
+                                                                                      "y":  123,
+                                                                                      "time":  1.379607
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  177,
+                                                                                      "force":  0.5,
+                                                                                      "y":  136,
+                                                                                      "time":  1.553124
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "x":  162,
+                                                                                      "y":  149,
+                                                                                      "time":  1.711786
+                                                                                  },
+                                                                                  {
+                                                                                      "y":  149,
+                                                                                      "force":  0.5,
+                                                                                      "time":  1.869851,
+                                                                                      "x":  206
+                                                                                  }
+                                                                              ],
+                                                                   "id":  "7D95BF54-DB32-46E7-A49D-1D4097D5484F"
+                                                               },
+                                                               {
+                                                                   "id":  "1B974744-DFCB-4C11-8C69-974BD1D3762D",
+                                                                   "points":  [
+                                                                                  {
+                                                                                      "time":  0,
+                                                                                      "x":  131,
+                                                                                      "y":  193,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "x":  261,
+                                                                                      "y":  193,
+                                                                                      "time":  0.16158
+                                                                                  }
+                                                                              ]
+                                                               },
+                                                               {
+                                                                   "id":  "433CF387-3EA4-41CB-91A9-94A037E38089",
+                                                                   "points":  [
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "y":  235,
+                                                                                      "x":  157,
+                                                                                      "time":  0
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "y":  229,
+                                                                                      "x":  172,
+                                                                                      "time":  0.158944
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  190,
+                                                                                      "force":  0.5,
+                                                                                      "y":  232,
+                                                                                      "time":  0.317448
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "time":  0.476318,
+                                                                                      "x":  201,
+                                                                                      "y":  242
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  201,
+                                                                                      "force":  0.5,
+                                                                                      "time":  0.650553,
+                                                                                      "y":  253
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  193,
+                                                                                      "force":  0.5,
+                                                                                      "time":  0.810002,
+                                                                                      "y":  261
+                                                                                  },
+                                                                                  {
+                                                                                      "force":  0.5,
+                                                                                      "x":  180,
+                                                                                      "y":  266,
+                                                                                      "time":  0.967912
+                                                                                  },
+                                                                                  {
+                                                                                      "time":  1.014851,
+                                                                                      "x":  193,
+                                                                                      "y":  268,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "time":  1.078086,
+                                                                                      "x":  203,
+                                                                                      "y":  276,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  203,
+                                                                                      "time":  1.252925,
+                                                                                      "y":  289,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  193,
+                                                                                      "time":  1.42704,
+                                                                                      "y":  300,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  175,
+                                                                                      "time":  1.58476,
+                                                                                      "y":  305,
+                                                                                      "force":  0.5
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  157,
+                                                                                      "time":  1.743163,
+                                                                                      "y":  300,
+                                                                                      "force":  0.5
+                                                                                  }
+                                                                              ]
+                                                               }
+                                                           ]
+                                           },
+                         "source":  "onnx-formula-drawing",
+                         "formulaDrawing":  {
+                                                "sourceDrawingCanonicalSHA256":  "ae8f1a54f4065e05a7c8f21bf5d96fcc773370152a3ec726c708eb988923b6fe",
+                                                "nativeAPI":  "Windows Direct2D and WIC from canonical Axiom strokes, no separate ink archive",
+                                                "drawingBounds":  {
+                                                                      "width":  132.45000000000002,
+                                                                      "origin":  "topLeft",
+                                                                      "height":  228.45000000000002,
+                                                                      "x":  129.775,
+                                                                      "unit":  "points",
+                                                                      "y":  77.775
+                                                                  },
+                                                "contextTransform":  [
+                                                                         4,
+                                                                         0,
+                                                                         0,
+                                                                         4,
+                                                                         -468,
+                                                                         -260
+                                                                     ],
+                                                "colorSpace":  "sRGB",
+                                                "pointCount":  27,
+                                                "strokeIDs":  [
+                                                                  "7D95BF54-DB32-46E7-A49D-1D4097D5484F",
+                                                                  "1B974744-DFCB-4C11-8C69-974BD1D3762D",
+                                                                  "433CF387-3EA4-41CB-91A9-94A037E38089"
+                                                              ],
+                                                "nativeDrawingByteCount":  1459,
+                                                "pixelWidth":  632,
+                                                "nativeDrawingSHA256":  "ae8f1a54f4065e05a7c8f21bf5d96fcc773370152a3ec726c708eb988923b6fe",
+                                                "pixelHeight":  1016,
+                                                "elapsedMilliseconds":  38.0002,
+                                                "pngByteCount":  13506,
+                                                "paddingPoints":  12,
+                                                "rgbaBytesSHA256":  "ab7e799d4fa740e11811a5783c25e31c6112f153e8570a78a95e7090600149b8",
+                                                "background":  "white",
+                                                "sourceDrawingCanonicalByteCount":  1459,
+                                                "darkUserInterfaceStyle":  false,
+                                                "strokeCount":  3,
+                                                "maximumPixelSide":  2048,
+                                                "sourceDrawingEncoding":  "Axiom sorted-key UTF-8 JSON, original point samples",
+                                                "requestedScale":  4,
+                                                "renderBounds":  {
+                                                                     "x":  117,
+                                                                     "origin":  "topLeft",
+                                                                     "width":  158,
+                                                                     "height":  254,
+                                                                     "unit":  "points",
+                                                                     "y":  65
+                                                                 },
+                                                "pngSHA256":  "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87"
+                                            },
+                         "layoutCandidates":  [
+                                                  {
+                                                      "sourceStrokeIDs":  [
+                                                                              "7D95BF54-DB32-46E7-A49D-1D4097D5484F",
+                                                                              "1B974744-DFCB-4C11-8C69-974BD1D3762D",
+                                                                              "433CF387-3EA4-41CB-91A9-94A037E38089"
+                                                                          ],
+                                                      "expression":  "\\frac { 2 } { 3 }",
+                                                      "bounds":  {
+                                                                     "origin":  "bottomLeft",
+                                                                     "x":  0,
+                                                                     "unit":  "normalized",
+                                                                     "height":  1,
+                                                                     "width":  1,
+                                                                     "y":  0
+                                                                 },
+                                                      "formulaEvidence":  {
+                                                                              "formula":  {
+                                                                                              "tokenIDs":  [
+                                                                                                               82,
+                                                                                                               707,
+                                                                                                               243,
+                                                                                                               113,
+                                                                                                               243,
+                                                                                                               40,
+                                                                                                               243,
+                                                                                                               115,
+                                                                                                               243,
+                                                                                                               113,
+                                                                                                               243,
+                                                                                                               41,
+                                                                                                               243,
+                                                                                                               115,
+                                                                                                               2
+                                                                                                           ],
+                                                                                              "encoderCallCompleted":  true,
+                                                                                              "rawUTF8Valid":  true,
+                                                                                              "preprocessing":  {
+                                                                                                                    "rawPixelPadding":  0,
+                                                                                                                    "torchvisionPixelParityVerified":  false,
+                                                                                                                    "orientation":  1,
+                                                                                                                    "paddingLeftTop":  [
+                                                                                                                                           161,
+                                                                                                                                           0
+                                                                                                                                       ],
+                                                                                                                    "resizeStage2":  [
+                                                                                                                                         445,
+                                                                                                                                         768
+                                                                                                                                     ],
+                                                                                                                    "interpolation":  [
+                                                                                                                                          "WIC linear",
+                                                                                                                                          "WIC Fant"
+                                                                                                                                      ],
+                                                                                                                    "tensorStorageSHA256":  "89df15d4cff2647fa9c9345a77faea0cf19934bb60903a6446ccd2d60dacc80a",
+                                                                                                                    "sourceHeight":  1016,
+                                                                                                                    "borderMeanGray":  254,
+                                                                                                                    "preparedRGBSHA256":  "a77c7c74102f372297e3aabd508697197a46b07e5a5ae37e54f5d9b4e0d6db1c",
+                                                                                                                    "cropRectangle":  [
+                                                                                                                                          51,
+                                                                                                                                          51,
+                                                                                                                                          530,
+                                                                                                                                          914
+                                                                                                                                      ],
+                                                                                                                    "inverted":  false,
+                                                                                                                    "sourceWidth":  632,
+                                                                                                                    "alphaComposite":  "white",
+                                                                                                                    "resizeStage1":  [
+                                                                                                                                         768,
+                                                                                                                                         1324
+                                                                                                                                     ]
+                                                                                                                },
+                                                                                              "withinTimeBudget":  true,
+                                                                                              "regionSelectionReasons":  [
+
+                                                                                                                         ],
+                                                                                              "preprocessingMilliseconds":  70.421,
+                                                                                              "isComplete":  true,
+                                                                                              "computeUnits":  "cpuOnly",
+                                                                                              "requiresRegionSelection":  false,
+                                                                                              "decoderStepMilliseconds":  [
+                                                                                                                              14.1928,
+                                                                                                                              13.8361,
+                                                                                                                              11.6407,
+                                                                                                                              16.1214,
+                                                                                                                              14.5269,
+                                                                                                                              14.9253,
+                                                                                                                              16.0789,
+                                                                                                                              15.9063,
+                                                                                                                              16.0565,
+                                                                                                                              13.4257,
+                                                                                                                              12.158,
+                                                                                                                              12.0688,
+                                                                                                                              11.3898,
+                                                                                                                              12.0037,
+                                                                                                                              12.2747
+                                                                                                                          ],
+                                                                                              "encoderCallAttempted":  true,
+                                                                                              "modelRevision":  "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+                                                                                              "termination":  "end-token",
+                                                                                              "imageSHA256":  "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+                                                                                              "elapsedMilliseconds":  10638.3411,
+                                                                                              "unexpectedSpecialTokenIDs":  [
+
+                                                                                                                            ],
+                                                                                              "rawTokenStrings":  [
+                                                                                                                      "\\",
+                                                                                                                      "frac",
+                                                                                                                      "Ġ",
+                                                                                                                      "{",
+                                                                                                                      "Ġ",
+                                                                                                                      "2",
+                                                                                                                      "Ġ",
+                                                                                                                      "}",
+                                                                                                                      "Ġ",
+                                                                                                                      "{",
+                                                                                                                      "Ġ",
+                                                                                                                      "3",
+                                                                                                                      "Ġ",
+                                                                                                                      "}",
+                                                                                                                      "\u003c/s\u003e"
+                                                                                                                  ],
+                                                                                              "modelName":  "PP-FormulaNet_plus-L",
+                                                                                              "encoderMilliseconds":  2907.8618,
+                                                                                              "modelLockSHA256":  "fab66793fabccbdfdcc7d4ba0fe13d70aa03986c6305980d2aa0f19f4895d8c0",
+                                                                                              "modelLoadMilliseconds":  7452.5981,
+                                                                                              "rawLaTeX":  "\\frac { 2 } { 3 }",
+                                                                                              "decoderCallsAttempted":  15
+                                                                                          },
+                                                                              "raster":  {
+                                                                                             "nativeAPI":  "Windows Direct2D and WIC from canonical Axiom strokes, no separate ink archive",
+                                                                                             "pixelHeight":  1016,
+                                                                                             "strokeCount":  3,
+                                                                                             "colorSpace":  "sRGB",
+                                                                                             "pointCount":  27,
+                                                                                             "requestedScale":  4,
+                                                                                             "pngByteCount":  13506,
+                                                                                             "strokeIDs":  [
+                                                                                                               "7D95BF54-DB32-46E7-A49D-1D4097D5484F",
+                                                                                                               "1B974744-DFCB-4C11-8C69-974BD1D3762D",
+                                                                                                               "433CF387-3EA4-41CB-91A9-94A037E38089"
+                                                                                                           ],
+                                                                                             "nativeDrawingSHA256":  "ae8f1a54f4065e05a7c8f21bf5d96fcc773370152a3ec726c708eb988923b6fe",
+                                                                                             "darkUserInterfaceStyle":  false,
+                                                                                             "nativeDrawingByteCount":  1459,
+                                                                                             "rgbaBytesSHA256":  "ab7e799d4fa740e11811a5783c25e31c6112f153e8570a78a95e7090600149b8",
+                                                                                             "elapsedMilliseconds":  38.0002,
+                                                                                             "sourceDrawingCanonicalSHA256":  "ae8f1a54f4065e05a7c8f21bf5d96fcc773370152a3ec726c708eb988923b6fe",
+                                                                                             "drawingBounds":  {
+                                                                                                                   "width":  132.45000000000002,
+                                                                                                                   "height":  228.45000000000002,
+                                                                                                                   "unit":  "points",
+                                                                                                                   "origin":  "topLeft",
+                                                                                                                   "x":  129.775,
+                                                                                                                   "y":  77.775
+                                                                                                               },
+                                                                                             "pngSHA256":  "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+                                                                                             "renderBounds":  {
+                                                                                                                  "width":  158,
+                                                                                                                  "unit":  "points",
+                                                                                                                  "origin":  "topLeft",
+                                                                                                                  "y":  65,
+                                                                                                                  "height":  254,
+                                                                                                                  "x":  117
+                                                                                                              },
+                                                                                             "sourceDrawingCanonicalByteCount":  1459,
+                                                                                             "paddingPoints":  12,
+                                                                                             "sourceDrawingEncoding":  "Axiom sorted-key UTF-8 JSON, original point samples",
+                                                                                             "pixelWidth":  632,
+                                                                                             "contextTransform":  [
+                                                                                                                      4,
+                                                                                                                      0,
+                                                                                                                      0,
+                                                                                                                      4,
+                                                                                                                      -468,
+                                                                                                                      -260
+                                                                                                                  ],
+                                                                                             "background":  "white",
+                                                                                             "maximumPixelSide":  2048
+                                                                                         }
+                                                                          },
+                                                      "sourceObservationIndices":  [
+
+                                                                                   ],
+                                                      "sourceTokenIDs":  [
+
+                                                                         ],
+                                                      "id":  "onnx-formula-drawing-f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+                                                      "source":  "onnx-formula-drawing",
+                                                      "engineVersion":  "ONNX Runtime CPU 1.32.0",
+                                                      "heuristicVersion":  "onnx-formula-ast-1",
+                                                      "requiresCorrection":  true,
+                                                      "latex":  "\\frac { 2 } { 3 }",
+                                                      "kind":  "fraction",
+                                                      "limitations":  [
+                                                                          "Whole input only. No per-symbol location or confidence is available."
+                                                                      ],
+                                                      "evidence":  [
+                                                                       "Complete single-region model output accepted by the shared expression parser."
+                                                                   ]
+                                                  }
+                                              ],
+                         "text":  "\\frac { 2 } { 3 }",
+                         "requiresCorrection":  true,
+                         "languageHints":  [
+
+                                           ]
+                     }
+}

@@ -81,12 +81,26 @@ public static class AxiomReadSharing {
         $code=0;$moved=[AxiomReadSharing]::Rename($candidate,$target,[ref]$code)
         $reader.CopyTo($copy)
         $held=$copy.ToArray();$current=[IO.File]::ReadAllBytes($target)
+        $sourceRemains=[IO.File]::Exists($candidate)
+        $sourceBytes=if($sourceRemains){Bytes ([IO.File]::ReadAllBytes($candidate))}else{$null}
         $log.shareDelete=[ordered]@{share='ReadWrite | Delete';moved=$moved;code=$code
-            heldReaderBytes=Bytes $held;pathBytes=Bytes $current;sourceRemains=[IO.File]::Exists($candidate)}
-        Require ($moved -and $code-eq 0) 'A read observer with FileShare.Delete blocked the same-directory atomic replacement.'
-        Require ((Bytes $held)-ceq (Bytes $old)) 'The held reader did not return every original byte across replacement.'
-        Require ((Bytes $current)-ceq (Bytes $new) -and ![IO.File]::Exists($candidate)) 'The path did not expose the complete new file after replacement.'
+            heldReaderBytes=Bytes $held;pathBytes=Bytes $current;sourceRemains=$sourceRemains
+            sourceBytes=$sourceBytes;afterReaderClosed=$null}
+        # DELETE sharing is not the separate POSIX replace-open-target contract.
+        # The measured ordinary MoveFileExW refuses this open target with access
+        # denied. Require that exact refusal and all three unchanged byte streams.
+        Require (!$moved -and $code-eq 5) 'Ordinary MoveFileExW did not report the observed ERROR_ACCESS_DENIED for the open target.'
+        Require ((Bytes $held)-ceq (Bytes $old)) 'The held reader lost original bytes after the refused replacement.'
+        Require ((Bytes $current)-ceq (Bytes $old)) 'The refused replacement changed the original path bytes.'
+        Require ($sourceRemains -and $sourceBytes-ceq (Bytes $new)) 'The refused replacement altered or removed the complete candidate.'
     } finally {$copy.Dispose();$reader.Dispose()}
+    $retryCode=0;$retried=[AxiomReadSharing]::Rename($candidate,$target,[ref]$retryCode)
+    $retryBytes=Bytes ([IO.File]::ReadAllBytes($target))
+    $log.shareDelete.afterReaderClosed=[ordered]@{moved=$retried;code=$retryCode;pathBytes=$retryBytes
+        sourceRemains=[IO.File]::Exists($candidate)}
+    Require ($retried -and $retryCode-eq 0) 'The identical ordinary rename failed after the shared reader closed.'
+    Require ($retryBytes-ceq (Bytes $new) -and ![IO.File]::Exists($candidate)) 'The successful retry did not expose the complete new file and consume the candidate.'
+    $log.shareDelete.judgement='The active reader blocked ordinary replacement even with Delete sharing; all old and candidate bytes survived, and the identical rename succeeded only after that reader closed.'
     $log.passed=$true
 } catch {
     $failure=$_;$log.error=$_.Exception.Message;$log.where=$_.ScriptStackTrace

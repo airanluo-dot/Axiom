@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "4ccf3851f5c46f3b5dc04c38f8d2318757a890c7",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53291258102",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/53291258102/job/165035986727",
+  "artifactID": 18463529019,
+  "artifactSHA256": "bf1db09f6d3fff92d36063d1687ce5fbc1843a2f69902372c84333b33d86165d",
+  "passed": {
+    "winuiCompilation": true,
+    "nativeCases": 24,
+    "studioEvents": 120,
+    "recognitionChecks": 88,
+    "draftUIAssertions": 33,
+    "inkUIAssertions": 14,
+    "originalInteractionEvents": 41
+  },
+  "failures": {
+    "readSharingControl": {
+      "assertion": "ShareDelete was incorrectly assumed to guarantee ordinary replacement of an open target",
+      "actualCode": 5,
+      "oldAndCandidateBytesPreserved": true,
+      "getContentClosedRetryPassed": true,
+      "followup": "Require the observed refusal, all unchanged byte streams, then the identical successful operation after the reader closes; no product protection changed."
+    },
+    "draftUIInterruptions": [
+      "TableDraftActions: native validation error button was not recognized",
+      "PendingApplySelectionAndStatistics: native stale-context error button was not recognized",
+      "ReopenOwnRecoveryAndSave: file picker has a classic Edit/1148 instead of FileNameControlHost/Edit1001"
+    ],
+    "inkUIReportedFailure": "Occupied pen-file error was present; the driver did not recognize its native confirmation button. Old-byte/dirty-state follow-up assertions had not executed."
+  },
+  "newlyCompletedUI": [
+    "CSV and TSV explicitly export A after styling B",
+    "SVG exports selected A diagonal after styling B",
+    "Untouched style binary64 values preserved",
+    "Reordered table columns preview and cancel, then real statistics mean13/sum26",
+    "Save-and-close retains later settings, window and recovery until second save",
+    "Explicit engine cancellation and restart restores confirmed snapshot without replay",
+    "Save-before-switch exports all original ink points then clears canvas in the new document"
+  ],
+  "notExecuted": [
+    "Native presentation after Assemble was skipped by the preceding control failure",
+    "MSI packaging, installation and uninstallation",
+    "downstream Mac and Windows 11 Arm jobs"
+  ],
+  "knownUnrunPath": "Native startup failure injection after temporarily removing the disposable engine executable is not part of this executed UI run."
+}

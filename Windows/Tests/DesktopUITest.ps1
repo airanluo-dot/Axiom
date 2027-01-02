@@ -1,4 +1,4 @@
-# Shared disposable-desktop UI test driver. Dot-source from the scenario scripts.
+﻿# Shared disposable-desktop UI test driver. Dot-source from the scenario scripts.
 $ErrorActionPreference='Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') {
     throw 'Run only in the disposable GitHub-hosted Windows desktop.'
@@ -171,10 +171,11 @@ function Find-Control([string]$Value,[switch]$Name,[switch]$Optional,[System.Win
         $identity,
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id))
     # Native dialogs reuse IDs: the Save button and a shell file-list item both
-    # have ID 1; the filename edit and address toolbar both have ID 1001. The
-    # first CI run exposed both collisions, so resolve the actual control role.
-    if(!$Name -and $Value-in @('1','2','6','7','1001')) {
-        $type=if($Value-eq '1001'){[System.Windows.Automation.ControlType]::Edit}else{[System.Windows.Automation.ControlType]::Button}
+    # have ID 1; the filename edit and address toolbar both have ID 1001.
+    # Open also reuses ID 1148 for its filename ComboBox and child Edit.
+    # Resolve the actual role before choosing a visible control.
+    if(!$Name -and $Value-in @('1','2','6','7','1001','1148')) {
+        $type=if($Value-in @('1001','1148')){[System.Windows.Automation.ControlType]::Edit}else{[System.Windows.Automation.ControlType]::Button}
         $match=[System.Windows.Automation.AndCondition]::new($match,
             [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$type))
     }
@@ -294,9 +295,9 @@ function Operation-Count([string]$Name,[switch]$Errors) {
     @(Select-String $env:AXIOM_DESKTOP_LOG -Pattern (" $($script:app.Id) "+[regex]::Escape($Name)+$outcome)).Count
 }
 function Wait-SaveReceipt([int]$Before,[int]$ErrorsBefore,[int]$Seconds=30) {
-    # Repeated Get-Content against the destination opens a handle without
-    # DELETE sharing and can itself make the app's atomic rename fail. Poll
-    # the real transport receipt, then let the caller read the file once.
+    # An active reader can interfere with ordinary atomic replacement, even
+    # when it permits DELETE sharing. Poll the real save receipt before
+    # opening the destination, then let the caller read the file once.
     Wait-For {
         if((Operation-Count 'save' -Errors)-gt $ErrorsBefore) {
             $status=Find-Control 'Status' -Optional
@@ -327,19 +328,65 @@ function Close-App {
     [void]$script:app.CloseMainWindow()
     if(!$script:app.WaitForExit(12000) -or $script:app.ExitCode){throw 'Window did not close cleanly'}
 }
+function Find-NativePrompt([string]$Text='') {
+    $condition=[System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'#32770'),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,'Axiom'))
+    foreach($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)) {
+        if(!$window.Current.IsOffscreen -and $window.Current.IsEnabled -and
+           (!$Text -or (Find-Control $Text -Name -Within $window -Optional))){return $window}
+    }
+}
+function Find-NativeButton([System.Windows.Automation.AutomationElement]$Within,[string]$Name) {
+    if(!$Within -or $Within.Current.ClassName-cne '#32770' -or $Within.Current.Name-cne 'Axiom' -or
+       $Within.Current.ProcessId-ne $script:app.Id){throw 'A native message action requires the matching Axiom dialog'}
+    $condition=[System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,$Name),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'Button'))
+    foreach($button in $Within.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)) {
+        if(!$button.Current.IsOffscreen -and $button.Current.IsEnabled -and !$button.Current.BoundingRectangle.IsEmpty){return $button}
+    }
+    throw "Visible native message action not found: $Name"
+}
+function Find-NativeNotice([string]$Text='') {
+    $dialog=Find-NativePrompt $Text
+    if(!$dialog){return}
+    $message=Find-Control '65535' -Within $dialog -Optional
+    if(!$message -or $message.Current.ControlType-ne [System.Windows.Automation.ControlType]::Text){return}
+    $condition=[System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'Button'))
+    $buttons=@($dialog.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)|Where-Object {
+        !$_.Current.IsOffscreen -and $_.Current.IsEnabled -and !$_.Current.BoundingRectangle.IsEmpty})
+    # The observed one-button MessageBox exposes OK as ID 2; that same ID
+    # means Cancel in file and multi-choice dialogs. Require the actual OK
+    # name, Button role and sole native action instead of globally aliasing it.
+    if($buttons.Count-eq 1 -and $buttons[0].Current.Name-ceq 'OK' -and $buttons[0].Current.AutomationId-in @('1','2')) {
+        return @{dialog=$dialog;button=$buttons[0];message=$message.Current.Name}
+    }
+}
+function Find-FileNameEdit([System.Windows.Automation.AutomationElement]$Within) {
+    foreach($id in @('1001','1148')) {
+        $edit=Find-Control $id -Within $Within -Optional
+        if($edit -and $edit.Current.IsEnabled){return $edit}
+    }
+}
 function Find-FileDialog([string]$Title='') {
     $condition=[System.Windows.Automation.AndCondition]::new(
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id),
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'#32770'))
     foreach($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)) {
         if(!$window.Current.IsOffscreen -and $window.Current.IsEnabled -and
-           (!$Title -or $window.Current.Name-ceq $Title) -and (Find-Control 'FileNameControlHost' -Within $window -Optional)){return $window}
+           (!$Title -or $window.Current.Name-ceq $Title) -and (Find-FileNameEdit $window)){return $window}
     }
 }
 function Submit-FileDialog([string]$Path,[string]$Operation,[string]$Title='') {
     Wait-For {Find-FileDialog $Title} "The native $Operation dialog did not become ready"
     $dialog=Find-FileDialog $Title
-    $filename=Find-Control '1001' -Within $dialog
+    $filename=Find-FileNameEdit $dialog
+    if(!$filename){throw "The native $Operation dialog has no visible filename Edit"}
     Click $filename
     $filename.SetFocus()
     # Real keyboard paste sends the filename edit notifications to the shell.
@@ -352,7 +399,8 @@ function Submit-FileDialog([string]$Path,[string]$Operation,[string]$Title='') {
     Wait-For {$value.Current.Value-ceq $Path} "The $Operation dialog rejected the requested full filename"
     [System.Windows.Forms.SendKeys]::SendWait('{TAB}')
     Wait-For {$value.Current.Value-ceq $Path} "The $Operation dialog changed the filename when leaving the field"
-    Trace-UI "confirmed $Operation filename" @{requested=$Path;observed=$value.Current.Value;dialog=$dialog.Current.Name}
+    Trace-UI "confirmed $Operation filename" @{requested=$Path;observed=$value.Current.Value;dialog=$dialog.Current.Name;
+        filenameId=$filename.Current.AutomationId;filenameRole=$filename.Current.ControlType.ProgrammaticName}
     Click (Find-Control '1' -Within $dialog)
 }
 function Save-Dialog([string]$Path) {Submit-FileDialog $Path 'save'}

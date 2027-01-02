@@ -609,3 +609,50 @@ The latest shared run passed **554/554 AxiomAutomationTests**; the new recovery/
 remain green (81 presentation checks). New Windows recovery, menu, pointer, save-observer and
 close-race paths still await the next actual Actions run. Build 86 remains unreleased; no Mac branch,
 PR #9, release tag or published asset is changed.
+
+
+### Fourth actual Windows run: more complete window evidence; diagnostic and native-dialog driver corrections
+
+[Actions 53291258102](https://github.com/airanluo-dot/Axiom/actions/runs/53291258102), source
+`4ccf3851f5c46f3b5dc04c38f8d2318757a890c7`, passed WinUI compilation, all **24 native failure cases**,
+**120 studio events**, **88 recognition checks**, and the original interaction suite (**41 events,
+zero issues**). The added window suites executed **33 passing draft assertions** and **14 passing ink
+assertions**. The entire workflow did not pass; [the original results](Evidence/Reliability86/FourthWindowsRun/Result.json)
+retain the remaining failures and incomplete operations. The complete artifact is `18463529019`, SHA256
+`bf1db09f6d3fff92d36063d1687ce5fbc1843a2f69902372c84333b33d86165d`.
+
+New actual window evidence now confirms CSV **and TSV** export A after styling B; SVG exports A's
+diagonal; untouched line width and opacity retain their binary64 values; changed table column names
+and order are previewed without applying on Cancel, then real summary yields mean 13 / sum 26.
+Saving while a later coordinate setting is pending keeps the window and recovery copy alive, then
+a second confirmed save closes with both edits. Cancelling the suspended engine returned in **1,553 ms**;
+explicit restart restored the confirmed snapshot without replaying the unconfirmed write, preserved
+newer typing, and allowed a single-row update/save. Saving ink before switching exported every original
+landmark and then cleared the old canvas. Full 2/3 recognition, user correction to 2/4, exact 1/2 on
+reopen, raw candidate and 27 source points remained correct.
+
+The combined native step failed only in the added PowerShell sharing control: its positive-control
+assumption required ordinary MoveFileExW to replace an open target merely because the reader allowed
+Delete sharing. Actual Windows PowerShell 5.1 returned code 5 and preserved all bytes. The independent
+Get-Content control also returned 5 while its callback was active, then the identical rename succeeded
+after reading ended. This establishes observer interference in that control; it does not prove the
+unrecorded timing of the third-run permission error or the historical 200-second failure. The corrected
+control requires the observed refusal, complete old/held/candidate bytes, and an identical successful
+retry after closing the reader. Microsoft's separate open-target POSIX rename contract is documented
+[in FILE_RENAME_INFORMATION](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information).
+Production write/flush/close and preservation assertions are unchanged.
+
+The remaining UI reports stopped on observed native-dialog variants. The invalid-column and occupied
+ink-write error dialogs really appeared, but their confirmation controls were not found by the driver.
+The recovery picker actually opened with a classic filename Edit `1148`, without FileNameControlHost;
+its `1001` was an address toolbar, not the filename. Follow-up fixes only the observed control-role/ID
+matching and retains every result/data assertion. Native startup-failure injection remains unexecuted.
+The workflow now retains native failures immediately and allows independent assembly/rendering checks
+to continue; MSI creation and upload still require all prior gates to succeed. No MSI or downstream
+Mac/Arm result is claimed from this failed fourth run. No product-source change was needed for these
+diagnostic/driver corrections, and Build 86 remains unreleased.
+
+The follow-up native-dialog selector replay executes the production helper functions against the
+actual fourth-run UI trees and first-run Save As tree: **20/20 local checks passed**, including old
+lookup failures, wrong-process exclusion, Cancel preservation and filename-role collisions. This
+is a portable provider replay, not Windows input execution. PowerShell AST/BOM and YAML checks passed.
