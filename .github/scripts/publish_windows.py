@@ -464,7 +464,10 @@ class Publisher:
             return {'available': False, 'reason': 'Job did not run on an assigned runner'}
         path = self.receipts / 'JobLogs' / (key + '.log')
         try:
-            self.command(['gh', 'api', '--method', 'GET', f'repos/{REPO}/actions/jobs/{job["id"]}/logs'],
+            # Preserve raw job bytes in a file. They are never rendered in a
+            # terminal; current gh otherwise rejects ANSI sequences in logs.
+            self.command(['gh', 'api', '--allow-escape-sequences', '--method', 'GET',
+                          f'repos/{REPO}/actions/jobs/{job["id"]}/logs'],
                          destination=path, timeout=180)
             require(path.stat().st_size > 0, 'Empty job log response')
         except Exception as error:
@@ -527,7 +530,7 @@ class Publisher:
                         'Historical run/job identity or recorded failure conclusion differs')
                 self.command(['git', 'merge-base', '--is-ancestor', expected['commit'], self.commit])
                 record.update(identityVerified=True, runConclusion=run['conclusion'], jobConclusion=job['conclusion'])
-                result = self.command(['gh', 'api', '--method', 'GET',
+                result = self.command(['gh', 'api', '--allow-escape-sequences', '--method', 'GET',
                                        f'repos/{REPO}/actions/jobs/{expected["jobID"]}/logs'],
                                       destination=temporary, timeout=180, check=False)
                 require(result.returncode == 0 and temporary.stat().st_size > 0,
