@@ -1,6 +1,7 @@
 # Windows UI Automation, run only against the disposable test account and
 # editable examples. No app-private test commands or expected-result injection.
-param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Destination)
+param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Destination,
+      [string]$ReviewedDocument='')
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') {
     throw 'Use a disposable hosted Windows desktop.'
@@ -144,6 +145,26 @@ Check-Window 'EditReopen' {
     Save-WindowImage $script:app.MainWindowHandle 'RestoredReopened'
     Copy-Item -LiteralPath $sample -Destination (Join-Path (Split-Path $Destination) 'Interop\UI.axiom')
     Close-Window
+}
+if ($ReviewedDocument) {
+    Check-Window 'InkEditedReopened' {
+        $reviewed=Get-Content -LiteralPath $ReviewedDocument -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($reviewed.blocks.Count -ne 1 -or $reviewed.blocks[0].kind -ne 'expression') {
+            throw 'The reviewed handwriting document is not the saved expression document'
+        }
+        $before=(Get-FileHash -LiteralPath $ReviewedDocument).Hash
+        Open-Window ('"'+$ReviewedDocument+'"')
+        Wait-Until { (Find-Element 'MathReadout').Current.Name -eq '1/2' } 'The reopened handwriting correction is not displayed as 1/2'
+        $source=Read-TextValue 'MathInput'
+        if ($source -cne $reviewed.blocks[0].source) { throw 'The reopened handwriting source differs from the saved correction' }
+        Record-Result 'reviewed handwriting reopened' ([ordered]@{
+            document=$ReviewedDocument; sha256=$before; source=$source; readout=(Find-Element 'MathReadout').Current.Name })
+        Describe-Window
+        Save-WindowImage $script:app.MainWindowHandle 'InkEditedReopened'
+        Close-Window
+        if ((Get-FileHash -LiteralPath $ReviewedDocument).Hash -ne $before) { throw 'Opening the reviewed handwriting changed its saved evidence' }
+        Record-Result 'reviewed handwriting retained' $before
+    }
 }
 foreach($case in @('Waves','Distributions','Exact','Motion','Geometry')) {
     Check-Window $case {

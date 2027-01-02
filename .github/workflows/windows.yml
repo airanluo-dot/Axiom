@@ -27,7 +27,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check studio transport diagnostics before building
         shell: pwsh
-        run: python -m unittest discover -s Windows/Tests -p test_studio_channel.py -v
+        run: |
+          New-Item -ItemType Directory -Force .windows/reports | Out-Null
+          python -m unittest discover -s Windows/Tests -p test_studio_channel.py -v 2>&1 | Tee-Object .windows/reports/channel-tests.log
+          if ($LASTEXITCODE) { throw 'Studio transport regression failed' }
       - name: Inspect real x64 Windows and desktop
         shell: pwsh
         run: ./Windows/Build/Probe.ps1

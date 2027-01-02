@@ -281,3 +281,16 @@ stderr 写文件；不延长 200 秒保护，不跳过用户确认、精确值�
 将经过校正的 `InkEdited.axiom` 纳入双方必须读写的原件。
 构建继续采用 WinUI 3、C++/WinRT、XAML 和共享数学内核；安装包携带运行时、模型与许可证，
 另保存与数值 DLL 匹配的可再分发源码。此处为候选说明，实际测试、签名及交付摘要等待同源作业记录。
+
+
+### Build 85 首轮原生诊断工具回归
+
+[首轮 e590258](https://github.com/airanluo-dot/Axiom/actions/runs/53271734826) 的 7 项通道回归中，
+6 项通过，旧故障模拟的最后一个断言失败。Windows 杀死子进程后没有保留该未完成大段 stderr 写入的数据，
+所以不能依据终止后再读到的字节数判断活进程是否曾被管道阻塞。
+[原始失败摘录](Evidence/Build85/WindowsTransportFirst.json)保留退出位置；独立的“同一活进程恢复 stderr”检查通过。
+改为在终止前调用 PeekNamedPipe 记录缓冲区，不放宽空 stdout、进程存活、超时或 JSONDecodeError 的原断言。
+本轮窗口和模型 DLL 编译通过，安装后的原故障复现未执行，仍待下一轮。
+
+追加用真实安装窗口打开 `InkEdited.axiom` 的 UI 回读：检查实际显示 `1/2`、编辑框与保存的校正源一致，
+捕获 `InkEditedReopened.png`，正常关闭后校验原文档字节不变。该图片待实际执行后归档。

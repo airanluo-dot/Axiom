@@ -12,7 +12,7 @@ import tempfile
 import threading
 import unittest
 
-from studio_channel import StudioChannel, StudioExchangeError
+from studio_channel import StudioChannel, StudioExchangeError, pipe_available
 
 
 NOISY_CHILD = '''
@@ -44,20 +44,27 @@ class StudioTransportTests(unittest.TestCase):
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE) as app:
             app.stdin.write(b'{"op":"probe"}\n')
             app.stdin.flush()
-            alive = []
+            before_kill = []
             def stop():
-                alive.append(app.poll() is None)
-                app.kill()
+                try:
+                    before_kill.append(dict(alive=app.poll() is None, bufferedBytes=pipe_available(app.stderr)))
+                finally:
+                    app.kill()
             guard = threading.Timer(0.4, stop)
             guard.start()
             raw = app.stdout.readline()
             guard.cancel()
             app.wait(timeout=5)
-            self.assertEqual(alive, [True])
+            self.assertEqual(len(before_kill), 1)
+            self.assertTrue(before_kill[0]['alive'])
+            self.assertGreater(before_kill[0]['bufferedBytes'], 0)
             self.assertEqual(raw, b'')
             with self.assertRaises(json.JSONDecodeError):
                 json.loads(raw)
-            self.assertGreater(len(app.stderr.read()), 0)
+            # Windows can discard the unfinished large WriteFile on process
+            # termination. Inspect the live pipe before kill, not its residual
+            # bytes after kill (which happened to remain readable on Linux).
+            app.stderr.read()
 
     def test_file_stderr_preserves_every_byte_and_does_not_block_response(self):
         with self.channel(NOISY_CHILD, timeout=5) as app:

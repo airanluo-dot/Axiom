@@ -173,7 +173,7 @@ try {
     & "$PSScriptRoot\Window.ps1" -Folder $installed -Destination "$reports\installed"
     $result.launched = $true
     Set-InstallStage 'installed UI interaction'
-    & powershell.exe -NoProfile -STA -File "$PSScriptRoot\Interaction.ps1" -Folder $installed -Destination "$reports\installed\ui" *> "$reports\installed\ui.log"
+    & powershell.exe -NoProfile -STA -File "$PSScriptRoot\Interaction.ps1" -Folder $installed -Destination "$reports\installed\ui" -ReviewedDocument "$reports\installed\Interop\InkEdited.axiom" *> "$reports\installed\ui.log"
     if ($LASTEXITCODE) { throw 'Interactive UI Automation tests failed' }
     $result.uiPassed = $true
     if (Test-Path "$root\.windows\mac-return\Readback.json") {

@@ -22,6 +22,28 @@ def installed_environment():
     return env
 
 
+def pipe_available(stream):
+    if os.name == 'nt':
+        import msvcrt
+        available = ctypes.c_ulong()
+        peek = ctypes.WinDLL('kernel32', use_last_error=True).PeekNamedPipe
+        peek.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong,
+                         ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong), ctypes.c_void_p]
+        peek.restype = ctypes.c_int
+        if peek(msvcrt.get_osfhandle(stream.fileno()), None, 0, None, ctypes.byref(available), None):
+            return available.value
+        return {'win32Error': ctypes.get_last_error()}
+    try:
+        import array
+        import fcntl
+        import termios
+        count = array.array('i', [0])
+        fcntl.ioctl(stream.fileno(), termios.FIONREAD, count)
+        return count[0]
+    except (ImportError, OSError):
+        return None
+
+
 class StudioExchangeError(RuntimeError):
     pass
 
@@ -81,33 +103,12 @@ class StudioChannel:
             self._store()
         self.app.kill()
 
-    def _pipe_available(self):
-        if os.name == 'nt':
-            import msvcrt
-            available = ctypes.c_ulong()
-            peek = ctypes.WinDLL('kernel32', use_last_error=True).PeekNamedPipe
-            peek.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong,
-                             ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong), ctypes.c_void_p]
-            peek.restype = ctypes.c_int
-            if peek(msvcrt.get_osfhandle(self.app.stderr.fileno()), None, 0, None, ctypes.byref(available), None):
-                return available.value
-            return {'win32Error': ctypes.get_last_error()}
-        try:
-            import array
-            import fcntl
-            import termios
-            count = array.array('i', [0])
-            fcntl.ioctl(self.app.stderr.fileno(), termios.FIONREAD, count)
-            return count[0]
-        except (ImportError, OSError):
-            return None
-
     def _drain_stderr(self, delay):
         released_early = self.release_stderr.wait(delay)
         with self.lock:
             self.trace['stderrResume'] = dict(milliseconds=self.milliseconds(),
                                              requestedDelaySeconds=delay, releasedForShutdown=released_early,
-                                             bufferedBytes=self._pipe_available(), processExit=self.app.poll(),
+                                             bufferedBytes=pipe_available(self.app.stderr), processExit=self.app.poll(),
                                              command=self.current.get('op') if self.current else None,
                                              phase=self.current.get('phase') if self.current else None)
             self._store()
