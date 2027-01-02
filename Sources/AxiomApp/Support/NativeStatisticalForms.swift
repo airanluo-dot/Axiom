@@ -12,7 +12,7 @@ struct NativeToolChoice: Identifiable, Hashable, Sendable {
 enum NativeStatisticalInputMode: String, CaseIterable, Sendable { case form, json }
 enum NativeSampleInputMode: String, CaseIterable, Sendable { case data, summary }
 
-struct NativeSampleDraft: Sendable {
+struct NativeSampleDraft: Equatable, Sendable {
     var mode = NativeSampleInputMode.data
     var source = ""
     var count = ""
@@ -22,7 +22,7 @@ struct NativeSampleDraft: Sendable {
 
 /// These drafts only translate native controls into the public Automation API.
 /// All statistical methods are executed by that API's shared numerical engine.
-struct NativeStatisticsDraft: Sendable {
+struct NativeStatisticsDraft: Equatable, Sendable {
     var method = "summary"
     var first = NativeSampleDraft()
     var second = NativeSampleDraft()
@@ -142,7 +142,7 @@ struct NativeDistributionParameter: Identifiable, Sendable {
     init(_ id: String, _ title: String) { self.id = id; self.title = title }
 }
 
-struct NativeDistributionDraft: Sendable {
+struct NativeDistributionDraft: Equatable, Sendable {
     var name = "normal"
     var query = "value"
     var parameters = ["mean": "0", "sd": "1", "df": "10", "shift": "0", "scale": "1", "minimum": "0", "maximum": "1",

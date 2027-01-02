@@ -17,14 +17,11 @@ struct RecognitionSheet: View {
     @State private var contentMode = NativeRecognitionContentMode.formula
     @State private var languageChoice = NativeRecognitionLanguageChoice.automatic
     @State private var customLanguages = ""
-    @State private var recognized = ""
+    @State private var reviewSession = RecognitionReviewSession()
     @State private var notice = "导入公式照片，或用鼠标与触控板书写。识别在本机完成。"
-    @State private var isRecognizing = false
     @State private var isDrawing = false
     @State private var drawing = HandwritingModel()
-    @State private var recognitionToken = UUID()
     @State private var recognitionTask: Task<Void, Never>?
-    @State private var recognitionResult: RecognitionResult?
     @State private var recognitionFailure: RecognitionFailure?
     @State private var selectedLayoutID: String?
     @State private var selectedStrokeGroupID: String?
@@ -37,23 +34,29 @@ struct RecognitionSheet: View {
             HStack {
                 Label("识别与校正公式", systemImage: "text.viewfinder").font(.title2)
                 Spacer()
-                Button("完成") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button("完成") { deactivateRecognition(); dismiss() }.keyboardShortcut(.cancelAction)
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Button("打开图片…", systemImage: "photo") { chooseImage() }.disabled(isRecognizing)
-                Toggle("手写", isOn: $isDrawing).toggleStyle(.button).disabled(isRecognizing)
+                Button("打开图片…", systemImage: "photo") { chooseImage() }
+                Toggle("手写", isOn: Binding(get: { isDrawing }, set: { value in
+                    inputChanged(to: value ? .strokes : .image)
+                    isDrawing = value
+                })).toggleStyle(.button)
                 if !isDrawing, let imageData {
                     Button("识别图片", systemImage: "text.viewfinder") { recognize(.image(imageData)) }
                         .disabled(isRecognizing)
                 }
                 if isDrawing {
-                    Button("清除", systemImage: "eraser") { drawing.clear() }.disabled(isRecognizing)
+                    Button("清除", systemImage: "eraser") {
+                        inputChanged(to: .strokes)
+                        drawing.clear()
+                    }
                     Menu("笔迹文件", systemImage: "doc") {
                         Button("导入笔迹 JSON…") { importStrokes() }
                         Button("保存笔迹 JSON…") { exportStrokes() }.disabled(drawing.strokes.isEmpty)
-                    }.disabled(isRecognizing)
+                    }
                     Button("识别笔迹", systemImage: "text.viewfinder") {
                         recognize(.strokes(drawing.portableDrawing))
                     }.disabled(drawing.strokes.isEmpty || isRecognizing)
@@ -64,25 +67,34 @@ struct RecognitionSheet: View {
                     Button("取消") { cancelRecognition() }
                 }
             }
-                Picker("识别内容", selection: $contentMode) {
+                Picker("识别内容", selection: Binding(get: { contentMode }, set: { value in
+                    inputChanged(to: isDrawing ? .strokes : .image)
+                    contentMode = value
+                })) {
                     ForEach(NativeRecognitionContentMode.allCases, id: \.self) { mode in
                         Text(mode.label).tag(mode)
                     }
-                }.pickerStyle(.segmented).frame(maxWidth: 320).disabled(isRecognizing)
+                }.pickerStyle(.segmented).frame(maxWidth: 320)
             if contentMode == .text {
             HStack(alignment: .firstTextBaseline) {
-                Picker("识别语言", selection: $languageChoice) {
+                Picker("识别语言", selection: Binding(get: { languageChoice }, set: { value in
+                    inputChanged(to: isDrawing ? .strokes : .image)
+                    languageChoice = value
+                })) {
                     ForEach(NativeRecognitionLanguageChoice.allCases, id: \.self) { choice in
                         Text(choice.label).tag(choice)
                     }
                 }.pickerStyle(.menu).frame(maxWidth: 260)
                 if languageChoice == .custom {
-                    TextField("例如 zh-Hant, en-US", text: $customLanguages)
+                    TextField("例如 zh-Hant, en-US", text: Binding(get: { customLanguages }, set: { value in
+                        inputChanged(to: isDrawing ? .strokes : .image)
+                        customLanguages = value
+                    }))
                         .textFieldStyle(.roundedBorder)
                         .accessibilityLabel("自定义识别语言，按优先级用逗号分隔")
                 }
                 Spacer(minLength: 0)
-            }.disabled(isRecognizing)
+            }
             Text("语言由本机识别引擎验证。自动检测无法运行时，可选择原图实际使用的语言后重试；不会擅自替换为其他语言。")
                 .font(.caption).foregroundStyle(.secondary)
             } else {
@@ -92,7 +104,10 @@ struct RecognitionSheet: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Group {
-                if isDrawing { HandwritingCanvas(model: drawing, highlightedStrokeIDs: highlightedStrokeIDs).allowsHitTesting(!isRecognizing) }
+                if isDrawing {
+                    HandwritingCanvas(model: drawing, highlightedStrokeIDs: highlightedStrokeIDs,
+                                      inputChanged: { inputChanged(to: .strokes) })
+                }
                 else if let image { RecognitionImagePreview(image: image, highlighted: recognitionResult?.source == "vision-image" ? selectedLayout?.bounds : nil) }
                 else { ContentUnavailableView("导入公式图片", systemImage: "photo", description: Text("支持 PNG、JPEG、HEIC 等系统图片格式。")) }
             }
@@ -107,7 +122,7 @@ struct RecognitionSheet: View {
                     }
                 }
             }
-            if let result = recognitionResult {
+            if let result = recognitionResult, let resultRequest = reviewSession.resultRequest {
                 DisclosureGroup("识别原文与候选") {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 8) {
@@ -131,11 +146,11 @@ struct RecognitionSheet: View {
                                         Text(line.text).textSelection(.enabled)
                                         Spacer()
                                         if let confidence = line.confidence { Text(confidence, format: .percent.precision(.fractionLength(0))).font(.caption).foregroundStyle(.secondary) }
-                                        Button("使用") { adopt(.line(index: lineIndex)) }.controlSize(.small)
+                                        Button("使用") { adopt(.line(index: lineIndex), from: resultRequest) }.controlSize(.small)
                                             .disabled(!NativeRecognitionReview.canAdoptWholeResult(result))
                                     }
                                     ForEach(Array(line.alternatives.enumerated()), id: \.offset) { index, alternative in
-                                        Button(alternative) { adopt(.alternative(line: lineIndex, index: index)) }.buttonStyle(.link)
+                                        Button(alternative) { adopt(.alternative(line: lineIndex, index: index), from: resultRequest) }.buttonStyle(.link)
                                             .disabled(!NativeRecognitionReview.canAdoptWholeResult(result))
                                     }
                                 }
@@ -152,19 +167,43 @@ struct RecognitionSheet: View {
                     }.frame(maxHeight: 130)
                 }
                 if let candidates = result.layoutCandidates, !candidates.isEmpty {
-                    RecognitionLayoutReview(source: result.layoutSource, candidates: candidates, selectedID: $selectedLayoutID,
-                                            adopt: { adopt(.layoutCandidate(id: $0)) })
+                    RecognitionLayoutReview(source: result.layoutSource, candidates: candidates,
+                                            selectedID: Binding(get: { selectedLayoutID }, set: { value in
+                                                guard reviewSession.canReview(resultRequest),
+                                                      value == nil || candidates.contains(where: { $0.id == value }) else { return }
+                                                selectedLayoutID = value
+                                                if value != nil { isDrawing = result.sourceDrawing != nil }
+                                            }),
+                                            adopt: { adopt(.layoutCandidate(id: $0), from: resultRequest) })
                 }
                 if let layout = result.strokeLayout {
                     HandwritingGroupReview(layout: layout, highlight: { group in
+                        guard reviewSession.canReview(resultRequest) else { return }
                         selectedLayoutID = nil; selectedStrokeGroupID = group.id; isDrawing = true
-                    }, adopt: { adopt(.strokeGroup(id: $0)) })
+                    }, adopt: { adopt(.strokeGroup(id: $0), from: resultRequest) })
                 }
             }
             Text("确认识别结果").font(.headline)
             Text("文字与二维布局候选都需要校正。选用候选后请核对高亮区域、运算符及括号；数学引擎能计算表达式，但不能证明识别与原图一致。")
                 .font(.caption).foregroundStyle(.secondary)
-            FormulaEditor(source: $recognized, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
+            if let origin = reviewSession.draftOrigin {
+                Text(draftSourceNotice(origin)).font(.caption).foregroundStyle(.secondary)
+            }
+            if reviewSession.requiresConfirmation && !blankDraft {
+                let confirmationInputID = reviewSession.inputID
+                let confirmationDraft = recognized
+                HStack(alignment: .firstTextBaseline) {
+                    Text("输入或识别请求已变化。保留的手动校正稿需重新核对后才能插入。")
+                        .font(.callout)
+                    Spacer(minLength: 8)
+                    Button("已核对，使用保留稿") {
+                        reviewSession.confirmRetainedDraft(for: confirmationInputID, matching: confirmationDraft)
+                    }
+                        .disabled(isRecognizing)
+                }
+            }
+            FormulaEditor(source: Binding(get: { recognized }, set: { editDraft($0) }),
+                          knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
                 .padding(12)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(nsColor: .separatorColor)))
@@ -181,28 +220,30 @@ struct RecognitionSheet: View {
                 Spacer()
                 if let result = recognitionResult {
                     Button("保存校正记录…") { saveCorrection(result) }
-                        .disabled(blankDraft || isRecognizing)
+                        .disabled(!reviewSession.canSaveCorrection)
                         .help("单独保存识别原文、采用的候选、原始笔画和校正后的公式。工作区只保存校正后的公式。")
                 }
-                Button(destination == .plot2D ? "插入二维图形" : "插入表达式") { insert(recognized, destination); dismiss() }
+                Button(destination == .plot2D ? "插入二维图形" : "插入表达式") { insertReviewedDraft() }
                     .buttonStyle(.borderedProminent)
-                    .disabled(blankDraft || isRecognizing || (destination == .plot2D && !canPlot))
+                    .disabled(!reviewSession.canInsert || (destination == .plot2D && !canPlot))
                     .keyboardShortcut(.defaultAction)
             }
         }
         .padding(24)
         .frame(width: 760, height: 760)
-        .task(id: [recognized, destination.rawValue, workspace.revision.uuidString]) { await validate() }
-        .onChange(of: selectedLayoutID) { _, value in
-            if value != nil { isDrawing = recognitionResult?.sourceDrawing != nil }
-        }
-        .onChange(of: drawing.strokes) { _, _ in
-            if let original = recognitionResult?.sourceDrawing, original != drawing.portableDrawing {
-                recognitionResult = nil; proposal = nil; selectedLayoutID = nil; selectedStrokeGroupID = nil
-            }
-        }
-        .onDisappear { cancelRecognition() }
+        .task(id: ValidationInput(source: recognized, destination: destination, workspace: workspace)) { await validate() }
+        .onDisappear { deactivateRecognition() }
     }
+
+    private struct ValidationInput: Equatable {
+        var source: String
+        var destination: NativeFormulaDestination
+        var workspace: WorkspaceDocument
+    }
+
+    private var recognized: String { reviewSession.draft }
+    private var recognitionResult: RecognitionResult? { reviewSession.result }
+    private var isRecognizing: Bool { reviewSession.isRecognizing }
 
     private var selectedLayout: RecognitionLayoutCandidate? {
         recognitionResult?.layoutCandidates?.first { $0.id == selectedLayoutID }
@@ -213,13 +254,58 @@ struct RecognitionSheet: View {
         return Set(recognitionResult?.strokeLayout?.groups.first { $0.id == selectedStrokeGroupID }?.strokeIDs ?? [])
     }
 
-    private var blankDraft: Bool { recognized.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    private var blankDraft: Bool { reviewSession.isBlank }
     private var canPlot: Bool { NativePlotWorkflow.canPlot(recognized) }
 
-    private func adopt(_ selected: NativeRecognitionProposal) {
-        guard let result = recognitionResult, let text = selected.text(in: result) else { return }
+    private func adopt(_ selected: NativeRecognitionProposal, from request: RecognitionReviewSession.Request) {
+        guard reviewSession.resultRequest == request,
+              let result = recognitionResult, let text = selected.text(in: result),
+              reviewSession.adopt(text, from: request) else { return }
         proposal = selected
-        recognized = text
+    }
+
+    private func inputChanged(to kind: RecognitionReviewSession.InputKind) {
+        recognitionTask?.cancel()
+        recognitionTask = nil
+        reviewSession.changeInput(to: kind)
+        recognitionFailure = nil
+        proposal = nil
+        selectedLayoutID = nil
+        selectedStrokeGroupID = nil
+        validation = ""
+        notice = reviewSession.requiresConfirmation
+            ? "输入已改变；旧候选已失效，手动校正稿保留供重新核对。"
+            : "输入已改变，请重新识别或手动输入公式。"
+    }
+
+    private func draftSourceNotice(_ origin: RecognitionReviewSession.DraftOrigin) -> String {
+        let input = origin.inputKind == .strokes ? "手写笔迹" : "导入图片"
+        let source = origin.recognitionSource.map { "识别候选（\($0)）" } ?? "手动输入"
+        let earlier = reviewSession.draftIsFromEarlierInput ? "先前的" : "当前的"
+        let retained = origin.requestID != nil && origin.requestID != reviewSession.resultRequest?.id ? "（保留稿）" : ""
+        let correction = reviewSession.draftWasEdited ? "；已手动校正" : ""
+        return "草稿来源：\(earlier)\(input) · \(source)\(retained)\(correction)"
+    }
+
+    private func editDraft(_ text: String) {
+        reviewSession.editDraft(text)
+        if reviewSession.draftOrigin?.requestID == nil ||
+            reviewSession.draftOrigin?.requestID != reviewSession.resultRequest?.id {
+            proposal = nil
+        }
+    }
+
+    private func deactivateRecognition() {
+        reviewSession.deactivate()
+        recognitionTask?.cancel()
+        recognitionTask = nil
+    }
+
+    private func insertReviewedDraft() {
+        guard reviewSession.canInsert, destination != .plot2D || canPlot else { return }
+        insert(recognized, destination)
+        reviewSession.deactivate()
+        dismiss()
     }
 
     private func validate() async {
@@ -233,20 +319,21 @@ struct RecognitionSheet: View {
                 Result { try NativePlotWorkflow.preview(source, in: snapshot) }
             }
             let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-            guard !Task.isCancelled, workspace.revision == snapshot.revision, recognized == source, destination == .plot2D else { return }
+            guard !Task.isCancelled, workspace == snapshot, recognized == source, destination == .plot2D else { return }
             switch result {
             case .success(let message): validation = message
             case .failure(let error): validation = "预览：" + error.localizedDescription
             }
             return
         }
-        var candidate = workspace
+        let originalWorkspace = workspace
+        var candidate = originalWorkspace
         let expression = MathBlock(kind: .expression, source: recognized)
         candidate.blocks.append(expression)
         let snapshot = candidate
         let worker = Task.detached(priority: .userInitiated) { WorkspaceEvaluator.evaluate(snapshot).results[expression.id] }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled, workspace.revision == snapshot.revision, recognized == expression.source,
+        guard !Task.isCancelled, workspace == originalWorkspace, recognized == expression.source,
               destination == .expression, let result else { return }
         validation = result.error ?? (["计算：" + result.text] + result.notes).joined(separator: "\n")
     }
@@ -256,17 +343,16 @@ struct RecognitionSheet: View {
         panel.allowedContentTypes = [.image]
         panel.allowsMultipleSelection = false
         panel.begin { response in
-            guard response == .OK, let url = panel.url else { return }
+            guard reviewSession.isActive, response == .OK, let url = panel.url else { return }
             let access = url.startAccessingSecurityScopedResource()
             defer { if access { url.stopAccessingSecurityScopedResource() } }
             do {
                 let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
                 guard size <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("识别图片不能超过 64 MiB。") }
                 let data = try Data(contentsOf: url)
+                inputChanged(to: .image)
                 image = Self.orientedPreview(data)
                 imageData = data
-                recognitionResult = nil; recognitionFailure = nil
-                selectedLayoutID = nil; selectedStrokeGroupID = nil
                 isDrawing = false
                 recognize(.image(data))
             } catch { notice = error.localizedDescription }
@@ -299,7 +385,8 @@ struct RecognitionSheet: View {
     }
 
     private func saveCorrection(_ result: RecognitionResult) {
-        guard let record = NativeRecognitionCorrection(recognition: result, proposal: proposal, correctedSource: recognized,
+        guard reviewSession.canSaveCorrection,
+              let record = NativeRecognitionCorrection(recognition: result, proposal: proposal, correctedSource: recognized,
                                                         destination: destination) else {
             notice = "校正内容与当前识别结果不符。请重新核对候选和公式。"
             return
@@ -339,16 +426,15 @@ struct RecognitionSheet: View {
         panel.allowedContentTypes = [.json]
         panel.allowsMultipleSelection = false
         panel.begin { response in
-            guard response == .OK, let url = panel.url else { return }
+            guard reviewSession.isActive, response == .OK, let url = panel.url else { return }
             let access = url.startAccessingSecurityScopedResource()
             defer { if access { url.stopAccessingSecurityScopedResource() } }
             do {
                 let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
                 guard size <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("笔迹文件不能超过 64 MiB。") }
                 let value = try JSONDecoder().decode(StrokeDrawing.self, from: Data(contentsOf: url)).validated()
+                inputChanged(to: .strokes)
                 drawing.load(value)
-                recognitionResult = nil; recognitionFailure = nil
-                selectedLayoutID = nil; selectedStrokeGroupID = nil
                 isDrawing = true
                 notice = "已载入 \(value.strokes.count) 个原始笔画。"
             } catch { notice = error.localizedDescription }
@@ -356,6 +442,7 @@ struct RecognitionSheet: View {
     }
 
     private func exportStrokes() {
+        let exportedDrawing = drawing.portableDrawing
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "Axiom-Strokes.json"
@@ -364,7 +451,7 @@ struct RecognitionSheet: View {
             do {
                 let encoder = JSONEncoder()
                 encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-                try encoder.encode(drawing.portableDrawing.validated()).write(to: url, options: .atomic)
+                try encoder.encode(exportedDrawing.validated()).write(to: url, options: .atomic)
                 notice = "笔迹已保存为开放 JSON，包含坐标、时间和笔画标识。"
             } catch { notice = error.localizedDescription }
         }
@@ -381,16 +468,12 @@ struct RecognitionSheet: View {
         }
         catch { notice = error.localizedDescription; return }
         recognitionTask?.cancel()
-        isRecognizing = true
-        recognitionResult = nil
+        guard let token = reviewSession.beginRecognition() else { return }
         proposal = nil
         recognitionFailure = nil
         selectedLayoutID = nil
         selectedStrokeGroupID = nil
-        recognized = ""
         validation = ""
-        let token = UUID()
-        recognitionToken = token
         recognitionTask = Task {
             do {
                 let result: RecognitionResult
@@ -402,10 +485,10 @@ struct RecognitionSheet: View {
                     if selectedContentMode == .formula { result = try await AxiomRecognitionEngine.recognizeFormulaDrawing(value) }
                     else { result = try await AxiomRecognitionEngine.recognizeStrokes(value, languages: languages) }
                 }
-                guard !Task.isCancelled, recognitionToken == token else { return }
-                recognitionResult = result
-                recognized = NativeRecognitionReview.initialExpression(result)
-                proposal = recognized.isEmpty ? nil : .wholeResult
+                guard !Task.isCancelled,
+                      reviewSession.complete(token, result: result,
+                                             initialDraft: NativeRecognitionReview.initialExpression(result)) else { return }
+                proposal = reviewSession.draftOrigin?.requestID == token.id && !recognized.isEmpty ? .wholeResult : nil
                 if let formula = result.formula {
                     notice = NativeRecognitionReview.formulaNotice(formula)
                     recognitionFailure = formula.nativeFailure
@@ -422,31 +505,29 @@ struct RecognitionSheet: View {
                         : "识别已返回文字候选，请校对公式的符号与布局后插入。"
                 }
             } catch is CancellationError {
-                if recognitionToken == token { notice = "识别已取消。" }
+                guard reviewSession.finishWithoutResult(token) else { return }
+                notice = "识别已取消。"
             } catch {
-                if recognitionToken == token {
-                    if case RecognitionError.nativeFailure(let failure) = error {
-                        recognitionFailure = failure
-                        notice = selectedContentMode == .formula
-                            ? "本机公式识别未能完成。原始输入保留，可查看诊断后重试或手动校正。"
-                            : languages.isEmpty
-                            ? "本机自动语言识别未能完成。可选择明确的语言后重试；实际算法错误保留在识别诊断中。"
-                            : "本机文字识别未能完成。实际算法版本、语言配置与错误保留在识别诊断中。"
-                    } else { notice = error.localizedDescription }
-                }
+                guard reviewSession.finishWithoutResult(token) else { return }
+                if case RecognitionError.nativeFailure(let failure) = error {
+                    recognitionFailure = failure
+                    notice = selectedContentMode == .formula
+                        ? "本机公式识别未能完成。原始输入保留，可查看诊断后重试或手动校正。"
+                        : languages.isEmpty
+                        ? "本机自动语言识别未能完成。可选择明确的语言后重试；实际算法错误保留在识别诊断中。"
+                        : "本机文字识别未能完成。实际算法版本、语言配置与错误保留在识别诊断中。"
+                } else { notice = error.localizedDescription }
             }
-            guard recognitionToken == token else { return }
-            isRecognizing = false
             recognitionTask = nil
         }
     }
 
     private func cancelRecognition() {
-        recognitionToken = UUID()
+        let wasRecognizing = isRecognizing
+        reviewSession.cancelRecognition()
         recognitionTask?.cancel()
         recognitionTask = nil
-        if isRecognizing { notice = "识别已取消。" }
-        isRecognizing = false
+        if wasRecognizing { notice = "识别已取消。" }
     }
 }
 
@@ -629,6 +710,7 @@ final class HandwritingModel {
 private struct HandwritingCanvas: View {
     var model: HandwritingModel
     var highlightedStrokeIDs: Set<UUID> = []
+    var inputChanged: () -> Void
     var body: some View {
         Canvas { context, _ in
             for stroke in model.strokes { draw(stroke.points, highlighted: highlightedStrokeIDs.contains(stroke.id), in: context) }
@@ -636,8 +718,10 @@ private struct HandwritingCanvas: View {
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 0).onChanged { value in
+            if model.current.isEmpty { inputChanged() }
             model.append(value.location, at: value.time)
         }.onEnded { value in
+            if model.current.isEmpty { inputChanged() }
             model.append(value.location, at: value.time)
             model.finish()
         })

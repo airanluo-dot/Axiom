@@ -34,7 +34,7 @@ struct WorkspaceView: View {
     @State private var sliderBlockID: UUID?
     @State private var sliderToken: UUID?
     @State private var sliderContinuation: SliderAnimationState?
-    @State private var sliderContinuationRevision: UUID?
+    @State private var sliderContinuationInput: WorkspaceSliderInput?
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
@@ -271,12 +271,12 @@ struct WorkspaceView: View {
                         beginInteraction: { name in
                             stopActionTimer(); stopSliderAnimation()
                             return document.beginTransientChange(name, undoManager: undoManager)
-                        }, updateInteraction: { token, replacement, revision in
-                            guard workspace.revision == revision else { return false }
+                        }, updateInteraction: { token, replacement, expected in
+                            guard document.workspace == expected else { return false }
                             return document.updateTransientChange(token, with: replacement)
                         }, endInteraction: { document.endTransientChange($0) },
-                        commitInteraction: { replacement, name, revision in
-                            guard workspace.revision == revision else { return false }
+                        commitInteraction: { replacement, name, expected in
+                            guard document.workspace == expected else { return false }
                             document.change(name, undoManager: undoManager) { $0 = replacement }
                             return true
                         })
@@ -287,13 +287,13 @@ struct WorkspaceView: View {
                         beginInteraction: { name in
                             stopActionTimer(); stopSliderAnimation()
                             return document.beginTransientChange(name, undoManager: undoManager)
-                        }, updateInteraction: { token, replacement, revision in
-                            guard workspace.revision == revision,
+                        }, updateInteraction: { token, replacement, expected in
+                            guard document.workspace == expected,
                                   document.updateTransientChange(token, with: replacement) else { return nil }
                             return document.workspace
                         }, endInteraction: { document.endTransientChange($0) },
-                        commitInteraction: { replacement, name, revision in
-                            guard workspace.revision == revision else { return false }
+                        commitInteraction: { replacement, name, expected in
+                            guard document.workspace == expected else { return false }
                             stopActionTimer(); stopSliderAnimation()
                             document.change(name, undoManager: undoManager) { $0 = replacement }
                             return true
@@ -625,7 +625,7 @@ struct WorkspaceView: View {
             }
             let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
             guard !Task.isCancelled, document.transientChangeID == token,
-                  document.workspace.revision == original.revision else { break }
+                  document.workspace == original else { break }
             switch result {
             case .success(let changed):
                 do { try clock.commit(tick) }
@@ -650,7 +650,7 @@ struct WorkspaceView: View {
         stopActionTimer()
         guard let block = workspace.blocks.first(where: { $0.id == id }), block.enabled,
               block.kind == .slider, block.slider != nil else { return }
-        if sliderContinuationRevision != workspace.revision || sliderContinuation?.blockID != id {
+        if sliderContinuationInput != WorkspaceSliderInput(document: workspace, blockID: id) {
             sliderContinuation = nil
         }
         sliderBlockID = id
@@ -685,7 +685,7 @@ struct WorkspaceView: View {
             }
             let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
             guard !Task.isCancelled, document.transientChangeID == token,
-                  document.workspace.revision == snapshot.revision else { break }
+                  document.workspace == snapshot else { break }
             switch result {
             case .success(let advanced):
                 do { try clock.commit(tick) }
@@ -696,7 +696,7 @@ struct WorkspaceView: View {
                 }
                 guard document.updateTransientChange(token, with: advanced.document) else { return }
                 sliderContinuation = advanced.state
-                sliderContinuationRevision = document.workspace.revision
+                sliderContinuationInput = WorkspaceSliderInput(document: document.workspace, blockID: id)
                 if advanced.completed { stopSliderAnimation(); return }
             case .failure(let error):
                 stopSliderAnimation()
@@ -772,7 +772,7 @@ struct WorkspaceView: View {
     }
 
     private func importBatch(_ urls: [URL]) async -> [String] {
-        let initialRevision = workspace.revision
+        let initialWorkspace = workspace
         let canReplaceEmpty = urls.count == 1 && document.configuration.fileURL == nil && workspace.blocks.isEmpty && workspace.variables.isEmpty
         var items: [(url: URL, kind: NativeImportKind, workspace: WorkspaceDocument)] = []
         var failures: [String] = []
@@ -816,7 +816,7 @@ struct WorkspaceView: View {
                         try Task.checkCancellation()
                         try await openImportedCopy(item.workspace, from: item.url, reason: "系统未能直接打开此文件。可以将完整内容保存为 Axiom 副本后打开；原文件不会被修改。")
                     }
-                } else if canReplaceEmpty, workspace.revision == initialRevision, document.configuration.fileURL == nil {
+                } else if canReplaceEmpty, workspace == initialWorkspace, document.configuration.fileURL == nil {
                     document.change("导入完整数学文档", undoManager: undoManager) { $0 = item.workspace }
                     selectedID = item.workspace.blocks.first?.id
                     presentation = "notebook"

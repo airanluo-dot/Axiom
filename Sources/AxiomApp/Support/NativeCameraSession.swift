@@ -3,16 +3,16 @@ import AxiomDocument
 import AxiomAutomation
 
 /// Shared document operations own camera mathematics. This adapter only keeps
-/// the native gesture's revision and undo transaction across display frames.
+/// the native gesture's input and undo transaction across display frames.
 @MainActor final class NativeCameraSession {
     private(set) var document: WorkspaceDocument
     private(set) var token: UUID?
     var begin: (String) -> UUID
-    var update: (UUID, WorkspaceDocument, UUID) -> WorkspaceDocument?
+    var update: (UUID, WorkspaceDocument, WorkspaceDocument) -> WorkspaceDocument?
     var end: (UUID) -> Void
 
     init(document: WorkspaceDocument, begin: @escaping (String) -> UUID,
-         update: @escaping (UUID, WorkspaceDocument, UUID) -> WorkspaceDocument?,
+         update: @escaping (UUID, WorkspaceDocument, WorkspaceDocument) -> WorkspaceDocument?,
          end: @escaping (UUID) -> Void) {
         self.document = document; self.begin = begin; self.update = update; self.end = end
     }
@@ -36,7 +36,7 @@ import AxiomAutomation
         guard let token else { return false }
         let replacement = try WorkspaceCameras.set(camera, in: document)
         guard replacement != document else { return true }
-        guard let actual = update(token, replacement, document.revision) else {
+        guard let actual = update(token, replacement, document) else {
             finish()
             return false
         }

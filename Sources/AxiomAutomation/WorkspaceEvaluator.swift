@@ -224,7 +224,7 @@ public enum WorkspaceEvaluator {
             guard block.kind == .expression, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             do {
                 if let value = state.definitions[block.id]?.value, let fit = value.regressionValue {
-                    results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value,
+                    results[block.id] = .init(text: display(value, precision: document.effectivePrecision), value: value,
                         notes: fit.notes + ["Fitting and parameter uncertainty use binary64 numerical algorithms; extra decimal places do not increase their precision."])
                     state.engine.setVariable(name: "ans", value: value)
                     decimalBindings.removeValue(forKey: "ans")
@@ -253,7 +253,7 @@ public enum WorkspaceEvaluator {
                 let evaluated = try state.definitions[block.id] ?? state.engine.evaluated(state.engine.parse(block.source))
                 state.engine.setEvaluatedVariable(name: "ans", result: evaluated)
                 let value = evaluated.value
-                results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value)
+                results[block.id] = .init(text: display(value, precision: document.effectivePrecision), value: value)
             } catch {
                 var range = (error as? MathError)?.sourceSpan
                 if document.mode == .professional, document.settings.precision > 15,

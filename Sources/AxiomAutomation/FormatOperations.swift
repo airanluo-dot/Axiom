@@ -77,6 +77,7 @@ extension AutomationService {
     }
 
     func exportOperation(_ a: [String: JSONValue]) throws -> JSONValue {
+        try Task.checkCancellation()
         func optionalString(_ key: String) throws -> String? { a[key] == nil ? nil : try a.string(key) }
         let format = try a.string("format").lowercased(), destination = try resolvedURL(a.string("destination"))
         let explicitExpression = try optionalString("expression"), path = try optionalString("path")
@@ -148,8 +149,13 @@ extension AutomationService {
             representation = "Rendered \(scope); save an editable format to preserve mathematical source, assets and settings"
         default: throw AutomationError.notSupported("Unsupported export format: \(format)")
         }
+        // Rendering/serialization can outlive the sheet that requested it.
+        // Cancellation must be checked at the actual filesystem commit boundary,
+        // including formats whose encoder has no cancellable inner loop.
+        try Task.checkCancellation()
         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try data.write(to: destination, options: .atomic)
+        try Task.checkCancellation()
+        try ExportFileCommit.write(data, to: destination, overwrite: a["overwrite"]?.boolValue == true)
         return .object(["path": .string(destination.path), "format": .string(format), "bytes": .number(Double(data.count)), "editableMathematicalSource": .bool(editable), "completeDocument": .bool(complete), "scope": .string(scope), "includedBlockIDs": .array(included.map(JSONValue.string)), "representation": .string(representation)])
     }
 }

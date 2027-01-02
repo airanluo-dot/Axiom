@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2027-01-02",
+  "timeZone": "Asia/Shanghai",
+  "status": "passed-with-native-limitations",
+  "branch": "codex/mac-reliability-20270102",
+  "baseCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+  "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+  "sourceIdentity": "Tests ran before committing on the modified worktree. sourceCommit in raw logs is the parent; this fingerprint identifies the complete tested source. Final commit must have this same fingerprint.",
+  "environment": {
+    "os": "Debian GNU/Linux 13, x86_64",
+    "swift": "Swift 6.2 RELEASE (official Ubuntu 24.04 distribution)",
+    "cmake": "3.31.10",
+    "m4": "1.4.20",
+    "macOS": false,
+    "xcode": false
+  },
+  "finalSwiftTests": {
+    "xctest": {
+      "tests": 1702,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "swiftTesting": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "newTestsRelativeToBase": {
+      "xctest": 74,
+      "swiftTesting": 1
+    },
+    "runRecordInArchive": "Full-final-run.json",
+    "logInArchive": "Full-final.log",
+    "xunitInArchive": [
+      "Full-final.xml",
+      "Full-final-swift-testing.xml"
+    ]
+  },
+  "referenceSuites": [
+    {
+      "name": "PrecisionBoundary",
+      "caseCount": 95,
+      "recordInArchive": "PrecisionBoundary.json",
+      "cliPassed": 95,
+      "mcpPassed": 95
+    },
+    {
+      "name": "NaturalPrecision",
+      "caseCount": 9,
+      "recordInArchive": "NaturalPrecision.json",
+      "cliPassed": 9,
+      "mcpPassed": 9
+    },
+    {
+      "name": "DocumentFiles",
+      "caseCount": 36,
+      "recordInArchive": "DocumentFiles.json",
+      "cliPassed": 36,
+      "mcpPassed": 36
+    },
+    {
+      "name": "DocumentCompatibility",
+      "caseCount": 18,
+      "recordInArchive": "DocumentCompatibility.json",
+      "cliPassed": 18,
+      "mcpPassed": 18
+    },
+    {
+      "name": "FormatRoundtrip",
+      "caseCount": 60,
+      "recordInArchive": "FormatRoundtrip.json",
+      "passedCases": 60
+    },
+    {
+      "name": "ReciprocalDomain",
+      "caseCount": 255,
+      "recordInArchive": "ReciprocalDomain.json",
+      "cliPassed": 255,
+      "mcpPassed": 255
+    },
+    {
+      "name": "PolynomialExclusions",
+      "caseCount": 39,
+      "recordInArchive": "PolynomialExclusions.json",
+      "cliPassed": 39,
+      "mcpPassed": 39
+    },
+    {
+      "name": "ElementaryGraphs",
+      "caseCount": 77,
+      "recordInArchive": "ElementaryGraphs.json",
+      "cliPassed": 77,
+      "mcpPassed": 77
+    },
+    {
+      "name": "StudentWorkflow",
+      "workflows": 2,
+      "status": "passed",
+      "recordInArchive": "StudentWorkflow/Results.json",
+      "scope": "Typed Unicode input, exact intersections, samples and SVG; CLI/MCP create-save-reopen-cross-read. No OCR or native UI."
+    }
+  ],
+  "nativeMath": {
+    "status": "passed",
+    "abi": {
+      "versions": {
+        "bigint": "6.3.0",
+        "decimal": "4.2.2",
+        "polynomial": "0.16.1",
+        "polynomial_factor": "3.6.0"
+      },
+      "integerReferenceChecks": 647,
+      "elementaryReferenceChecks": 15,
+      "polynomialReferenceChecks": 6,
+      "intervalBoundaryChecks": 42,
+      "rationalBinary64Checks": 34,
+      "gaussianDeterminantChecks": 20,
+      "gaussianInverseChecks": 10
+    },
+    "upstreamTests": {
+      "gmp": "passed",
+      "mpfr": "passed",
+      "flint": "passed",
+      "symengine": "not-run (BUILD_TESTS=OFF)"
+    },
+    "upstreamTestScopes": {
+      "gmp": "upstream make check",
+      "mpfr": "upstream make check",
+      "flint": "only fmpq_poly and fmpz_poly_factor modules",
+      "symengine": "BUILD_TESTS=OFF; Axiom uses independent ABI references"
+    }
+  },
+  "staticChecks": {
+    "checkedAtUTC": "2027-01-02T08:50:24.757456+00:00",
+    "scope": "Static syntax, resource and vendor checks only; not macOS typechecking or native UI execution.",
+    "checks": [
+      {
+        "name": "mac-syntax",
+        "command": [
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "-target",
+          "arm64-apple-macosx27.0",
+          "Sources/AxiomApp/Document/NativeWorkspaceDocument.swift",
+          "Sources/AxiomApp/Editor/MathNoteMarkup.swift",
+          "Sources/AxiomApp/Editor/NativeMathNoteEditor.swift",
+          "Sources/AxiomApp/Support/NativeBlockAccess.swift",
+          "Sources/AxiomApp/Support/NativeCameraSession.swift",
+          "Sources/AxiomApp/Support/NativeMathToolInputSnapshot.swift",
+          "Sources/AxiomApp/Support/NativePlotSnapshotState.swift",
+          "Sources/AxiomApp/Support/NativeStatisticalForms.swift",
+          "Sources/AxiomApp/Views/ExportWorkspaceSheet.swift",
+          "Sources/AxiomApp/Views/MathNoteEditor.swift",
+          "Sources/AxiomApp/Views/MathToolsView.swift",
+          "Sources/AxiomApp/Views/NativeODEResultView.swift",
+          "Sources/AxiomApp/Views/Plot2DView.swift",
+          "Sources/AxiomApp/Views/Plot3DView.swift",
+          "Sources/AxiomApp/Views/RecognitionSheet.swift",
+          "Sources/AxiomApp/Views/SliderBlockEditor.swift",
+          "Sources/AxiomApp/Views/WorkspaceBlockCard.swift",
+          "Sources/AxiomApp/Views/WorkspaceInspector.swift",
+          "Sources/AxiomApp/Views/WorkspaceView.swift"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.061305780000111554,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "schema-sync",
+        "command": [
+          "python3",
+          "script/sync_schemas.py",
+          "--check"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.037805923000178154,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "swiftmath",
+        "command": [
+          "python3",
+          "script/verify_swiftmath.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.07115663600006883,
+        "stdout": "SwiftMath 1.8.1: verified 42 pinned source/resource files, 2 reversible local patches and original source hashes\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "runs": [
+    {
+      "name": "Full-final",
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--xunit-output",
+        "artifacts/mac-reliability-20270102/Full-final.xml"
+      ],
+      "startedAtUTC": "2027-01-02T08:50:01.898380+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 129.17825995900012,
+      "finishedAtUTC": "2027-01-02T08:52:11.140431+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "NaturalPrecision",
+      "command": [
+        "python3",
+        "script/test_natural_precision_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/NaturalPrecision.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:11.238326+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 0.8019926719998693,
+      "finishedAtUTC": "2027-01-02T08:52:12.268640+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "PrecisionBoundary",
+      "command": [
+        "python3",
+        "script/test_precision_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/PrecisionBoundary.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:11.237716+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 1.1150368500002514,
+      "finishedAtUTC": "2027-01-02T08:52:12.573580+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "DocumentFiles",
+      "command": [
+        "python3",
+        "script/test_document_file_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/DocumentFiles.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:12.643568+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 1.9124813969997376,
+      "finishedAtUTC": "2027-01-02T08:52:14.645091+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "DocumentCompatibility",
+      "command": [
+        "python3",
+        "script/test_document_compatibility_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/DocumentCompatibility.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:14.762764+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 1.569853804000104,
+      "finishedAtUTC": "2027-01-02T08:52:16.435228+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "StudentWorkflow",
+      "command": [
+        "python3",
+        "script/test_student_workflow.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/StudentWorkflow"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:12.366324+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 4.094952874000228,
+      "finishedAtUTC": "2027-01-02T08:52:16.535430+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "ReciprocalDomain",
+      "command": [
+        "python3",
+        "script/test_reciprocal_domain_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/ReciprocalDomain.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:16.714382+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 2.2453937549998955,
+      "finishedAtUTC": "2027-01-02T08:52:19.040881+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "PolynomialExclusions",
+      "command": [
+        "python3",
+        "script/test_polynomial_exclusions_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/PolynomialExclusions.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:19.156507+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 1.6399400370000876,
+      "finishedAtUTC": "2027-01-02T08:52:20.899302+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "FormatRoundtrip",
+      "command": [
+        "python3",
+        "script/test_format_roundtrip_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/FormatRoundtrip.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:16.518404+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 4.923477093000201,
+      "finishedAtUTC": "2027-01-02T08:52:21.628888+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    },
+    {
+      "name": "ElementaryGraphs",
+      "command": [
+        "python3",
+        "script/test_elementary_graph_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-reliability-20270102/ElementaryGraphs.json"
+      ],
+      "startedAtUTC": "2027-01-02T08:52:20.980416+00:00",
+      "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceCommit": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+      "sourceWorktree": "modified; source fingerprint identifies the tested worktree",
+      "platform": "linux",
+      "exitCode": 0,
+      "elapsedSeconds": 1.6649379999998928,
+      "finishedAtUTC": "2027-01-02T08:52:22.722284+00:00",
+      "finalSourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
+      "sourceUnchanged": true
+    }
+  ],
+  "binarySHA256": {
+    "axiom": "32231f6e4455330401291a62f05e11cacedbcd9be50afa42f4c4360307ec9dd5",
+    "axiom-mcp": "033bd276090c3d15683a0ffc2f3e25aeab70740ea5151b9ad4442ca746f2c3c8"
+  },
+  "earlierLocalRuns": {
+    "Full-run.json": "Earlier passing generation: 1688 XCTest + 76 Swift Testing. Retained as history, superseded by the final full run.",
+    "Focused-1.log": "Initial priorities: 63 XCTest + 4 Swift Testing.",
+    "Focused-2.log": "Reload and export: 14 XCTest.",
+    "Focused-3.log": "Stable equation-row/block identities: 18 XCTest."
+  },
+  "notExecuted": [
+    "macOS SDK typecheck or Xcode build",
+    "AppKit/SwiftUI real windows, native continuous dragging and NSUndoManager interaction",
+    "Vision/PencilKit actual handwriting recognition accuracy or stylus input",
+    "SceneKit/native rendering, PDF/PNG rendering, screenshots",
+    "Darwin renamex_np(RENAME_EXCL) filesystem path (Linux link path was executed)",
+    "Signing, notarization, release packaging, external CI or physical-device acceptance"
+  ],
+  "archive": {
+    "path": "Docs/Evidence/MacReliability-20270102/RawLogs.zip",
+    "sha256": "467f7d7500d93ea1f4e142247e328c9471750fd3a42f02a22f711177bf502c32",
+    "bytes": 811174,
+    "fileCount": 67,
+    "entries": [
+      {
+        "path": "DocumentCompatibility-run.json",
+        "sha256": "f7e6fb54f38827055dfdbba5bcc4381f0b0cb9babcd223b6872773973645a2ca",
+        "bytes": 799
+      },
+      {
+        "path": "DocumentCompatibility.json",
+        "sha256": "d3537d1604ebcc5bbcb4badc38e7c66b4e40829022056fae620a32333bb53e80",
+        "bytes": 287997
+      },
+      {
+        "path": "DocumentCompatibility.log",
+        "sha256": "45f3c50bf455cde72337117d07c3ddadbc448e5d30513b273118aa3298b57c11",
+        "bytes": 154
+      },
+      {
+        "path": "DocumentFiles-run.json",
+        "sha256": "089036b001e88d966c85594c65ec2098ec0275e0c2372246b68b35fdac36c95f",
+        "bytes": 775
+      },
+      {
+        "path": "DocumentFiles.json",
+        "sha256": "d0388d056219d3e5c84bc8f46d86b41b9deb93d37dda0353c7117afc38aeee1d",
+        "bytes": 855055
+      },
+      {
+        "path": "DocumentFiles.log",
+        "sha256": "001961afe146a2901af09eb6c37188875067564c83f9e1af785ceb27e45a05af",
+        "bytes": 184
+      },
+      {
+        "path": "ElementaryGraphs-run.json",
+        "sha256": "fc4f904fcb42062d26ec226f5caba3ff175af1106f988b920e018f29dfa51c09",
+        "bytes": 784
+      },
+      {
+        "path": "ElementaryGraphs.json",
+        "sha256": "21c4e40f8dfd9e78f594669d00566033775951aa145cc0f360524fc60cf6e4b7",
+        "bytes": 2459661
+      },
+      {
+        "path": "ElementaryGraphs.log",
+        "sha256": "70792a7b8f0dd99d457785b75fb17a9c19ccd0918469eb45669d5da564502693",
+        "bytes": 94
+      },
+      {
+        "path": "Final-runs.json",
+        "sha256": "6537b62dbaac988fdf898fd1d812a3f9f7ec9e596316b3ecc8a8de58c9f26223",
+        "bytes": 8259
+      },
+      {
+        "path": "Focused-1-swift-testing.xml",
+        "sha256": "fe6f310b308f3d41e9189b9ef60714fb39904966d45b622d34bb3b2769719feb",
+        "bytes": 719
+      },
+      {
+        "path": "Focused-1.log",
+        "sha256": "19b070b956355edbb57001d04f1967639fe2a66019d9fa72130b5c7fd576098d",
+        "bytes": 156708
+      },
+      {
+        "path": "Focused-1.xml",
+        "sha256": "f8aeedde5694e0c80e3a60ceba559603920d8517f7f6f5f0d2d83cd6cb208289",
+        "bytes": 10826
+      },
+      {
+        "path": "Focused-2-swift-testing.xml",
+        "sha256": "7ad57c6e76243815ba1c96775d15923560795da68cfaf86be7d8825d331d974e",
+        "bytes": 180
+      },
+      {
+        "path": "Focused-2.log",
+        "sha256": "e9a2f3c1a99f2a050e3a938819a6d88d9ddd9f3668b8e1bd13656863a898fcd0",
+        "bytes": 96322
+      },
+      {
+        "path": "Focused-2.xml",
+        "sha256": "d3143cd1d2afdba03cfc6bdcc9a3a2b2c9dad308a890ecd74ce0c7fedf92e353",
+        "bytes": 2528
+      },
+      {
+        "path": "Focused-3-swift-testing.xml",
+        "sha256": "5a7946e019a1f6ce9ef92d73d95ea2dcab7ec7e09e0cd3ef39e20e273245e519",
+        "bytes": 180
+      },
+      {
+        "path": "Focused-3.log",
+        "sha256": "b1ef5839c5df3cf8e672dc35ac5b8c981f9e76bce372cb4e0b3cedb873af351f",
+        "bytes": 6882
+      },
+      {
+        "path": "Focused-3.xml",
+        "sha256": "05264f0057bdf298a4094ba33123cdbe66ec99e23105db89a369783d5eb3b0e2",
+        "bytes": 3194
+      },
+      {
+        "path": "FormatRoundtrip-run.json",
+        "sha256": "daa9edd2a2f7850b812c747d9eaa5b999746ea02178d33a185198107e5d89d15",
+        "bytes": 781
+      },
+      {
+        "path": "FormatRoundtrip.json",
+        "sha256": "bcf3deb0c1fc1d3821044fc724059f97e8e8d79a4a30598cbce23dd313267966",
+        "bytes": 2446884
+      },
+      {
+        "path": "FormatRoundtrip.log",
+        "sha256": "9fd90fe11252bd3850a06e0eaa6dcb490b472fd7a8f28786cda7e74282eb440c",
+        "bytes": 158
+      },
+      {
+        "path": "Full-final-run.json",
+        "sha256": "12baf572a5d30223810a21971887209e9d48fae67571495256a506d52ce621eb",
+        "bytes": 769
+      },
+      {
+        "path": "Full-final-swift-testing.xml",
+        "sha256": "d7c620dc2ae0aee6fa25998607b3b5a6f5e6ddf52b5d4da84d2e57c2d46f6c6f",
+        "bytes": 10623
+      },
+      {
+        "path": "Full-final.log",
+        "sha256": "139e4c8cc27e26de224e0aad853a7fbbb0ddbac6df5a85aa9d1c45db67429ff3",
+        "bytes": 316855
+      },
+      {
+        "path": "Full-final.xml",
+        "sha256": "e5b1d1bd44e90ee81acf0d2b678ea6fdebe5d319449c7386ad6768a31492916b",
+        "bytes": 274532
+      },
+      {
+        "path": "Full-run.json",
+        "sha256": "28a6991387c1b708e2af6e6eac4558a5d4f680d5101debde768acc007719e4c4",
+        "bytes": 713
+      },
+      {
+        "path": "Full-swift-testing.xml",
+        "sha256": "be8876181053c4ff14f471b399280fa15b3fc578bd90ed77c4cbeb915c8059d9",
+        "bytes": 10625
+      },
+      {
+        "path": "Full.log",
+        "sha256": "8cded6f00c5f7950cfd1018b3dfb2a03425f0e82fb290e79fcb5985b7a5acf9f",
+        "bytes": 216121
+      },
+      {
+        "path": "Full.xml",
+        "sha256": "234e417c294431e99be6736b26fb098ca082adc48a8981e8fc40ac0b3c294583",
+        "bytes": 272217
+      },
+      {
+        "path": "NativeABI.log",
+        "sha256": "fc4d9d54d12238b8f9b78e24ad78ceb1204b08685bcbc5da21efd864a3876a7b",
+        "bytes": 7117
+      },
+      {
+        "path": "NaturalPrecision-run.json",
+        "sha256": "fa4e783b016685f4222fab9eb343517dd7a00a73516bba8c6106a50ad219089c",
+        "bytes": 785
+      },
+      {
+        "path": "NaturalPrecision.json",
+        "sha256": "23fa344bba5f4352ff75b3e2de2a4f6afaeade49bf99a16421b43fa186ccb581",
+        "bytes": 167207
+      },
+      {
+        "path": "NaturalPrecision.log",
+        "sha256": "950cb6bc9bae05db4bad20ab4b2fcd0f6a355e1436c65250ad80de9719ffe22b",
+        "bytes": 170
+      },
+      {
+        "path": "PolynomialExclusions-run.json",
+        "sha256": "79a78dea63f1cb612b936552844e9a43b2b0a489c62fb55dacaf5b66004cfb7e",
+        "bytes": 797
+      },
+      {
+        "path": "PolynomialExclusions.json",
+        "sha256": "c3dad8c08a4bb7e1b9a6909a1228337cdd74f8fe8eec978e52b6fc43f10b6b96",
+        "bytes": 241303
+      },
+      {
+        "path": "PolynomialExclusions.log",
+        "sha256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f",
+        "bytes": 94
+      },
+      {
+        "path": "PrecisionBoundary-run.json",
+        "sha256": "bf5fb8f739df4544c9b0a4cfe180804d3e268004d5b0f95a038c9d793f840750",
+        "bytes": 779
+      },
+      {
+        "path": "PrecisionBoundary.json",
+        "sha256": "6f9514573210ab3fd2bb1f514588bb8e5edcacb31346b056bae811ed425dcf73",
+        "bytes": 116270
+      },
+      {
+        "path": "PrecisionBoundary.log",
+        "sha256": "78a5abaa9f79e3e59680e6c08c1b32593b84cf87febdd42e5539da44130c87d2",
+        "bytes": 118
+      },
+      {
+        "path": "ReciprocalDomain-run.json",
+        "sha256": "78f4127e55572507154e76a5f558abc1ca2fda95515b999d2dac607a56ad08e0",
+        "bytes": 785
+      },
+      {
+        "path": "ReciprocalDomain.json",
+        "sha256": "f45ced2349db3765e770a3009838d7565460fe390cd5c9427186851faf7490a4",
+        "bytes": 585247
+      },
+      {
+        "path": "ReciprocalDomain.log",
+        "sha256": "b3cc10860559f708c58dcf37e103b4ecd847b48defae88f9c7c437aa8303da6e",
+        "bytes": 97
+      },
+      {
+        "path": "RepositoryChecks.json",
+        "sha256": "1d26e9d88ad6ccbb90d6b373e2f1f203e77b9e39f795bde9ea50151eb2581704",
+        "bytes": 724
+      },
+      {
+        "path": "StaticChecks.json",
+        "sha256": "0c4d679f952a73e69f32dc16b9bae6ccad0c3289a1c714e99ab0854e1c689114",
+        "bytes": 2185
+      },
+      {
+        "path": "StudentWorkflow-run.json",
+        "sha256": "084154027dd63b2a6d5c0b39afb5075bd7e1d0be51244b7ab93c972a8711443c",
+        "bytes": 766
+      },
+      {
+        "path": "StudentWorkflow.log",
+        "sha256": "a3ca56a27c43e7bea08af7fa3f982965a13ec14ee3f190cbcd6056b5024b08ad",
+        "bytes": 322
+      },
+      {
+        "path": "StudentWorkflow/Results.json",
+        "sha256": "7152e5f2014e6bb7b27cbe58424ca7b3fa7d0e06dfc4b35da8109a06a38344f8",
+        "bytes": 598570
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/before-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+        "bytes": 27923
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/before-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+        "bytes": 22603
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/cross-protocol-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+        "bytes": 27923
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/cross-protocol-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+        "bytes": 22603
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/fresh-writer-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+        "bytes": 27923
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/fresh-writer-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+        "bytes": 22603
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/student-intersections.axiom",
+        "sha256": "ce56e3d4ec04b4496c7730f1715b90b6d307b4d602ca74cbb3a204d3fe5605a5",
+        "bytes": 1035
+      },
+      {
+        "path": "StudentWorkflow/created-by-cli/student-intersections.axiom.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/before-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+        "bytes": 27923
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/before-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+        "bytes": 22603
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/cross-protocol-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+        "bytes": 27923
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/cross-protocol-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+        "bytes": 22603
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/fresh-writer-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+        "bytes": 27923
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/fresh-writer-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+        "bytes": 22603
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/student-intersections.axiom",
+        "sha256": "48f8f86064ff0225e0fbd4c211ce654bee010892fabc7e02a4226f6fb47fcf33",
+        "bytes": 1035
+      },
+      {
+        "path": "StudentWorkflow/created-by-mcp/student-intersections.axiom.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "native/BuildReceipt.json",
+        "sha256": "fd9d7e0c8ca3c647cb0656c5107972bda0f1a7e9e17de6e9287793d37068103d",
+        "bytes": 54669
+      },
+      {
+        "path": "native/IndependentReferenceResults.json",
+        "sha256": "fc4d9d54d12238b8f9b78e24ad78ceb1204b08685bcbc5da21efd864a3876a7b",
+        "bytes": 7117
+      },
+      {
+        "path": "native/build-check.log",
+        "sha256": "72ed745ce83afabaa5683307bbcd6cd2dc5f0e389849668240dc9e4d7603be04",
+        "bytes": 836
+      }
+    ]
+  },
+  "repositoryChecks": [
+    {
+      "command": [
+        "python3",
+        "script/check_repository.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.18369789500002298,
+      "stdout": "SwiftMath 1.8.1: verified 42 pinned source/resource files, 2 reversible local patches and original source hashes\nRepository metadata valid; 358 requirements recorded for v0.1.0-beta.1. This is not functional acceptance.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.05911683699969217,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "check": "coverage identities, statuses and historical evidence preserved; tested source fingerprint unchanged",
+      "exitCode": 0
+    }
+  ]
+}

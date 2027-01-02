@@ -185,7 +185,7 @@ struct NativeODEResultView: View {
     }
 
     private func number(_ value: Double) -> String {
-        WorkspaceEvaluator.display(.real(value), precision: min(15, max(1, workspace.settings.precision)))
+        WorkspaceEvaluator.display(.real(value), precision: min(15, max(1, workspace.effectivePrecision)))
     }
 }
 #endif

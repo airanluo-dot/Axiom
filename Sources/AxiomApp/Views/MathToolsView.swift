@@ -24,7 +24,13 @@ struct MathToolsView: View {
     @State private var seriesTermBudget = 512
     @State private var seriesTolerance = "1e-10"
     @State private var method = "rref"
-    @State private var extraParameters = "{}"
+    @State private var parameterDrafts = MathToolParameterDrafts()
+    @State private var systemInput = EquationSystemInputMode.form
+    @State private var systemDraft = EquationSystemDraft()
+    @State private var detectedSystemUnknowns: [String] = []
+    @State private var systemDetectionError: String?
+    @State private var systemDetectionTask: Task<Void, Never>?
+    @State private var systemDetectionToken = UUID()
     @State private var result: JSONValue?
     @State private var resultRequest: AutomationRequest?
     @State private var derivationUnavailableReason: String?
@@ -34,13 +40,11 @@ struct MathToolsView: View {
     @State private var showDerivation = true
     @State private var odeInput = "scalar"
     @State private var calculationTask: Task<Void, Never>?
-    @State private var calculationToken = UUID()
+    @State private var resultGate = MathToolResultGate<NativeMathToolInputSnapshot>()
     @State private var statisticsInput = NativeStatisticalInputMode.form
     @State private var distributionInput = NativeStatisticalInputMode.form
     @State private var statisticsDraft = NativeStatisticsDraft()
     @State private var distributionDraft = NativeDistributionDraft()
-    @State private var statisticsJSON = "{}"
-    @State private var distributionJSON = "{}"
     @AppStorage("showBilingualTerms") private var bilingual = true
 
     private let tasks: [(String, String)] = [
@@ -146,11 +150,12 @@ struct MathToolsView: View {
                     }
                     if operation == "statistics" { statisticsInputs }
                     if operation == "distribution" { distributionInputs }
-                    if ["matrix", "regression", "regression.fit", "convert", "ode", "solve.system", "integrate", "limit", "series.analyze"].contains(operation) {
+                    if operation == "solve.system" { equationSystemInputs }
+                    if ["matrix", "regression", "regression.fit", "convert", "ode", "integrate", "limit", "series.analyze"].contains(operation) {
                         DisclosureGroup("其他参数") {
                             Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            TextEditor(text: $extraParameters).font(.system(.body, design: .monospaced))
+                            TextEditor(text: parameterBinding(for: operation)).font(.system(.body, design: .monospaced))
                                 .frame(minHeight: 100, maxHeight: 200)
                                 .accessibilityLabel("运算参数 JSON")
                         }
@@ -162,14 +167,17 @@ struct MathToolsView: View {
                         if computing { ProgressView().controlSize(.small) }
                         Spacer()
                         if let result, let value = insertable(result) {
-                            Button(regressionResult == nil ? "将结果插入文档" : "将回归模型插入文档", systemImage: "plus") { insertExpression(value) }
+                            Button(regressionResult == nil ? "将结果插入文档" : "将回归模型插入文档", systemImage: "plus") {
+                                guard resultGate.canInsert(for: inputSnapshot) else { return }
+                                insertExpression(value)
+                            }.disabled(!resultGate.canInsert(for: inputSnapshot))
                         }
                     }
                     if let error { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red).textSelection(.enabled) }
                     if let result {
                         Divider()
                         HStack {
-                            Text("上次计算结果").font(.headline)
+                            Text(resultGate.canInsert(for: inputSnapshot) ? "计算结果" : "上次计算结果（输入已更改，请重新计算）").font(.headline)
                             Spacer()
                             Toggle("结构化数据", isOn: $showJSON).toggleStyle(.button).controlSize(.small)
                         }
@@ -183,18 +191,24 @@ struct MathToolsView: View {
                         } else if let derivation { DerivationResultView(derivation: derivation, bilingual: bilingual) }
                         else if let equationDerivation { EquationDerivationResultView(derivation: equationDerivation, bilingual: bilingual) }
                         else if let resultRequest, ["statistics", "distribution"].contains(resultRequest.operation) {
-                            NativeStatisticalResultView(value: result, request: resultRequest, precision: min(15, workspace.settings.precision))
+                            NativeStatisticalResultView(value: result, request: resultRequest, precision: min(15, workspace.effectivePrecision))
                         }
-                        else if let fit = regressionResult { NativeRegressionResultView(fit: fit, precision: workspace.settings.precision) }
+                        else if let fit = regressionResult { NativeRegressionResultView(fit: fit, precision: workspace.effectivePrecision) }
                         else if let resultRequest, ["limit.analyze", "integrate.improper"].contains(resultRequest.operation) {
-                            NativeCalculusResultView(result: result, operation: resultRequest.operation, precision: workspace.settings.precision)
+                            NativeCalculusResultView(result: result, operation: resultRequest.operation, precision: workspace.effectivePrecision)
                         }
                         else if let resultRequest, resultRequest.operation == "ode" {
-                            NativeODEResultView(value: result, request: resultRequest, workspace: workspace, insertBlocks: insertBlocks)
+                            NativeODEResultView(value: result, request: resultRequest, workspace: workspace, insertBlocks: { blocks in
+                                guard resultGate.canInsert(for: inputSnapshot) else {
+                                    throw AutomationError.invalidArgument("输入已更改，请重新计算后插入。")
+                                }
+                                try insertBlocks(blocks)
+                            }).disabled(!resultGate.canInsert(for: inputSnapshot))
                         }
                         else if resultRequest?.operation == "series.analyze" {
-                            NativeSeriesResultView(value: result, customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace), precision: workspace.settings.precision)
+                            NativeSeriesResultView(value: result, customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace), precision: workspace.effectivePrecision)
                         }
+                        else if resultRequest?.operation == "solve.system" { NativeEquationSystemResultView(value: result) }
                         else { StructuredResultView(value: result) }
                     }
                 }
@@ -204,12 +218,28 @@ struct MathToolsView: View {
         .frame(width: 740, height: 700)
         .onAppear { expression = initialExpression }
         .onChange(of: operation) { oldValue, newValue in
-            method = "rref"
             result = nil; resultRequest = nil; derivationUnavailableReason = nil; error = nil
             if newValue == "series.analyze" { variable = "n" }
             else if oldValue == "series.analyze", variable == "n" { variable = "x" }
+            refreshSystemUnknowns()
         }
-        .onDisappear { cancelCalculation(showMessage: false) }
+        .onChange(of: systemDraft.equations) { _, _ in refreshSystemUnknowns() }
+        .onChange(of: inputSnapshot) { _, input in
+            if resultGate.inputChanged(to: input), computing { cancelCalculation(showMessage: false) }
+        }
+        .onChange(of: workspace) { _, _ in
+            if computing || result != nil {
+                cancelCalculation(showMessage: false)
+                result = nil; resultRequest = nil; derivationUnavailableReason = nil
+                error = "文档的计算上下文已改变，请重新计算。"
+            }
+            refreshSystemUnknowns()
+        }
+        .onDisappear {
+            cancelCalculation(showMessage: false)
+            systemDetectionToken = UUID()
+            systemDetectionTask?.cancel()
+        }
     }
 
     private var usesExpression: Bool { !["statistics", "distribution", "regression", "convert", "solve.system"].contains(operation) && !(operation == "ode" && odeInput == "system") }
@@ -230,7 +260,7 @@ struct MathToolsView: View {
                 Text("JSON 参数").tag(NativeStatisticalInputMode.json)
             }.pickerStyle(.segmented)
             if statisticsInput == .form { NativeStatisticsForm(draft: $statisticsDraft, workspace: workspace) }
-            else { statisticalJSONEditor($statisticsJSON, form: .statistics(statisticsDraft)) }
+            else { statisticalJSONEditor(parameterBinding(for: "statistics"), form: .statistics(statisticsDraft)) }
         }
     }
     private var distributionInputs: some View {
@@ -240,7 +270,123 @@ struct MathToolsView: View {
                 Text("JSON 参数").tag(NativeStatisticalInputMode.json)
             }.pickerStyle(.segmented)
             if distributionInput == .form { NativeDistributionForm(draft: $distributionDraft, workspace: workspace) }
-            else { statisticalJSONEditor($distributionJSON, form: .distribution(distributionDraft)) }
+            else { statisticalJSONEditor(parameterBinding(for: "distribution"), form: .distribution(distributionDraft)) }
+        }
+    }
+    private func parameterBinding(for operation: String) -> Binding<String> {
+        Binding(get: { parameterDrafts[operation] }, set: { parameterDrafts[operation] = $0 })
+    }
+    private func equationSourceBinding(id: UUID) -> Binding<String> {
+        // FormulaEditor retains this setter for local undo. Resolve the row
+        // on every call instead of retaining a collection index across deletes.
+        Binding(get: { systemDraft.equationSource(id: id) ?? "" },
+                set: { _ = systemDraft.setEquationSource($0, id: id) })
+    }
+    private var inputSnapshot: NativeMathToolInputSnapshot {
+        var fields = ["operation": operation]
+        if usesExpression { fields["expression"] = expression }
+        if ["factor", "differentiate", "integrate", "solve", "limit", "series", "series.analyze", "ode", "natural", "natural.interpret"].contains(operation) {
+            fields["variable"] = variable
+        }
+        if ["integrate", "solve", "ode"].contains(operation) { fields["lower"] = lower; fields["upper"] = upper }
+        if operation == "limit" || operation == "series" { fields["point"] = point }
+        if operation == "limit" { fields["limitSide"] = limitSide }
+        if operation == "limit" || (operation == "integrate" && (!lower.isEmpty || !upper.isEmpty)) {
+            fields["absoluteTolerance"] = calculusAbsoluteTolerance
+            fields["relativeTolerance"] = calculusRelativeTolerance
+        }
+        if operation == "series" { fields["order"] = String(order) }
+        if operation == "series.analyze" {
+            fields["seriesStart"] = seriesStart; fields["seriesTermBudget"] = String(seriesTermBudget); fields["seriesTolerance"] = seriesTolerance
+        }
+        if operation == "matrix" { fields["method"] = method }
+        if operation == "ode" { fields["odeInput"] = odeInput }
+        if workspace.mode == .learning, ["differentiate", "simplify", "expand", "factor", "solve"].contains(operation) {
+            fields["showDerivation"] = String(showDerivation)
+        }
+        let system = operation == "solve.system" && systemInput == .form ? systemDraft : nil
+        let statistics = operation == "statistics" && statisticsInput == .form ? statisticsDraft : nil
+        let distribution = operation == "distribution" && distributionInput == .form ? distributionDraft : nil
+        if MathToolParameterDrafts.acceptsParameters(operation), system == nil, statistics == nil, distribution == nil {
+            fields["parameters"] = parameterDrafts[operation]
+        }
+        return NativeMathToolInputSnapshot(fields: fields, workspace: workspace, system: system,
+                                          statistics: statistics, distribution: distribution)
+    }
+    private var equationSystemInputs: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Picker("方程组输入方式", selection: $systemInput) {
+                Text("逐行方程").tag(EquationSystemInputMode.form)
+                Text("高级 JSON").tag(EquationSystemInputMode.json)
+            }.pickerStyle(.segmented)
+            if systemInput == .form {
+                Text("每行输入一个方程，例如 x+y=1/3、x-y=1/5。没有等号的表达式按等于 0 求解；空白行不参与计算。")
+                    .font(.caption).foregroundStyle(.secondary)
+                ForEach(systemDraft.equations) { row in
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("方程 \((systemDraft.equations.firstIndex { $0.id == row.id } ?? 0) + 1)").font(.headline)
+                            Spacer()
+                            Button("删除此方程", systemImage: "minus.circle") { systemDraft.removeEquation(id: row.id) }
+                                .disabled(systemDraft.equations.count <= 1).controlSize(.small)
+                        }
+                        FormulaEditor(source: equationSourceBinding(id: row.id),
+                                      knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
+                                      customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
+                    }
+                }
+                Button("添加方程", systemImage: "plus.circle") { systemDraft.addEquation() }
+                    .disabled(systemDraft.equations.count >= 256)
+                Toggle("自动识别未知数", isOn: $systemDraft.automaticallyDetectUnknowns)
+                    .onChange(of: systemDraft.automaticallyDetectUnknowns) { _, automatic in
+                        if !automatic, systemDraft.unknowns.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            systemDraft.unknowns = detectedSystemUnknowns.joined(separator: ", ")
+                        }
+                    }
+                if systemDraft.automaticallyDetectUnknowns {
+                    Text("未知数顺序：" + (detectedSystemUnknowns.isEmpty ? "请完成方程输入，或关闭自动识别后手动指定" : detectedSystemUnknowns.joined(separator: ", ")))
+                        .font(.callout).textSelection(.enabled)
+                    if let systemDetectionError { Text(systemDetectionError).font(.caption).foregroundStyle(.secondary) }
+                } else {
+                    TextField("未知数（逗号分隔，例如 x, y）", text: $systemDraft.unknowns).textFieldStyle(.roundedBorder)
+                }
+                Text("文档中的已定义参数不会自动列为未知数；关闭自动识别可以调整名称和顺序。")
+                    .font(.caption).foregroundStyle(.secondary)
+                DisclosureGroup("非线性方程组初值（可选）") {
+                    TextField("按未知数顺序输入，例如 1.8, 0.8", text: $systemDraft.initialValues).textFieldStyle(.roundedBorder)
+                    Text("线性方程组无需初值。非线性求解仅检查一个局部数值候选，不保证唯一或找到全部解。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            } else {
+                Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
+                Text("高级模式只读取本运算的 JSON 草稿。逐行输入保留，切回后可以继续编辑。")
+                    .font(.caption).foregroundStyle(.secondary)
+                TextEditor(text: parameterBinding(for: "solve.system")).font(.system(.body, design: .monospaced))
+                    .frame(minHeight: 150, maxHeight: 250).accessibilityLabel("方程组参数 JSON")
+                Button("用当前逐行输入生成 JSON") {
+                    let draft = systemDraft
+                    generateJSON(request: { try draft.request(in: $0) }, destination: parameterBinding(for: "solve.system"))
+                }
+            }
+        }
+    }
+    private func refreshSystemUnknowns() {
+        systemDetectionTask?.cancel()
+        let token = UUID(), document = workspace, draft = systemDraft
+        systemDetectionToken = token
+        guard operation == "solve.system" else { return }
+        detectedSystemUnknowns = []; systemDetectionError = nil
+        systemDetectionTask = Task {
+            do { try await Task.sleep(for: .milliseconds(120)) } catch { return }
+            guard !Task.isCancelled, systemDetectionToken == token else { return }
+            let worker = Task.detached(priority: .userInitiated) { Result { try draft.detectedUnknowns(in: document) } }
+            let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, systemDetectionToken == token else { return }
+            switch response {
+            case .success(let names): detectedSystemUnknowns = names
+            case .failure(let failure): systemDetectionError = failure.localizedDescription
+            }
+            systemDetectionTask = nil
         }
     }
     private func statisticalJSONEditor(_ source: Binding<String>, form: NativeStatisticalRequest) -> some View {
@@ -270,10 +416,13 @@ struct MathToolsView: View {
     }
 
     private func calculate() {
+        calculationTask?.cancel()
+        resultGate.invalidate()
+        result = nil; resultRequest = nil; derivationUnavailableReason = nil; error = nil
         do {
             let form = currentStatisticalForm
-            let parameterSource = operation == "statistics" ? statisticsJSON : operation == "distribution" ? distributionJSON : extraParameters
-            var arguments = form == nil ? try JSONDecoder().decode([String: JSONValue].self, from: Data(parameterSource.utf8)) : [:]
+            let systemForm = operation == "solve.system" && systemInput == .form ? systemDraft : nil
+            var arguments = form == nil && systemForm == nil ? try parameterDrafts.arguments(for: operation) : [:]
             arguments["document"] = try .from(workspace)
             if ["evaluate", "natural", "natural.interpret"].contains(operation), workspace.mode == .professional, workspace.settings.precision > 15 {
                 arguments["digits"] = .number(Double(workspace.settings.precision))
@@ -314,31 +463,37 @@ struct MathToolsView: View {
                 if operation == "solve" { requestedOperation = "explain.solve" }
             }
             let request = AutomationRequest(operation: requestedOperation, arguments: arguments)
-            calculationTask?.cancel()
-            let token = UUID(), document = workspace
-            calculationToken = token
+            let document = workspace
+            let token = resultGate.begin(for: inputSnapshot)
             computing = true; error = nil; result = nil; resultRequest = nil; derivationUnavailableReason = nil
             calculationTask = Task {
                 let worker = Task.detached(priority: .userInitiated) {
                     Result {
-                        let prepared = try form?.request(in: document) ?? request
+                        let prepared = try form?.request(in: document) ?? systemForm?.request(in: document) ?? request
                         return try NativeMathToolRequests.execute(prepared)
                     }
                 }
                 let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-                guard !Task.isCancelled, calculationToken == token else { return }
-                guard workspace.revision == document.revision else { error = "文档的计算上下文已改变，请重新计算。"; computing = false; calculationTask = nil; return }
+                guard !Task.isCancelled, resultGate.isCurrent(token) else { return }
+                guard workspace == document else { error = "文档的计算上下文已改变，请重新计算。"; computing = false; calculationTask = nil; return }
                 switch response {
                 case .success(let response):
+                    guard resultGate.complete(token, currentInput: inputSnapshot) else { return }
                     result = response.value
                     resultRequest = response.request
                     derivationUnavailableReason = response.derivationUnavailableReason
-                case .failure(let failure): error = failure.localizedDescription
+                case .failure(let failure):
+                    resultGate.invalidate()
+                    error = failure.localizedDescription
                 }
                 computing = false
                 calculationTask = nil
             }
-        } catch { self.error = error.localizedDescription }
+        } catch {
+            resultGate.invalidate()
+            computing = false; calculationTask = nil
+            self.error = error.localizedDescription
+        }
     }
 
     private var currentStatisticalForm: NativeStatisticalRequest? {
@@ -348,19 +503,24 @@ struct MathToolsView: View {
     }
 
     private func generateStatisticalJSON(_ form: NativeStatisticalRequest, destination: Binding<String>) {
+        generateJSON(request: { try form.request(in: $0) }, destination: destination)
+    }
+
+    private func generateJSON(request: @escaping @Sendable (WorkspaceDocument) throws -> AutomationRequest, destination: Binding<String>) {
         calculationTask?.cancel()
-        let token = UUID(), document = workspace
-        calculationToken = token; computing = true; error = nil
+        let token = resultGate.begin(for: inputSnapshot), document = workspace
+        computing = true; error = nil
         calculationTask = Task {
             let worker = Task.detached(priority: .userInitiated) {
                 Result {
-                    let prepared = try form.request(in: document)
+                    let prepared = try request(document)
                     return try JSONValue.object(prepared.arguments.filter { $0.key != "document" }).json(pretty: true)
                 }
             }
             let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-            guard !Task.isCancelled, calculationToken == token else { return }
-            guard workspace.revision == document.revision else { error = "文档的计算上下文已改变，请重新生成参数。"; computing = false; calculationTask = nil; return }
+            guard !Task.isCancelled, resultGate.isCurrent(token) else { return }
+            guard workspace == document else { error = "文档的计算上下文已改变，请重新生成参数。"; computing = false; calculationTask = nil; return }
+            guard resultGate.complete(token, currentInput: inputSnapshot, allowsInsertion: false) else { return }
             switch response { case .success(let json): destination.wrappedValue = json; case .failure(let failure): error = failure.localizedDescription }
             computing = false; calculationTask = nil
         }
@@ -368,7 +528,7 @@ struct MathToolsView: View {
 
     private func cancelCalculation(showMessage: Bool = true) {
         let wasComputing = computing
-        calculationToken = UUID()
+        resultGate.invalidate()
         calculationTask?.cancel()
         calculationTask = nil
         computing = false
@@ -403,6 +563,48 @@ struct MathToolsView: View {
     private var equationDerivation: EquationDerivation? {
         guard let result, result["solution"].objectValue != nil else { return nil }
         return try? result.decode(EquationDerivation.self)
+    }
+}
+
+private struct NativeEquationSystemResultView: View {
+    let value: JSONValue
+
+    var body: some View {
+        let presentation = EquationSystemResultPresentation(value)
+        VStack(alignment: .leading, spacing: 12) {
+            Text(presentation.title).font(.title3)
+            if !presentation.solution.isEmpty {
+                Text(presentation.solutionLabel).font(.headline)
+                ForEach(presentation.solution, id: \.self) { Text($0).font(.system(.body, design: .serif)).textSelection(.enabled) }
+            }
+            if !presentation.residuals.isEmpty {
+                Text("原方程代回验算").font(.headline)
+                ForEach(presentation.residuals, id: \.self) { Text($0).font(.callout).textSelection(.enabled) }
+                if value["exact"].boolValue != true {
+                    Text("数值残差需结合容差判断；小残差不能证明解的唯一性或解集完备。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if let reduced = presentation.reducedMatrix {
+                DisclosureGroup("消元后的增广矩阵") {
+                    Text(reduced).font(.system(.callout, design: .monospaced)).textSelection(.enabled)
+                    Text("显示内核返回的最终简化行阶梯形；此运算尚未提供逐行变换记录。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if value["status"].stringValue == "infinite", value["solutionSet"] == .null {
+                Text(presentation.complete ? "全部解由特解与下方零空间基向量的任意线性组合组成。"
+                     : "以下为数值消元给出的候选特解与零空间基向量，尚未证明完整解集。")
+                    .font(.callout)
+                StructuredResultView(value: .object(["nullspaceBasis": value["nullspaceBasis"]]))
+            }
+            if value["solutionSet"] != .null {
+                Text("下方解集包含原定义域约束。仿射原点和基向量必须与所有条件、守卫一同使用。")
+                    .font(.callout)
+                StructuredResultView(value: .object(["solutionSet": value["solutionSet"]]))
+            }
+            DisclosureGroup("算法与完整结果") { StructuredResultView(value: value) }
+        }
     }
 }
 

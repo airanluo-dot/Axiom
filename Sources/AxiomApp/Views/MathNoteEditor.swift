@@ -12,14 +12,12 @@ struct MathNoteEditor: View {
     @State private var showsSource = false
     @State private var command: MathNoteCommand?
     @State private var editing: MathNoteEdit?
-    @State private var values: [String: MathNoteValue] = [:]
-    @State private var parsedFormulas: [String: MathExpression] = [:]
+    @State private var evaluation: WorkspaceNoteEvaluation?
     @State private var message: String?
 
-    private struct EvaluationKey: Hashable {
-        var revision: UUID
-        var source: String
-    }
+    private var evaluationInput: WorkspaceNoteInput { .init(document: workspace, source: source) }
+    private var values: [String: MathNoteValue] { evaluation?.current(for: evaluationInput)?.values ?? [:] }
+    private var parsedFormulas: [String: MathExpression] { evaluation?.current(for: evaluationInput)?.parsedFormulas ?? [:] }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -60,67 +58,30 @@ struct MathNoteEditor: View {
                 }
             }
         }
-        .task(id: EvaluationKey(revision: workspace.revision, source: source)) { await evaluateValues() }
+        .task(id: evaluationInput) { await evaluateValues() }
         .sheet(item: $editing) { edit in
             MathNoteEditSheet(edit: edit, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                               customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace)) { kind, expression in
-                let original = source as NSString
-                guard edit.range.location >= 0, NSMaxRange(edit.range) <= original.length,
-                      original.substring(with: edit.range) == edit.original else {
+                guard let changed = edit.sourceEdit.applying(kind.encode(expression), to: source) else {
                     message = "笔记在编辑公式期间已改变。请重新选择该公式，当前内容已保留。"
                     return
                 }
-                source = original.replacingCharacters(in: edit.range, with: kind.encode(expression))
+                source = changed
             }
         }
     }
 
     private func evaluateValues() async {
-        let snapshot = workspace, noteSource = source
-        let runs = MathNoteMarkup.runs(noteSource)
-        let expressions = Array(Set(runs.filter { $0.kind == .value }.map(\.expression))).sorted()
-        let formulas = Array(Set(runs.filter { $0.kind == .inlineFormula || $0.kind == .displayedFormula }.map(\.expression))).sorted()
-        guard !expressions.isEmpty || !formulas.isEmpty else { values = [:]; parsedFormulas = [:]; return }
-        let worker = Task.detached(priority: .userInitiated) {
-            var values: [String: MathNoteValue] = [:]
-            var parsed: [String: MathExpression] = [:]
-            // Reserve the same document functions used for calculation. A fresh
-            // standalone parser could misread f(x) as multiplication instead.
-            if let parser = try? WorkspaceEvaluator.makeEngine(snapshot, deferScalarDefinitions: true).0 {
-                for formula in formulas.prefix(128) {
-                    if Task.isCancelled { break }
-                    if let expression = try? parser.parse(formula) { parsed[formula] = expression }
-                }
-            }
-            do {
-                let document = try JSONValue.from(snapshot)
-                let service = AutomationService()
-                for (index, expression) in expressions.enumerated() {
-                    if Task.isCancelled { break }
-                    guard index < 128 else {
-                        values[expression] = MathNoteValue(text: "每篇笔记最多计算 128 个不同变量标记；请拆分笔记。", isError: true)
-                        continue
-                    }
-                    do {
-                        var arguments: [String: JSONValue] = ["document": document, "expression": .string(expression)]
-                        if snapshot.mode == .professional, snapshot.settings.precision > 15 {
-                            arguments["digits"] = .number(Double(snapshot.settings.precision))
-                        }
-                        let result = try service.execute(AutomationRequest(operation: "evaluate", arguments: arguments))
-                        let text = try result["decimal"].stringValue ?? result["text"].stringValue ?? result.json()
-                        values[expression] = MathNoteValue(text: text, notes: result["notes"].arrayValue?.compactMap(\.stringValue) ?? [])
-                    } catch { values[expression] = MathNoteValue(text: error.localizedDescription, isError: true) }
-                }
-            } catch {
-                for expression in expressions { values[expression] = MathNoteValue(text: error.localizedDescription, isError: true) }
-            }
-            return (values: values, formulas: parsed)
-        }
-        let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled, workspace.revision == snapshot.revision, source == noteSource else { return }
-        values = result.values
-        parsedFormulas = result.formulas
+        let input = evaluationInput
+        let worker = Task.detached(priority: .userInitiated) { try input.evaluate() }
+        do {
+            let result = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, result.current(for: evaluationInput) != nil else { return }
+            evaluation = result
+        } catch is CancellationError { return }
+        catch { message = error.localizedDescription }
     }
+
 }
 
 private struct MathNoteEditSheet: View {

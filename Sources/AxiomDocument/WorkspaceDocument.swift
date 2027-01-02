@@ -66,6 +66,9 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
     public var angleMode: String
     public var precision: Int
+    /// Learning-mode display preference. Missing in older documents; the
+    /// professional precision remains in the original `precision` field.
+    public var learningPrecision: Int?
     public var xMin: Double
     public var xMax: Double
     public var yMin: Double
@@ -78,10 +81,11 @@ public struct WorkspaceSettings: Codable, Equatable, Sendable {
     /// Missing means zero; recalculation does not silently reseed a simulation.
     public var randomSeed: String?
     public var camera3D: CameraConfiguration?
-    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil, randomSeed: String? = nil, camera3D: CameraConfiguration? = nil) {
+    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil, randomSeed: String? = nil, camera3D: CameraConfiguration? = nil, learningPrecision: Int? = nil) {
         self.angleMode = angleMode; self.precision = precision; self.xMin = xMin; self.xMax = xMax; self.yMin = yMin; self.yMax = yMax; self.zMin = zMin; self.zMax = zMax; self.showGrid = showGrid; self.notebookColumns = notebookColumns
         self.randomSeed = randomSeed
         self.camera3D = camera3D
+        self.learningPrecision = learningPrecision
     }
 }
 public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
@@ -107,6 +111,9 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
         guard [settings.xMin, settings.xMax, settings.yMin, settings.yMax, settings.zMin, settings.zMax].allSatisfy(\.isFinite), settings.xMin < settings.xMax, settings.yMin < settings.yMax, settings.zMin < settings.zMax else { throw DocumentError.invalid("Plot bounds must be finite and ordered") }
         guard (1...256).contains(settings.precision), ["radians", "degrees"].contains(settings.angleMode) else { throw DocumentError.invalid("Precision must be 1...256 and angleMode radians or degrees") }
+        if let precision = settings.learningPrecision, !(1...15).contains(precision) {
+            throw DocumentError.invalid("Learning display precision must be 1...15")
+        }
         if let seed = settings.randomSeed {
             guard !seed.isEmpty, seed.utf8.allSatisfy({ (48...57).contains($0) }), UInt64(seed) != nil else { throw DocumentError.invalid("randomSeed must be decimal UInt64 text") }
         }

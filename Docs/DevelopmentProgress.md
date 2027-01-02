@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## 2027-01-02 · Mac 输入、识别与文档状态修复
+
+独立分支 `codex/mac-reliability-20270102` 从最新 `main` 的 `4c5e0af` 开始，
+保留 Build 82 的小屏幕布局；版本元数据、公开发布与 Windows 文件未修改。
+完成数学工具参数隔离、原生逐行方程组、识别输入/请求失效、同 revision 的绘图刷新、
+专业精度保留，并修复动态笔记/滑块旧状态、UUID 编辑目标、笔记迟到提交、重载冲突清理和导出取消/排他写入。
+
+最终云端 Linux 实测 **1,702 XCTest、76 Swift Testing** 全部通过，
+9 套真实 CLI/MCP 参考、原生数学 ABI 独立参考及静态检查通过。
+没有执行本次改动的 macOS SDK 类型检查、原生 UI、真实手写、签名或发布；不把这些列为本次交付门槛。
+[接续说明](MacRepair-2027-01-02.md)及[源指纹与原始结果索引](Evidence/MacReliability-20270102/Validation.json)
+记录范围、局限和复跑命令。358 项覆盖记录仅追加对应的有限范围证据，未提升既有验收状态。
+
 ## Build 82 · 发布后修复已合入 main
 
 [321c309](https://github.com/airanluo-dot/Axiom/commit/321c309bc895759cabbdd3b633520c6f2760d5fe)

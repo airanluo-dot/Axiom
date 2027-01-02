@@ -343,7 +343,7 @@ public enum PlotRendering {
                     try layout.text(block.source, size: 17)
                     if let interval = block.timerInterval { try layout.text("Timer interval: \(interval) s", size: 14) }
                 case .expression: try layout.formula(block.source, mathematics: mathematics, size: 22)
-                case .note: try layout.note(block.source, mathematics: mathematics, precision: document.settings.precision)
+                case .note: try layout.note(block.source, mathematics: mathematics, precision: document.effectivePrecision)
                 }
                 layout.y -= 18
             }

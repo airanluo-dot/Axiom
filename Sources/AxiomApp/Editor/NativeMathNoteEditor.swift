@@ -1,6 +1,7 @@
 #if os(macOS)
 import SwiftUI
 import AppKit
+import AxiomDocument
 import AxiomMath
 import AxiomAutomation
 
@@ -178,7 +179,9 @@ struct NativeMathNoteEditor: NSViewRepresentable {
             guard let text = textView, let storage = text.textStorage else { return }
             let selection = text.selectedRange()
             let original = MathNoteTextView.serialize(storage.attributedSubstring(from: selection))
-            parent.requestEdit(MathNoteEdit(range: text.sourceRange(for: selection), original: original, kind: kind, expression: original))
+            let edit = MathNoteSourceEdit(source: MathNoteTextView.serialize(storage),
+                                          range: text.sourceRange(for: selection), original: original)
+            parent.requestEdit(MathNoteEdit(sourceEdit: edit, kind: kind, expression: original))
         }
 
         func editSelection() {
@@ -196,8 +199,9 @@ struct NativeMathNoteEditor: NSViewRepresentable {
         private func editAttachment(at index: Int) {
             guard let text = textView, let storage = text.textStorage, index >= 0, index < storage.length,
                   let attachment = storage.attribute(.attachment, at: index, effectiveRange: nil) as? MathNoteAttachment else { return }
-            parent.requestEdit(MathNoteEdit(range: text.sourceRange(for: NSRange(location: index, length: 1)),
-                                           original: attachment.original, kind: attachment.tokenKind, expression: attachment.expression))
+            let edit = MathNoteSourceEdit(source: MathNoteTextView.serialize(storage),
+                                          range: text.sourceRange(for: NSRange(location: index, length: 1)), original: attachment.original)
+            parent.requestEdit(MathNoteEdit(sourceEdit: edit, kind: attachment.tokenKind, expression: attachment.expression))
         }
     }
 }

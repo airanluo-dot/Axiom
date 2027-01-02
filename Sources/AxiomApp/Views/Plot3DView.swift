@@ -16,6 +16,7 @@ private struct RenderedMesh: Sendable {
 }
 
 private struct PlotSnapshot3D: Sendable {
+    static let empty = PlotSnapshot3D()
     var id = UUID()
     var meshes: [RenderedMesh] = []
     var curves: [RenderedSpaceCurve] = []
@@ -43,17 +44,19 @@ private struct Clickable3DMember: Identifiable {
 struct Plot3DView: View {
     var workspace: WorkspaceDocument
     var beginInteraction: (String) -> UUID
-    var updateInteraction: (UUID, WorkspaceDocument, UUID) -> WorkspaceDocument?
+    var updateInteraction: (UUID, WorkspaceDocument, WorkspaceDocument) -> WorkspaceDocument?
     var endInteraction: (UUID) -> Void
-    var commitInteraction: (WorkspaceDocument, String, UUID) -> Bool
-    @State private var snapshot = PlotSnapshot3D()
-    @State private var isRendering = false
+    var commitInteraction: (WorkspaceDocument, String, WorkspaceDocument) -> Bool
+    @State private var renderState = NativePlotSnapshotState<WorkspaceDocument, PlotSnapshot3D>()
     @State private var wireframe = false
     @State private var renderingDiagnostics: [String] = []
     @State private var interactionError: String?
     @State private var interactionWorker: Task<Void, Never>?
 
     private var geometryInput: WorkspaceDocument { NativeCameraSession.geometryInput(workspace) }
+    private var snapshot: PlotSnapshot3D { renderState.current(for: geometryInput) ?? .empty }
+    private var hasCurrentSnapshot: Bool { renderState.current(for: geometryInput) != nil }
+    private var isRendering: Bool { renderState.isPending(for: geometryInput) }
     private var clickableMembers: [Clickable3DMember] {
         guard snapshot.geometryInput == geometryInput else { return [] }
         var seen = Set<NativePlotMemberID>()
@@ -68,7 +71,8 @@ struct Plot3DView: View {
 
     private var displayedDiagnostics: [String] {
         var seen = Set<String>()
-        return (snapshot.errors + renderingDiagnostics + [interactionError].compactMap { $0 }).filter { seen.insert($0).inserted }
+        return (snapshot.errors + (hasCurrentSnapshot ? renderingDiagnostics : [])
+            + [interactionError].compactMap { $0 }).filter { seen.insert($0).inserted }
     }
 
     var body: some View {
@@ -99,7 +103,9 @@ struct Plot3DView: View {
             Divider()
             NativeSurfaceView(snapshot: snapshot, wireframe: wireframe, workspace: workspace,
                 beginInteraction: beginInteraction, updateInteraction: updateInteraction, endInteraction: endInteraction,
-                onRibbonDiagnostics: { renderingDiagnostics = $0 }, onCameraError: { interactionError = $0 }, onClick: click)
+                onRibbonDiagnostics: { messages in
+                    if hasCurrentSnapshot { renderingDiagnostics = messages }
+                }, onCameraError: { interactionError = $0 }, onClick: click)
                 .focusable()
                 .onKeyPress(.leftArrow) { moveCamera(.left); return .handled }
                 .onKeyPress(.rightArrow) { moveCamera(.right); return .handled }
@@ -126,7 +132,7 @@ struct Plot3DView: View {
             }
         }
         .task(id: geometryInput) { await render() }
-        .onDisappear { interactionWorker?.cancel() }
+        .onDisappear { renderState.cancel(); interactionWorker?.cancel() }
     }
 
     private func moveCamera(_ command: PlotCameraCommand) {
@@ -140,14 +146,14 @@ struct Plot3DView: View {
             case .nearer: changed = try WorkspaceCameras.move(in: workspace, zoomFactor: 1 / 1.25)
             case .farther: changed = try WorkspaceCameras.move(in: workspace, zoomFactor: 1.25)
             }
-            interactionError = commitInteraction(changed, "移动三维相机", workspace.revision) ? nil : "文档已改变，请重新操作。"
+            interactionError = commitInteraction(changed, "移动三维相机", workspace) ? nil : "文档已改变，请重新操作。"
         } catch { interactionError = error.localizedDescription }
     }
 
     private func resetCamera() {
         do {
             let changed = try WorkspaceCameras.reset(in: workspace)
-            interactionError = commitInteraction(changed, "重置三维相机", workspace.revision) ? nil : "文档已改变，请重新操作。"
+            interactionError = commitInteraction(changed, "重置三维相机", workspace) ? nil : "文档已改变，请重新操作。"
         } catch { interactionError = error.localizedDescription }
     }
 
@@ -164,14 +170,16 @@ struct Plot3DView: View {
             guard !Task.isCancelled else { return }
             switch result {
             case .success(let changed):
-                interactionError = commitInteraction(changed, "点击三维图形动作", original.revision) ? nil : "文档已改变，请重新点击。"
+                interactionError = commitInteraction(changed, "点击三维图形动作", original) ? nil : "文档已改变，请重新点击。"
             case .failure(let error): interactionError = error.localizedDescription
             }
         }
     }
 
     private func render() async {
-        isRendering = true
+        guard !Task.isCancelled else { return }
+        let request = renderState.begin(geometryInput)
+        renderingDiagnostics = []
         let document = workspace
         let worker = Task.detached(priority: .userInitiated) {
             var result = PlotSnapshot3D()
@@ -268,7 +276,7 @@ struct Plot3DView: View {
             return result
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        if !Task.isCancelled { snapshot = result; isRendering = false }
+        if !Task.isCancelled { renderState.complete(result, for: request) }
     }
 }
 
@@ -277,7 +285,7 @@ private struct NativeSurfaceView: NSViewRepresentable {
     var wireframe: Bool
     var workspace: WorkspaceDocument
     var beginInteraction: (String) -> UUID
-    var updateInteraction: (UUID, WorkspaceDocument, UUID) -> WorkspaceDocument?
+    var updateInteraction: (UUID, WorkspaceDocument, WorkspaceDocument) -> WorkspaceDocument?
     var endInteraction: (UUID) -> Void
     var onRibbonDiagnostics: ([String]) -> Void
     var onCameraError: (String) -> Void
