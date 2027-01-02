@@ -1,0 +1,153 @@
+{
+  "system": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "version": {
+    "build": "79",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binaries": {
+    "axiom": "1d879608603a2e5d0895b521fed8092a59a7f3def858a0674d469c4444f9a70c",
+    "axiom-mcp": "304640be70ca21a13ec1b7a365cefee598131a638cb3190efbfbcde4db67f50e"
+  },
+  "documents": [
+    {
+      "name": "Camera.axiom",
+      "revision": "EBAA8CA8-6AE7-4AF3-8805-32BA56479274",
+      "input": "58e8094d7b1e56f25d84264261a21db455a24dec5c5dd070f5a116211a4747f3",
+      "blocks": 1,
+      "cli": true,
+      "mcp": true,
+      "output": "7fed58a47f7ae2480765d8999290110f864eeb255106e42822e9b4c79b643fe0",
+      "savedRevision": "BD4295FC-ED89-4D5A-9E14-1233E0694F49",
+      "editedRevision": "2A1A2625-DE6F-456E-B978-EE93513172BB"
+    },
+    {
+      "name": "ConfiguredStatisticalWorkflow.axiom",
+      "revision": "4B0CB657-D54A-448E-979B-3DCF6EC03089",
+      "input": "de7fb259fc77f275a2d2c9968baaf203c6b101e64a71ff34b7a42ab6b180537a",
+      "blocks": 3,
+      "cli": true,
+      "mcp": true,
+      "output": "cd8d00baea97dd6c98d1da9c00e28a57124be1b110cc5ca4fd1e415a19a354ee",
+      "savedRevision": "ADBA3850-7583-4C1E-BCDA-1BEE9053081C",
+      "editedRevision": "1A962DD2-65BD-4E6A-8FF9-7AFF54065AF2"
+    },
+    {
+      "name": "Construction.axiom",
+      "revision": "DC72132B-F0E9-4CD8-A95F-26A733ED27FD",
+      "input": "4936372bb56a916d8603142af29e2bfd431eb759b9b37fc374720eab2bcb79bd",
+      "blocks": 1,
+      "cli": true,
+      "mcp": true,
+      "output": "1d5e0e12c096c445c3d93261a574ca02e70c074f67baf5a6c03b6c6b4a71432d",
+      "savedRevision": "B6A2CD3E-2664-4F98-A1A3-F4BE0E5860C3",
+      "editedRevision": "AE257A87-87FE-4E41-B043-39CFD676CB75"
+    },
+    {
+      "name": "Data.axiom",
+      "revision": "EFE469B4-E47D-4C7D-9A2A-51693BECC320",
+      "input": "90609d593aa0c746b3117dce66e941adafc2d5aa59275f8636f245eed6907199",
+      "blocks": 3,
+      "cli": true,
+      "mcp": true,
+      "output": "7cef7787c9dfe23142084d25fc5553fde9d477774b809850a655dc9b00994c77",
+      "savedRevision": "37E5F15C-8E9C-4C99-B677-20E8F68BE746",
+      "editedRevision": "313E19BD-545C-42A2-B345-D3E8116A635D"
+    },
+    {
+      "name": "DraggedPoint.axiom",
+      "revision": "CFD7E4D3-2046-4591-95C4-86BC63A0E5A8",
+      "input": "cf6482d74bb3d8b1a348ac7bd809c97eedbf3b0c33d2df93c7af3fd08687aa34",
+      "blocks": 1,
+      "cli": true,
+      "mcp": true,
+      "output": "a299fabc99ef2338259cf12bd4b45181cca89a72518cc6be0a65137e1b83f817",
+      "savedRevision": "BFD84EAA-3463-457C-AE82-D5F9BFA25456",
+      "editedRevision": "37862748-147F-44E5-BAA1-5C9EE7DF8124"
+    },
+    {
+      "name": "IndependentWorkspace.axiom",
+      "revision": "FCACA23B-34BA-4632-A430-2EA5CF2019D2",
+      "input": "92aa587879a3177de1edf4525fe7a6ac557bdc5c2a193da3f0ef9e0fa70f23f3",
+      "blocks": 2,
+      "cli": true,
+      "mcp": true,
+      "output": "92ab5c109da690167b76fc68e2e1e7adf4ff6dc4c2e5e26e50f24c3bc20d6ddb",
+      "savedRevision": "D4A05CE7-5EF1-4939-8FD4-A7FEEEA01C24",
+      "editedRevision": "081966D7-F999-4581-BB0A-98DFBE7BCE76"
+    },
+    {
+      "name": "InkEdited.axiom",
+      "revision": "F915CE67-D733-4E7D-809A-A80C355A9335",
+      "input": "8ca171b101ccc8e12f25c6936806e9c570ea14ecf62275e882a035de4ab928b4",
+      "blocks": 1,
+      "cli": true,
+      "mcp": true,
+      "recognition": {
+        "observed": "\\frac { 2 } { 3 }",
+        "corrected": "\\frac { 2 } { 4 }",
+        "value": "1/2",
+        "evidenceSHA256": "19806b80e0b086b95494d63d1307e06b62ef1c31ec4bbbfbe91881ec91710b98",
+        "originalDrawingPreserved": true
+      },
+      "output": "e5d0af0a0ab57540a66ee785a5638d8fb804292761963f4a63da5c4bcd825c27",
+      "savedRevision": "498A0B24-7A55-4A72-9DBD-FD4323805B4C",
+      "editedRevision": "2DAE63E7-3F69-4410-9639-78AA13FE512E"
+    },
+    {
+      "name": "StatisticalWorkflow.axiom",
+      "revision": "6A57691D-EFBE-49D4-8961-B8A35C19C227",
+      "input": "e4d5f33238646bebc489b92477f8bb89a1cea26329ee2730588c064b1949ec5c",
+      "blocks": 3,
+      "cli": true,
+      "mcp": true,
+      "output": "cf06060e4edd4c88d54ad03d257366589470aa997d4ca3270d8ac2b61b619eb0",
+      "savedRevision": "4706EA30-5C81-4FDB-86DF-6A3A054672C4",
+      "editedRevision": "0AAF01D6-E10F-45B6-A8DE-A5B6F36F68AE"
+    },
+    {
+      "name": "StudentWorkflow.axiom",
+      "revision": "96827D2F-18A4-41D9-A1A6-37B3BCCEC4F1",
+      "input": "120226ffe03b905e8016ea3f8a45731cfd8a6902ee371e832d14c440178ac646",
+      "blocks": 2,
+      "cli": true,
+      "mcp": true,
+      "intersections": [
+        [
+          -2,
+          0
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "output": "7fb9ca23daf549c00d5a56351a503d21f5e79d828ba92b8899a0fd07afc1cd5f",
+      "savedRevision": "D350AC62-C640-4460-8C04-A6A7DDC38E48",
+      "editedRevision": "6CEB8120-1E18-4637-89B8-14924C503E26"
+    },
+    {
+      "name": "UI.axiom",
+      "revision": "2F108A16-19ED-4177-B585-C87303BF2A1A",
+      "input": "bb5b015712f57218a2c2fbd9ba7cdd1317e51ed83af6fd10645b404a7d2bda5a",
+      "blocks": 2,
+      "cli": true,
+      "mcp": true,
+      "intersections": [
+        [
+          -2,
+          0
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "output": "e870f858c3c0db652357cddf9384d289cd414eec08b050213c8799f53a941666",
+      "savedRevision": "D7EA6143-F9FB-4143-8F97-DD44C35848F2",
+      "editedRevision": "2FBE6222-ADCD-4AAF-8506-D49FF6EAC54B"
+    }
+  ],
+  "passed": true
+}

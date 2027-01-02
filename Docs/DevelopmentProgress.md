@@ -15,6 +15,12 @@ not a new tag or release. See [test package instructions](../Windows/Docs/Build8
 [source-bound evidence](../Windows/Docs/Evidence/Reliability86/FifthWindowsRun/Result.json).
 Earlier pending/failure statements in this section remain the chronology of their named checkpoints.
 
+The same-run [published Mac Build 79 reader](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165054126217)
+also passed on macOS 27.0.1 arm64: ten installed-Windows documents opened, edited and saved through
+both original helpers, with source ink/correction and exact 1/2 retained. Input/output file hashes and
+the downloaded Mac evidence archive were independently verified. The separate Windows 11 Arm x64
+emulation job must not be conflated with native x64 or a native Arm build.
+
 The Windows branch resumed from `68392fb` with a clean workspace. Current work fixes native draft
 submission/selection, table tools, exact numeric editing, formula glyph grouping, recognition source
 lifetimes, cancellable engine transport, independent canonical-document recovery and atomic ink/PNG

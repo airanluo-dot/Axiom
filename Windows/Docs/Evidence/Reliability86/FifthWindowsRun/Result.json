@@ -199,11 +199,20 @@
     }
   },
   "crossPlatform": {
-    "checkedAtUTC": "2027-01-02T12:30:43.669774+00:00",
+    "checkedAtUTC": "2027-01-02T12:33:13.683164+00:00",
     "macBuild79Job": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165054126217",
-    "macBuild79Status": "queued: xcode-27 runner not assigned at last API check; no Build 86 Mac result claimed",
-    "armStatus": "not started: depends on the Mac job; same x64 package emulation must not be counted as native x64 or native Arm execution",
-    "previousUnchangedBaseline": "Build 85 bidirectional Mac Build 79/native x64 readback passed in run 53278214422. That old result is preserved, not substituted for the new pending run."
+    "macBuild79Status": "success: published Build 79 CLI and MCP opened/edited/saved 10 documents produced by the installed Windows Build 86; original ZIP hash and app signature verified in job",
+    "armStatus": "in progress: Windows 11 check and same-MSI installation/validation. No result yet. x64 emulation, not native x64 or native Arm execution.",
+    "previousUnchangedBaseline": "Build 85 bidirectional Mac Build 79/native x64 readback passed in run 53278214422. That old result is preserved, not substituted for the new pending run.",
+    "macBuild79Documents": 10,
+    "macBuild79System": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "mac79Artifact": {
+      "id": 18465513277,
+      "sha256": "807589a1761a6b6e96a883ba517504e73a8e7804f9d05d6898df992b86434c59",
+      "downloadedAndVerified": true
+    },
+    "armJob": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165056236282",
+    "macReturnToCurrentNativeX64": "Not rerun for Build 86. The existing native x64 Build 85 return remains separate evidence; the current same-x64-binary return check is part of the pending Arm job."
   },
   "limits": [
     "Engine startup-failure UI injection (move the disposable executable away, fail two Apply attempts, restore and restart) was not executed.",

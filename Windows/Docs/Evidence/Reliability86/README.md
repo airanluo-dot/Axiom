@@ -217,3 +217,19 @@ Published Windows Beta 1's 12 assets and Mac Beta 1's four assets were read-only
 saved release receipts: IDs, names, sizes, server-reported digests, release bodies and tag targets are
 unchanged. [Comparison record](PublishedAssetsUnchanged.json). This comparison is not a new complete
 download of every published file. No Mac branch or PR #9 operation was performed.
+
+### Published Mac Build 79 readback completed
+
+The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165054126217) subsequently
+passed on **macOS 27.0.1 arm64** using the immutable published Build 79. It verified the original ZIP
+digest and app signature, then both original CLI/MCP helpers opened, edited and saved all **10**
+documents from the installed Windows Build 86. [Readback record](FifthWindowsRun/Mac79Readback.json)
+preserves per-file input/output hashes and the original ink/correction receipt with exact `1/2`.
+All ten input hashes were checked against the downloaded installed-Windows originals, and all ten
+output hashes against the downloaded Mac files. The Mac report ZIP SHA256 is
+`807589a1761a6b6e96a883ba517504e73a8e7804f9d05d6898df992b86434c59` and was independently verified.
+
+This proves the Mac side of this current exchange. The Build 86 Mac-edited return was not replayed
+on a native x64 runner; the separate Windows 11 Arm job attempts that return with the same x64 MSI
+under emulation. Its current outcome remains separate in Result.json. The already passing Build 85
+native x64 return is historical evidence and is not relabelled as a Build 86 run.

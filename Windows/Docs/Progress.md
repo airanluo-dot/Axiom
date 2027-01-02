@@ -717,3 +717,11 @@ Razer/pen/high-DPI and long-document operation. Existing-target final inspection
 still have a narrow external rename race, not file-ID conditional replacement. Historical Build 84
 200-second failure remains unproven. Downstream Mac/Arm states are separate from the passing x64 job.
 No tags, releases, merges, Mac PR #9 operations or Beta 1 asset changes were made.
+
+The downstream [Mac Build 79 job](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165054126217)
+also passed: immutable published CLI and MCP on macOS 27.0.1 arm64 opened, edited and saved all ten
+documents produced by the installed Build 86, retaining original ink, correction and exact 1/2.
+The downloaded Mac artifact matched SHA256
+`807589a1761a6b6e96a883ba517504e73a8e7804f9d05d6898df992b86434c59`; all ten input and output file hashes
+were cross-checked. This is Mac-side read/write evidence. Current native x64 return was not repeated;
+the Windows 11 Arm job is separately attempting the return with the same x64 binary under emulation.
