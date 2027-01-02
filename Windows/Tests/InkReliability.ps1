@@ -5,28 +5,112 @@
 param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Destination,[switch]$Baseline)
 $ResultFile="ink-ui.json"
 . "$PSScriptRoot\DesktopUITest.ps1"
-function Draw-Fraction {
+$report['recognitionResults']=@()
+function Draw-Fraction([string]$Evidence) {
     Keys '^i'
     $canvas=Find-Control 'MathGraph'
     $r=$canvas.Current.BoundingRectangle
-    $fixture=Get-Content -Raw -Encoding UTF8 "$PSScriptRoot\..\..\Docs\ValidationCases\HandwritingFraction.strokes.json"|ConvertFrom-Json
+    $fixturePath="$PSScriptRoot\..\..\Docs\ValidationCases\HandwritingFraction.strokes.json"
+    $fixture=Get-Content -Raw -Encoding UTF8 $fixturePath|ConvertFrom-Json
     $scale=[Math]::Min(2.6,$r.Height/135)
+    $plan=@()
+    $xy=[System.Collections.Generic.List[double]]::new()
+    $counts=[System.Collections.Generic.List[int]]::new()
     foreach($stroke in $fixture.strokes) {
-        $first=$true
+        $points=@()
         foreach($point in $stroke.points) {
-            [void][InkInput]::SetCursorPos([int]($r.Left+$r.Width*.22+($point.x-98)*$scale),[int]($r.Top+$r.Height*.17+($point.y-36)*$scale))
-            if($first){[InkInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero);$first=$false}
-            Start-Sleep -Milliseconds 40
+            $x=[int]($r.Left+$r.Width*.22+($point.x-98)*$scale)
+            $y=[int]($r.Top+$r.Height*.17+($point.y-36)*$scale)
+            $points+=@([pscustomobject]@{x=$x;y=$y})
+            $xy.Add($x-[int]$r.Left);$xy.Add($y-[int]$r.Top)
         }
-        [InkInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
-        Start-Sleep -Milliseconds 140
+        $plan+=@([pscustomobject]@{points=$points})
+        $counts.Add($points.Count)
+    }
+    $reference="$Destination\$Evidence-FixtureReference.png"
+    [InkInput]::SaveFixtureReference($reference,[int]$r.Width,[int]$r.Height,$xy.ToArray(),$counts.ToArray())
+    for($strokeIndex=0;$strokeIndex-lt $plan.Count;$strokeIndex++) {
+        $points=$plan[$strokeIndex].points
+        $down=$false
+        try {
+            for($pointIndex=0;$pointIndex-lt $points.Count;$pointIndex++) {
+                $point=$points[$pointIndex]
+                $timer=[Diagnostics.Stopwatch]::StartNew()
+                [InkInput]::MovePointer($point.x,$point.y)
+                if(!$down){[InkInput]::LeftButton($true);$down=$true}
+                # Observe the actual canvas before sending the next sample. The
+                # previous SetCursorPos-only driver drew endpoint chords, even
+                # though the accessible stroke count correctly reported three.
+                try {Wait-For {[InkInput]::HasInkAt($point.x,$point.y)} 'A real MOVE sample did not appear on the handwriting canvas' 5}
+                catch {
+                    Trace-UI 'ink-point-missing' @{stroke=$strokeIndex;point=$pointIndex;x=$point.x;y=$point.y;milliseconds=$timer.ElapsedMilliseconds}
+                    throw
+                }
+                Trace-UI 'ink-point-visible' @{stroke=$strokeIndex;point=$pointIndex;x=$point.x;y=$point.y;milliseconds=$timer.ElapsedMilliseconds}
+            }
+        } finally {if($down){[InkInput]::LeftButton($false)}}
+        Start-Sleep -Milliseconds 100
     }
     Wait-For {(Find-Control 'MathGraph').Current.Name -match '3 笔'} 'The UI did not receive three real pointer strokes'
+    $actual="$Destination\$Evidence.png"
+    Capture-Element (Find-Control 'MathGraph') $actual
+    $coverage=[InkInput]::Compare($reference,$actual)
+    $shapeOK=$coverage[0]-gt .9 -and $coverage[1]-gt .9
+    Record 'Real mouse input draws the fraction fixture curves before recognition' $shapeOK @{
+        reference=$reference;actual=$actual;coverage=$coverage;fixture=(Get-FileHash $fixturePath).Hash;points=$counts.ToArray();input='SendInput MOVE | MOVE_NOCOALESCE | ABSOLUTE | VIRTUALDESK'}
+    # An invalid input fixture is a harness failure in either mode. Do not run
+    # the remaining fraction assertions and call them a successful reproduction.
+    if(!$shapeOK){throw 'Mouse input did not draw the fixture shape; recognition assertions are not applicable'}
+    $script:drawnFraction=@{fixture=$fixture;actual=$actual;reference=$reference}
+}
+function Normalize-InkDrawing($Drawing) {
+    $points=@($Drawing.strokes|ForEach-Object {$_.points})
+    $x=$points|Measure-Object x -Minimum -Maximum
+    $y=$points|Measure-Object y -Minimum -Maximum
+    $width=$x.Maximum-$x.Minimum;$height=$y.Maximum-$y.Minimum
+    if($width-le 0 -or $height-le 0){throw 'The recorded drawing has no two-dimensional extent'}
+    [pscustomobject]@{strokes=@($Drawing.strokes|ForEach-Object {
+        [pscustomobject]@{points=@($_.points|ForEach-Object {
+            [pscustomobject]@{x=($_.x-$x.Minimum)/$width;y=($_.y-$y.Minimum)/$height}
+        })}
+    })}
+}
+function Measure-FractionDrawing($Drawing) {
+    $result=[ordered]@{complete=$false;strokes=@();actualCounts=@($Drawing.strokes|ForEach-Object {$_.points.Count})}
+    if(@($Drawing.strokes).Count-ne 3){return [pscustomobject]$result}
+    $expected=Normalize-InkDrawing $script:drawnFraction.fixture
+    $observed=Normalize-InkDrawing $Drawing
+    for($index=0;$index-lt 3;$index++) {
+        $wanted=$expected.strokes[$index].points
+        $actual=$observed.strokes[$index].points
+        $landmarks=0;$onCurve=0
+        foreach($point in $wanted) {
+            foreach($sample in $actual) {
+                $dx=$point.x-$sample.x;$dy=$point.y-$sample.y
+                if($dx*$dx+$dy*$dy-le .0004){$landmarks++;break}
+            }
+        }
+        foreach($sample in $actual) {
+            for($segment=1;$segment-lt $wanted.Count;$segment++) {
+                $a=$wanted[$segment-1];$b=$wanted[$segment]
+                $dx=$b.x-$a.x;$dy=$b.y-$a.y
+                $t=(($sample.x-$a.x)*$dx+($sample.y-$a.y)*$dy)/($dx*$dx+$dy*$dy)
+                $t=[Math]::Max(0,[Math]::Min(1,$t))
+                $ex=$sample.x-($a.x+$t*$dx);$ey=$sample.y-($a.y+$t*$dy)
+                if($ex*$ex+$ey*$ey-le .0004){$onCurve++;break}
+            }
+        }
+        $result.strokes+=@([ordered]@{expectedPoints=$wanted.Count;actualPoints=$actual.Count;
+            retainedLandmarks=$landmarks;pointsOnFixtureCurve=$onCurve;
+            complete=$actual.Count-ge $wanted.Count -and $landmarks-eq $wanted.Count -and $onCurve-eq $actual.Count})
+    }
+    $result.complete=@($result.strokes|Where-Object {!$_.complete}).Count-eq 0
+    [pscustomobject]$result
 }
 Scenario 'DispatchOriginal' {
     $expectedRows=(Get-Content "$Folder\Examples\Exact.axiom" -Raw -Encoding UTF8|ConvertFrom-Json).blocks.Count+1
     Open-App '--example Exact'
-    Draw-Fraction
+    Draw-Fraction 'BeforeRecognition'
     $before="$Destination\BeforeRecognition.png"
     Capture-Element (Find-Control 'MathGraph') $before
     $processes=@(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($script:app.Id)"|Where-Object {$_.Name -ieq 'axiom.exe'})
@@ -38,6 +122,11 @@ Scenario 'DispatchOriginal' {
     Capture-Element (Find-Control 'MathGraph') "$Destination\WhileRecognitionPending.png"
     [InkInput]::Resume($script:suspended)
     Wait-For {Find-Control 'RecognitionCorrection' -Optional} 'Recognition did not reach the real review dialog' 150
+    $rawRecognition=Text-Value 'RecognitionCorrection'
+    $rawObservation=[ordered]@{phase='review before manual correction';text=$rawRecognition;baseline=[bool]$Baseline;original=$before}
+    $report.recognitionResults+=@($rawObservation)
+    $rawObservation|ConvertTo-Json -Depth 6|Set-Content "$Destination\RecognitionRaw.json" -Encoding UTF8
+    Trace-UI 'recognition-raw-result' $rawObservation
     $original=Find-Control 'RecognitionOriginal' -Optional
     if(!$original){$original=Find-Control '识别原件' -Name}
     $after="$Destination\ReviewOriginal.png"
@@ -61,7 +150,10 @@ Scenario 'DispatchOriginal' {
     Record 'Saving retains both the newer editor draft and the recognized row' (@($saved.blocks|Where-Object {$_.source -ceq '7+8'}).Count-eq 1 -and $block.Count-eq 1) @{
         sources=@($saved.blocks|ForEach-Object {$_.source});editor=Text-Value 'MathInput'}
     $receipt=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($block[0].asset.data))|ConvertFrom-Json
-    Record 'Saved correction retains original strokes and review receipt' ($receipt.reviewedSource -ceq '2/4' -and $receipt.sourceResult.sourceDrawing.strokes.Count-eq 3) $receipt
+    $shape=Measure-FractionDrawing $receipt.sourceResult.sourceDrawing
+    $receipt|ConvertTo-Json -Depth 32|Set-Content "$Destination\SavedRecognitionReceipt.json" -Encoding UTF8
+    Record 'Saved correction retains every original curve landmark and unmodified recognition result' ($receipt.reviewedSource -ceq '2/4' -and $receipt.sourceResult.text -ceq $rawRecognition -and $shape.complete) @{
+        rawText=$rawRecognition;savedRawText=$receipt.sourceResult.text;reviewedSource=$receipt.reviewedSource;shape=$shape;receipt="$Destination\SavedRecognitionReceipt.json"}
     $hash=(Get-FileHash $document).Hash
     Close-App
     Open-App ('"'+$document+'"')
@@ -99,7 +191,7 @@ Scenario 'ClearThenSelectedImageOCR' {
 Scenario 'UnsavedInkSwitch' {
     Open-App '--example Exact'
     $source=Text-Value 'MathInput'
-    Draw-Fraction
+    Draw-Fraction 'BeforeSwitch'
     Menu '帮助' '示例 · 抛物线与直线'
     $cancel=$null
     try {Wait-For {Find-Control '2' -Optional} 'No unsaved-ink switch prompt' 4;$cancel=Find-Control '2'}catch{}
@@ -115,7 +207,8 @@ Scenario 'UnsavedInkSwitch' {
         Save-Dialog $strokes
         Wait-For {Test-Path $strokes} 'Saving the pen draft before switch failed'
         $saved=Get-Content $strokes -Raw|ConvertFrom-Json
-        Record 'Save-before-switch preserves the original three strokes' ($saved.strokes.Count-eq 3) @{path=$strokes;sha256=(Get-FileHash $strokes).Hash}
+        $shape=Measure-FractionDrawing $saved
+        Record 'Save-before-switch preserves every original curve landmark' $shape.complete @{path=$strokes;sha256=(Get-FileHash $strokes).Hash;shape=$shape}
     }
     Wait-For {(Text-Value 'MathInput')-cne $source} 'The requested example did not open'
     Keys '^i'
@@ -124,7 +217,7 @@ Scenario 'UnsavedInkSwitch' {
 }
 Scenario 'InkWriteFailure' {
     Open-App '--example Exact'
-    Draw-Fraction
+    Draw-Fraction 'BeforeInkWriteFailure'
     $target="$Destination\Occupied.strokes.json"
     [IO.File]::WriteAllBytes($target,[Text.Encoding]::UTF8.GetBytes("existing file must survive`r`n"))
     $before=(Get-FileHash $target).Hash

@@ -1,0 +1,1710 @@
+{
+  "checks": [
+    {
+      "actual": null,
+      "name": "reject numeric 1/2",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric 1+2",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric 90deg",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric +-3",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric ++3",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric --3",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric nan",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric inf",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric -inf",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric 1e309",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric 1e-9999",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric ",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric  ",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric 3 junk",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject numeric 0x1p2",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "accept decimal and exponent",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject floating range underflow",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject floating range overflow",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "accept inclusive floating bounds",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer 15.9",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer 15.0000000000000001",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer 1/2",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer 1e1",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer +-3",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer 2147483648",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer nan",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "reject integer ",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "integer domain bounds",
+      "passed": true
+    },
+    {
+      "actual": "0",
+      "name": "editable binary64 roundtrip 0",
+      "passed": true
+    },
+    {
+      "actual": "-0",
+      "name": "editable binary64 roundtrip -0",
+      "passed": true
+    },
+    {
+      "actual": "0.1",
+      "name": "editable binary64 roundtrip 0.1",
+      "passed": true
+    },
+    {
+      "actual": "1.0000000000000002",
+      "name": "editable binary64 roundtrip 1.0000000000000002",
+      "passed": true
+    },
+    {
+      "actual": "1.0000000000000004",
+      "name": "editable binary64 roundtrip 1.0000000000000004",
+      "passed": true
+    },
+    {
+      "actual": "5e-324",
+      "name": "editable binary64 roundtrip 5e-324",
+      "passed": true
+    },
+    {
+      "actual": "1.7976931348623157e+308",
+      "name": "editable binary64 roundtrip 1.7976931348623157e+308",
+      "passed": true
+    },
+    {
+      "actual": "-1.7976931348623157e+308",
+      "name": "editable binary64 roundtrip -1.7976931348623157e+308",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "adjacent editable doubles remain distinct",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "nonfinite defaults are rejected",
+      "passed": true
+    },
+    {
+      "actual": {
+        "labels": [
+          "1.0000005",
+          "1.000001",
+          "1.0000015",
+          "1.000002",
+          "1.0000025",
+          "1.000003",
+          "1.0000035"
+        ],
+        "step": 5e-07
+      },
+      "name": "800px narrow range has seven distinct accurate labels",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "axis quarter-step precision",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "axis invalid span is rejected",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "5",
+          "!"
+        ],
+        "positions": [
+          {
+            "glyph": "5",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "!",
+            "size": 26.0,
+            "x": 14.396484375,
+            "y": 0.0
+          }
+        ],
+        "source": "5!"
+      },
+      "name": "Factorial glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 21.8232421875
+      },
+      "name": "Factorial finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "5",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "!",
+          "size": 26.0,
+          "x": 14.396484375,
+          "y": 0.0
+        }
+      ],
+      "name": "Factorial separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "Factorial native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 130,
+      "name": "Factorial native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "50",
+          "%"
+        ],
+        "positions": [
+          {
+            "glyph": "50",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "%",
+            "size": 26.0,
+            "x": 28.79296875,
+            "y": 0.0
+          }
+        ],
+        "source": "50%"
+      },
+      "name": "Percent glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 51.923828125
+      },
+      "name": "Percent finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "50",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "%",
+          "size": 26.0,
+          "x": 28.79296875,
+          "y": 0.0
+        }
+      ],
+      "name": "Percent separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "Percent native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 341,
+      "name": "Percent native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "2",
+          "+",
+          "3",
+          ")",
+          "!"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 0.0
+          },
+          {
+            "glyph": "+",
+            "size": 26.0,
+            "x": 31.387500762939453,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 56.011329650878906,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 71.4078140258789,
+            "y": 0.0
+          },
+          {
+            "glyph": "!",
+            "size": 26.0,
+            "x": 82.1988296508789,
+            "y": 0.0
+          }
+        ],
+        "source": "(2+3)!"
+      },
+      "name": "GroupedFactorial glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 89.6255874633789
+      },
+      "name": "GroupedFactorial finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "(",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "2",
+          "size": 26.0,
+          "x": 11.791015625,
+          "y": 0.0
+        },
+        {
+          "glyph": "+",
+          "size": 26.0,
+          "x": 31.387500762939453,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 56.011329650878906,
+          "y": 0.0
+        },
+        {
+          "glyph": ")",
+          "size": 26.0,
+          "x": 71.4078140258789,
+          "y": 0.0
+        },
+        {
+          "glyph": "!",
+          "size": 26.0,
+          "x": 82.1988296508789,
+          "y": 0.0
+        }
+      ],
+      "name": "GroupedFactorial separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "GroupedFactorial native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 409,
+      "name": "GroupedFactorial native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "2",
+          "+",
+          "3",
+          ")",
+          "%"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 0.0
+          },
+          {
+            "glyph": "+",
+            "size": 26.0,
+            "x": 31.387500762939453,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 56.011329650878906,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 71.4078140258789,
+            "y": 0.0
+          },
+          {
+            "glyph": "%",
+            "size": 26.0,
+            "x": 82.1988296508789,
+            "y": 0.0
+          }
+        ],
+        "source": "(2+3)%"
+      },
+      "name": "GroupedPercent glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 105.3296890258789
+      },
+      "name": "GroupedPercent finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "(",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "2",
+          "size": 26.0,
+          "x": 11.791015625,
+          "y": 0.0
+        },
+        {
+          "glyph": "+",
+          "size": 26.0,
+          "x": 31.387500762939453,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 56.011329650878906,
+          "y": 0.0
+        },
+        {
+          "glyph": ")",
+          "size": 26.0,
+          "x": 71.4078140258789,
+          "y": 0.0
+        },
+        {
+          "glyph": "%",
+          "size": 26.0,
+          "x": 82.1988296508789,
+          "y": 0.0
+        }
+      ],
+      "name": "GroupedPercent separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "GroupedPercent native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 514,
+      "name": "GroupedPercent native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "5",
+          "!",
+          "%"
+        ],
+        "positions": [
+          {
+            "glyph": "5",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "!",
+            "size": 26.0,
+            "x": 14.396484375,
+            "y": 0.0
+          },
+          {
+            "glyph": "%",
+            "size": 26.0,
+            "x": 21.8232421875,
+            "y": 0.0
+          }
+        ],
+        "source": "5!%"
+      },
+      "name": "TwoPostfixes glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 44.9541015625
+      },
+      "name": "TwoPostfixes finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "5",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "!",
+          "size": 26.0,
+          "x": 14.396484375,
+          "y": 0.0
+        },
+        {
+          "glyph": "%",
+          "size": 26.0,
+          "x": 21.8232421875,
+          "y": 0.0
+        }
+      ],
+      "name": "TwoPostfixes separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "TwoPostfixes native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 275,
+      "name": "TwoPostfixes native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "1",
+          "=",
+          "1",
+          "or",
+          "2",
+          "=",
+          "3",
+          ")",
+          "and",
+          "3",
+          "=",
+          "4"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "1",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 31.387500762939453,
+            "y": 0.0
+          },
+          {
+            "glyph": "1",
+            "size": 26.0,
+            "x": 56.011329650878906,
+            "y": 0.0
+          },
+          {
+            "glyph": "or",
+            "size": 26.0,
+            "x": 75.60781860351563,
+            "y": 0.0
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 105.36054992675781,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 124.95703125,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 149.58087158203125,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 164.97735595703125,
+            "y": 0.0
+          },
+          {
+            "glyph": "and",
+            "size": 26.0,
+            "x": 180.96836853027344,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 227.79629516601563,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 247.3927764892578,
+            "y": 0.0
+          },
+          {
+            "glyph": "4",
+            "size": 26.0,
+            "x": 272.0166015625,
+            "y": 0.0
+          }
+        ],
+        "source": "(1=1 or 2=3) and 3=4"
+      },
+      "name": "GroupedLogic glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 286.4130859375
+      },
+      "name": "GroupedLogic finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "(",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "1",
+          "size": 26.0,
+          "x": 11.791015625,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 31.387500762939453,
+          "y": 0.0
+        },
+        {
+          "glyph": "1",
+          "size": 26.0,
+          "x": 56.011329650878906,
+          "y": 0.0
+        },
+        {
+          "glyph": "or",
+          "size": 26.0,
+          "x": 75.60781860351563,
+          "y": 0.0
+        },
+        {
+          "glyph": "2",
+          "size": 26.0,
+          "x": 105.36054992675781,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 124.95703125,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 149.58087158203125,
+          "y": 0.0
+        },
+        {
+          "glyph": ")",
+          "size": 26.0,
+          "x": 164.97735595703125,
+          "y": 0.0
+        },
+        {
+          "glyph": "and",
+          "size": 26.0,
+          "x": 180.96836853027344,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 227.79629516601563,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 247.3927764892578,
+          "y": 0.0
+        },
+        {
+          "glyph": "4",
+          "size": 26.0,
+          "x": 272.0166015625,
+          "y": 0.0
+        }
+      ],
+      "name": "GroupedLogic separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "GroupedLogic native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 1216,
+      "name": "GroupedLogic native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "1",
+          "=",
+          "1",
+          "or",
+          "2",
+          "=",
+          "3",
+          "and",
+          "3",
+          "=",
+          "4"
+        ],
+        "positions": [
+          {
+            "glyph": "1",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 19.596485137939453,
+            "y": 0.0
+          },
+          {
+            "glyph": "1",
+            "size": 26.0,
+            "x": 44.220314025878906,
+            "y": 0.0
+          },
+          {
+            "glyph": "or",
+            "size": 26.0,
+            "x": 63.81679916381836,
+            "y": 0.0
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 93.56953430175781,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 113.166015625,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 137.78985595703125,
+            "y": 0.0
+          },
+          {
+            "glyph": "and",
+            "size": 26.0,
+            "x": 157.38633728027344,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 204.21426391601563,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 223.8107452392578,
+            "y": 0.0
+          },
+          {
+            "glyph": "4",
+            "size": 26.0,
+            "x": 248.43458557128906,
+            "y": 0.0
+          }
+        ],
+        "source": "1=1 or 2=3 and 3=4"
+      },
+      "name": "LogicPrecedence glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 262.8310546875
+      },
+      "name": "LogicPrecedence finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "1",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 19.596485137939453,
+          "y": 0.0
+        },
+        {
+          "glyph": "1",
+          "size": 26.0,
+          "x": 44.220314025878906,
+          "y": 0.0
+        },
+        {
+          "glyph": "or",
+          "size": 26.0,
+          "x": 63.81679916381836,
+          "y": 0.0
+        },
+        {
+          "glyph": "2",
+          "size": 26.0,
+          "x": 93.56953430175781,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 113.166015625,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 137.78985595703125,
+          "y": 0.0
+        },
+        {
+          "glyph": "and",
+          "size": 26.0,
+          "x": 157.38633728027344,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 204.21426391601563,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 223.8107452392578,
+          "y": 0.0
+        },
+        {
+          "glyph": "4",
+          "size": 26.0,
+          "x": 248.43458557128906,
+          "y": 0.0
+        }
+      ],
+      "name": "LogicPrecedence separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "LogicPrecedence native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 1078,
+      "name": "LogicPrecedence native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "not",
+          "(",
+          "1",
+          "=",
+          "1",
+          "or",
+          "2",
+          "=",
+          "3",
+          ")"
+        ],
+        "positions": [
+          {
+            "glyph": "not",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 42.30839920043945,
+            "y": 0.0
+          },
+          {
+            "glyph": "1",
+            "size": 26.0,
+            "x": 54.09941482543945,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 73.6958999633789,
+            "y": 0.0
+          },
+          {
+            "glyph": "1",
+            "size": 26.0,
+            "x": 98.31973266601563,
+            "y": 0.0
+          },
+          {
+            "glyph": "or",
+            "size": 26.0,
+            "x": 117.91621398925781,
+            "y": 0.0
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 147.6689453125,
+            "y": 0.0
+          },
+          {
+            "glyph": "=",
+            "size": 26.0,
+            "x": 167.2654266357422,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 191.88926696777344,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 207.28575134277344,
+            "y": 0.0
+          }
+        ],
+        "source": "not (1=1 or 2=3)"
+      },
+      "name": "NotGroupedLogic glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 218.07676696777344
+      },
+      "name": "NotGroupedLogic finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "not",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "(",
+          "size": 26.0,
+          "x": 42.30839920043945,
+          "y": 0.0
+        },
+        {
+          "glyph": "1",
+          "size": 26.0,
+          "x": 54.09941482543945,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 73.6958999633789,
+          "y": 0.0
+        },
+        {
+          "glyph": "1",
+          "size": 26.0,
+          "x": 98.31973266601563,
+          "y": 0.0
+        },
+        {
+          "glyph": "or",
+          "size": 26.0,
+          "x": 117.91621398925781,
+          "y": 0.0
+        },
+        {
+          "glyph": "2",
+          "size": 26.0,
+          "x": 147.6689453125,
+          "y": 0.0
+        },
+        {
+          "glyph": "=",
+          "size": 26.0,
+          "x": 167.2654266357422,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 191.88926696777344,
+          "y": 0.0
+        },
+        {
+          "glyph": ")",
+          "size": 26.0,
+          "x": 207.28575134277344,
+          "y": 0.0
+        }
+      ],
+      "name": "NotGroupedLogic separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "NotGroupedLogic native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 903,
+      "name": "NotGroupedLogic native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "5",
+          "−",
+          "(",
+          "2",
+          "+",
+          "3",
+          ")"
+        ],
+        "positions": [
+          {
+            "glyph": "5",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "−",
+            "size": 26.0,
+            "x": 19.596485137939453,
+            "y": 0.0
+          },
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 44.220314025878906,
+            "y": 0.0
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 56.011329650878906,
+            "y": 0.0
+          },
+          {
+            "glyph": "+",
+            "size": 26.0,
+            "x": 75.60781860351563,
+            "y": 0.0
+          },
+          {
+            "glyph": "3",
+            "size": 26.0,
+            "x": 100.23164367675781,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 115.62812805175781,
+            "y": 0.0
+          }
+        ],
+        "source": "5-(2+3)"
+      },
+      "name": "SubtractGroup glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 126.41914367675781
+      },
+      "name": "SubtractGroup finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "5",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "−",
+          "size": 26.0,
+          "x": 19.596485137939453,
+          "y": 0.0
+        },
+        {
+          "glyph": "(",
+          "size": 26.0,
+          "x": 44.220314025878906,
+          "y": 0.0
+        },
+        {
+          "glyph": "2",
+          "size": 26.0,
+          "x": 56.011329650878906,
+          "y": 0.0
+        },
+        {
+          "glyph": "+",
+          "size": 26.0,
+          "x": 75.60781860351563,
+          "y": 0.0
+        },
+        {
+          "glyph": "3",
+          "size": 26.0,
+          "x": 100.23164367675781,
+          "y": 0.0
+        },
+        {
+          "glyph": ")",
+          "size": 26.0,
+          "x": 115.62812805175781,
+          "y": 0.0
+        }
+      ],
+      "name": "SubtractGroup separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "SubtractGroup native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 484,
+      "name": "SubtractGroup native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "−",
+          "5",
+          ")",
+          "!"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "glyph": "−",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 0.0
+          },
+          {
+            "glyph": "5",
+            "size": 26.0,
+            "x": 31.21484375,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 46.611328125,
+            "y": 0.0
+          },
+          {
+            "glyph": "!",
+            "size": 26.0,
+            "x": 57.40234375,
+            "y": 0.0
+          }
+        ],
+        "source": "(-5)!"
+      },
+      "name": "NegativeFactorial glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 30.4814453125,
+        "width": 64.8291015625
+      },
+      "name": "NegativeFactorial finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": [
+        {
+          "glyph": "(",
+          "size": 26.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "glyph": "−",
+          "size": 26.0,
+          "x": 11.791015625,
+          "y": 0.0
+        },
+        {
+          "glyph": "5",
+          "size": 26.0,
+          "x": 31.21484375,
+          "y": 0.0
+        },
+        {
+          "glyph": ")",
+          "size": 26.0,
+          "x": 46.611328125,
+          "y": 0.0
+        },
+        {
+          "glyph": "!",
+          "size": 26.0,
+          "x": 57.40234375,
+          "y": 0.0
+        }
+      ],
+      "name": "NegativeFactorial separate glyph positions",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "NegativeFactorial native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 294,
+      "name": "NegativeFactorial native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "−",
+          "2",
+          ")",
+          "2"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "−",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 31.21484375,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 46.611328125,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "2",
+            "size": 19.239999771118164,
+            "x": 58.40234375,
+            "y": 0.0
+          }
+        ],
+        "source": "(-2)^2"
+      },
+      "name": "NegativePowerBase glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 41.62546157836914,
+        "width": 69.05574035644531
+      },
+      "name": "NegativePowerBase finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "NegativePowerBase native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 300,
+      "name": "NegativePowerBase native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "−",
+          "2",
+          "2"
+        ],
+        "positions": [
+          {
+            "glyph": "−",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 11.144014358520508
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 19.423828125,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "2",
+            "size": 19.239999771118164,
+            "x": 34.8203125,
+            "y": 0.0
+          }
+        ],
+        "source": "-2^2"
+      },
+      "name": "PowerBeforeSign glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 41.62546157836914,
+        "width": 45.47370910644531
+      },
+      "name": "PowerBeforeSign finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "PowerBeforeSign native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 167,
+      "name": "PowerBeforeSign native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "2",
+          "3",
+          ")",
+          "!"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 29.5540771484375,
+            "x": 0.0,
+            "y": 8.977346420288086
+          },
+          {
+            "glyph": "2",
+            "size": 26.0,
+            "x": 13.266096115112305,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "3",
+            "size": 19.239999771118164,
+            "x": 28.662580490112305,
+            "y": 0.0
+          },
+          {
+            "glyph": ")",
+            "size": 29.5540771484375,
+            "x": 40.31597900390625,
+            "y": 8.977346420288086
+          },
+          {
+            "glyph": "!",
+            "size": 26.0,
+            "x": 52.58207702636719,
+            "y": 11.144014358520508
+          }
+        ],
+        "source": "(2^3)!"
+      },
+      "name": "PowerPostfix glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 43.625465393066406,
+        "width": 60.00883483886719
+      },
+      "name": "PowerPostfix finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "PowerPostfix native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 350,
+      "name": "PowerPostfix native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "-1",
+          ")",
+          "2"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "-1",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 35.8203125,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "2",
+            "size": 19.239999771118164,
+            "x": 47.611328125,
+            "y": 0.0
+          }
+        ],
+        "source": "atomic rational -1 raised to 2"
+      },
+      "name": "AtomicNegativePower glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 41.62546157836914,
+        "width": 58.26472473144531
+      },
+      "name": "AtomicNegativePower finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "AtomicNegativePower native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 257,
+      "name": "AtomicNegativePower native raster contains ink",
+      "passed": true
+    },
+    {
+      "actual": {
+        "expected": [
+          "(",
+          "-1.5",
+          ")",
+          "2"
+        ],
+        "positions": [
+          {
+            "glyph": "(",
+            "size": 26.0,
+            "x": 0.0,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "-1.5",
+            "size": 26.0,
+            "x": 11.791015625,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": ")",
+            "size": 26.0,
+            "x": 55.548828125,
+            "y": 11.144015312194824
+          },
+          {
+            "glyph": "2",
+            "size": 19.239999771118164,
+            "x": 67.33984375,
+            "y": 0.0
+          }
+        ],
+        "source": "atomic real -1.5 raised to 2"
+      },
+      "name": "AtomicNegativeRealPower glyph order and parentheses",
+      "passed": true
+    },
+    {
+      "actual": {
+        "height": 41.62546157836914,
+        "width": 77.99324035644531
+      },
+      "name": "AtomicNegativeRealPower finite visible layout",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "name": "AtomicNegativeRealPower native raster exists",
+      "passed": true
+    },
+    {
+      "actual": 355,
+      "name": "AtomicNegativeRealPower native raster contains ink",
+      "passed": true
+    }
+  ],
+  "environment": "Windows native DirectWrite/Direct2D/WIC",
+  "failures": 0,
+  "passed": true
+}

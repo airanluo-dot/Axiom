@@ -17,6 +17,60 @@ using System.Runtime.InteropServices;
 public static class InkInput {
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
+    [StructLayout(LayoutKind.Sequential)] struct MouseInput {
+        public int x,y;
+        public uint data,flags,time;
+        public UIntPtr extra;
+    }
+    [StructLayout(LayoutKind.Sequential)] struct Input {
+        public uint type;
+        public MouseInput mouse;
+    }
+    [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,Input[] inputs,int size);
+    [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
+    static void SendMouse(MouseInput mouse) {
+        var inputs=new[]{new Input{type=0,mouse=mouse}};
+        if(SendInput(1,inputs,Marshal.SizeOf(typeof(Input)))!=1)
+            throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(),"SendInput did not insert the mouse event");
+    }
+    public static void MovePointer(int x,int y) {
+        int left=GetSystemMetrics(76),top=GetSystemMetrics(77);
+        int width=GetSystemMetrics(78),height=GetSystemMetrics(79);
+        if(width<2 || height<2 || x<left || y<top || x>=left+width || y>=top+height)
+            throw new ArgumentOutOfRangeException("Mouse point lies outside the virtual desktop");
+        // MOVE | MOVE_NOCOALESCE | VIRTUALDESK | ABSOLUTE. SetCursorPos alone
+        // produced only press/release endpoints in the first real WinUI run.
+        SendMouse(new MouseInput{x=(int)Math.Round((x-left)*65535.0/(width-1)),
+            y=(int)Math.Round((y-top)*65535.0/(height-1)),flags=0xE001});
+    }
+    public static void LeftButton(bool down) {SendMouse(new MouseInput{flags=down?2u:4u});}
+    public static bool HasInkAt(int x,int y) {
+        using(var image=new Bitmap(5,5)) {
+            using(var graphics=Graphics.FromImage(image))
+                graphics.CopyFromScreen(x-2,y-2,0,0,image.Size);
+            for(int yy=0;yy<5;yy++) for(int xx=0;xx<5;xx++) {
+                var pixel=image.GetPixel(xx,yy);
+                if(pixel.R+pixel.G+pixel.B<525) return true;
+            }
+            return false;
+        }
+    }
+    public static void SaveFixtureReference(string path,int width,int height,double[] xy,int[] counts) {
+        using(var image=new Bitmap(width,height)) using(var graphics=Graphics.FromImage(image))
+        using(var pen=new Pen(Color.Black,2.5f)) {
+            graphics.Clear(Color.White);
+            graphics.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int offset=0;
+            foreach(int count in counts) {
+                var points=new PointF[count];
+                for(int i=0;i<count;i++) {points[i]=new PointF((float)xy[offset],(float)xy[offset+1]);offset+=2;}
+                graphics.DrawLines(pen,points);
+                foreach(var point in points) graphics.FillEllipse(Brushes.Black,point.X-1.25f,point.Y-1.25f,2.5f,2.5f);
+            }
+            if(offset!=xy.Length) throw new ArgumentException("Fixture stroke coordinate count differs");
+            image.Save(path,System.Drawing.Imaging.ImageFormat.Png);
+        }
+    }
     [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenThread(uint access,bool inherit,uint id);
     [DllImport("kernel32.dll",SetLastError=true)] static extern uint SuspendThread(IntPtr handle);
     [DllImport("kernel32.dll",SetLastError=true)] static extern uint ResumeThread(IntPtr handle);
@@ -77,6 +131,7 @@ public static class InkInput {
 '@
 $report=[ordered]@{baseline=[bool]$Baseline;system=(Get-CimInstance Win32_OperatingSystem).Caption;
     architecture=$env:PROCESSOR_ARCHITECTURE;binary=(Get-FileHash "$Folder\Axiom.exe").Hash;checks=@();issues=@();notApplicable=@();passed=$false}
+$script:clickDiagnostics=@{}
 function Record([string]$Name,[bool]$Pass,$Details) {
     $report.checks+=@([ordered]@{name=$Name;passed=$Pass;details=$Details})
     $report|ConvertTo-Json -Depth 16|Set-Content (Join-Path $Destination $ResultFile) -Encoding UTF8
@@ -112,20 +167,59 @@ function Find-Control([string]$Value,[switch]$Name,[switch]$Optional,[System.Win
     if (!$Optional) {throw "Visible control not found: $Value"}
 }
 function Click($Element,[switch]$Right) {
-    if (!$Element.Current.IsEnabled -or $Element.Current.IsOffscreen) {throw "Unavailable control: $($Element.Current.Name)"}
-    $position=@{key='';stable=0;x=0;y=0}
-    Wait-For {
+    $initial=$Element.Current
+    if (!$initial.IsEnabled -or $initial.IsOffscreen) {throw "Unavailable control: $($initial.Name)"}
+    $diagnosticKey=$initial.ClassName+'/'+$initial.ControlType.ProgrammaticName
+    if(!$script:clickDiagnostics.ContainsKey($diagnosticKey)) {
+        $script:clickDiagnostics[$diagnosticKey]=$true
+        # The previous CI swallowed this API's actual exception and rejected
+        # every button, menu and row. Preserve one diagnostic per control class,
+        # but never use this unverified API as a prerequisite for pointer input.
         try {
             $point=$Element.GetClickablePoint()
-            $key=([int]$point.X).ToString()+','+([int]$point.Y).ToString()
-            if($key-eq $position.key){$position.stable++}else{$position.key=$key;$position.stable=0}
-            $position.x=[int]$point.X;$position.y=[int]$point.Y
-            $position.stable-ge 2
-        }catch{$false}
-    } "Control did not settle at a clickable point: $($Element.Current.Name)" 5
-    $current=$Element.Current
+            Trace-UI 'clickable-point-diagnostic' @{name=$initial.Name;class=$diagnosticKey;x=$point.X;y=$point.Y}
+        }catch {
+            Trace-UI 'clickable-point-exception' @{name=$initial.Name;class=$diagnosticKey;
+                error=($_|Out-String);exception=$_.Exception.ToString();id=$_.FullyQualifiedErrorId}
+        }
+    }
+    $position=@{key='';stable=0;x=0;y=0;current=$null;lastError='';lastState=''}
+    try {
+        Wait-For {
+            try {
+                $current=$Element.Current
+                if($null-eq $current){throw 'Control provider returned no current UI information'}
+                $rectangle=$current.BoundingRectangle
+                if($null-eq $rectangle){throw 'Control provider returned no bounding rectangle'}
+                $position.lastState=$rectangle.ToString()
+                if(!$current.IsEnabled -or $current.IsOffscreen -or $rectangle.IsEmpty -or
+                   $rectangle.Width-lt 2 -or $rectangle.Height-lt 2) {$position.stable=0;return $false}
+                $values=@($rectangle.Left,$rectangle.Top,$rectangle.Width,$rectangle.Height)
+                if(@($values|Where-Object {[double]::IsNaN($_) -or [double]::IsInfinity($_)}).Count) {
+                    throw 'Control bounds contain non-finite coordinates'
+                }
+                $key=($values|ForEach-Object {[int][Math]::Round($_)})-join ','
+                if($key-eq $position.key){$position.stable++}else{$position.key=$key;$position.stable=0}
+                $position.x=[int][Math]::Floor($rectangle.Left+$rectangle.Width/2)
+                $position.y=[int][Math]::Floor($rectangle.Top+$rectangle.Height/2)
+                $position.current=$current
+                return $position.stable-ge 2
+            }catch {
+                $details=($_|Out-String)
+                if($details-cne $position.lastError) {
+                    Trace-UI 'click-bounds-exception' @{name=$initial.Name;error=$details;exception=$_.Exception.ToString();id=$_.FullyQualifiedErrorId}
+                }
+                $position.lastError=$details;$position.stable=0
+                return $false
+            }
+        } "Control did not settle at visible bounds: $($initial.Name)" 5
+    }catch {
+        Trace-UI 'click-bounds-timeout' @{name=$initial.Name;bounds=$position.lastState;lastError=$position.lastError}
+        throw
+    }
+    $current=$position.current
     Trace-UI $(if($Right){'right click'}else{'click'}) @{name=$current.Name;id=$current.AutomationId;class=$current.ClassName;
-        type=$current.ControlType.ProgrammaticName;bounds=$current.BoundingRectangle.ToString();point=$position.key}
+        type=$current.ControlType.ProgrammaticName;bounds=$current.BoundingRectangle.ToString();point=@($position.x,$position.y);method='visible bounds center'}
     if(![InkInput]::SetCursorPos($position.x,$position.y)){throw 'Cannot place the pointer on the observed control'}
     Start-Sleep -Milliseconds 60
     [InkInput]::mouse_event($(if($Right){8}else{2}),0,0,0,[UIntPtr]::Zero)

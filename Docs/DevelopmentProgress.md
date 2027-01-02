@@ -21,6 +21,18 @@ selection/recognition/ink failures, with some new-driver file-dialog scenarios i
 as such. Exact native results and the incomplete-stage record are linked from Windows progress.
 Latest shared automation rerun: 548 tests, zero failures. No release or Mac operation was performed.
 
+Second actual Windows run [53286771993](https://github.com/airanluo-dot/Axiom/actions/runs/53286771993)
+at `4b6c5ec` compiled WinUI successfully and passed all 111 native presentation checks, the existing
+window interaction report (41 recorded events, zero issues), exports, 99 studio requests, 88
+recognition checks and the native failure harness. Both added UI suites stopped before any product
+assertion at the driver's clickable-point prerequisite; the immutable old binary stopped there too.
+The driver now uses stable visible control bounds and preserves the actual clickable-point exception
+as diagnostics. A separate image audit found that the original synthetic mouse driver had drawn
+three endpoint chords instead of all fraction curves. It now sends real MOVE events and verifies the
+actual image and every fixture landmark before making recognition/save claims. These driver changes
+and eight new production Surface::save occupied-target checks await the next Windows run; MSI and
+downstream jobs have not run on this checkpoint. Full stage evidence is linked in Windows progress.
+
 
 ## Windows 11 x64 · Build 85 已发布
 

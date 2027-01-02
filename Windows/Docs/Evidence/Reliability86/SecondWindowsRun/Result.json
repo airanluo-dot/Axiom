@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "4b6c5ec3cafe65e9edaf4f242471beaa56b0dddf",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53286771993",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/53286771993/job/165021906262",
+  "artifactID": 18461258231,
+  "artifactSHA256": "8fb260e207a624be6353248cf7e6095629ba4dcd7e3b809e5db24e2c45e8e90f",
+  "passed": {
+    "winuiCompilation": true,
+    "nativeCases": 24,
+    "presentationChecks": 111,
+    "studioRequests": 99,
+    "recognitionChecks": 88,
+    "existingWindowEvents": 41,
+    "exports": true
+  },
+  "incomplete": [
+    {
+      "stage": "new draft and ink UI suites",
+      "productAssertionsExecuted": 0,
+      "diagnostic": "Control did not settle at a clickable point",
+      "scope": "Both fixed and immutable Build 85 binaries stopped in the test driver. The original exception was swallowed; its precise cause is unknown."
+    }
+  ],
+  "notExecuted": [
+    "MSI installation/uninstallation",
+    "downstream Mac and Windows 11 Arm jobs"
+  ],
+  "fixtureAudit": {
+    "observation": "Earlier synthetic mouse input drew three endpoint chords, not the full fraction fixture.",
+    "followup": "Real MOVE input and independent screenshot/full-landmark validation added; new Windows input has not yet run.",
+    "preservedAssertions": "Recognition original comparison, manual correction, exact result, reopen, and full stroke receipt checks remain required."
+  }
+}

@@ -514,3 +514,37 @@ correction, and lets an explicitly confirmed draft discard update the editor aft
 An actual-dialog test now checks untouched coordinate/style binary64 values after Save, using raw
 JSON fixtures and exact bit comparisons. Latest Linux shared automation tests were rerun after the
 selection change: **548 passed**, zero failures. Windows follow-up outcomes remain to be recorded.
+
+### Second actual Windows run: compilation fixed, UI driver blocked
+
+[Actions 53286771993](https://github.com/airanluo-dot/Axiom/actions/runs/53286771993), source
+`4b6c5ec3cafe65e9edaf4f242471beaa56b0dddf`, successfully built the WinUI executable. Its real
+DirectWrite/Direct2D/WIC presentation report passed **111/111**, including actual postfix/grouping
+glyph geometry and narrow-range axis labels. The native transport/atomic-file harness remained
+**24/24**; shared studio **99 requests**, recognition **88 checks**, existing PNG/PDF exports and
+the original window interaction report (**41 recorded events, zero issues**) also passed.
+
+The added draft and ink suites both recorded **zero product assertions**: every scenario stopped
+inside the test driver's `GetClickablePoint` prerequisite. The unchanged Build 85 baseline stopped
+at the same place. This is an incomplete UI run, not a passing repair or a reproduced product
+regression. The old driver swallowed the API exception, so its precise cause is not yet established.
+The follow-up clicks the stable, visible, finite control rectangle and records full API exceptions
+without using that API as a gate. Five local tests executing the actual old/new helper functions
+passed; Windows mouse behavior still requires the next actual run.
+
+A visual audit of the earlier handwriting input found only the press/release endpoints of each
+stroke: the screenshot was three chords, not the complete `2/3` fixture. The test now injects
+`SendInput` MOVE events, waits for each real canvas point, compares the actual screenshot with the
+independent full-stroke shape, and verifies all **27 landmarks (12/2/13)** in the saved recognition
+receipt. The prior wrong-original reproduction still demonstrates that arbitrary dispatched ink
+was replaced by the new active canvas; it does not establish a complete fraction recognition test.
+Raw recognition output is retained before manual correction, and no expected formula is injected
+into inference. All correction, exact `1/2`, reopen and original-preservation assertions remain.
+
+Eight additional checks call the real `Surface::save` under a handle that permits writes but denies
+replacement, compare every original byte on failure, then unlock and decode the complete successful
+PNG. They are added to the next Windows presentation run; Linux cannot execute these Win32 checks.
+The workflow now uploads failed UI sequence artifacts immediately. No failed gate was bypassed;
+MSI installation/uninstallation and downstream Mac/Arm jobs were skipped in this second attempt.
+The original report artifact is `18461258231`, SHA256
+`8fb260e207a624be6353248cf7e6095629ba4dcd7e3b809e5db24e2c45e8e90f`.

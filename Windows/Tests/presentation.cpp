@@ -3,6 +3,7 @@
 #if defined(_WIN32)
 #include "../Export/Native.h"
 #include "../Desktop/Formula.h"
+#include "../Desktop/WinHandle.h"
 #else
 #include "FormulaLayout.h"
 #endif
@@ -13,6 +14,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <iterator>
 #include <set>
 
 using studio::Json;
@@ -88,6 +90,98 @@ void formulas(Json const& fixtures,[[maybe_unused]] std::filesystem::path const&
     }
 }
 template<class F> bool rejected(F action) { try { action();return false; } catch(std::exception const&) { return true; } }
+#if defined(_WIN32)
+std::vector<uint8_t> fileBytes(std::filesystem::path const& path) {
+    std::ifstream input(path,std::ios::binary);
+    if(!input) throw std::runtime_error("Cannot read Surface::save fixture");
+    std::vector<uint8_t> result{std::istreambuf_iterator<char>(input),std::istreambuf_iterator<char>()};
+    if(input.bad()) throw std::runtime_error("Cannot finish reading Surface::save fixture");
+    return result;
+}
+Json exportTemporaries(std::filesystem::path const& folder) {
+    Json found=Json::array();
+    for(auto const& item:std::filesystem::directory_iterator(folder))
+        if(item.path().filename().wstring().starts_with(L".axiom-export-") && item.path().extension()==L".tmp")
+            found.push_back(utf8(item.path().filename().wstring()));
+    return found;
+}
+bool completePNG(std::filesystem::path const& path,std::vector<uint8_t> const& bytes,UINT width,UINT height) {
+    constexpr std::array<uint8_t,8> signature{137,80,78,71,13,10,26,10};
+    constexpr std::array<uint8_t,12> ending{0,0,0,0,73,69,78,68,174,66,96,130};
+    if(bytes.size()<signature.size()+ending.size() ||
+       !std::equal(signature.begin(),signature.end(),bytes.begin()) ||
+       !std::equal(ending.begin(),ending.end(),bytes.end()-ending.size())) return false;
+    winrt::com_ptr<IWICImagingFactory> images;
+    winrt::check_hresult(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(images.put())));
+    winrt::com_ptr<IWICBitmapDecoder> decoder;
+    winrt::check_hresult(images->CreateDecoderFromFilename(path.c_str(),nullptr,GENERIC_READ,WICDecodeMetadataCacheOnLoad,decoder.put()));
+    UINT frames=0,w=0,h=0;
+    winrt::check_hresult(decoder->GetFrameCount(&frames));
+    winrt::com_ptr<IWICBitmapFrameDecode> frame;
+    winrt::check_hresult(decoder->GetFrame(0,frame.put()));
+    winrt::check_hresult(frame->GetSize(&w,&h));
+    if(frames!=1 || w!=width || h!=height) return false;
+    winrt::com_ptr<IWICFormatConverter> converter;
+    winrt::check_hresult(images->CreateFormatConverter(converter.put()));
+    winrt::check_hresult(converter->Initialize(frame.get(),GUID_WICPixelFormat32bppBGRA,WICBitmapDitherTypeNone,
+        nullptr,0,WICBitmapPaletteTypeCustom));
+    std::vector<uint8_t> pixels(static_cast<size_t>(width)*height*4);
+    // Copy the complete raster, rather than accepting only a readable PNG header.
+    winrt::check_hresult(converter->CopyPixels(nullptr,width*4,static_cast<UINT>(pixels.size()),pixels.data()));
+    return true;
+}
+void surfaceSaveFailure(std::filesystem::path const& output) {
+    try {
+        const auto path=output/L"SurfaceSave-Occupied.png";
+        const std::vector<uint8_t> original{'A','x','i','o','m',0,'o','l','d',255,13,10,1,2,3,4};
+        std::ofstream fixture(path,std::ios::binary|std::ios::trunc);
+        fixture.write(reinterpret_cast<char const*>(original.data()),static_cast<std::streamsize>(original.size()));
+        fixture.close();
+        if(!fixture || fileBytes(path)!=original) throw std::runtime_error("Could not create exact original export bytes");
+        studio::Surface surface(96,64,1,studio::Theme{});
+        surface.label(L"2/4 = 1/2",{5,10},16,0x182233,true);
+        const auto expected=surface.png();
+        // Hold ordinary read access while explicitly sharing reads and writes.
+        // A second write open is verified below; DELETE/replacement is denied.
+        studio::native::Handle occupied(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,
+            nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));
+        studio::native::check(bool(occupied),"Hold Surface::save destination without delete sharing");
+        studio::native::Handle writable(CreateFileW(path.c_str(),GENERIC_WRITE,
+            FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));
+        check("Surface::save occupied fixture still permits ordinary writes",bool(writable));
+        writable.closeChecked();
+        studio::native::Handle removable(CreateFileW(path.c_str(),DELETE,
+            FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));
+        const auto deleteError=GetLastError();
+        check("Surface::save fixture denies replacement access",!removable && deleteError==ERROR_SHARING_VIOLATION,deleteError);
+        removable.closeChecked();
+        bool threw=false;
+        int code=0;
+        std::string error;
+        try { surface.save(path); }
+        catch(std::system_error const& failure) { threw=true;code=failure.code().value();error=failure.what(); }
+        catch(winrt::hresult_error const& failure) { threw=true;code=failure.code().value;error=winrt::to_string(failure.message()); }
+        catch(std::exception const& failure) { threw=true;error=failure.what(); }
+        check("production Surface::save reports occupied replacement failure",threw && code==ERROR_SHARING_VIOLATION,
+            {{"threw",threw},{"code",code},{"message",error}});
+        const auto unchanged=fileBytes(path);
+        check("production Surface::save failure preserves every old byte",unchanged==original,
+            {{"expected",original},{"actual",unchanged}});
+        auto temporaries=exportTemporaries(output);
+        check("production Surface::save failure removes its temporary file",temporaries.empty(),temporaries);
+        occupied.closeChecked();
+        surface.save(path);
+        const auto saved=fileBytes(path);
+        check("production Surface::save succeeds after releasing the destination",saved==expected && saved!=original,
+            {{"encodedBytes",expected.size()},{"savedBytes",saved.size()}});
+        check("production Surface::save writes a complete decodable PNG",completePNG(path,saved,surface.pixelWidth(),surface.pixelHeight()),
+            {{"width",surface.pixelWidth()},{"height",surface.pixelHeight()},{"bytes",saved.size()}});
+        temporaries=exportTemporaries(output);
+        check("production Surface::save success leaves no temporary file",temporaries.empty(),temporaries);
+    } catch(winrt::hresult_error const& error) { check("Surface::save regression setup or completion",false,winrt::to_string(error.message())); }
+      catch(std::exception const& error) { check("Surface::save regression setup or completion",false,error.what()); }
+}
+#endif
 void numbers() {
     for(auto input:{"1/2","1+2","90deg","+-3","++3","--3","nan","inf","-inf","1e309","1e-9999",""," ","3 junk","0x1p2"})
         check(std::string("reject numeric ")+input,rejected([&]{studio::parseNumber(input);}));
@@ -140,6 +234,7 @@ int main(int argc,char** argv) {
     numbers();
     formulas(fixtures,output);
 #if defined(_WIN32)
+    surfaceSaveFailure(output);
     studio::Surface surface(800,400,1,studio::Theme{});
     studio::Graph graph;
     graph.bounds={1,1.000004,-1,1,800,400};
