@@ -23,13 +23,17 @@ struct DraftSnapshot {
 // requested draft. A repeated Enter on an in-flight snapshot adds no mutation.
 class DraftCoordinator {
 public:
+    using Action = std::function<void(std::string const&)>;
     struct Submission { std::uint64_t token; DraftSnapshot draft; };
     struct Completion {
         bool accepted = false, submitLatest = false, next = false;
-        std::vector<std::function<void()>> actions;
+        std::vector<Action> actions;
+        void performActions(std::string confirmedID) {
+            for(auto& action:actions) action(confirmedID);
+        }
     };
     bool pending() const noexcept { return flight.has_value(); }
-    std::optional<Submission> submit(DraftSnapshot draft, bool next = false, std::function<void()> after = {}) {
+    std::optional<Submission> submit(DraftSnapshot draft, bool next = false, Action after = {}) {
         if (flight && !flight->draft.sameEditor(draft)) cancel();
         wantsNext = wantsNext || next;
         if (after) actions.push_back(std::move(after));
@@ -59,7 +63,7 @@ public:
 private:
     std::uint64_t sequence = 0;
     std::optional<Submission> flight;
-    std::vector<std::function<void()>> actions;
+    std::vector<Action> actions;
     bool wantsNext = false, wantsLatest = false;
 };
 }

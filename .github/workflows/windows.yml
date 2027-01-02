@@ -111,17 +111,30 @@ jobs:
       - name: Verify real Win32 deadlines, cancellation, old replies and atomic export failures
         if: always() && !cancelled() && hashFiles('.windows/dependencies/json.hpp') != ''
         shell: pwsh
-        run: ./Windows/Tests/NativeReliability.ps1
+        run: |
+          ./Windows/Tests/NativeReliability.ps1
+          & powershell.exe -NoProfile -File Windows/Tests/ReadSharing.ps1 -Destination .windows/reports/ReadSharing
+          if ($LASTEXITCODE) { throw 'Windows PowerShell file sharing control failed' }
       - name: Assemble the actual Windows window and offline engine
         shell: pwsh
         run: ./Windows/Build/Assemble.ps1
       - name: Verify shared-parser formula glyphs, exact numeric edits and narrow-axis labels
+        id: presentation
         if: always() && !cancelled() && hashFiles('.windows/desktop/Release/bin/axiom.exe') != ''
         shell: pwsh
         run: |
           . ./Windows/Build/Host.ps1
           python -u Windows/Tests/presentation.py --engine .windows/desktop/Release/bin/axiom.exe
           if ($LASTEXITCODE) { throw 'Native presentation regression failed' }
+      - name: Preserve failed native presentation and PNG checks immediately
+        if: failure() && !cancelled() && steps.presentation.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-win-presentation-failure-${{ github.sha }}
+          path: .windows/reports/presentation/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
       - name: Compile the native document renderer with pinned libHaru and zlib
         id: renderer
         if: always() && !cancelled() && hashFiles('.windows/dependencies/json.hpp') != ''

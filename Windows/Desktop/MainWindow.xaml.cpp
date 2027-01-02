@@ -101,7 +101,9 @@ MainWindow::MainWindow() {
         diagnose("Close requested, drafts="+std::to_string(drafting)+", edited="+std::to_string(flag(state(),"dirty"))+
                  ", pending="+std::to_string(outstanding));
         if (acceptingClose) return;
+        auto attempt=++closeIntent;
         if(!preserveInk()) { args.Cancel(true); return; }
+        closeInkRevision=inkSession.revisionGeneration();
         if(outstanding>0 || (engine && !engine->available())) {
             args.Cancel(true);
             if(MessageBoxW(hwnd,L"计算进程尚未完成或已停止。保留最近确认的文档和当前草稿为恢复副本，并取消操作后关闭？尚未收到确认的操作不会自动重放。",
@@ -115,7 +117,10 @@ MainWindow::MainWindow() {
         if(drafting || flag(state(),"dirty")) {
             int choice=MessageBoxW(hwnd,L"要保存对文档的更改吗？",L"Axiom",MB_YESNOCANCEL|MB_ICONQUESTION);
             if(choice!=IDNO) args.Cancel(true);
-            if(choice==IDYES) DispatcherQueue().TryEnqueue([this]{safe([this]{save(false,true);});});
+            if(choice==IDNO) preserveRecovery=false;
+            if(choice==IDYES) DispatcherQueue().TryEnqueue([this,attempt]{
+                if(closeIntent==attempt) safe([this]{save(false,true);});
+            });
         }
     });
     Closed([this](auto&&,auto&&){
@@ -193,9 +198,20 @@ void MainWindow::initialize() {
     else example(L"Intersections");
 }
 void MainWindow::request(Json intent,bool replaceEditor,std::function<void(Json const&)> done,std::function<void()> failed) {
-    if(!engine || !active) return;
-    ++outstanding;
+    if(!active) return;
     auto op=text(intent,"op");
+    if(!engine) {
+        // A failed restart leaves no Engine instance. Complete the rejection
+        // just like a transport failure so an Apply receipt cannot stay pending.
+        if(failed) failed();
+        if(op=="recognize") recognitionFinished(inkSession.requestGeneration());
+        diagnose("Request rejected: engine unavailable; op="+op);
+        std::wstring message=L"计算进程未启动，操作尚未提交。当前草稿已保留；请在“文件”中重启计算进程后重试。";
+        if(op=="preview" || op=="state" || op=="checkpoint" || op=="orbitPreview") status(message);
+        else error(message);
+        return;
+    }
+    ++outstanding;
     if(!replaceEditor && !editing.empty()) intent["selectionID"]=editing;
     if(op!="preview" && op!="state" && op!="checkpoint" && op!="orbitPreview") Busy().Visibility(V::Visible);
     auto serial=editSerial;
@@ -230,7 +246,7 @@ void MainWindow::request(Json intent,bool replaceEditor,std::function<void(Json 
             if(reply->contains("workspace")) {
                 self->last=reply;
                 if(reply->contains("document")) self->recoveryDocument=(*reply)["document"];
-                if(op!="new" && op!="open" && op!="example" && op!="restore" &&
+                if(op!="new" && op!="open" && op!="example" && op!="restore" && op!="recover" &&
                    !(replaceEditor && self->editSerial==serial) &&
                    self->drafting && !self->editing.empty() && self->selected().empty()) {
                     self->editing.clear(); ++self->editorEpoch; self->draftCommits.cancel();
@@ -516,16 +532,26 @@ void MainWindow::afterDraft(std::function<void()> action) {
     if(drafting || draftCommits.pending()) apply(false,std::move(action));
     else action();
 }
+void MainWindow::afterDraft(studio::DraftCoordinator::Action action) {
+    if(drafting || draftCommits.pending()) applyTarget(false,std::move(action));
+    else { const auto id=editing; action(id); }
+}
 void MainWindow::apply(bool next,std::function<void()> done) {
+    applyTarget(next,done?studio::DraftCoordinator::Action([done=std::move(done)](std::string const&){done();}):nullptr);
+}
+void MainWindow::applyTarget(bool next,studio::DraftCoordinator::Action done) {
     if(ime || Kind().SelectedIndex()<0) return;
     auto draft=currentDraft();
     auto kind=draft.kind, source=draft.source;
     if(source.empty() && editing.empty()) {Source().Focus(ux::FocusState::Programmatic); return;}
     if(!drafting && !draftCommits.pending() && !editing.empty()) {
-        if(done) done();
+        if(done) { const auto id=editing; done(id); }
         if(next) add(kind);
         return;
     }
+    if(done) done=[this,document=draft.document,action=std::move(done)](std::string const& id) {
+        if(active && documentEpoch==document) action(id);
+    };
     auto submitted=draftCommits.submit(std::move(draft),next,std::move(done));
     if(!submitted) { status(L"正在应用；后续操作将在当前草稿确认后继续。"); return; }
     Json q={{"op",editing.empty()?"add":"update"},{"kind",kind=="curve"?"plot3D":kind},{"source",source}};
@@ -537,7 +563,8 @@ void MainWindow::apply(bool next,std::function<void()> done) {
         if(!completion.accepted) return;
         // Bind a newly returned identity even if the user has typed since the
         // request. The next Apply must update that row, never add it again.
-        editing=text(result,"blockID",text(state(),"selected"));
+        const std::string confirmedID=text(result,"blockID",text(state(),"selected"));
+        editing=confirmedID;
         if(submission.draft.sameInput(currentDraft())) {
             bool was=updating; updating=true; editor(selected()); updating=was;
             if(completion.actions.empty()) {
@@ -556,7 +583,9 @@ void MainWindow::apply(bool next,std::function<void()> done) {
         }
         display(); setTitle();
         if(completion.submitLatest) { apply(); return; }
-        for(auto& action:completion.actions) action();
+        // A preceding selection callback may change editing. Every intention
+        // waiting on this receipt still belongs to its confirmed draft.
+        completion.performActions(confirmedID);
         if(completion.next) add(kind);
     },[this,token=submitted->token]{draftCommits.fail(token);});
 }
@@ -575,6 +604,10 @@ void MainWindow::display() {
         auto kind=text(row,"kind");
         if(id==editing) indexOfSelection=index;
         ui::Grid line;
+        // The row includes empty space beside a short rendered formula. Keep
+        // that space hit-testable so a right-click anywhere in the row reaches
+        // its ContextFlyout instead of only the text/image pixels.
+        line.Background(ux::Media::SolidColorBrush(Windows::UI::Color{0,0,0,0}));
         line.ColumnSpacing(9);
         ui::ColumnDefinition mark, body;
         mark.Width(px(19)); body.Width(star());
@@ -791,7 +824,8 @@ void MainWindow::gestures() {
             if(captured && moved && captured->movable) {
                 Json q=captured->target;
                 q["op"]="drag"; q["x"]=anchored.x(p.X); q["y"]=anchored.y(p.Y);
-                request(q,!drafting); return;
+                const bool replaceEditor=!drafting && !draftCommits.pending();
+                afterDraft([this,q,replaceEditor]{request(q,replaceEditor);}); return;
             }
             if(moved) {
                 auto viewport=anchored; viewport.pan(dx,dy);
@@ -821,7 +855,9 @@ void MainWindow::gestures() {
                     afterDraft([this,q]{request(q,true,[this](Json const&){geometryOwner=text(state(),"selected");});});
                 }
             } else if(captured && captured->clickable) {
-                auto q=captured->target; q["op"]="click"; request(q,!drafting);
+                auto q=captured->target; q["op"]="click";
+                const bool replaceEditor=!drafting && !draftCommits.pending();
+                afterDraft([this,q,replaceEditor]{request(q,replaceEditor);});
             } else {
                 graph.focus=captured;
                 render();
@@ -896,7 +932,7 @@ Path MainWindow::choose(bool write,std::wstring extension,std::wstring name) {
     Path result(raw); CoTaskMemFree(raw);
     return result;
 }
-void MainWindow::launch(Path const& path,bool exampleFile) {
+void MainWindow::launch(Path const& path,bool exampleFile,bool recoveredFile) {
     if(last && (drafting || flag(state(),"dirty"))) {
         if(MessageBoxW(hwnd,L"当前文档有未保存的更改，继续将放弃这些更改。",L"Axiom",MB_OKCANCEL|MB_DEFBUTTON2|MB_ICONWARNING)!=IDOK) return;
     }
@@ -904,13 +940,14 @@ void MainWindow::launch(Path const& path,bool exampleFile) {
     cancelInkRequests(); draftCommits.cancel();
     ++documentEpoch;
     CanvasImage().IsHitTestVisible(false);
-    Json q={{"op",path.empty()?"new":(exampleFile?"example":"open")},{"discard",true}};
+    Json q={{"op",path.empty()?"new":(recoveredFile?"recover":exampleFile?"example":"open")},{"discard",true}};
     if(path.empty()) q["title"]="未命名";
     else q["path"]=utf8(path.wstring());
     auto serial=editSerial;
-    request(q,false,[this,serial](Json const&){
+    request(q,false,[this,serial,recoveredFile](Json const&){
         CanvasImage().IsHitTestVisible(true);
-        preserveRecovery=false; clearRecovery();
+        if(recoveredFile) retainRecoverySource();
+        else {preserveRecovery=false; clearRecovery();}
         documentInkChanged();
         if(editSerial==serial) load(state(),true);
         else {
@@ -939,8 +976,11 @@ void MainWindow::open(bool append) {
     else launch(file);
 }
 void MainWindow::save(bool as,bool close) {
-    if(drafting || draftCommits.pending()) {apply(false,[this,as,close]{save(as,close);});return;}
-    if(engine && !engine->available()) {status(L"计算进程已停止。请先从“文件”重启并恢复草稿，再保存。");return;}
+    if(!engine || !engine->available()) {status(L"计算进程不可用。请先从“文件”重启并恢复草稿，再保存。");return;}
+    auto attempt=closeIntent;
+    if(drafting || draftCommits.pending()) {
+        apply(false,[this,as,close,attempt]{if(!close || closeIntent==attempt) save(as,close);});return;
+    }
     Json q={{"op","save"}};
     auto previous=value(state(),"path");
     if(previous.empty() || as) {
@@ -949,15 +989,24 @@ void MainWindow::save(bool as,bool close) {
         if(file.extension()!=L".axiom") {error(L"请用 .axiom 扩展名保存工作区。");return;}
         if(previous.empty() || file!=Path(previous)) q["path"]=utf8(file.wstring());
     }
-    request(q,false,[this,close](Json const&){
-        preserveRecovery=false;
-        if(!drafting && !flag(state(),"dirty")) clearRecovery();
-        status(L"已保存到 "+value(state(),"path"));
-        if(close && !drafting && !flag(state(),"dirty")) { acceptingClose=true; Close(); }
+    request(q,false,[this,close,attempt](Json const&){
+        // This receipt only confirms the save that was sent. A style, geometry
+        // edit or another request made while it was pending must not be treated
+        // as saved merely because this older reply has dirty=false.
+        bool closeRequested=close && closeIntent==attempt;
+        bool inkApproved=!inkDirty || (closeRequested && inkSession.revisionGeneration()==closeInkRevision);
+        bool settled=outstanding==0 && !draftCommits.pending() && !drafting && !flag(state(),"dirty") &&
+            inkApproved && !penDown && !dragging && !ime;
+        if(settled) {preserveRecovery=false; clearRecovery();}
+        status(L"已保存到 "+value(state(),"path")+
+            (close && !settled ? L"。仍有新输入或未完成的操作；窗口和恢复副本已保留，请检查后再次关闭。" : L""));
+        if(closeRequested && settled) { acceptingClose=true; Close(); }
     });
 }
 void MainWindow::exportAs(std::wstring ext) {
-    if(drafting || draftCommits.pending()) {apply(false,[this,ext]{exportAs(ext);});return;}
+    afterDraft([this,ext](std::string const& id){exportTarget(ext,id);});
+}
+void MainWindow::exportTarget(std::wstring ext,std::string id) {
     auto target=choose(true,ext,value(state(),"title")+L"."+ext);
     if(target.empty()) return;
     if(_wcsicmp(target.extension().c_str(),(L"."+ext).c_str())!=0) {error(L"文件扩展名与格式不匹配。");return;}
@@ -970,8 +1019,8 @@ void MainWindow::exportAs(std::wstring ext) {
     } else {
         Json q={{"op","export"},{"format",utf8(ext)},{"path",utf8(target.wstring())},{"overwrite",true}};
         if(ext==L"csv" || ext==L"tsv" || ext==L"svg") {
-            if(editing.empty()) {error(L"请先选择要导出的表格或图形。");return;}
-            q["id"]=editing;
+            if(id.empty()) {error(L"请先选择要导出的表格或图形。");return;}
+            q["id"]=id;
         }
         request(q,false,
             [this,target](auto const&){status(L"已导出 "+target.wstring());});
@@ -1043,17 +1092,29 @@ void MainWindow::menus() {
     AddMenu().Flyout(insertMenu);
     addMenu(Insert(),L"从文件导入…",[this]{open(true);});
     mathMenus();
-    addMenu(Tools(),L"运行所选动作",[this]{afterDraft([this]{request({{"op","run"},{"id",editing}},false);});});
-    addMenu(Tools(),L"播放或暂停滑块与定时器",[this]{afterDraft([this]{request({{"op",flag(state(),"playing")?"stop":"play"},{"id",editing}},false);});});
+    addMenu(Tools(),L"运行所选动作",[this]{afterDraft([this](std::string const& id){request({{"op","run"},{"id",id}},false);});});
+    addMenu(Tools(),L"播放或暂停滑块与定时器",[this]{
+        auto operation=flag(state(),"playing")?"stop":"play";
+        afterDraft([this,operation](std::string const& id){request({{"op",operation},{"id",id}},false);});
+    });
     for(auto [name,kind]:std::vector<std::pair<std::wstring,std::string>>{
         {L"表格 · 直方图","histogram"},{L"表格 · 点图","dotplot"},{L"表格 · 箱线图","boxplot"}}) {
         addMenu(Tools(),name,[this,kind]{
-            dialog(L"表格绘图",{{L"列号（从 1 开始）",L"1"},{L"组距",L"1"}},[this,kind](auto const& f) {
-                int column=studio::parseInteger(utf8(f[0]),1,10000)-1;
-                double width=studio::parseNumber(utf8(f[1]),std::numeric_limits<double>::denorm_min());
-                afterDraft([this,kind,column,width]{
-                    request({{"op","chart"},{"id",editing},{"kind",kind},{"column",column},{"width",width}},false,
-                        [this](auto const&){show(Page::Statistics);});
+            tableDraft([this,kind](studio::DraftSnapshot const& draft,Json const& table) {
+                std::wstring names;
+                auto const& columns=member(table,"columns");
+                for(size_t index=0;index<columns.size() && index<8;++index) {
+                    if(index) names+=L"   ";
+                    names+=std::to_wstring(index+1)+L" "+wide(columns[index].get<std::string>());
+                }
+                dialog(L"表格绘图",{{L"列号   "+names,L"1"},{L"组距",L"1"}},[this,kind,draft,count=columns.size()](auto const& f) {
+                    if(!checkTableDraft(draft)) return;
+                    int column=studio::parseInteger(utf8(f[0]),1,static_cast<int>(std::min<size_t>(count,10000)))-1;
+                    double width=studio::parseNumber(utf8(f[1]),std::numeric_limits<double>::denorm_min());
+                    afterDraft([this,kind,column,width](std::string const& id){
+                        request({{"op","chart"},{"id",id},{"kind",kind},{"column",column},{"width",width}},false,
+                            [this](auto const&){show(Page::Statistics);});
+                    });
                 });
             });
         });

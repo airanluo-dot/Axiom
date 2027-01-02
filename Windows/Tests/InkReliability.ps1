@@ -165,6 +165,7 @@ Scenario 'DispatchOriginal' {
     Click (Find-Control '确定' -Name)
     Wait-For {(Find-Control 'MathReadout').Current.Name -eq '1/2' -and (Text-Value 'MathInput')-ceq '2/4'} 'The reopened corrected result is not 1/2'
     Record 'Reopen retains exact 1/2 and byte-identical evidence file' ((Text-Value 'MathInput')-ceq '2/4' -and (Get-FileHash $document).Hash-eq $hash) @{sha256=$hash;value=(Find-Control 'MathReadout').Current.Name}
+    Save-WindowImage $script:app.MainWindowHandle 'CorrectedInkReopened'
     Close-App
 }
 Scenario 'ClearThenSelectedImageOCR' {

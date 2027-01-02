@@ -94,8 +94,8 @@ package actor DesktopStudio {
             var orientation = try WorkspaceCameras.get(in: preview).camera
             orientation.orientation = try WorkspaceCameras.orientation(for: orientation)
             return Response(result: try .from(orientation))
-        case "new", "open", "example", "restore":
-            guard !old.dirty || doc.revision == pristine || a["discard"]?.boolValue == true else {
+        case "new", "open", "example", "restore", "recover":
+            guard (!recovered && (!old.dirty || doc.revision == pristine)) || a["discard"]?.boolValue == true else {
                 throw AutomationError.invalidArgument("Save or discard the current changes before opening another document.")
             }
             var file: URL?
@@ -119,7 +119,7 @@ package actor DesktopStudio {
             let next = try registry.open(incoming, at: file)
             try registry.close(current, discardUnsaved: true)
             current = next.id; pristine = incoming.revision
-            recovered = command == "restore"
+            recovered = command == "restore" || command == "recover"
             snapshot = next; focus = incoming.blocks.first?.id; scene = nil; recognition = nil
         case "save":
             let location = try a["path"].map { _ in try service.resolvedURL(a.string("path")) }
@@ -229,6 +229,12 @@ package actor DesktopStudio {
                 parameters["digits"] = .number(Double(doc.settings.precision))
             }
             return Response(result: try service.execute(.init(operation: name, arguments: parameters)))
+        case "tableDraft":
+            // Forms describe the visible draft without creating a row,
+            // replacing the document, or changing the active selection.
+            let table = try DelimitedText.decode(a.string("source"),
+                delimiter: a["delimiter"]?.stringValue == "," ? "," : "\t")
+            return Response(result: try .from(table))
         case "preview":
             let input = try a.string("source")
             let formula = try MathTypesettingContext(document: doc).expression(input)

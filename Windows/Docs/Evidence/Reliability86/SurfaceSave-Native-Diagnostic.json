@@ -1,0 +1,103 @@
+{
+  "commit": "0196834f80a3215c36d53d46bfbdda510750cec4",
+  "actionsRun": "https://github.com/airanluo-dot/Axiom/actions/runs/53288710491",
+  "source": "reports/presentation/Presentation.json",
+  "sourceSHA256": "9de1a6a88d7bd8b7e1fb0ade615738ea5eb1c65f39b45fe77bb223a6e99d3834",
+  "environment": "Windows native DirectWrite/Direct2D/WIC",
+  "checks": 119,
+  "failures": 1,
+  "passed": false,
+  "surfaceSaveChecks": [
+    {
+      "actual": null,
+      "name": "Surface::save occupied fixture still permits ordinary writes",
+      "passed": true
+    },
+    {
+      "actual": 32,
+      "name": "Surface::save fixture denies replacement access",
+      "passed": true
+    },
+    {
+      "actual": {
+        "code": 5,
+        "message": "Commit export temporary file: Access is denied.",
+        "threw": true
+      },
+      "name": "production Surface::save reports occupied replacement failure",
+      "passed": false
+    },
+    {
+      "actual": {
+        "actual": [
+          65,
+          120,
+          105,
+          111,
+          109,
+          0,
+          111,
+          108,
+          100,
+          255,
+          13,
+          10,
+          1,
+          2,
+          3,
+          4
+        ],
+        "expected": [
+          65,
+          120,
+          105,
+          111,
+          109,
+          0,
+          111,
+          108,
+          100,
+          255,
+          13,
+          10,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "name": "production Surface::save failure preserves every old byte",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "name": "production Surface::save failure removes its temporary file",
+      "passed": true
+    },
+    {
+      "actual": {
+        "encodedBytes": 1179,
+        "savedBytes": 1179
+      },
+      "name": "production Surface::save succeeds after releasing the destination",
+      "passed": true
+    },
+    {
+      "actual": {
+        "bytes": 1179,
+        "height": 64,
+        "width": 96
+      },
+      "name": "production Surface::save writes a complete decodable PNG",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "name": "production Surface::save success leaves no temporary file",
+      "passed": true
+    }
+  ],
+  "diagnosis": "The native DELETE-open control returned ERROR_SHARING_VIOLATION (32), while production MoveFileExW returned ERROR_ACCESS_DENIED (5). The test assumed those separate APIs must report the same code. All original-byte, cleanup, retry and full-PNG assertions passed.",
+  "followup": "Keep all existing assertions. Add an independent MoveFileExW pair under the same read/write-without-delete sharing lock, prove that exact rename succeeds after releasing its lock, and require the production failure code to equal the independently observed rename code.",
+  "status": "The new Windows-only control awaits the next Actions run. Linux portable layout remains 81/81; it cannot execute this control."
+}

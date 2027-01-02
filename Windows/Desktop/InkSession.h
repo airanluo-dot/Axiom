@@ -64,6 +64,7 @@ public:
     void documentChanged() noexcept { ++document; cleared(); }
     std::uint64_t requestGeneration() const noexcept { return request; }
     std::uint64_t documentGeneration() const noexcept { return document; }
+    std::uint64_t revisionGeneration() const noexcept { return revision; }
 
 private:
     std::uint64_t document = 1, request = 0, pictureRequest = 0, revision = 0;

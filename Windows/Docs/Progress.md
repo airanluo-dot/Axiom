@@ -548,3 +548,64 @@ The workflow now uploads failed UI sequence artifacts immediately. No failed gat
 MSI installation/uninstallation and downstream Mac/Arm jobs were skipped in this second attempt.
 The original report artifact is `18461258231`, SHA256
 `8fb260e207a624be6353248cf7e6095629ba4dcd7e3b809e5db24e2c45e8e90f`.
+
+### Third actual Windows run: full fraction receipt verified; remaining interaction failures retained
+
+[Actions 53288710491](https://github.com/airanluo-dot/Axiom/actions/runs/53288710491), source
+`0196834f80a3215c36d53d46bfbdda510750cec4`, passed compilation, the 24 native failure cases, 99 studio
+requests and 88 recognition checks. The fixed window executed **14 draft assertions and 12 ink
+assertions successfully**, with five draft scenarios and two ink scenarios still interrupted. The
+full original results are in [ThirdWindowsRun](Evidence/Reliability86/ThirdWindowsRun/Result.json).
+
+The real mouse input now produces all fraction curves (image coverage 1/1), and inference returned
+`\\frac { 2 } { 3 }` without an expected transcript. Switching to 2D retained the dispatch original;
+adoption preserved the later `7+8` draft. Saving/reopening preserved all **27 original points**, the
+unaltered recognition result and reviewed source `2/4`, and displayed exact **1/2**. Clear followed
+by selected-image text OCR returned `ORANGE LEMON`. Delayed duplicate Apply/Save produced one
+updated row, intentional equal rows stayed distinct, delayed B selection edited only B, and actual
+untouched coordinate dialogs preserved `1.0000000000000002` and `1.0000000000000004` bit for bit.
+Cancel stopped the suspended real engine in **1,400 ms** and retained both the confirmed row and draft.
+
+The remaining UI evidence distinguishes causes: some mouse clicks only hovered a menu item;
+native overwrite buttons use `CommandButton_6/7`; short formula rows had blank Grid space without
+a hit-test background. The next change uses the already verified SendInput movement/button path,
+recognizes the observed native button IDs, and gives the entire worksheet row a transparent hit area.
+No result assertion is removed. `GetClickablePoint` diagnostics now identify the original exception
+as `NoClickablePointException`; it is not used as a click prerequisite.
+
+Native presentation completed **119 checks, one failure**. All eight production PNG cases ran:
+seven passed, including byte preservation, cleanup and successful complete PNG retry. The remaining
+assertion incorrectly expected DELETE-open error 32 from a rename that actually returns error 5.
+An independent same-directory Win32 rename with the identical occupied-handle conditions now
+provides the exact error-code control; the data-preservation and retry assertions remain.
+
+The existing Interaction script also recorded a real permission error on its second Save after
+undo/redo while polling the same destination with Get-Content. The original file and screenshot
+are retained. The observer is changed to wait for the actual successful engine receipt before
+reading that target; a separate PowerShell 5.1 sharing probe will establish whether the observer's
+read handle denied replacement. This cause is not claimed proven before that control runs.
+MSI and downstream jobs did not run because the Windows gates failed. Artifact `18462471872` has
+SHA256 `eac33756af477f83637d5b3ff86493e1a7d2ec19b1836439e338f4d17f95cd40`.
+
+### Additional loss/wrong-target paths reproduced and repaired locally
+
+- Opening an automatic recovery file previously used the ordinary example route, returned
+  `dirty=false`, and could delete this window's only recovery copy. A dedicated `recover` route
+  retains the original file, opens detached/unsaved, and requires a new save path. Ordinary examples
+  remain clean. New recovery tests first had **two failures and one passing control**.
+- A queued selection could change `editing` before a queued tool/export ran. The production draft
+  coordinator now delivers one immutable confirmed ID to every waiting intention. Its old C++
+  replay targeted B from A's form; the fixed replay targets A, including a new row's returned ID.
+- Table forms obtain current column names/order through the shared parser without committing the
+  draft. Cancel/invalid parameters do not apply it. Context changes explicitly cancel the stale
+  form. Canvas click/drag actions also wait for current input: actual old studio order produced
+  `b=2` and `(7,1)` with a visible `a=9` draft; applying it first produces `b=10` and `(7,9)`.
+- A Save reply cannot auto-close or clear recovery while later requests, typing or new ink remain.
+  A later close cancellation revokes the old close intention. Failed engine startup rejects Apply
+  through its failure callback instead of leaving an in-flight draft forever.
+
+The latest shared run passed **554/554 AxiomAutomationTests**; the new recovery/table tests passed
+**6/6** and actual stdio integration passed **120 events**. The coordinator and portable presentation
+remain green (81 presentation checks). New Windows recovery, menu, pointer, save-observer and
+close-race paths still await the next actual Actions run. Build 86 remains unreleased; no Mac branch,
+PR #9, release tag or published asset is changed.

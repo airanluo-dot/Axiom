@@ -67,6 +67,29 @@ void MainWindow::tool(std::string name) {
     request({{"op","tool"},{"name",name},{"source",expression}},false,[this,name](Json const& result){showToolResult(name,result);});
 }
 
+bool MainWindow::checkTableDraft(studio::DraftSnapshot const& draft) {
+    auto current=currentDraft();
+    if(!draft.sameEditor(current) || !draft.sameInput(current) || draft.id!=current.id) {
+        error(L"表格草稿或选择已改变，请重新打开工具。");
+        return false;
+    }
+    return true;
+}
+void MainWindow::tableDraft(std::function<void(studio::DraftSnapshot const&,Json const&)> done) {
+    auto draft=currentDraft();
+    if(draft.kind!="table") {
+        error(L"请先选择数据表。可在“文件”中导入 CSV 或 TSV，也可以插入数据表。");
+        return;
+    }
+    // Decode the visible input with the same shared parser used by Apply.
+    // Merely opening or cancelling a form must not commit the draft.
+    request({{"op","tableDraft"},{"source",draft.source}},false,[this,draft,done=std::move(done)](Json const& table) {
+        if(!checkTableDraft(draft)) return;
+        if(member(table,"columns").empty()) {error(L"请先输入表格的列名和数据。");return;}
+        done(draft,table);
+    });
+}
+
 void MainWindow::mathMenus() {
     ui::MenuFlyoutSubItem calculus, dataMenu, algebra, matrix, inputs;
     calculus.Text(L"微积分与微分方程"); dataMenu.Text(L"统计与概率");
@@ -130,30 +153,31 @@ void MainWindow::mathMenus() {
         {L"双样本 t 检验…","twoSampleT"},{L"相关系数…","correlation"},{L"秩相关系数…","spearman"},
         {L"线性回归…","linear"},{L"多项式回归…","polynomial"}}) {
         dataMenu.Items().Append(item(title,[this,op,title] {
-            if(!selected().contains("table")) {
-                error(L"请先选择数据表。可在“文件”中导入 CSV 或 TSV，也可以插入数据表。");return;
-            }
-            auto const& columns=selected()["table"]["columns"];
-            std::wstring names;
-            for(size_t index=0;index<columns.size() && index<8;++index) {
-                if(index)names+=L"   ";
-                names+=std::to_wstring(index+1)+L" "+label(columns[index]);
-            }
-            bool paired=op!="summary" && op!="ttest";
-            std::vector<std::pair<std::wstring,std::wstring>> fields{{L"列号   "+names,L"1"}};
-            if(paired) fields.emplace_back(L"第二列的列号",L"2");
-            if(op=="ttest" || op=="twoSampleT")fields.emplace_back(L"原假设均值或均值差",L"0");
-            if(op=="polynomial")fields.emplace_back(L"多项式次数",L"2");
-            dialog(title,fields,[this,paired,op](auto const& f) {
-                Json indices=Json::array({studio::parseInteger(to_string(f[0]),1,10000)});
-                if(paired)indices.push_back(studio::parseInteger(to_string(f[1]),1,10000));
-                Json args={{"op",op}};
-                if(op=="ttest" || op=="twoSampleT")args["null"]=numeric(f.back());
-                if(op=="polynomial")args["degree"]=studio::parseInteger(to_string(f.back()),0,20);
-                std::string task=(op=="linear" || op=="polynomial")?"regression":"statistics";
-                afterDraft([this,task,args,indices]{
-                    request({{"op","tool"},{"id",editing},{"name",task},{"arguments",args},{"tableColumns",indices}},false,
-                        [this,task](Json const& result){showToolResult(task,result);});
+            tableDraft([this,op,title](studio::DraftSnapshot const& draft,Json const& table) {
+                auto const& columns=table["columns"];
+                std::wstring names;
+                for(size_t index=0;index<columns.size() && index<8;++index) {
+                    if(index)names+=L"   ";
+                    names+=std::to_wstring(index+1)+L" "+label(columns[index]);
+                }
+                bool paired=op!="summary" && op!="ttest";
+                std::vector<std::pair<std::wstring,std::wstring>> fields{{L"列号   "+names,L"1"}};
+                if(paired) fields.emplace_back(L"第二列的列号",L"2");
+                if(op=="ttest" || op=="twoSampleT")fields.emplace_back(L"原假设均值或均值差",L"0");
+                if(op=="polynomial")fields.emplace_back(L"多项式次数（0–30）",L"2");
+                dialog(title,fields,[this,paired,op,draft,count=columns.size()](auto const& f) {
+                    if(!checkTableDraft(draft)) return;
+                    auto limit=static_cast<int>(std::min<size_t>(count,10000));
+                    Json indices=Json::array({studio::parseInteger(to_string(f[0]),1,limit)});
+                    if(paired)indices.push_back(studio::parseInteger(to_string(f[1]),1,limit));
+                    Json args={{"op",op}};
+                    if(op=="ttest" || op=="twoSampleT")args["null"]=numeric(f.back());
+                    if(op=="polynomial")args["degree"]=studio::parseInteger(to_string(f.back()),0,30);
+                    std::string task=(op=="linear" || op=="polynomial")?"regression":"statistics";
+                    afterDraft([this,task,args,indices](std::string const& id){
+                        request({{"op","tool"},{"id",id},{"name",task},{"arguments",args},{"tableColumns",indices}},false,
+                            [this,task](Json const& result){showToolResult(task,result);});
+                    });
                 });
             });
         }));

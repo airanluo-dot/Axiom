@@ -1,0 +1,219 @@
+﻿{
+    "baseline":  false,
+    "system":  "Microsoft Windows Server 2025 Datacenter",
+    "architecture":  "AMD64",
+    "binary":  "32E40ED35E656A3BCBC29AA4A495DA8D00566684F2C9A4B0ABAA0126046978E2",
+    "checks":  [
+                   {
+                       "name":  "Cancel statistics keeps the unapplied table draft",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "Typing remains possible while Apply and Save await a reply",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "Save intent survives duplicate Apply and newer typing",
+                       "passed":  true,
+                       "details":  {
+
+                                   }
+                   },
+                   {
+                       "name":  "One draft creates exactly one row with the latest 2+4 input",
+                       "passed":  true,
+                       "details":  {
+                                       "editor":  "2+4",
+                                       "rows":  [
+                                                    {
+                                                        "id":  "EEAEC024-6557-4093-AB72-91C83008E64F",
+                                                        "source":  "2+4"
+                                                    }
+                                                ]
+                                   }
+                   },
+                   {
+                       "name":  "An intentional new equal-valued row remains a separate row",
+                       "passed":  true,
+                       "details":  {
+                                       "rows":  [
+                                                    {
+                                                        "id":  "EEAEC024-6557-4093-AB72-91C83008E64F",
+                                                        "source":  "2+4"
+                                                    },
+                                                    {
+                                                        "id":  "6D75DCB8-FE29-4569-AE2A-9EFDDE2E014E",
+                                                        "source":  "2+4"
+                                                    }
+                                                ]
+                                   }
+                   },
+                   {
+                       "name":  "Styling B preserves the explicitly selected A editor",
+                       "passed":  true,
+                       "details":  "alpha_a\talpha_b\r11\t12\r13\t14\r"
+                   },
+                   {
+                       "name":  "csv exports A after B style changed engine selection",
+                       "passed":  true,
+                       "details":  {
+                                       "content":  "alpha_a,alpha_b\n11,12\n13,14",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\SelectedA.csv"
+                                   }
+                   },
+                   {
+                       "name":  "Selecting B binds its editor before the delayed select reply",
+                       "passed":  true,
+                       "details":  "y=3"
+                   },
+                   {
+                       "name":  "Typing before the B selection reply edits only saved B",
+                       "passed":  true,
+                       "details":  {
+                                       "editor":  "y=7",
+                                       "rows":  [
+                                                    {
+                                                        "id":  "E6C80A2F-EFDD-4A98-A02A-882D86203E31",
+                                                        "title":  "plot2D A",
+                                                        "source":  "y=x"
+                                                    },
+                                                    {
+                                                        "id":  "D6A3C862-604D-4840-819A-7CB8980311E2",
+                                                        "title":  "plot2D B",
+                                                        "source":  "y=7"
+                                                    }
+                                                ]
+                                   }
+                   },
+                   {
+                       "name":  "The late selection reply cannot overwrite the newer editor text",
+                       "passed":  true,
+                       "details":  "y=7"
+                   },
+                   {
+                       "name":  "Fast A then B selection remains B after both delayed replies",
+                       "passed":  true,
+                       "details":  {
+                                       "acknowledgedSelections":  2,
+                                       "editor":  "y=3"
+                                   }
+                   },
+                   {
+                       "name":  "Unchanged coordinate dialog preserves both distinct binary64 minima",
+                       "passed":  true,
+                       "details":  {
+                                       "xMinBits":  "3FF0000000000001",
+                                       "displayedX":  "1.0000000000000002",
+                                       "displayedY":  "1.0000000000000004",
+                                       "yMinBits":  "3FF0000000000002",
+                                       "path":  "D:\\a\\Axiom\\Axiom\\.windows\\reports\\DraftReliability\\UntouchedPrecision.axiom",
+                                       "expected":  {
+                                                        "xMin":  "3FF0000000000001",
+                                                        "yMin":  "3FF0000000000002",
+                                                        "lineWidth":  "3FF0000000000001",
+                                                        "opacity":  "3FEFFFFFFFFFFFFE"
+                                                    }
+                                   }
+                   },
+                   {
+                       "name":  "Cancel returns while the real engine is suspended and retains typing",
+                       "passed":  true,
+                       "details":  {
+                                       "milliseconds":  1400
+                                   }
+                   },
+                   {
+                       "name":  "Cancel writes a readable recovery copy without waiting behind the hung request",
+                       "passed":  true,
+                       "details":  {
+                                       "document":  {
+                                                        "blocks":  [
+                                                                       {
+                                                                           "enabled":  true,
+                                                                           "id":  "3CF21DE0-B2E3-41A2-AFB2-9CB9D6602CB0",
+                                                                           "kind":  "expression",
+                                                                           "source":  "2+3",
+                                                                           "style":  {
+                                                                                         "color":  "#0078D4",
+                                                                                         "lineWidth":  2.6,
+                                                                                         "opacity":  1
+                                                                                     },
+                                                                           "title":  ""
+                                                                       },
+                                                                       {
+                                                                           "enabled":  true,
+                                                                           "id":  "E14345B0-2A2A-4B60-8972-18EECB03A365",
+                                                                           "kind":  "note",
+                                                                           "source":  "8+7",
+                                                                           "style":  {
+                                                                                         "color":  "#0078D4",
+                                                                                         "lineWidth":  2.6,
+                                                                                         "opacity":  1
+                                                                                     },
+                                                                           "title":  "草稿 · 未应用"
+                                                                       }
+                                                                   ],
+                                                        "id":  "0E2B0D6E-D6F9-4B6D-A776-03E4CCD87F78",
+                                                        "mode":  "learning",
+                                                        "revision":  "3270A00F-865D-443D-AB02-253386786296",
+                                                        "schemaVersion":  1,
+                                                        "settings":  {
+                                                                         "angleMode":  "radians",
+                                                                         "precision":  15,
+                                                                         "showGrid":  true,
+                                                                         "xMax":  10,
+                                                                         "xMin":  -10,
+                                                                         "yMax":  10,
+                                                                         "yMin":  -10,
+                                                                         "zMax":  10,
+                                                                         "zMin":  -10
+                                                                     },
+                                                        "title":  "未命名",
+                                                        "variables":  {
+
+                                                                      }
+                                                    },
+                                       "files":  [
+                                                     "C:\\Users\\runneradmin\\AppData\\Local\\Axiom\\Recovery\\Axiom-14453545-0BCE-417E-A1E4-7BEC2C8176DD.axiom"
+                                                 ]
+                                   }
+                   }
+               ],
+    "issues":  [
+                   {
+                       "scenario":  "TableDraftActions",
+                       "message":  "Dialog field is absent: 列号\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:144 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (Dialog field is absent: 列号:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : Dialog field is absent: 列号\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 144\r\nat Field, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 14\r\nat Summary-Dialog, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 17\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 44\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 328\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 33"
+                   },
+                   {
+                       "scenario":  "ExplicitTableExportSelection",
+                       "message":  "The native save dialog did not become ready\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:144 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (The native save...ot become ready:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : The native save dialog did not become ready\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 144\r\nat Save-Dialog, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 297\r\nat Export-Selected, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 164\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 174\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 328\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 167"
+                   },
+                   {
+                       "scenario":  "ExplicitGraphExportSelection",
+                       "message":  "The other row context menu did not appear\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:144 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (The other row c... did not appear:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : The other row context menu did not appear\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 144\r\nat Style-Other, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 154\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 189\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 328\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 185"
+                   },
+                   {
+                       "scenario":  "UntouchedPrecisionDialogs",
+                       "message":  "Precision row style menu did not open\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:144 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (Precision row style menu did not open:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : Precision row style menu did not open\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 144\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 290\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 328\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 245"
+                   },
+                   {
+                       "scenario":  "CancelAndRestart",
+                       "message":  "Restart did not restore the last confirmed document\r\nAt D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1:144 char:5\r\n+     throw $Message\r\n+     ~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (Restart did not...firmed document:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : Restart did not restore the last confirmed document\r\n \r\n",
+                       "where":  "at Wait-For, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 144\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 337\r\nat Scenario, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DesktopUITest.ps1: line 328\r\nat \u003cScriptBlock\u003e, D:\\a\\Axiom\\Axiom\\Windows\\Tests\\DraftReliability.ps1: line 308"
+                   }
+               ],
+    "notApplicable":  [
+
+                      ],
+    "passed":  false
+}

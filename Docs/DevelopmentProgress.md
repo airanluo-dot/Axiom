@@ -33,6 +33,22 @@ actual image and every fixture landmark before making recognition/save claims. T
 and eight new production Surface::save occupied-target checks await the next Windows run; MSI and
 downstream jobs have not run on this checkpoint. Full stage evidence is linked in Windows progress.
 
+Third Windows run [53288710491](https://github.com/airanluo-dot/Axiom/actions/runs/53288710491),
+source `0196834`, executed 14 draft and 12 ink assertions successfully, including real complete 2/3
+recognition, preserved 27-point originals after switching to 2D, corrected 2/4 saved/reopened as exact
+1/2, and later typing preserved. Seven UI scenarios remain incomplete due to specific pointer,
+native-dialog and row hit-area failures. Presentation ran 119 checks; its only failure expected error
+32 where the actual Win32 rename returned 5, with all old-byte/cleanup/retry checks passing. The
+original Interaction test also encountered a permission error during concurrent save observation;
+its precise sharing control is pending. All failures are retained, and no MSI was produced by this run.
+
+Additional real loss/target paths are now repaired locally: recovery files open unsaved without
+deleting their source, queued actions use the confirmed draft ID, table forms preview current columns
+without applying on cancel, canvas actions apply current definitions, and pending Save cannot close
+over new work. Shared AxiomAutomationTests now pass **554/554**, including six new recovery/table
+tests; the real stdio replay passes **120 events**. See Windows progress for the before/after evidence
+and pending Windows confirmation. These changes remain Windows-branch work only, not a release.
+
 
 ## Windows 11 x64 · Build 85 已发布
 

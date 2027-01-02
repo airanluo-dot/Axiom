@@ -26,7 +26,9 @@ public static class InkInput {
         public uint type;
         public MouseInput mouse;
     }
+    [StructLayout(LayoutKind.Sequential)] struct Point {public int x,y;}
     [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,Input[] inputs,int size);
+    [DllImport("user32.dll",SetLastError=true)] static extern bool GetCursorPos(out Point point);
     [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
     static void SendMouse(MouseInput mouse) {
         var inputs=new[]{new Input{type=0,mouse=mouse}};
@@ -43,7 +45,15 @@ public static class InkInput {
         SendMouse(new MouseInput{x=(int)Math.Round((x-left)*65535.0/(width-1)),
             y=(int)Math.Round((y-top)*65535.0/(height-1)),flags=0xE001});
     }
-    public static void LeftButton(bool down) {SendMouse(new MouseInput{flags=down?2u:4u});}
+    public static void PointerButton(bool right,bool down) {
+        SendMouse(new MouseInput{flags=right?(down?8u:16u):(down?2u:4u)});
+    }
+    public static void LeftButton(bool down) {PointerButton(false,down);}
+    public static int[] PointerPosition() {
+        Point point;
+        if(!GetCursorPos(out point)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+        return new[]{point.x,point.y};
+    }
     public static bool HasInkAt(int x,int y) {
         using(var image=new Bitmap(5,5)) {
             using(var graphics=Graphics.FromImage(image))
@@ -149,8 +159,16 @@ function Trace-UI([string]$Action,$Details) {
 }
 function Find-Control([string]$Value,[switch]$Name,[switch]$Optional,[System.Windows.Automation.AutomationElement]$Within=$null) {
     $property=if($Name){[System.Windows.Automation.AutomationElement]::NameProperty}else{[System.Windows.Automation.AutomationElement]::AutomationIdProperty}
+    $identity=[System.Windows.Automation.PropertyCondition]::new($property,$Value)
+    # Common file dialogs expose overwrite confirmation through CCPushButton
+    # peers named CommandButton_6/7, while MessageBox uses the literal 6/7.
+    # Match only the exact documented/test-observed IDs, retaining role/scope.
+    if(!$Name -and $Value-in @('6','7')) {
+        $identity=[System.Windows.Automation.OrCondition]::new($identity,
+            [System.Windows.Automation.PropertyCondition]::new($property,('CommandButton_'+$Value)))
+    }
     $match=[System.Windows.Automation.AndCondition]::new(
-        [System.Windows.Automation.PropertyCondition]::new($property,$Value),
+        $identity,
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id))
     # Native dialogs reuse IDs: the Save button and a shell file-list item both
     # have ID 1; the filename edit and address toolbar both have ID 1001. The
@@ -220,11 +238,19 @@ function Click($Element,[switch]$Right) {
     $current=$position.current
     Trace-UI $(if($Right){'right click'}else{'click'}) @{name=$current.Name;id=$current.AutomationId;class=$current.ClassName;
         type=$current.ControlType.ProgrammaticName;bounds=$current.BoundingRectangle.ToString();point=@($position.x,$position.y);method='visible bounds center'}
-    if(![InkInput]::SetCursorPos($position.x,$position.y)){throw 'Cannot place the pointer on the observed control'}
+    # The third real run showed correct menu-item bounds and hover, but no
+    # activation on repeated visits. Use the same actual MOVE stream that drew
+    # every handwritten curve point successfully, rather than SetCursorPos.
+    [InkInput]::MovePointer($position.x,$position.y)
+    $cursor=@{point=$null}
+    Wait-For {
+        $cursor.point=[InkInput]::PointerPosition()
+        [Math]::Abs($cursor.point[0]-$position.x)-le 1 -and [Math]::Abs($cursor.point[1]-$position.y)-le 1
+    } 'The injected pointer did not reach the observed control' 3
+    Trace-UI 'pointer reached control' @{name=$current.Name;point=$cursor.point;input='SendInput MOVE | MOVE_NOCOALESCE | ABSOLUTE | VIRTUALDESK'}
     Start-Sleep -Milliseconds 60
-    [InkInput]::mouse_event($(if($Right){8}else{2}),0,0,0,[UIntPtr]::Zero)
-    Start-Sleep -Milliseconds 60
-    [InkInput]::mouse_event($(if($Right){16}else{4}),0,0,0,[UIntPtr]::Zero)
+    [InkInput]::PointerButton([bool]$Right,$true)
+    try {Start-Sleep -Milliseconds 60} finally {[InkInput]::PointerButton([bool]$Right,$false)}
     Start-Sleep -Milliseconds 200
 }
 function Keys([string]$Keys) {
@@ -262,9 +288,25 @@ function Submenu([string]$Top,[string]$Section,[string]$Item) {
     Wait-For {Find-Control $Item -Name -Optional} "Submenu item not found: $Item"
     Click (Find-Control $Item -Name)
 }
-function Operation-Count([string]$Name) {
+function Operation-Count([string]$Name,[switch]$Errors) {
     if(!(Test-Path $env:AXIOM_DESKTOP_LOG)){return 0}
-    @(Select-String $env:AXIOM_DESKTOP_LOG -Pattern (" $($script:app.Id) "+[regex]::Escape($Name)+" OK ")).Count
+    $outcome=if($Errors){' error '}else{' OK '}
+    @(Select-String $env:AXIOM_DESKTOP_LOG -Pattern (" $($script:app.Id) "+[regex]::Escape($Name)+$outcome)).Count
+}
+function Wait-SaveReceipt([int]$Before,[int]$ErrorsBefore,[int]$Seconds=30) {
+    # Repeated Get-Content against the destination opens a handle without
+    # DELETE sharing and can itself make the app's atomic rename fail. Poll
+    # the real transport receipt, then let the caller read the file once.
+    Wait-For {
+        if((Operation-Count 'save' -Errors)-gt $ErrorsBefore) {
+            $status=Find-Control 'Status' -Optional
+            $message=if($status){$status.Current.Name}else{'Status unavailable'}
+            $entry=Select-String $env:AXIOM_DESKTOP_LOG -Pattern " $($script:app.Id) save error "|Select-Object -Last 1
+            Trace-UI 'save receipt failed' @{status=$message;entry=$entry.Line}
+            throw "The real save operation failed: $message"
+        }
+        (Operation-Count 'save')-gt $Before
+    } 'The real save operation did not return a successful receipt' $Seconds
 }
 function Pause-Studio {
     $processes=@(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($script:app.Id)"|Where-Object {$_.Name -ieq 'axiom.exe'})
@@ -285,32 +327,36 @@ function Close-App {
     [void]$script:app.CloseMainWindow()
     if(!$script:app.WaitForExit(12000) -or $script:app.ExitCode){throw 'Window did not close cleanly'}
 }
-function Find-SaveDialog {
+function Find-FileDialog([string]$Title='') {
     $condition=[System.Windows.Automation.AndCondition]::new(
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id),
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'#32770'))
     foreach($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)) {
-        if(!$window.Current.IsOffscreen -and $window.Current.IsEnabled -and (Find-Control 'FileNameControlHost' -Within $window -Optional)){return $window}
+        if(!$window.Current.IsOffscreen -and $window.Current.IsEnabled -and
+           (!$Title -or $window.Current.Name-ceq $Title) -and (Find-Control 'FileNameControlHost' -Within $window -Optional)){return $window}
     }
 }
-function Save-Dialog([string]$Path) {
-    Wait-For {Find-SaveDialog} 'The native save dialog did not become ready'
-    $dialog=Find-SaveDialog
+function Submit-FileDialog([string]$Path,[string]$Operation,[string]$Title='') {
+    Wait-For {Find-FileDialog $Title} "The native $Operation dialog did not become ready"
+    $dialog=Find-FileDialog $Title
     $filename=Find-Control '1001' -Within $dialog
     Click $filename
     $filename.SetFocus()
     # Real keyboard paste sends the filename edit notifications to the shell.
-    # Read back the full path before leaving the edit and again before Save.
+    # Read back the full path before leaving the edit and again before the
+    # actual Open/Save button. Both native dialogs reuse IDs for other roles.
     [System.Windows.Forms.Clipboard]::SetText($Path)
     [System.Windows.Forms.SendKeys]::SendWait('^a')
     [System.Windows.Forms.SendKeys]::SendWait('^v')
     $value=$filename.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
-    Wait-For {$value.Current.Value-ceq $Path} 'The save dialog rejected the requested full filename'
+    Wait-For {$value.Current.Value-ceq $Path} "The $Operation dialog rejected the requested full filename"
     [System.Windows.Forms.SendKeys]::SendWait('{TAB}')
-    Wait-For {$value.Current.Value-ceq $Path} 'The save dialog changed the filename when leaving the field'
-    Trace-UI 'confirmed save filename' @{requested=$Path;observed=$value.Current.Value;dialog=$dialog.Current.Name}
+    Wait-For {$value.Current.Value-ceq $Path} "The $Operation dialog changed the filename when leaving the field"
+    Trace-UI "confirmed $Operation filename" @{requested=$Path;observed=$value.Current.Value;dialog=$dialog.Current.Name}
     Click (Find-Control '1' -Within $dialog)
 }
+function Save-Dialog([string]$Path) {Submit-FileDialog $Path 'save'}
+function Open-Dialog([string]$Path,[string]$Title='') {Submit-FileDialog $Path 'open' $Title}
 function Capture-Element($Element,[string]$Path) {
     [void][AxiomScreen]::DwmFlush()
     Start-Sleep -Milliseconds 200

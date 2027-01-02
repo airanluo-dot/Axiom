@@ -1,0 +1,88 @@
+{
+  "baseCommit": "0196834f80a3215c36d53d46bfbdda510750cec4",
+  "environment": {
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "engineSHA256": "8ec89de697ac9f77a5995cdf197e2759733bae12c4c9e640baaf4e600f0d7abd"
+  },
+  "delayedTarget": {
+    "before": {
+      "harness": "Windows/Tests/DraftCoordinator.cpp using the pre-fix no-argument callback API",
+      "sequence": [
+        "Apply table-A",
+        "enqueue select table-B",
+        "enqueue A-context tool",
+        "complete Apply"
+      ],
+      "exitCode": 134,
+      "selected": "table-B",
+      "actualToolTarget": "table-B",
+      "expectedToolTarget": "table-A"
+    },
+    "after": {
+      "command": "g++ -std=c++20 -O2 -Wall -Wextra -Werror Windows/Tests/DraftCoordinator.cpp -o .windows/reports/DraftTargets/DraftCoordinator && .windows/reports/DraftTargets/DraftCoordinator",
+      "exitCode": 0,
+      "selected": "table-B",
+      "actualToolTarget": "table-A",
+      "alsoChecked": [
+        "New table chart and export receive the returned ID",
+        "Failed Apply does not run intentions",
+        "Old-document completion does not run intentions",
+        "Double Enter and Apply then Save still coalesce"
+      ]
+    }
+  },
+  "canvasAction": {
+    "method": "Actual shared studio stdio requests in the order used before and after the PointerReleased draft gate; this is not a Windows UI simulation.",
+    "draft": "a=9",
+    "appliedBefore": "a=1",
+    "graph": "(b,a)",
+    "interaction": {
+      "dragMode": "x",
+      "clickAction": "b->a+1"
+    },
+    "before": {
+      "expectedClick": 10,
+      "actualClick": "2",
+      "expectedDragPoint": [
+        7,
+        9
+      ],
+      "actualDragPoint": [
+        7,
+        1
+      ],
+      "expectationExitCode": 1
+    },
+    "after": {
+      "test": "Windows/Tests/studio.py",
+      "click": 10,
+      "dragPoint": [
+        7,
+        9
+      ],
+      "selectionPreserved": true
+    }
+  },
+  "readOnlyTableDraft": {
+    "tests": "Tests/AxiomAutomationTests/DesktopTableDraftTests.swift",
+    "passed": 3,
+    "failures": 0,
+    "verified": [
+      "Latest draft column names and positions",
+      "New table preview creates no row",
+      "Preview and malformed input preserve document and selection",
+      "Applying reordered columns then running real summary returns mean 4"
+    ]
+  },
+  "combinedStudioRegression": {
+    "events": 120,
+    "passed": true,
+    "system": "linux",
+    "test": "Windows/Tests/studio.py",
+    "report": ".windows/reports/RecoveryAndDraftStudio/StudioResults.json"
+  },
+  "limitations": [
+    "No Windows XAML UI was executed by these Linux tests. The actual dialog, queued selection and native action tests run in GitHub Actions."
+  ]
+}

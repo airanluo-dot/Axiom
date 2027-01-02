@@ -195,8 +195,23 @@ def run(binary, output):
                 # The UI must commit its draft before these operations. Exercise
                 # the exact sequential studio requests, identities and saved bytes.
                 send('new',discard=True)
+                before_preview=confirmed
+                preview=send('tableDraft',source='"first\tname"\tsecond\n1\t2\n3\t4')
+                check(preview['columns']==['first\tname','second'] and preview['rows']==[['1','2'],['3','4']],
+                      'New unapplied table form did not use the shared delimiter parser')
+                check(not send('state')['rows'] and confirmed==before_preview,
+                      'Opening a new table form created a row or changed the document')
                 w=send('add',kind='table',source='samples\n1\n2\n3\n')
                 table_a=w['selected']
+                before_preview=confirmed
+                preview=send('tableDraft',source='other\tsamples\n10\t1\n20\t2\n90\t9')
+                check(preview['columns']==['other','samples'] and preview['rows'][-1]==['90','9'],
+                      'Table form did not describe the latest draft column order and values')
+                malformed=send('tableDraft',source='samples\n"unterminated',fail=True)
+                check('Unclosed quoted' in malformed['message'], 'Malformed draft was not rejected by the shared table parser')
+                preview_state=send('state')
+                check(confirmed==before_preview and preview_state['selected']==table_a,
+                      'Preview, cancellation or invalid draft changed applied data or selection')
                 send('update',id=table_a,kind='table',source='samples\n1\n2\n9\n')
                 summary=send('tool',id=table_a,name='statistics',arguments={'op':'summary'},tableColumns=[1])
                 check(summary['mean']==4 and summary['count']==3,'Latest table draft mean must be 4')
@@ -238,6 +253,31 @@ def run(binary, output):
                 send('update',id=action,source='a->9')
                 w=send('run',id=action)
                 check(w['rows'][0]['value']=='9','Run used the old action draft')
+
+                # PointerReleased captures the graph ID/path, applies the
+                # definition draft, then runs that same click/drag intent.
+                # The old ordering is a control: it demonstrably sees a=1.
+                send('new',discard=True)
+                definition=send('add',kind='expression',source='a=1')['selected']
+                output_id=send('add',kind='expression',source='b=0')['selected']
+                w=send('add',kind='plot2D',source='(b,a)')
+                gesture_target=w['selected']
+                gesture_document=json.loads(json.dumps(confirmed))
+                gesture_document['blocks'][-1]['interaction']={'dragMode':'x','clickAction':'b->a+1'}
+                send('restore',document=gesture_document,discard=True)
+                clicked=send('click',id=gesture_target,selectionID=definition,path=[])
+                check(next(row['value'] for row in clicked['rows'] if row['id']==output_id)=='2',
+                      'Canvas action control must demonstrate the old unapplied definition')
+                moved=send('drag',id=gesture_target,selectionID=definition,path=[],x=7,y=99)
+                check(moved['layers'][0]['lines']==[[7,1]],'Canvas drag control did not use the old definition')
+                send('update',id=definition,source='a=9')
+                clicked=send('click',id=gesture_target,selectionID=definition,path=[])
+                check(clicked['selected']==definition and
+                      next(row['value'] for row in clicked['rows'] if row['id']==output_id)=='10',
+                      'Canvas click ignored the applied definition draft or replaced its editor identity')
+                moved=send('drag',id=gesture_target,selectionID=definition,path=[],x=7,y=99)
+                check(moved['selected']==definition and moved['layers'][0]['lines']==[[7,9]],
+                      'Canvas drag lost the latest definition or changed its captured graph target')
                 snapshot=json.loads(json.dumps(confirmed))
                 ids=[b['id'] for b in snapshot['blocks']]
                 send('new',discard=True)
@@ -248,7 +288,31 @@ def run(binary, output):
                 send('save',path='RecoveredConfirmed.axiom')
                 recovered=json.loads((path/'RecoveredConfirmed.axiom').read_bytes())
                 check({**recovered,'revision':snapshot['revision']}==snapshot,'Recovery save lost document fields')
-                print('Latest table/action drafts, explicit export IDs and confirmed recovery snapshots passed',flush=True)
+
+                recovered_file=json.loads(json.dumps(confirmed))
+                recovered_file['blocks'].append(dict(id=str(uuid.uuid4()).upper(),kind='note',title='草稿 · 未应用',
+                    source='8+',enabled=True,style=dict(color='#0078D4',lineWidth=2.6,opacity=1)))
+                recovery_source=path/'打开恢复副本.axiom'
+                recovery_bytes=(json.dumps(recovered_file,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+                recovery_source.write_bytes(recovery_bytes)
+                w=send('recover',path=str(recovery_source))
+                check(w['dirty'] and not w.get('path') and confirmed==recovered_file,
+                      'Recovery file opened as a clean example or lost its identity/draft note')
+                send('save',fail=True)
+                send('new',fail=True)
+                check(send('state')['dirty'] and confirmed==recovered_file,
+                      'Failed recovery save/discard lost the unsaved document')
+                check(recovery_source.read_bytes()==recovery_bytes,'Opening recovery changed its source file')
+                w=send('save',path='RecoveryFileSavedAs.axiom')
+                check(not w['dirty'] and w.get('path') and recovery_source.read_bytes()==recovery_bytes,
+                      'Recovery Save As rewrote its source copy or remained unsaved')
+                persisted=json.loads((path/'RecoveryFileSavedAs.axiom').read_bytes())
+                check({**persisted,'revision':recovered_file['revision']}==recovered_file,
+                      'Recovery file Save As lost document or draft-note fields')
+                w=send('example',path=str(recovery_source))
+                check(not w['dirty'] and not w.get('path'),'An ordinary example was incorrectly marked recovered')
+                check(recovery_source.read_bytes()==recovery_bytes,'An ordinary example changed the recovery fixture')
+                print('Latest table/action drafts, explicit export IDs, confirmed snapshots and recovery Save As passed',flush=True)
 
                 send('new',discard=True)
                 w = send('construct',kind='point',x=0,y=0)

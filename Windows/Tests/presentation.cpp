@@ -155,6 +155,37 @@ void surfaceSaveFailure(std::filesystem::path const& output) {
         const auto deleteError=GetLastError();
         check("Surface::save fixture denies replacement access",!removable && deleteError==ERROR_SHARING_VIOLATION,deleteError);
         removable.closeChecked();
+        // DELETE-open and MoveFileExW do not necessarily report the same code.
+        // The real Windows runner reports 32 for the former and 5 for rename.
+        // Use a separate pair of files under the identical sharing lock, and
+        // require Surface::save to report that exact platform rename error.
+        const auto controlSource=output/L"SurfaceSave-RenameControl.tmp";
+        const auto controlTarget=output/L"SurfaceSave-RenameControl.png";
+        auto writeControl=[](std::filesystem::path const& file,std::vector<uint8_t> const& bytes) {
+            std::ofstream stream(file,std::ios::binary|std::ios::trunc);
+            stream.write(reinterpret_cast<char const*>(bytes.data()),static_cast<std::streamsize>(bytes.size()));
+            stream.close();
+            if(!stream || fileBytes(file)!=bytes) throw std::runtime_error("Cannot create the exact rename control bytes");
+        };
+        writeControl(controlSource,expected); writeControl(controlTarget,original);
+        studio::native::Handle controlLock(CreateFileW(controlTarget.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,
+            nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr));
+        studio::native::check(bool(controlLock),"Hold independent rename control without delete sharing");
+        const auto controlMoved=MoveFileExW(controlSource.c_str(),controlTarget.c_str(),MOVEFILE_WRITE_THROUGH|MOVEFILE_REPLACE_EXISTING);
+        const auto renameError=controlMoved?ERROR_SUCCESS:GetLastError();
+        check("Win32 rename control reports occupied replacement failure",!controlMoved && renameError!=ERROR_SUCCESS,
+            {{"moved",controlMoved!=FALSE},{"code",renameError}});
+        check("Win32 rename control failure preserves source and destination bytes",!controlMoved &&
+            fileBytes(controlSource)==expected && fileBytes(controlTarget)==original);
+        controlLock.closeChecked();
+        const auto controlRetried=MoveFileExW(controlSource.c_str(),controlTarget.c_str(),MOVEFILE_WRITE_THROUGH|MOVEFILE_REPLACE_EXISTING);
+        const auto retryError=controlRetried?ERROR_SUCCESS:GetLastError();
+        check("Win32 rename control succeeds after releasing the same lock",controlRetried &&
+            fileBytes(controlTarget)==expected && !std::filesystem::exists(controlSource),
+            {{"moved",controlRetried!=FALSE},{"code",retryError}});
+        if(std::filesystem::exists(controlSource))
+            studio::native::check(DeleteFileW(controlSource.c_str())!=FALSE,"Remove rename control source");
+        studio::native::check(DeleteFileW(controlTarget.c_str())!=FALSE,"Remove rename control target");
         bool threw=false;
         int code=0;
         std::string error;
@@ -162,8 +193,9 @@ void surfaceSaveFailure(std::filesystem::path const& output) {
         catch(std::system_error const& failure) { threw=true;code=failure.code().value();error=failure.what(); }
         catch(winrt::hresult_error const& failure) { threw=true;code=failure.code().value;error=winrt::to_string(failure.message()); }
         catch(std::exception const& failure) { threw=true;error=failure.what(); }
-        check("production Surface::save reports occupied replacement failure",threw && code==ERROR_SHARING_VIOLATION,
-            {{"threw",threw},{"code",code},{"message",error}});
+        check("production Surface::save reports occupied replacement failure",threw && !controlMoved &&
+            renameError!=ERROR_SUCCESS && code==static_cast<int>(renameError),
+            {{"threw",threw},{"code",code},{"controlRenameCode",renameError},{"message",error}});
         const auto unchanged=fileBytes(path);
         check("production Surface::save failure preserves every old byte",unchanged==original,
             {{"expected",original},{"actual",unchanged}});

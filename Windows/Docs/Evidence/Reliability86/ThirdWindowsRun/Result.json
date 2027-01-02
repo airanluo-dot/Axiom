@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "0196834f80a3215c36d53d46bfbdda510750cec4",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53288710491",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/53288710491/job/165027970737",
+  "artifactID": 18462471872,
+  "artifactSHA256": "eac33756af477f83637d5b3ff86493e1a7d2ec19b1836439e338f4d17f95cd40",
+  "passed": {
+    "winuiCompilation": true,
+    "nativeCases": 24,
+    "presentationChecks": 118,
+    "studioRequests": 99,
+    "recognitionChecks": 88,
+    "draftUIAssertions": 14,
+    "inkUIAssertions": 12
+  },
+  "incomplete": {
+    "draftUIScenarios": 5,
+    "inkUIScenarios": 2,
+    "reason": "Original logs and screenshots identify menu pointer activation, row blank-space hit testing and native overwrite button identity; these were not successful complete scenarios."
+  },
+  "presentationFailure": {
+    "actualWin32RenameCode": 5,
+    "originalExpectedDeleteOpenCode": 32,
+    "oldBytesPreserved": true,
+    "temporaryCleanup": true,
+    "retryAndCompletePNG": true,
+    "followup": "Compare production rename error against an independent identical Win32 rename control; retain all original data and retry assertions."
+  },
+  "existingInteractionFailure": {
+    "scenario": "EditReopen",
+    "stage": "second save after undo/redo",
+    "nativeReply": "save error",
+    "status": "The operation could not be completed. You don’t have permission.",
+    "investigation": "The test polls Get-Content on the same target before the atomic save completes. A separate Windows PowerShell sharing control is added; the test observer now waits for the actual save reply before opening that target. This is not yet claimed as a proven cause."
+  },
+  "notExecuted": [
+    "MSI installation/uninstallation",
+    "downstream Mac and Windows 11 Arm jobs"
+  ]
+}

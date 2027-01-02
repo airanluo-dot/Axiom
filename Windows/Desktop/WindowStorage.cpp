@@ -74,7 +74,10 @@ void MainWindow::storage() {
 void MainWindow::scheduleRecovery() {
     if(!recoveryTimer || !active) return;
     if(!drafting && !studio::flag(state(),"dirty")) {
-        if(!preserveRecovery) clearRecovery();
+        // load(saveReply) runs before the save completion callback. Other
+        // accepted requests can still be waiting behind that older snapshot.
+        if(!preserveRecovery && outstanding==0 && !draftCommits.pending() && !inkDirty && !penDown && !dragging && !ime)
+            clearRecovery();
         return;
     }
     if(!recoveryTimer.IsEnabled()) recoveryTimer.Start();
@@ -149,19 +152,31 @@ void MainWindow::restartEngine() {
         status(L"已从最近确认的文档恢复，当前草稿已保留。请保存为新的 .axiom 文件；未确认的写入没有重放。");
     });
 }
+void MainWindow::retainRecoverySource() {
+    if(recoveryTimer) recoveryTimer.Stop();
+    // Opening this window's recovery copy must not delete it or let the next
+    // autosave rewrite it. Future checkpoints use a fresh name; the retained
+    // originals are only cleaned after saving or explicitly discarding work.
+    if(!recoveryPath.empty() && !recoveryRevision.empty())
+        retainedRecoveryCopies.emplace_back(recoveryPath,recoveryTime);
+    recoveryPath.clear(); recoveryRevision.clear();
+    preserveRecovery=true;
+}
 void MainWindow::clearRecovery() {
     if(recoveryTimer)recoveryTimer.Stop();
-    if(!recoveryPath.empty() && !recoveryRevision.empty()) {
+    auto removeOwnedCopy=[](Path const& path,std::filesystem::file_time_type time) {
         // Only remove the transient file created by this particular window.
         // Preserve it if another program has changed it since the last write.
         std::error_code ec;
-        if(std::filesystem::last_write_time(recoveryPath,ec)==recoveryTime && !ec &&
-           std::filesystem::remove(recoveryPath,ec)) {
-            Path guard=recoveryPath;
+        if(std::filesystem::last_write_time(path,ec)==time && !ec && std::filesystem::remove(path,ec)) {
+            Path guard=path;
             guard+=L".lock";
             std::filesystem::remove(guard,ec);
         }
-    }
+    };
+    if(!recoveryPath.empty() && !recoveryRevision.empty()) removeOwnedCopy(recoveryPath,recoveryTime);
+    for(auto const& [path,time]:retainedRecoveryCopies) removeOwnedCopy(path,time);
+    retainedRecoveryCopies.clear();
     recoveryPath.clear(); recoveryRevision.clear();
 }
 void MainWindow::recover() {
@@ -183,7 +198,7 @@ void MainWindow::recover() {
     PWSTR path=nullptr;
     check_hresult(value->GetDisplayName(SIGDN_FILESYSPATH,&path));
     Path selected(path);CoTaskMemFree(path);
-    launch(selected,true);
+    launch(selected,false,true);
 }
 
 fire_and_forget MainWindow::checkUpdates() {

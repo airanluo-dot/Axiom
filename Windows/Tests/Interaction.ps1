@@ -103,9 +103,24 @@ function Check-Points([string]$Second) {
     } "Expected intersection $Second was not accessible"
     Record-Result 'intersections' (Find-Element 'MathReadout').Current.Name
 }
+function Save-ReplyCount([string]$Outcome) {
+    if(!(Test-Path $env:AXIOM_DESKTOP_LOG)){return 0}
+    @(Select-String -LiteralPath $env:AXIOM_DESKTOP_LOG -Pattern (" $($script:app.Id) save "+$Outcome+" ")).Count
+}
 function Save-Checked([string]$Source) {
     $before=(Get-Content -Encoding UTF8 -Raw $sample|ConvertFrom-Json).revision
+    $successes=Save-ReplyCount 'OK'
+    $failures=Save-ReplyCount 'error'
     Invoke-ItemById 'SaveFile'
+    # Observe the actual engine receipt before reopening the destination. A
+    # polling Get-Content handle can deny DELETE sharing during atomic rename;
+    # the observer must not become an unrequested occupied-file fault injector.
+    Wait-Until {
+        if((Save-ReplyCount 'error')-gt $failures) {
+            throw ('The engine rejected Save: '+(Find-Element 'Status').Current.Name)
+        }
+        (Save-ReplyCount 'OK')-gt $successes
+    } 'The actual Save did not return a successful receipt'
     Wait-Until {
         $current=Get-Content -Encoding UTF8 -Raw $sample|ConvertFrom-Json
         $current.revision -ne $before -and $current.blocks[0].source -ceq $Source

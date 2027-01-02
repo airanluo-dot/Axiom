@@ -1,0 +1,29 @@
+{
+  "sourceBefore": "0196834f80a3215c36d53d46bfbdda510750cec4",
+  "environment": "Linux x86_64 cloud, Swift 6.2; not Windows UI execution",
+  "before": {
+    "existingUIRoute": "recover -> launch(path,true) -> example",
+    "ok": true,
+    "dirty": false,
+    "path": null,
+    "expectedDirty": true
+  },
+  "newRecoveryTestsBefore": {
+    "executed": 3,
+    "failed": 2,
+    "ordinaryExampleControlPassed": true
+  },
+  "after": {
+    "newRecoveryAndTableTests": 6,
+    "sharedAutomationTests": 554,
+    "sharedAutomationFailures": 0,
+    "studioEvents": 120,
+    "studioPassed": true
+  },
+  "cliSHA256": "8ec89de697ac9f77a5995cdf197e2759733bae12c4c9e640baaf4e600f0d7abd",
+  "windowsPending": [
+    "reopen own recovery file without deleting/rewriting source",
+    "new settings while Save-and-Close waits",
+    "native startup failure recovery"
+  ]
+}
