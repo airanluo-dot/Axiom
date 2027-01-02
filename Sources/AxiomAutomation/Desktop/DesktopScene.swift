@@ -73,10 +73,10 @@ struct DesktopScene: Encodable {
     }
 
     init(_ snapshot: WorkspaceSessionSnapshot, selected: UUID?, pristine: UUID,
-         service: AutomationService, reuse: (WorkspaceDocument, DesktopScene)? = nil) {
+         service: AutomationService, reuse: (WorkspaceDocument, DesktopScene)? = nil, recovered: Bool = false) {
         let doc = snapshot.document
         revision = doc.revision; path = snapshot.path; title = doc.title
-        dirty = snapshot.dirty && doc.revision != pristine
+        dirty = recovered || snapshot.dirty && doc.revision != pristine
         canUndo = snapshot.canUndo; canRedo = snapshot.canRedo
         playing = snapshot.sliderRunning || snapshot.timerRunning
         mode = doc.mode; settings = doc.settings; self.selected = selected

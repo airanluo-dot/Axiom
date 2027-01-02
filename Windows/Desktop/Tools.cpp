@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "MainWindow.xaml.h"
 #include "Formula.h"
+#include "NumberInput.h"
 
 namespace winrt::Axiom::implementation {
 using studio::text;
@@ -33,16 +34,7 @@ std::wstring label(Json const& j) {
     return wide(j.dump(2));
 }
 double numeric(std::wstring const& input) {
-    auto str=to_string(input);
-    auto begin=str.find_first_not_of(" \t\r\n");
-    if(begin!=std::string::npos && str[begin]=='+')++begin;
-    double value=0;
-    if(begin!=std::string::npos && begin<str.size()){
-        auto end=str.data()+str.find_last_not_of(" \t\r\n")+1;
-        auto [next,ec]=std::from_chars(str.data()+begin,end,value);
-        if(ec==std::errc() && next==end && std::isfinite(value))return value;
-    }
-    throw hresult_invalid_argument(L"请输入完整的有限数值。");
+    return studio::parseNumber(to_string(input));
 }
 std::wstring solutionText(Json const& report) {
     std::wstring detail;
@@ -116,7 +108,7 @@ void MainWindow::mathMenus() {
                 else if(op=="ode")args={{"x0",numeric(f[1])},{"y0",numeric(f[2])},{"upper",numeric(f[3])}};
                 else {
                     args={{"point",numeric(f[1])}};
-                    if(op=="series")args["order"]=numeric(f[2]);
+                    if(op=="series")args["order"]=studio::parseInteger(to_string(f[2]),0,20);
                 }
                 request({{"op","tool"},{"name",op},{"source",to_string(f[0])},{"arguments",args}},false,
                     [this,op](Json const& result){showToolResult(op,result);});
@@ -153,14 +145,16 @@ void MainWindow::mathMenus() {
             if(op=="ttest" || op=="twoSampleT")fields.emplace_back(L"原假设均值或均值差",L"0");
             if(op=="polynomial")fields.emplace_back(L"多项式次数",L"2");
             dialog(title,fields,[this,paired,op](auto const& f) {
-                Json indices=Json::array({numeric(f[0])});
-                if(paired)indices.push_back(numeric(f[1]));
+                Json indices=Json::array({studio::parseInteger(to_string(f[0]),1,10000)});
+                if(paired)indices.push_back(studio::parseInteger(to_string(f[1]),1,10000));
                 Json args={{"op",op}};
                 if(op=="ttest" || op=="twoSampleT")args["null"]=numeric(f.back());
-                if(op=="polynomial")args["degree"]=numeric(f.back());
+                if(op=="polynomial")args["degree"]=studio::parseInteger(to_string(f.back()),0,20);
                 std::string task=(op=="linear" || op=="polynomial")?"regression":"statistics";
-                request({{"op","tool"},{"id",editing},{"name",task},{"arguments",args},{"tableColumns",indices}},false,
-                    [this,task](Json const& result){showToolResult(task,result);});
+                afterDraft([this,task,args,indices]{
+                    request({{"op","tool"},{"id",editing},{"name",task},{"arguments",args},{"tableColumns",indices}},false,
+                        [this,task](Json const& result){showToolResult(task,result);});
+                });
             });
         }));
     }

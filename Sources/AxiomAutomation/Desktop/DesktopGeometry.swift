@@ -8,7 +8,8 @@ extension DesktopStudio {
     static func construct(_ original: WorkspaceDocument, args a: Arguments, focus: inout UUID?) throws -> WorkspaceDocument {
         var doc = original
         let index: Int
-        if let existing = doc.blocks.firstIndex(where: { $0.id == focus && $0.kind == .geometry }) {
+        if a["newGroup"]?.boolValue != true,
+           let existing = doc.blocks.firstIndex(where: { $0.id == focus && $0.kind == .geometry }) {
             index = existing
         } else {
             index = doc.blocks.count

@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## Windows Build 86 reliability checkpoint (unreleased)
+
+The Windows branch resumed from `68392fb` with a clean workspace. Current work fixes native draft
+submission/selection, table tools, exact numeric editing, formula glyph grouping, recognition source
+lifetimes, cancellable engine transport, independent canonical-document recovery and atomic ink/PNG
+exports. Linux shared tests passed (1,147 XCTest + 1 Swift Testing); production layout passed 81/81
+with the real parser. Windows UI/native failure-path suites are added but still await actual Actions
+results at this checkpoint. See [Windows progress](../Windows/Docs/Progress.md) and
+[before/portable evidence](../Windows/Docs/Evidence/Reliability86/). Build 86 is Beta 2 development
+metadata only; no release/tag/merge is authorized and neither Mac PR #9 nor the published Beta 1
+assets are changed. No coverage acceptance statuses are promoted based on unrun Windows tests.
+
+
 ## Windows 11 x64 · Build 85 已发布
 
 2027-01-02 从远端 Build 84 `a00e5bd` 恢复，保留全部 23 个 Windows 提交。

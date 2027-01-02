@@ -1,6 +1,8 @@
 #pragma once
 #include "MainWindow.g.h"
 #include "Drawing.h"
+#include "DraftCoordinator.h"
+#include "InkSession.h"
 
 namespace winrt::Axiom::implementation {
 namespace ux = winrt::Microsoft::UI::Xaml;
@@ -21,13 +23,17 @@ private:
     Page page = Page::Plane;
     std::vector<ui::Primitives::ToggleButton> modes;
     std::vector<std::pair<std::string,std::wstring>> kinds;
-    std::string editing, initialKind;
+    std::string editing, initialKind, geometryOwner;
     std::wstring initialSource;
     uint64_t editSerial = 0;
+    uint64_t editorEpoch = 0, documentEpoch = 0, engineEpoch = 0;
+    studio::DraftCoordinator draftCommits;
+    Json recoveryDocument;
     int outstanding = 0;
     bool updating = false, drafting = false, ime = false, acceptingClose = false;
     bool dragging = false, narrow = false, active = true;
     bool compactEditor = true;
+    bool preserveRecovery = false, engineFaultReported = false;
     struct Sample { float x=0,y=0; double time=0; float pressure=.5f; };
     struct Stroke { std::string id; std::vector<Sample> points; };
     std::vector<Stroke> ink;
@@ -35,6 +41,9 @@ private:
     uint32_t contact=0;
     uint64_t penStart=0;
     bool penDown=false, recognizing=false, inkDirty=false;
+    studio::InkSession inkSession;
+    using InkReview = studio::InkReviewSnapshot<Json,ux::Media::ImageSource>;
+    ui::ContentDialog inkReviewDialog{nullptr};
     void inkEvents();
     void beginInk(input::PointerRoutedEventArgs const&);
     void appendInk(input::PointerRoutedEventArgs const&,bool finalPoint);
@@ -43,10 +52,14 @@ private:
     void saveInk();
     Json drawingData();
     void recognize(bool formula=true);
-    void originalImage();
+    bool preserveInk();
+    void cancelInkRequests();
+    void documentInkChanged();
+    void recognitionFinished(uint64_t generation);
+    void originalImage(bool readText=false);
     void importHere(Path const& file);
-    winrt::fire_and_forget displayPicture(std::string bytes,std::string id);
-    winrt::fire_and_forget review(Json recognition);
+    winrt::fire_and_forget displayPicture(std::string bytes,std::string id,studio::InkPictureTicket ticket,bool readText=false);
+    winrt::fire_and_forget review(Json recognition,InkReview snapshot);
     winrt::fire_and_forget dropped(ux::DragEventArgs event);
     void readEvidence();
     void titleColors();
@@ -67,6 +80,9 @@ private:
     void storage();
     void scheduleRecovery();
     void checkpoint();
+    bool retainRecovery();
+    bool cancelWork();
+    void restartEngine();
     void clearRecovery();
     void recover();
     winrt::fire_and_forget checkUpdates();
@@ -88,7 +104,9 @@ private:
     void add(std::string kind);
     void insert(std::wstring const& fragment, int back, int count = 0);
     void apply(bool next = false, std::function<void()> done = {});
-    void request(Json request,bool replaceEditor=true,std::function<void(Json const&)> done={});
+    studio::DraftSnapshot currentDraft();
+    void afterDraft(std::function<void()> action);
+    void request(Json request,bool replaceEditor=true,std::function<void(Json const&)> done={},std::function<void()> failed={});
     void launch(Path const& path = {}, bool example=false);
     void example(std::wstring const& name);
     void open(bool append=false);

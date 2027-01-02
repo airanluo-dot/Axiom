@@ -46,8 +46,10 @@ def run(binary, output):
         with (output/'studio-stderr.log').open('wb') as err:
             p = subprocess.Popen([binary, '--root', path, 'studio'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                  stderr=err, cwd=path, env=env)
+            confirmed = None
 
             def send(op, fail=False, **values):
+                nonlocal confirmed
                 before = time.perf_counter()
                 line = (json.dumps(dict(op=op, **values), ensure_ascii=False)+'\n').encode('utf-8')
                 timer = threading.Timer(120, p.kill)
@@ -65,6 +67,9 @@ def run(binary, output):
                     record['error'] = data['error']
                 workspace = data.get('workspace')
                 if workspace:
+                    confirmed = data.get('document')
+                    check(isinstance(confirmed, dict) and confirmed['revision']==workspace['revision'],
+                          'Missing complete confirmed document for independent recovery')
                     record['revision'] = workspace['revision']
                     record['layers'] = len(workspace['layers'])
                     record['issues'] = [b['error'] for b in workspace['rows'] if b.get('error')]
@@ -186,6 +191,64 @@ def run(binary, output):
                 send('export',path='document.md')
                 send('open',path='document.md',discard=True)
                 print('Edits, conflicts, undo, math, sliders, table and imports passed',flush=True)
+
+                # The UI must commit its draft before these operations. Exercise
+                # the exact sequential studio requests, identities and saved bytes.
+                send('new',discard=True)
+                w=send('add',kind='table',source='samples\n1\n2\n3\n')
+                table_a=w['selected']
+                send('update',id=table_a,kind='table',source='samples\n1\n2\n9\n')
+                summary=send('tool',id=table_a,name='statistics',arguments={'op':'summary'},tableColumns=[1])
+                check(summary['mean']==4 and summary['count']==3,'Latest table draft mean must be 4')
+                w=send('chart',id=table_a,kind='histogram',column=0,width=1)
+                check(w['rows'][0]['table']['rows']==[['1'],['2'],['9']], 'Chart lost the last table edit')
+                check(sum(b['count'] for b in w['rows'][0]['chart']['histogram']['bins'])==3,'Histogram sample count')
+                send('save',path='FreshDraft.axiom')
+                w=send('open',path='FreshDraft.axiom')
+                check(w['rows'][0]['table']['rows'][-1]==['9'] and w['rows'][0]['chart'], 'Saved chart lost 9')
+                revision=w['revision']
+                send('update',id=table_a,kind='table',source='samples\n"unterminated',fail=True)
+                send('tool',id=table_a,name='statistics',arguments={'op':'summary'},tableColumns=[1.5],fail=True)
+                check(send('state')['revision']==revision, 'Failed table edit/tool changed committed data')
+                w=send('add',kind='table',source='other\n99\n100\n')
+                table_b=w['selected']
+                send('select',id=table_a)
+                w=send('style',id=table_b,selectionID=table_a,color='#AA2211')
+                check(w['selected']==table_a,'Styling a peer replaced the visible selection')
+                for fmt, delimiter in [('csv',','),('tsv','\t')]:
+                    send('export',id=table_a,path='SelectedA.'+fmt)
+                    actual=(path/('SelectedA.'+fmt)).read_text(encoding='utf-8')
+                    check(actual.splitlines()==['samples','1','2','9'], 'Explicit table export selected the styled peer')
+                send('new',discard=True)
+                w=send('add',kind='plot2D',source='y=x')
+                plot_a=w['selected']
+                w=send('add',kind='plot2D',source='y=2*x')
+                plot_b=w['selected']
+                send('export',id=plot_a,path='SelectedA-before.svg')
+                send('select',id=plot_a)
+                w=send('style',id=plot_b,selectionID=plot_a,color='#11AA22',lineWidth=8)
+                check(w['selected']==plot_a,'Styling a peer plot replaced the visible selection')
+                send('export',id=plot_a,path='SelectedA-after.svg')
+                check((path/'SelectedA-before.svg').read_bytes()==(path/'SelectedA-after.svg').read_bytes(),
+                      'SVG export followed the last styled plot instead of its explicit ID')
+                send('new',discard=True)
+                send('add',kind='expression',source='a=1')
+                w=send('add',kind='action',source='a->2')
+                action=w['selected']
+                send('update',id=action,source='a->9')
+                w=send('run',id=action)
+                check(w['rows'][0]['value']=='9','Run used the old action draft')
+                snapshot=json.loads(json.dumps(confirmed))
+                ids=[b['id'] for b in snapshot['blocks']]
+                send('new',discard=True)
+                w=send('restore',document=snapshot,discard=True)
+                check(w['dirty'] and not w.get('path') and [r['id'] for r in w['rows']]==ids,
+                      'Restart did not preserve snapshot identity or mark recovered data unsaved')
+                check(confirmed==snapshot,'Recovery reconstructed a lossy presentation document')
+                send('save',path='RecoveredConfirmed.axiom')
+                recovered=json.loads((path/'RecoveredConfirmed.axiom').read_bytes())
+                check({**recovered,'revision':snapshot['revision']}==snapshot,'Recovery save lost document fields')
+                print('Latest table/action drafts, explicit export IDs and confirmed recovery snapshots passed',flush=True)
 
                 send('new',discard=True)
                 w = send('construct',kind='point',x=0,y=0)

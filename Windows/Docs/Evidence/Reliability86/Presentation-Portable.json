@@ -1,0 +1,316 @@
+{
+  "baseCommit": "68392fb9e619c49550d0fcc84bab7cf10560dfd7",
+  "sourceState": "Windows branch working tree after repair, before parent commit",
+  "sourceSHA256": {
+    "Windows/Desktop/NumberInput.h": "b84fa9e8bb159f78d2ff1c9a538afb896867343eb767037b95da6fcb2fc2ce57",
+    "Windows/Desktop/FormulaLayout.h": "14c417866cf76c6ab694346ca60897d035ebebd0a528c8a5f267eaf6bd865446",
+    "Windows/Desktop/Formula.cpp": "7e5fb8403a6dd4ab316a573325c1d9179b9c15377487424c8308ba11b43feee5",
+    "Windows/Desktop/Formula.h": "2f1c03a5915591840125312eb91694123cdc3701c25687c12c004d686791c22b",
+    "Windows/Tests/presentation.cpp": "41528fb220d3be2848090a106634429a0341aedecac0ae6d285da825d8d8ddd2",
+    "Windows/Tests/presentation.py": "d875d3a8362f5a09f648fbd1076e60c49536b1855a6f7cbaa752be90dc79ae69"
+  },
+  "command": "python3 Windows/Tests/presentation.py --engine .build/debug/axiom --out .windows/reports/presentation-shared-parser",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "engineSHA256": "3b1ad4c17eadc9f4e5cd7ed14fd2ef56bf9952fbb64fe28ef6e23bea0af7f893",
+  "parser": "shared Swift executable",
+  "sharedParserRequests": [
+    {
+      "source": "5!",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "ea3f85749a001cdb7aaf4d523c69e61585248d9d94c333ec1487a7bf8066ab70"
+    },
+    {
+      "source": "50%",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "87b0c6bd7429f023ce1ddc3527413dde734c1d7914704b7f81e2755200a0f73b"
+    },
+    {
+      "source": "(2+3)!",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "fdb7b229db91da5d056474a2b19f21d1fc2a9250d4f3aee64988c73008481188"
+    },
+    {
+      "source": "(2+3)%",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "7b6905478fc2a12be6530eff11fc203eb3207f4829e4b6b4066d87e2201050ae"
+    },
+    {
+      "source": "5!%",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "35e40131429f2cede3143203f536cb7b299e772f9520fa98016afcb567fb4151"
+    },
+    {
+      "source": "(1=1 or 2=3) and 3=4",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "a0cae0c56f2cf0b697785d9cfba3a27f1dc336a08904255a446a0a5ac56656e1"
+    },
+    {
+      "source": "1=1 or 2=3 and 3=4",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "61bd2c1dbe35e0425ede3a3cb7b13c1ccc71f090ed88b8ea88607213613ed747"
+    },
+    {
+      "source": "not (1=1 or 2=3)",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "ff5c2d4115e645ef276d4b9deca8724f616e2e7028bbb62282a7851a35bc44c3"
+    },
+    {
+      "source": "5-(2+3)",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "3b2904ff0b4f815793939f76472cee25b7babe06a269b90ce78c71d5ecfa0c14"
+    },
+    {
+      "source": "(-5)!",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "769e863bf541d1319c1ec5ff53132b8726a404c059af2f4c1450bb800404c904"
+    },
+    {
+      "source": "(-2)^2",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "8b9e7c912a5b2ff900ef2a9dbc41d55166d3e3fc8f42ed4517fac6827cffa797"
+    },
+    {
+      "source": "-2^2",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "e7edeec341cfcd3ced5a3c31c9fa39cf8cb9a1e1a10381ede5e7ec917e28b60a"
+    },
+    {
+      "source": "(2^3)!",
+      "exit": 0,
+      "stderr": "",
+      "astSHA256": "691a2f8d10103c62d92f1eb3b12a607b188efba7d732409edeb91e640c1faf86"
+    }
+  ],
+  "explicitComputedASTFixtures": 2,
+  "checks": 81,
+  "failures": 0,
+  "exit": 0,
+  "criticalResults": [
+    {
+      "actual": null,
+      "name": "adjacent editable doubles remain distinct",
+      "passed": true
+    },
+    {
+      "actual": {
+        "labels": [
+          "1.0000005",
+          "1.000001",
+          "1.0000015",
+          "1.000002",
+          "1.0000025",
+          "1.000003",
+          "1.0000035"
+        ],
+        "step": 5e-07
+      },
+      "name": "800px narrow range has seven distinct accurate labels",
+      "passed": true
+    },
+    {
+      "case": "Factorial glyph order and parentheses",
+      "passed": true,
+      "source": "5!",
+      "glyphs": [
+        "5",
+        "!"
+      ]
+    },
+    {
+      "case": "Percent glyph order and parentheses",
+      "passed": true,
+      "source": "50%",
+      "glyphs": [
+        "50",
+        "%"
+      ]
+    },
+    {
+      "case": "GroupedFactorial glyph order and parentheses",
+      "passed": true,
+      "source": "(2+3)!",
+      "glyphs": [
+        "(",
+        "2",
+        "+",
+        "3",
+        ")",
+        "!"
+      ]
+    },
+    {
+      "case": "GroupedPercent glyph order and parentheses",
+      "passed": true,
+      "source": "(2+3)%",
+      "glyphs": [
+        "(",
+        "2",
+        "+",
+        "3",
+        ")",
+        "%"
+      ]
+    },
+    {
+      "case": "TwoPostfixes glyph order and parentheses",
+      "passed": true,
+      "source": "5!%",
+      "glyphs": [
+        "5",
+        "!",
+        "%"
+      ]
+    },
+    {
+      "case": "GroupedLogic glyph order and parentheses",
+      "passed": true,
+      "source": "(1=1 or 2=3) and 3=4",
+      "glyphs": [
+        "(",
+        "1",
+        "=",
+        "1",
+        "or",
+        "2",
+        "=",
+        "3",
+        ")",
+        "and",
+        "3",
+        "=",
+        "4"
+      ]
+    },
+    {
+      "case": "LogicPrecedence glyph order and parentheses",
+      "passed": true,
+      "source": "1=1 or 2=3 and 3=4",
+      "glyphs": [
+        "1",
+        "=",
+        "1",
+        "or",
+        "2",
+        "=",
+        "3",
+        "and",
+        "3",
+        "=",
+        "4"
+      ]
+    },
+    {
+      "case": "NotGroupedLogic glyph order and parentheses",
+      "passed": true,
+      "source": "not (1=1 or 2=3)",
+      "glyphs": [
+        "not",
+        "(",
+        "1",
+        "=",
+        "1",
+        "or",
+        "2",
+        "=",
+        "3",
+        ")"
+      ]
+    },
+    {
+      "case": "SubtractGroup glyph order and parentheses",
+      "passed": true,
+      "source": "5-(2+3)",
+      "glyphs": [
+        "5",
+        "−",
+        "(",
+        "2",
+        "+",
+        "3",
+        ")"
+      ]
+    },
+    {
+      "case": "NegativeFactorial glyph order and parentheses",
+      "passed": true,
+      "source": "(-5)!",
+      "glyphs": [
+        "(",
+        "−",
+        "5",
+        ")",
+        "!"
+      ]
+    },
+    {
+      "case": "NegativePowerBase glyph order and parentheses",
+      "passed": true,
+      "source": "(-2)^2",
+      "glyphs": [
+        "(",
+        "−",
+        "2",
+        ")",
+        "2"
+      ]
+    },
+    {
+      "case": "PowerBeforeSign glyph order and parentheses",
+      "passed": true,
+      "source": "-2^2",
+      "glyphs": [
+        "−",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "case": "PowerPostfix glyph order and parentheses",
+      "passed": true,
+      "source": "(2^3)!",
+      "glyphs": [
+        "(",
+        "2",
+        "3",
+        ")",
+        "!"
+      ]
+    },
+    {
+      "case": "AtomicNegativePower glyph order and parentheses",
+      "passed": true,
+      "source": "atomic rational -1 raised to 2",
+      "glyphs": [
+        "(",
+        "-1",
+        ")",
+        "2"
+      ]
+    },
+    {
+      "case": "AtomicNegativeRealPower glyph order and parentheses",
+      "passed": true,
+      "source": "atomic real -1.5 raised to 2",
+      "glyphs": [
+        "(",
+        "-1.5",
+        ")",
+        "2"
+      ]
+    }
+  ],
+  "limits": "Linux portable production layout with deterministic metrics; no Windows raster result. Windows DirectWrite/font raster, UIA and physical hardware are not claimed here."
+}

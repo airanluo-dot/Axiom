@@ -430,3 +430,61 @@ Mac 标签及四个资产的 ID、摘要、大小与更新时间前后均相同�
 
 后续不要再次执行同一发布候选；发布器会拒绝覆盖已有标签/发行。下一版需使用递增版本与构建号。
 保留当前 MSI 作为可下载的 x64 离线试用版，Arm 图形界面环境初始化和历史未复现挂起分别继续记录。
+
+## Build 86 — Windows reliability work, not a release
+
+Resumed from clean local/remote `68392fb9e619c49550d0fcc84bab7cf10560dfd7` on the existing
+`codex/windows-11-x64-20270101` branch. The current instruction is to fix and push this branch only:
+no merge, tag, release, Mac branch or PR #9 changes. The immutable Windows Build 85 / Beta 1 assets
+and Mac Beta 1 remain untouched. Version.json advances to **0.1.0 Beta 2, Build 86 (unreleased)**.
+
+### Changes awaiting Windows CI
+
+- A draft submission has an editor/document identity and a receipt. Repeated Apply/Enter while its
+  reply is delayed sends one mutation. A queued Save waits for later typing to be committed; a
+  returned new row ID binds that same draft without replacing current text. Deliberate new equal
+  rows remain possible. Table statistics/regression/chart, action execution and geometry commands
+  apply current drafts before acting. Cancelled or invalid tool parameters do not discard input.
+- Local selection now updates editor identity immediately. Peer styles carry the UI selection
+  separately from the mutation target; CSV/TSV/SVG exports always send the visible selected ID.
+- Strict full numeric/integer parsing rejects truncated expressions, mixed signs, non-finite/out-of-range
+  values and fractional integers. Editable doubles use shortest round-trip formatting; axis labels
+  derive precision from tick spacing. Postfix operators and Parser precedence preserve actual glyph
+  order/grouping, including imported negative numeric atoms used as power bases.
+- Recognition captures original pixels/strokes at dispatch and binds its review to a document/request.
+  Image OCR reloads the selected attachment, document switches preserve/export/cancel dirty ink, and
+  late replies cannot adopt into a different document. Canvas input pauses while opening a document.
+- Overlapped Win32 pipes have separate read/write/exit/protocol diagnostics, cancellation and deadlines.
+  A failed generation completes each queued request once without replay. The window retains the last
+  complete canonical document plus live draft locally, independently of the engine queue. Explicit
+  restart restores that snapshot, keeps newer typing, and requires a new save path.
+- Ink/PNG export encodes and writes a private same-directory file, checks write/flush/close, then commits.
+  Failures leave old bytes/dirty flags intact. A newly appeared destination is not replaced. Existing
+  targets are identity-checked; the final path-based replacement has a narrow external-rename race
+  and is not claimed as a file-ID compare-and-swap primitive.
+
+### Evidence already executed in this Linux cloud workspace
+
+- Locked GMP/MPFR/FLINT native dependency checks and SwiftMath integrity verification passed.
+- Swift 6.2 shared regression: **1,147 XCTest + 1 Swift Testing passed**, zero failures.
+- Current real `axiom studio` replay passed, including mean 4, 9 retained after chart/save/reopen,
+  explicit table/plot export IDs, latest action execution and lossless confirmed-document restore.
+- Production formula/numeric layout: **81/81 passed**, including 13 actual shared-parser requests;
+  deterministic Linux font metrics are explicitly not a Windows rendering claim.
+- Production DraftCoordinator operation-order test and InkSession **21/21** passed.
+- Before evidence is in [Reliability86](Evidence/Reliability86/): original numeric truncation,
+  postfix/grouper failures, indistinguishable double defaults and seven identical axis labels.
+
+### Windows checks still pending at this checkpoint
+
+The existing Windows workflow now compiles the real Engine.cpp into a native failure-path harness,
+checks DirectWrite glyph geometry/PNG, and runs UI automation against both immutable Build 85
+(expected failures, separately labelled) and the fixed build (strict assertions). It retains actual
+logs/screenshots for delayed Apply/Save, drafts, explicit exports, recognition originals, cancellation/
+restart and occupied targets. The job budget increases from 60 to 90 minutes for these added suites;
+no product failure timeout was lengthened and no existing assertion removed. Existing MSI installation/
+uninstallation and published Mac document checks remain. Windows build/UI outcomes and run links
+will be appended only after inspecting their actual logs. No physical machine is required or claimed.
+
+The historical roughly 200-second Build 84 recognition failure remains unproven as to root cause.
+The independently reproducible original pipe waits in this change must not be labelled that same cause.

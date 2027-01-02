@@ -1,4 +1,6 @@
 #include "pch.h"
+#include "AtomicFile.h"
+#include "NumberInput.h"
 #include "Drawing.h"
 
 namespace studio {
@@ -144,11 +146,12 @@ void Surface::label(std::wstring const& s,Point origin,float size,uint32_t color
     target->DrawTextLayout(origin,line.get(),brush(color));
 }
 void Surface::save(Path const& path) {
-    finish();
-    com_ptr<IWICStream> stream;
-    check_hresult(images->CreateStream(stream.put()));
-    check_hresult(stream->InitializeFromFilename(path.c_str(),GENERIC_WRITE));
-    encode(stream.get());
+    // Capture the destination before encoding, but never truncate it. The WIC
+    // encoder must finish successfully before the private file is committed.
+    studio::AtomicFile transaction(path);
+    auto bytes=png();
+    transaction.write(bytes.data(),bytes.size());
+    transaction.commit();
 }
 void Surface::encode(IStream* stream) {
     finish();
@@ -269,13 +272,6 @@ void Graph::draw(Surface& surface,Json const& state,bool spatial,bool showLabels
     else { grid(surface); plane(surface,state,showLabels); }
 }
 namespace {
-double tickStep(double span, float pixels) {
-    double desired = span / std::max(2., pixels / 73.);
-    double unit=std::pow(10.,std::floor(std::log10(desired)));
-    if (!(unit>0 && std::isfinite(unit))) return 0;
-    for (auto mult:{1.,2.,2.5,5.,10.}) if (mult*unit>=desired) return mult*unit;
-    return desired;
-}
 uint32_t pointColor(Theme const& palette, Json const& layer, size_t i, uint32_t fallback) {
     auto const& colors=member(layer,"colors");
     if (!colors.is_array() || colors.empty()) return fallback;
@@ -295,7 +291,7 @@ void Graph::grid(Surface& s) {
     float edgeX=std::clamp(origin.x,36.f,w-7), edgeY=std::clamp(origin.y,5.f,h-25);
     auto ticks=[&](bool horizontal,bool labels){
         double lo=horizontal?bounds.left:bounds.bottom, hi=horizontal?bounds.right:bounds.top;
-        double step=tickStep(hi-lo,horizontal?w:h);
+        double step=axisStep(hi-lo,horizontal?w:h);
         if (!(step>0 && std::isfinite(step))) return;
         auto n0=std::floor(lo/step);
         for (int i=0;i<512;++i) {
@@ -304,7 +300,7 @@ void Graph::grid(Surface& s) {
             auto p=bounds.point(value,value);
             if (labels) {
                 if (value==0 || value<lo) continue;
-                std::wstring str=wide(displayNumber(value,6));
+                std::wstring str=wide(axisLabel(value,step));
                 auto size=s.measure(str,12);
                 if (horizontal) {
                     float x=p.x-size.x/2;

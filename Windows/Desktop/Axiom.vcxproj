@@ -86,6 +86,13 @@
     <ClInclude Include="Engine.h" />
     <ClInclude Include="Drawing.h" />
     <ClInclude Include="Formula.h" />
+    <ClInclude Include="FormulaLayout.h" />
+    <ClInclude Include="NumberInput.h" />
+    <ClInclude Include="DraftCoordinator.h" />
+    <ClInclude Include="InkSession.h" />
+    <ClInclude Include="AtomicFile.h" />
+    <ClInclude Include="PipeTransport.h" />
+    <ClInclude Include="WinHandle.h" />
     <ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
     <ClCompile Include="App.xaml.cpp"><DependentUpon>App.xaml</DependentUpon></ClCompile>
     <ClCompile Include="MainWindow.xaml.cpp"><DependentUpon>MainWindow.xaml</DependentUpon></ClCompile>

@@ -1,0 +1,203 @@
+# Shared disposable-desktop UI test driver. Dot-source from the scenario scripts.
+$ErrorActionPreference='Stop'
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted') {
+    throw 'Run only in the disposable GitHub-hosted Windows desktop.'
+}
+New-Item -ItemType Directory -Force $Destination | Out-Null
+$env:AXIOM_DESKTOP_LOG=Join-Path $Destination 'window.log'
+. "$PSScriptRoot\WindowCapture.ps1"
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+Add-Type -ReferencedAssemblies System.Drawing @'
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.InteropServices;
+public static class InkInput {
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+    [DllImport("user32.dll")] public static extern void mouse_event(uint flags,uint dx,uint dy,uint data,UIntPtr extra);
+    [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenThread(uint access,bool inherit,uint id);
+    [DllImport("kernel32.dll",SetLastError=true)] static extern uint SuspendThread(IntPtr handle);
+    [DllImport("kernel32.dll",SetLastError=true)] static extern uint ResumeThread(IntPtr handle);
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+    public static List<IntPtr> Pause(int pid) {
+        var handles=new List<IntPtr>();
+        try {
+            using (var process=Process.GetProcessById(pid)) {
+                foreach (ProcessThread thread in process.Threads) {
+                    var handle=OpenThread(2,false,(uint)thread.Id);
+                    if (handle==IntPtr.Zero) throw new System.ComponentModel.Win32Exception();
+                    if (SuspendThread(handle)==UInt32.MaxValue) {CloseHandle(handle);throw new System.ComponentModel.Win32Exception();}
+                    handles.Add(handle);
+                }
+            }
+            return handles;
+        } catch {Resume(handles);throw;}
+    }
+    public static void Resume(List<IntPtr> handles) {
+        if (handles==null) return;
+        foreach (var handle in handles) {ResumeThread(handle);CloseHandle(handle);}
+        handles.Clear();
+    }
+    static bool[,] Mask(Bitmap image) {
+        int left=image.Width,top=image.Height,right=-1,bottom=-1;
+        for(int y=1;y<image.Height-1;y++) for(int x=1;x<image.Width-1;x++) {
+            var pixel=image.GetPixel(x,y);
+            if(pixel.R+pixel.G+pixel.B<525) {left=Math.Min(left,x);right=Math.Max(right,x);top=Math.Min(top,y);bottom=Math.Max(bottom,y);}
+        }
+        if(right-left<4 || bottom-top<4) throw new Exception("No handwriting pixels in screenshot");
+        var result=new bool[64,96];
+        for(int y=top;y<=bottom;y++) for(int x=left;x<=right;x++) {
+            var pixel=image.GetPixel(x,y);
+            if(pixel.R+pixel.G+pixel.B<525)
+                result[Math.Min(63,(x-left)*64/(right-left+1)),Math.Min(95,(y-top)*96/(bottom-top+1))]=true;
+        }
+        return result;
+    }
+    static double Coverage(bool[,] source,bool[,] target) {
+        int total=0,covered=0;
+        for(int x=0;x<64;x++) for(int y=0;y<96;y++) if(source[x,y]) {
+            total++;bool found=false;
+            for(int dx=-2;dx<=2;dx++) for(int dy=-2;dy<=2;dy++) {
+                int xx=x+dx,yy=y+dy;
+                if(xx>=0 && xx<64 && yy>=0 && yy<96 && target[xx,yy]) found=true;
+            }
+            if(found) covered++;
+        }
+        return total==0?0:(double)covered/total;
+    }
+    public static double[] Compare(string before,string after) {
+        using(var first=new Bitmap(before)) using(var second=new Bitmap(after)) {
+            var expected=Mask(first);var observed=Mask(second);
+            return new double[]{Coverage(expected,observed),Coverage(observed,expected)};
+        }
+    }
+}
+'@
+$report=[ordered]@{baseline=[bool]$Baseline;system=(Get-CimInstance Win32_OperatingSystem).Caption;
+    architecture=$env:PROCESSOR_ARCHITECTURE;binary=(Get-FileHash "$Folder\Axiom.exe").Hash;checks=@();issues=@();notApplicable=@();passed=$false}
+function Record([string]$Name,[bool]$Pass,$Details) {
+    $report.checks+=@([ordered]@{name=$Name;passed=$Pass;details=$Details})
+    $report|ConvertTo-Json -Depth 16|Set-Content (Join-Path $Destination $ResultFile) -Encoding UTF8
+    Write-Output "$Name : $Pass"
+    if (!$Pass -and !$Baseline) {throw $Name}
+}
+function Wait-For([scriptblock]$Predicate,[string]$Message,[int]$Seconds=30) {
+    $end=(Get-Date).AddSeconds($Seconds)
+    do {if (& $Predicate) {return};Start-Sleep -Milliseconds 125} while((Get-Date)-lt $end)
+    throw $Message
+}
+function Find-Control([string]$Value,[switch]$Name,[switch]$Optional) {
+    $property=if($Name){[System.Windows.Automation.AutomationElement]::NameProperty}else{[System.Windows.Automation.AutomationElement]::AutomationIdProperty}
+    $match=[System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new($property,$Value),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id))
+    $element=[System.Windows.Automation.AutomationElement]::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$match)
+    if (!$element -and !$Optional) {throw "Control not found: $Value"}
+    return $element
+}
+function Click($Element) {
+    if (!$Element.Current.IsEnabled -or $Element.Current.IsOffscreen) {throw "Unavailable control: $($Element.Current.Name)"}
+    $rectangle=$Element.Current.BoundingRectangle
+    [void][InkInput]::SetCursorPos([int]($rectangle.Left+$rectangle.Width/2),[int]($rectangle.Top+$rectangle.Height/2))
+    [InkInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+    [InkInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 150
+}
+function Keys([string]$Keys) {
+    [void][AxiomScreen]::SetForegroundWindow($script:app.MainWindowHandle)
+    [System.Windows.Forms.SendKeys]::SendWait($Keys)
+    Start-Sleep -Milliseconds 200
+}
+function Menu([string]$Top,[string]$Item) {
+    Click (Find-Control $Top -Name)
+    Wait-For {Find-Control $Item -Name -Optional} "Menu item not found: $Item"
+    Click (Find-Control $Item -Name)
+}
+function Text-Value([string]$Id) {
+    (Find-Control $Id).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+}
+function Normalize-Text([string]$Text) { $Text.Replace("`r`n","`n").Replace("`r","`n") }
+function Edit-Value([string]$Id,[string]$Text) {
+    $element=Find-Control $Id
+    $element.SetFocus()
+    $element.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($Text)
+    Wait-For {(Normalize-Text (Text-Value $Id))-ceq (Normalize-Text $Text)} "Editor rejected text for $Id"
+}
+function Find-NamedMatch([string]$Pattern,[switch]$Edit,[switch]$Optional) {
+    $condition=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id)
+    $elements=[System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)
+    foreach($element in $elements) {
+        $current=$element.Current
+        if(!$current.IsOffscreen -and $current.Name -match $Pattern -and
+           (!$Edit -or $current.ControlType-eq [System.Windows.Automation.ControlType]::Edit)){return $element}
+    }
+    if(!$Optional){throw "No visible control name matches: $Pattern"}
+}
+function Submenu([string]$Top,[string]$Section,[string]$Item) {
+    Menu $Top $Section
+    Wait-For {Find-Control $Item -Name -Optional} "Submenu item not found: $Item"
+    Click (Find-Control $Item -Name)
+}
+function Operation-Count([string]$Name) {
+    if(!(Test-Path $env:AXIOM_DESKTOP_LOG)){return 0}
+    @(Select-String $env:AXIOM_DESKTOP_LOG -Pattern (" $($script:app.Id) "+[regex]::Escape($Name)+" OK ")).Count
+}
+function Pause-Studio {
+    $processes=@(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($script:app.Id)"|Where-Object {$_.Name -ieq 'axiom.exe'})
+    if($processes.Count-ne 1){throw 'Cannot identify the real studio process for controlled delay'}
+    $script:suspended=[InkInput]::Pause([int]$processes[0].ProcessId)
+}
+function Open-App([string]$Arguments) {
+    $script:app=Start-AxiomWindow "$Folder\Axiom.exe" $Arguments
+    Wait-For {
+        $script:app.Refresh()
+        if($script:app.HasExited){throw "Early window exit $($script:app.ExitCode)"}
+        $script:app.MainWindowHandle -and (Test-Path $env:AXIOM_DESKTOP_LOG) -and
+            (Select-String $env:AXIOM_DESKTOP_LOG -Pattern "$($script:app.Id) Workspace ready" -Quiet)
+    } 'The real app did not become ready' 65
+    Keys '^+l'
+}
+function Close-App {
+    [void]$script:app.CloseMainWindow()
+    if(!$script:app.WaitForExit(12000) -or $script:app.ExitCode){throw 'Window did not close cleanly'}
+}
+function Save-Dialog([string]$Path) {
+    Wait-For {Find-Control '1001' -Optional} 'File dialog did not open'
+    (Find-Control '1001').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($Path)
+    Click (Find-Control '1')
+}
+function Capture-Element($Element,[string]$Path) {
+    [void][AxiomScreen]::DwmFlush()
+    Start-Sleep -Milliseconds 200
+    $r=$Element.Current.BoundingRectangle
+    if($r.Width-lt 4 -or $r.Height-lt 4){throw 'Empty image accessibility bounds'}
+    $bitmap=[System.Drawing.Bitmap]::new([int]$r.Width,[int]$r.Height)
+    try {
+        $graphics=[System.Drawing.Graphics]::FromImage($bitmap)
+        try {$graphics.CopyFromScreen([int]$r.Left,[int]$r.Top,0,0,$bitmap.Size)}finally{$graphics.Dispose()}
+        $bitmap.Save($Path,[System.Drawing.Imaging.ImageFormat]::Png)
+    }finally{$bitmap.Dispose()}
+}
+function Scenario([string]$Name,[scriptblock]$Body) {
+    $script:app=$null;$script:suspended=$null
+    try {& $Body}
+    catch {
+        $report.issues+=@([ordered]@{scenario=$Name;message=($_|Out-String);where=$_.ScriptStackTrace})
+        if($script:app -and !$script:app.HasExited){
+            try{Save-WindowImage $script:app.MainWindowHandle ("Failure-"+$Name)}catch{}
+            try {
+                $condition=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id)
+                $nodes=[System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)
+                $state=@($nodes|ForEach-Object {$c=$_.Current;[ordered]@{name=$c.Name;id=$c.AutomationId;class=$c.ClassName;
+                    type=$c.ControlType.ProgrammaticName;offscreen=$c.IsOffscreen;enabled=$c.IsEnabled;bounds=$c.BoundingRectangle.ToString()}})
+                $state|ConvertTo-Json -Depth 8|Set-Content "$Destination\Failure-$Name-UI.json" -Encoding UTF8
+            }catch{}
+        }
+    } finally {
+        [InkInput]::Resume($script:suspended)
+        if($script:app -and !$script:app.HasExited){$script:app.Kill()}
+        $report|ConvertTo-Json -Depth 16|Set-Content (Join-Path $Destination $ResultFile) -Encoding UTF8
+    }
+}

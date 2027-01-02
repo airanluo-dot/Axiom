@@ -14,7 +14,8 @@ package actor DesktopStudio {
     private var pristine: UUID
     private var selected: UUID?
     private var scene: DesktopScene?
-    private var recognition: (id: UUID, payload: JSONValue)?
+    private var recognition: (id: UUID, document: UUID, payload: JSONValue)?
+    private var recovered = false
 
     package init(rootURL: URL? = nil) throws {
         service = AutomationService(rootURL: rootURL)
@@ -26,6 +27,7 @@ package actor DesktopStudio {
     private struct Response: Encodable {
         var ok = true
         var workspace: DesktopScene?
+        var document: WorkspaceDocument?
         var result: JSONValue?
     }
 
@@ -36,6 +38,7 @@ package actor DesktopStudio {
         let reply: Response
         if args["op"]?.stringValue == "recognize" {
             var params = args["arguments"]?.objectValue ?? [:]
+            let sourceSession = current
             let original = try registry.get(current).document
             let sourceID = try Self.identifier(args, in: original, fallback: selected)
             if args["asset"]?.boolValue == true {
@@ -45,10 +48,13 @@ package actor DesktopStudio {
                 params["imageBase64"] = .string(asset.data.base64EncodedString())
             }
             let record = try await service.executeAsync(.init(operation: "recognize", arguments: params))
+            guard current == sourceSession else {
+                throw AutomationError.invalidArgument("The document changed while recognizing. Review the original in its source document.")
+            }
             let id = UUID()
             var captured: Arguments = ["sourceResult": record]
             if args["asset"]?.boolValue == true, let sourceID { captured["imageBlockID"] = .string(sourceID.uuidString) }
-            recognition = (id, .object(captured))
+            recognition = (id, sourceSession, .object(captured))
             var result = record.objectValue ?? [:]
             result["recognitionID"] = .string(id.uuidString)
             reply = Response(result: .object(result))
@@ -63,6 +69,9 @@ package actor DesktopStudio {
         let old = try registry.get(current)
         let doc = old.document
         let requested = try Self.identifier(a, in: doc, fallback: selected)
+        // A native window can style or drag a peer while its editor remains on
+        // another row. The mutation target and visible selection are distinct.
+        let retainedSelection = try a["selectionID"]?.decode(UUID.self)
         var focus = requested
         let snapshot: WorkspaceSessionSnapshot
         var result: JSONValue?
@@ -85,13 +94,16 @@ package actor DesktopStudio {
             var orientation = try WorkspaceCameras.get(in: preview).camera
             orientation.orientation = try WorkspaceCameras.orientation(for: orientation)
             return Response(result: try .from(orientation))
-        case "new", "open", "example":
+        case "new", "open", "example", "restore":
             guard !old.dirty || doc.revision == pristine || a["discard"]?.boolValue == true else {
                 throw AutomationError.invalidArgument("Save or discard the current changes before opening another document.")
             }
             var file: URL?
             var incoming: WorkspaceDocument
-            if command == "new" {
+            if command == "restore" {
+                guard let raw = a["document"] else { throw AutomationError.invalidArgument("Missing confirmed document snapshot") }
+                incoming = try raw.decode(WorkspaceDocument.self)
+            } else if command == "new" {
                 incoming = WorkspaceDocument(title: try a.string("title", default: "Untitled"))
             } else {
                 let path = try a.string("path")
@@ -107,11 +119,13 @@ package actor DesktopStudio {
             let next = try registry.open(incoming, at: file)
             try registry.close(current, discardUnsaved: true)
             current = next.id; pristine = incoming.revision
+            recovered = command == "restore"
             snapshot = next; focus = incoming.blocks.first?.id; scene = nil; recognition = nil
         case "save":
             let location = try a["path"].map { _ in try service.resolvedURL(a.string("path")) }
             snapshot = try registry.save(current, to: location)
             pristine = snapshot.document.revision
+            recovered = false
         case "export":
             let destination = try a.string("path")
             let format = try a.string("format", default: URL(fileURLWithPath: destination).pathExtension).lowercased()
@@ -136,7 +150,8 @@ package actor DesktopStudio {
                 return after
             }
         case "adopt":
-            guard let observation = recognition, observation.id.uuidString == a["recognitionID"]?.stringValue else {
+            guard let observation = recognition, observation.document == current,
+                  observation.id.uuidString == a["recognitionID"]?.stringValue else {
                 throw AutomationError.invalidArgument("The source proposal changed. Review the current observation first.")
             }
             let corrected = try a.string("source")
@@ -241,13 +256,16 @@ package actor DesktopStudio {
             }
         }
         let updated = snapshot.document
+        if let retainedSelection, updated.blocks.contains(where: { $0.id == retainedSelection }) {
+            focus = retainedSelection
+        }
         selected = updated.blocks.contains(where: { $0.id == focus }) ? focus : updated.blocks.first?.id
-        if scene?.revision != updated.revision || scene?.selected != selected ||
+        if scene?.revision != updated.revision || scene?.selected != selected || scene?.dirty != (recovered || snapshot.dirty && updated.revision != pristine) ||
            scene?.playing != (snapshot.timerRunning || snapshot.sliderRunning) {
             let reuse = scene.flatMap { $0.revision == doc.revision && !$0.playing ? (doc, $0) : nil }
-            scene = DesktopScene(snapshot, selected: selected, pristine: pristine, service: service, reuse: reuse)
+            scene = DesktopScene(snapshot, selected: selected, pristine: pristine, service: service, reuse: reuse, recovered: recovered)
         }
-        return Response(workspace: scene, result: result)
+        return Response(workspace: scene, document: updated, result: result)
     }
 
     private static func identifier(_ args: Arguments, in doc: WorkspaceDocument, fallback: UUID?) throws -> UUID? {
@@ -294,6 +312,7 @@ extension DesktopStudio {
             var block = MathBlock(kind: kind, style: style)
             try configure(&block, a)
             doc.blocks.append(block); focus = block.id
+            result = .object(["blockID": .string(block.id.uuidString)])
             return doc
         case "construct":
             return try construct(doc, args: a, focus: &focus)
@@ -304,7 +323,9 @@ extension DesktopStudio {
         }
         var block = doc.blocks[index]
         switch command {
-        case "update": try configure(&block, a)
+        case "update":
+            try configure(&block, a)
+            result = .object(["blockID": .string(block.id.uuidString)])
         case "toggle": block.enabled.toggle()
         case "style":
             block.style.color = try a.string("color", default: block.style.color)

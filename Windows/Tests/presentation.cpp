@@ -1,0 +1,156 @@
+// Exercise the production composer and numeric property helpers. On Windows,
+// measurement and PNG output use the actual DirectWrite/Direct2D/WIC renderer.
+#if defined(_WIN32)
+#include "../Export/Native.h"
+#include "../Desktop/Formula.h"
+#else
+#include "FormulaLayout.h"
+#endif
+#include "NumberInput.h"
+#include <bit>
+#include <climits>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <set>
+
+using studio::Json;
+namespace {
+Json report=Json::array();
+int failures=0;
+void check(std::string const& name,bool passed,Json const& actual={}) {
+    report.push_back({{"name",name},{"passed",passed},{"actual",actual}});
+    if(!passed) ++failures;
+}
+std::string utf8(std::wstring const& text) {
+#if defined(_WIN32)
+    return winrt::to_string(text);
+#else
+    std::string result;
+    for(auto c:text) {
+        auto n=static_cast<uint32_t>(c);
+        if(n<0x80) result+=char(n);
+        else if(n<0x800) { result+=char(0xc0|(n>>6));result+=char(0x80|(n&63)); }
+        else { result+=char(0xe0|(n>>12));result+=char(0x80|((n>>6)&63));result+=char(0x80|(n&63)); }
+    }
+    return result;
+#endif
+}
+studio::FormulaBox layout(Json const& ast) {
+#if defined(_WIN32)
+    return studio::layoutFormula(ast,26,1,studio::Theme{});
+#else
+    studio::FormulaComposer composer([](std::wstring const& text,float size) {
+        return studio::FormulaPoint{static_cast<float>(text.size())*size*.5f,size};
+    },[](std::string const& text) { return std::wstring(text.begin(),text.end()); });
+    return composer.compose(ast,26);
+#endif
+}
+void formulas(Json const& fixtures,[[maybe_unused]] std::filesystem::path const& output) {
+    for(auto const& fixture:fixtures) {
+        auto name=fixture.at("name").get<std::string>();
+        try {
+            auto box=layout(fixture.at("ast"));
+            std::sort(box.glyphs.begin(),box.glyphs.end(),[](auto const& a,auto const& b) {
+                return a.origin.x<b.origin.x;
+            });
+            Json glyphs=Json::array(),positions=Json::array();
+            for(auto const& glyph:box.glyphs) {
+                glyphs.push_back(utf8(glyph.value));
+                positions.push_back({{"glyph",utf8(glyph.value)},{"x",glyph.origin.x},{"y",glyph.origin.y},{"size",glyph.size}});
+            }
+            check(name+" glyph order and parentheses",glyphs==fixture.at("glyphs"),
+                {{"source",fixture.at("source")},{"positions",positions},{"expected",fixture.at("glyphs")}});
+            check(name+" finite visible layout",std::isfinite(box.width) && box.width>0 &&
+                std::isfinite(box.height) && box.height>0,{{"width",box.width},{"height",box.height}});
+            if(fixture.value("inline",true)) {
+                bool ordered=true;
+                for(size_t i=1;i<box.glyphs.size();++i)
+                    ordered=ordered && box.glyphs[i-1].origin.x<box.glyphs[i].origin.x;
+                check(name+" separate glyph positions",ordered,positions);
+            }
+#if defined(_WIN32)
+            auto image=studio::typeset(fixture.at("ast"),26,1800,1,studio::Theme{});
+            check(name+" native raster exists",image!=nullptr);
+            if(image) {
+                studio::Surface canvas(image->width+16,image->height+16,1,studio::Theme{});
+                canvas.embed(*image,{8,8,8+image->width,8+image->height});
+                auto pixels=canvas.rgb();
+                size_t ink=0;
+                for(size_t i=0;i+2<pixels.size();i+=3)
+                    if(pixels[i]<200 || pixels[i+1]<200 || pixels[i+2]<200) ++ink;
+                check(name+" native raster contains ink",ink>8,ink);
+                canvas.save(output/(name+".png"));
+            }
+#endif
+        } catch(std::exception const& error) { check(name+" layout exception",false,error.what()); }
+    }
+}
+template<class F> bool rejected(F action) { try { action();return false; } catch(std::exception const&) { return true; } }
+void numbers() {
+    for(auto input:{"1/2","1+2","90deg","+-3","++3","--3","nan","inf","-inf","1e309","1e-9999",""," ","3 junk","0x1p2"})
+        check(std::string("reject numeric ")+input,rejected([&]{studio::parseNumber(input);}));
+    check("accept decimal and exponent",studio::parseNumber(" \t+1.25e2\r\n")==125 && studio::parseNumber("-.5")==-.5);
+    check("reject floating range underflow",rejected([]{studio::parseNumber("-0.1",0,1);}));
+    check("reject floating range overflow",rejected([]{studio::parseNumber("1.1",0,1);}));
+    check("accept inclusive floating bounds",studio::parseNumber("0",0,1)==0 && studio::parseNumber("1",0,1)==1);
+    for(auto input:{"15.9","15.0000000000000001","1/2","1e1","+-3","2147483648","nan",""})
+        check(std::string("reject integer ")+input,rejected([&]{studio::parseInteger(input,INT_MIN,INT_MAX);}));
+    check("integer domain bounds",studio::parseInteger("+15",1,256)==15 &&
+        rejected([]{studio::parseInteger("0",1,256);}) && rejected([]{studio::parseInteger("257",1,256);}));
+    for(double value:{0.,-0.,.1,1.0000000000000002,1.0000000000000004,
+            std::numeric_limits<double>::denorm_min(),std::numeric_limits<double>::max(),-std::numeric_limits<double>::max()}) {
+        auto text=studio::editNumber(value);
+        auto parsed=studio::parseNumber(text);
+        check("editable binary64 roundtrip "+text,std::bit_cast<uint64_t>(parsed)==std::bit_cast<uint64_t>(value),text);
+    }
+    check("adjacent editable doubles remain distinct",studio::editNumber(1.0000000000000002)!=studio::editNumber(1.0000000000000004));
+    check("nonfinite defaults are rejected",rejected([]{studio::editNumber(std::numeric_limits<double>::infinity());}));
+    auto step=studio::axisStep(1.000004-1.,800);
+    std::set<std::string> unique;
+    Json labels=Json::array();
+    bool accurate=true;
+    for(int i=1;i<8;++i) {
+        double value=1.+i*step;
+        auto label=studio::axisLabel(value,step);
+        labels.push_back(label); unique.insert(label);
+        accurate=accurate && std::abs(studio::parseNumber(label)-value)<step*.1;
+    }
+    check("800px narrow range has seven distinct accurate labels",step>0 && unique.size()==7 && accurate,
+        {{"step",step},{"labels",labels}});
+    check("axis quarter-step precision",studio::axisLabel(1.00000025,0.00000025)=="1.00000025");
+    check("axis invalid span is rejected",studio::axisStep(0,800)==0 && studio::axisStep(-1,800)==0 &&
+        studio::axisStep(std::numeric_limits<double>::infinity(),800)==0);
+}
+}
+#if defined(_WIN32)
+int wmain(int argc,wchar_t** argv) {
+#else
+int main(int argc,char** argv) {
+#endif
+    if(argc!=3) { std::cerr<<"presentation fixtures.json output-directory\n";return 2; }
+#if defined(_WIN32)
+    winrt::init_apartment(winrt::apartment_type::single_threaded);
+#endif
+    std::filesystem::path output(argv[2]);
+    std::filesystem::create_directories(output);
+    std::ifstream input{std::filesystem::path(argv[1])};
+    Json fixtures;input>>fixtures;
+    numbers();
+    formulas(fixtures,output);
+#if defined(_WIN32)
+    studio::Surface surface(800,400,1,studio::Theme{});
+    studio::Graph graph;
+    graph.bounds={1,1.000004,-1,1,800,400};
+    graph.draw(surface,Json{{"settings",{{"showGrid",true}}}},false,false);
+    surface.save(output/"NarrowAxis.png");
+    char const* environment="Windows native DirectWrite/Direct2D/WIC";
+#else
+    char const* environment="Linux portable production layout with deterministic metrics; no Windows raster result";
+#endif
+    Json result={{"environment",environment},{"checks",report},{"failures",failures},{"passed",failures==0}};
+    std::ofstream(output/"Presentation.json")<<result.dump(2)<<'\n';
+    std::cout<<result.dump(2)<<'\n';
+    return failures?1:0;
+}

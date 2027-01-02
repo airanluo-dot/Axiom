@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "MainWindow.xaml.h"
+#include "AtomicFile.h"
 #include <shlobj.h>
 #include <winrt/Windows.Web.Http.h>
 #include <winrt/Windows.Web.Http.Filters.h>
@@ -26,6 +27,17 @@ Path recoveryName() {
     if(StringFromGUID2(guid,id,40)!=39) throw hresult_error(E_FAIL);
     return recoveryFolder()/(L"Axiom-"+std::wstring(id+1,36)+L".axiom");
 }
+std::string identifier() {
+    GUID guid{}; check_hresult(CoCreateGuid(&guid)); wchar_t id[40]{};
+    if(StringFromGUID2(guid,id,40)!=39) throw hresult_error(E_FAIL);
+    return to_string(std::wstring(id+1,36));
+}
+Json emptyRecovery() {
+    return {{"schemaVersion",1},{"id",identifier()},{"revision",identifier()},{"title","未命名"},{"mode","learning"},
+        {"variables",Json::object()},{"blocks",Json::array()},
+        {"settings",{{"angleMode","radians"},{"precision",15},{"xMin",-10},{"xMax",10},
+            {"yMin",-10},{"yMax",10},{"zMin",-10},{"zMax",10},{"showGrid",true}}}};
+}
 }
 
 void MainWindow::preferenceChanged(wchar_t const* key,DWORD value) {
@@ -45,6 +57,8 @@ void MainWindow::storage() {
         safe([this]{ checkpoint(); });
     });
     addMenu(Files(),L"打开自动恢复副本…",[this]{recover();});
+    addMenu(Files(),L"取消当前计算并保留草稿",[this]{cancelWork();});
+    addMenu(Files(),L"重启计算进程并恢复草稿",[this]{restartEngine();});
     addMenu(HelpMenu(),L"检查 Windows 更新…",[this]{checkUpdates();});
     addMenu(HelpMenu(),L"更新渠道…",[this] {
         auto selected=MessageBoxW(hwnd,betaUpdates?
@@ -60,25 +74,79 @@ void MainWindow::storage() {
 void MainWindow::scheduleRecovery() {
     if(!recoveryTimer || !active) return;
     if(!drafting && !studio::flag(state(),"dirty")) {
-        clearRecovery();
+        if(!preserveRecovery) clearRecovery();
         return;
     }
     if(!recoveryTimer.IsEnabled()) recoveryTimer.Start();
 }
 void MainWindow::checkpoint() {
     if(!last || !active || (!drafting && !studio::flag(state(),"dirty"))) return;
-    if(outstanding || ime) {recoveryTimer.Start();return;}
-    if(recoveryPath.empty()) recoveryPath=recoveryName();
-    Json q={{"op","checkpoint"},{"path",to_string(recoveryPath.wstring())}};
-    if(!recoveryRevision.empty())q["recoveryRevision"]=recoveryRevision;
-    if(drafting)q["draft"]=to_string(Source().Text());
-    request(std::move(q),false,[this,path=recoveryPath](Json const& result){
-        if(recoveryPath!=path) return;
-        recoveryRevision=studio::text(result,"revision");
-        std::error_code ec;
-        recoveryTime=std::filesystem::last_write_time(recoveryPath,ec);
-        studio::diagnose("Recovery checkpoint created");
-        if(!drafting && !studio::flag(state(),"dirty"))clearRecovery();
+    if(ime) {recoveryTimer.Start();return;}
+    retainRecovery();
+}
+bool MainWindow::retainRecovery() {
+    // The complete document comes from the last successful engine receipt,
+    // including assets and fields the window does not interpret. Never rebuild
+    // it from lossy presentation rows, and never wait behind a hung pipe.
+    try {
+        if(recoveryDocument.is_null()) recoveryDocument=emptyRecovery();
+        Json copy=recoveryDocument;
+        if(drafting) {
+            auto note=Json{{"id",identifier()},{"kind","note"},{"title","草稿 · 未应用"},
+                {"source",to_string(Source().Text())},{"enabled",true},
+                {"style",{{"color","#0078D4"},{"lineWidth",2.6},{"opacity",1}}}};
+            copy["blocks"].push_back(std::move(note));
+        }
+        copy["revision"]=identifier();
+        if(recoveryPath.empty()) {
+            std::filesystem::create_directories(recoveryFolder());
+            recoveryPath=recoveryName();
+        } else if(!recoveryRevision.empty()) {
+            std::error_code ec;
+            if(std::filesystem::last_write_time(recoveryPath,ec)!=recoveryTime || ec) {
+                // Preserve an externally changed recovery copy and use a new name.
+                recoveryPath=recoveryName(); recoveryRevision.clear();
+            }
+        }
+        auto bytes=copy.dump(2)+"\n";
+        studio::atomicWrite(recoveryPath,bytes.data(),bytes.size());
+        recoveryRevision=studio::text(copy,"revision");
+        recoveryTime=std::filesystem::last_write_time(recoveryPath);
+        studio::diagnose("Recovery checkpoint created without engine wait");
+        return true;
+    } catch(std::exception const& error) {
+        status(L"未能写入恢复副本；当前草稿仍保留在窗口中。"+std::wstring(to_hstring(error.what())));
+        return false;
+    } catch(hresult_error const& error) {
+        status(L"未能写入恢复副本；当前草稿仍保留在窗口中。"+std::wstring(error.message()));
+        return false;
+    }
+}
+bool MainWindow::cancelWork() {
+    if(!retainRecovery()) return false;
+    preserveRecovery=true;
+    engineFaultReported=true;
+    cancelInkRequests(); draftCommits.cancel();
+    ++engineEpoch;
+    if(engine) engine->cancel();
+    outstanding=0; Busy().Visibility(ux::Visibility::Collapsed);
+    CanvasImage().IsHitTestVisible(true);
+    previewTimer.Stop(); playTimer.Stop();
+    status(L"已取消计算并保留草稿。未确认的操作不会自动重放；可在“文件”中重启计算进程。");
+    return true;
+}
+void MainWindow::restartEngine() {
+    if(!cancelWork()) return;
+    engine.reset();
+    engine=std::make_unique<studio::Engine>(DispatcherQueue());
+    engineFaultReported=false;
+    ++documentEpoch;
+    request({{"op","restore"},{"document",recoveryDocument},{"discard",true}},false,[this](Json const&) {
+        // The confirmed document preserves block IDs. Keep the live editor in
+        // place: the user may have typed or started another row while restoring.
+        // In particular, never copy a captured pre-restart Text back into it.
+        updateDraft(); display();
+        status(L"已从最近确认的文档恢复，当前草稿已保留。请保存为新的 .axiom 文件；未确认的写入没有重放。");
     });
 }
 void MainWindow::clearRecovery() {

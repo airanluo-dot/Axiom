@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "MainWindow.xaml.h"
+#include "AtomicFile.h"
 
 namespace winrt::Axiom::implementation {
 using studio::text;
@@ -25,7 +26,7 @@ bool picture(Path const& file) {
 }
 void MainWindow::inkEvents() {
     InkUndo().Click([this](auto&&,auto&&){
-        if(!ink.empty()) { ink.pop_back(); inkDirty=!ink.empty(); safe([this]{paintInk();}); }
+        if(!ink.empty()) { ink.pop_back(); inkSession.edited(); inkDirty=!ink.empty(); safe([this]{paintInk();}); }
     });
     InkReset().Click([this](auto&&,auto&&){ safe([this]{resetInk();}); });
     Picture().Click([this](auto&&,auto&&){
@@ -47,14 +48,44 @@ void MainWindow::inkEvents() {
     addMenu(Tools(),L"识别图片或手写公式…",[this]{show(Page::Ink);});
     addMenu(Tools(),L"识别所选图片中的文字…",[this]{
         if(text(selected(),"kind")!="image"){error(L"请先导入并选中一张图片。");return;}
-        show(Page::Ink);recognize(false);
+        recognize(false);
     });
     addMenu(Tools(),L"查看识别原始结果…",[this]{readEvidence();});
 }
 void MainWindow::resetInk() {
     if(!ink.empty() && MessageBoxW(hwnd,L"清空手写区？已录入工作表的内容将保留。",L"Axiom",MB_OKCANCEL|MB_ICONQUESTION)!=IDOK) return;
+    cancelInkRequests(); inkSession.cleared();
     ink.clear();inkDirty=false;imageBlock.clear(); PictureImage().Source(nullptr);penDown=false;
+    CanvasImage().ReleasePointerCaptures();
     paintInk();
+}
+bool MainWindow::preserveInk() {
+    if(!inkDirty || ink.empty()) return true;
+    auto choice=MessageBoxW(hwnd,L"当前文档还有未保存的原始笔迹。是否先导出笔迹？\n\n“是”保存后继续，“否”放弃这些笔迹，“取消”留在当前文档。",
+        L"Axiom",MB_YESNOCANCEL|MB_DEFBUTTON3|MB_ICONWARNING);
+    if(choice==IDCANCEL) return false;
+    // This also runs from AppWindow.Closing, outside safe()'s normal command
+    // wrapper. A failed export must cancel the close/switch, not escape the
+    // event handler while the only copy of the pen draft is still in memory.
+    if(choice==IDYES) {safe([this]{saveInk();});return !inkDirty;}
+    return choice==IDNO;
+}
+void MainWindow::cancelInkRequests() {
+    inkSession.cancelRequests();
+    recognizing=false;
+    if(inkReviewDialog) {inkReviewDialog.Hide();inkReviewDialog=nullptr;}
+    paintInk();
+}
+void MainWindow::documentInkChanged() {
+    cancelInkRequests(); inkSession.documentChanged();
+    ink.clear(); inkDirty=false; penDown=false; imageBlock.clear();
+    CanvasImage().ReleasePointerCaptures();
+    PictureImage().Source(nullptr);
+    paintInk();
+}
+void MainWindow::recognitionFinished(uint64_t generation) {
+    if(generation!=inkSession.requestGeneration()) return;
+    recognizing=false; paintInk();
 }
 void MainWindow::beginInk(input::PointerRoutedEventArgs const& e) {
     if (penDown || recognizing || !imageBlock.empty()) return;
@@ -68,7 +99,7 @@ void MainWindow::beginInk(input::PointerRoutedEventArgs const& e) {
             });
         };
         auto found=std::find_if(ink.rbegin(),ink.rend(),touchesPen);
-        if(found!=ink.rend()) {ink.erase(std::next(found).base());inkDirty=!ink.empty();paintInk();}
+        if(found!=ink.rend()) {ink.erase(std::next(found).base());inkSession.edited();inkDirty=!ink.empty();paintInk();}
         return;
     }
     if (ink.size()>=10000) {status(L"已达到单次书写的笔画数量上限。");return;}
@@ -79,6 +110,7 @@ void MainWindow::beginInk(input::PointerRoutedEventArgs const& e) {
     auto pos=current.Position();
     auto force=std::clamp(current.Properties().Pressure(),0.f,1.f);
     inkDirty=true;
+    inkSession.edited();
     ink.push_back({strokeID(),{{pos.X,pos.Y,0,force}}});
     e.Handled(true);paintInk();
 }
@@ -94,6 +126,7 @@ void MainWindow::appendInk(input::PointerRoutedEventArgs const& e,bool finalPoin
         if(seconds<points.back().time || (coords.X==points.back().x && coords.Y==points.back().y)) continue;
         if(points.size()>=200000) break;
         points.push_back({coords.X,coords.Y,seconds,std::clamp(p.Properties().Pressure(),0.f,1.f)});
+        inkSession.edited();
     }
     if(finalPoint) {penDown=false;CanvasImage().ReleasePointerCapture(e.Pointer());}
     e.Handled(true);paintInk();
@@ -144,10 +177,7 @@ void MainWindow::saveInk() {
     if(path.empty())return;
     if(_wcsicmp(path.extension().c_str(),L".json")!=0) {error(L"请保存为 .json 文件。");return;}
     auto source=drawingData().dump(2);
-    std::ofstream file(path,std::ios::binary|std::ios::trunc);
-    file.write(source.data(),static_cast<std::streamsize>(source.size()));
-    file.close();
-    if(!file) throw hresult_error(E_FAIL,L"无法写入笔迹文件。");
+    studio::atomicWrite(path,source.data(),source.size());
     inkDirty=false;
     status(L"笔迹已保存到 "+path.wstring());
 }
@@ -178,19 +208,20 @@ fire_and_forget MainWindow::dropped(ux::DragEventArgs event) {
       catch(std::exception const& e){if(active)error(std::wstring(to_hstring(e.what())));}
     pending.Complete();
 }
-void MainWindow::originalImage() {
+void MainWindow::originalImage(bool readText) {
     auto id=editing;
     if(text(selected(),"kind")!="image") return;
-    request({{"op","asset"},{"id",id}},false,[this,id](Json const& asset){
-        if(id!=editing) return;
+    auto ticket=inkSession.picture(id);
+    request({{"op","asset"},{"id",id}},false,[this,id,ticket,readText](Json const& asset){
+        if(id!=editing || !inkSession.current(ticket)) return;
         auto mime=text(asset,"mimeType");
         if(mime!="image/png" && mime!="image/jpeg" && mime!="image/tiff") {
             status(L"附件原件已保留。当前图片识别支持 PNG、JPEG 和 TIFF。");return;
         }
-        displayPicture(text(asset,"data"),id);
+        displayPicture(text(asset,"data"),id,ticket,readText);
     });
 }
-fire_and_forget MainWindow::displayPicture(std::string bytes,std::string id) {
+fire_and_forget MainWindow::displayPicture(std::string bytes,std::string id,studio::InkPictureTicket ticket,bool readText) {
     auto lifetime=get_strong();
     try {
         using namespace Windows::Storage::Streams;
@@ -201,27 +232,40 @@ fire_and_forget MainWindow::displayPicture(std::string bytes,std::string id) {
         ux::Media::Imaging::BitmapImage image;
         image.DecodePixelWidth(2048);
         co_await image.SetSourceAsync(stream);
-        if(!active || id!=editing) co_return;
+        if(!active || id!=editing || !inkSession.current(ticket)) co_return;
         imageBlock=id;
         PictureImage().Source(image);
         show(Page::Ink);
-    }catch(hresult_error const& e){ if(active)error(std::wstring(e.message())); }
+        if(readText) recognize(false);
+    }catch(hresult_error const& e){ if(active && inkSession.current(ticket))error(std::wstring(e.message())); }
 }
 void MainWindow::recognize(bool math) {
     if(recognizing || !discard()) return;
-    bool image=!imageBlock.empty();
-    if(!image && ink.empty()) {status(L"请先写下公式或导入图片。");return;}
+    auto selectedImage=text(selected(),"kind")=="image"?editing:std::string{};
+    auto source=studio::recognitionSource(math,selectedImage,imageBlock,!ink.empty());
+    if(source.kind==studio::InkSourceKind::none) {
+        status(math?L"请先写下公式或选中要识别的图片。":L"请先选中要识别的图片。");return;
+    }
+    bool image=source.kind==studio::InkSourceKind::image;
+    if(image && (source.image!=imageBlock || !PictureImage().Source())) {originalImage(!math);return;}
+    InkReview snapshot{inkSession.recognize(image?source.image:std::string{}),
+        image?Json{}:drawingData(),image?PictureImage().Source():CanvasImage().Source()};
     Json arguments={{"imageMode",math?"formula":"text"}};
-    if(!image) arguments["drawing"]=drawingData();
+    if(!image) arguments["drawing"]=snapshot.drawing;
     Json command={{"op","recognize"},{"arguments",std::move(arguments)},{"asset",image}};
-    if(image) command["id"]=imageBlock;
+    if(image) command["id"]=snapshot.ticket.image;
     recognizing=true;paintInk();
     status(L"正在本机识别，请检查返回的内容。");
-    request(std::move(command),false,[this](Json const& result){ review(result); });
+    request(std::move(command),false,[this,snapshot=std::move(snapshot)](Json const& result){
+        if(!inkSession.current(snapshot.ticket)) return;
+        recognitionFinished(snapshot.ticket.request);
+        review(result,snapshot);
+    });
 }
-fire_and_forget MainWindow::review(Json observation) {
+fire_and_forget MainWindow::review(Json observation,InkReview snapshot) {
     auto lifetime=get_strong();
     try {
+        if(!active || !inkSession.current(snapshot.ticket)) co_return;
         auto raw=to_hstring(text(observation,"text"));
         auto const& formula=member(observation,"formula");
         bool math=!formula.is_null();
@@ -232,9 +276,10 @@ fire_and_forget MainWindow::review(Json observation) {
         box.PrimaryButtonText(L"添加到工作表"); box.CloseButtonText(L"取消");
         ui::StackPanel form;form.Spacing(9);
         ui::Image original;
-        original.Source(imageBlock.empty()?CanvasImage().Source():PictureImage().Source());
+        original.Source(snapshot.original);
         original.MaxHeight(135); original.Stretch(ux::Media::Stretch::Uniform);
         Auto::SetName(original,L"识别原件");
+        Auto::SetAutomationId(original,L"RecognitionOriginal");
         form.Children().Append(original);
         ui::TextBlock source;
         source.Text(to_hstring(text(observation,"source")+" · "+text(observation,"engineVersion")));
@@ -261,7 +306,11 @@ fire_and_forget MainWindow::review(Json observation) {
         scroller.VerticalScrollBarVisibility(ui::ScrollBarVisibility::Auto);
         scroller.HorizontalScrollBarVisibility(ui::ScrollBarVisibility::Disabled);
         scroller.Content(form); box.Content(scroller);
-        if(co_await box.ShowAsync()!=ui::ContentDialogResult::Primary || !active) co_return;
+        inkReviewDialog=box;
+        auto decision=co_await box.ShowAsync();
+        if(!active || !inkSession.current(snapshot.ticket)) co_return;
+        inkReviewDialog=nullptr;
+        if(decision!=ui::ContentDialogResult::Primary) co_return;
         auto value=to_string(corrected.Text());
         std::array<std::string,4> choices={"expression","plot2D","plot3D","note"};
         auto kind=choices.at(target.SelectedIndex());
@@ -269,17 +318,21 @@ fire_and_forget MainWindow::review(Json observation) {
             error(L"请先核对并校正不完整的识别结果。");co_return;
         }
         request({{"op","adopt"},{"recognitionID",text(observation,"recognitionID")},{"kind",kind},
-                 {"source",value},{"reviewed",true}},true,[this,kind](Json const&){
-            if(imageBlock.empty())inkDirty=false;
+                 {"source",value},{"reviewed",true}},true,[this,kind,ticket=snapshot.ticket](Json const&){
+            if(!inkSession.current(ticket)) return;
+            if(ticket.image.empty() && inkSession.unchanged(ticket)) inkDirty=false;
             show(kind=="plot3D"?Page::Space:kind=="plot2D"?Page::Plane:Page::Calculate);
             status(L"已保留原始识别结果。可在工具菜单查看。");
         });
-    } catch(hresult_error const& e){if(active)error(std::wstring(e.message()));}
-      catch(std::exception const& e){if(active)error(std::wstring(to_hstring(e.what())));}
+    } catch(hresult_error const& e){if(active && inkSession.current(snapshot.ticket))error(std::wstring(e.message()));}
+      catch(std::exception const& e){if(active && inkSession.current(snapshot.ticket))error(std::wstring(to_hstring(e.what())));}
 }
 void MainWindow::readEvidence() {
     if(!selected().contains("assetName")) {status(L"当前行没有识别记录。");return;}
-    request({{"op","asset"},{"id",editing}},false,[this](Json const& asset){
+    auto id=editing;
+    auto document=inkSession.documentGeneration();
+    request({{"op","asset"},{"id",id}},false,[this,id,document](Json const& asset){
+        if(id!=editing || document!=inkSession.documentGeneration()) return;
         if(text(asset,"mimeType")!="application/vnd.axiom.recognition+json") {originalImage();return;}
         auto bytes=Windows::Security::Cryptography::CryptographicBuffer::DecodeFromBase64String(to_hstring(text(asset,"data")));
         auto evidence=Json::parse(bytes.data(),bytes.data()+bytes.Length());
