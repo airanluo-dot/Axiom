@@ -488,3 +488,29 @@ will be appended only after inspecting their actual logs. No physical machine is
 
 The historical roughly 200-second Build 84 recognition failure remains unproven as to root cause.
 The independently reproducible original pipe waits in this change must not be labelled that same cause.
+
+### First actual Windows run and follow-up
+
+Commit `a163818d780946093c75876ecc75fc6bf97ebda2` ran in
+[Actions 53283739748](https://github.com/airanluo-dot/Axiom/actions/runs/53283739748),
+on Windows Server 2025 Datacenter 10.0.26100, AMD64, with an interactive 1024×768 desktop.
+The shared engine built and passed its CLI/MCP checks, all **99 studio requests**, and **88 recognition
+checks**. The actual Win32 harness passed **24/24 cases**: three original-failure reproductions and
+21 repaired-path checks. Its real blocked read/write deadlines, cancellation, process exit, invalid
+JSON, stale response, stderr burst and atomic-file results are preserved in
+[FirstWindowsRun](Evidence/Reliability86/FirstWindowsRun/Result.json).
+
+The WinUI build failed at `Engine.cpp(11,1): C1020 unexpected #endif`: MSVC's precompiled-header
+resume skipped a conditional include prefix. The standalone harness did not use that PCH. The
+follow-up disables PCH only for that translation unit and preserves the actual shared Engine code.
+The fixed window, DirectWrite presentation and MSI checks did **not** run in this first attempt.
+The unchanged Build 85 replay already showed wrong-object writes after a delayed selection,
+wrong review originals, failed selected-image OCR after Clear and stale ink across documents.
+Some newly added file-dialog/context-menu test-driver interactions stopped early; those are
+recorded as incomplete scenarios, not as evidence of a product failure.
+
+Follow-up also preserves typing begun while recognition is pending when the user later adopts its
+correction, and lets an explicitly confirmed draft discard update the editor after undo/delete.
+An actual-dialog test now checks untouched coordinate/style binary64 values after Save, using raw
+JSON fixtures and exact bit comparisons. Latest Linux shared automation tests were rerun after the
+selection change: **548 passed**, zero failures. Windows follow-up outcomes remain to be recorded.

@@ -12,6 +12,15 @@ results at this checkpoint. See [Windows progress](../Windows/Docs/Progress.md) 
 metadata only; no release/tag/merge is authorized and neither Mac PR #9 nor the published Beta 1
 assets are changed. No coverage acceptance statuses are promoted based on unrun Windows tests.
 
+Actual Windows run [53283739748](https://github.com/airanluo-dot/Axiom/actions/runs/53283739748)
+at `a163818` passed 99 studio requests, 88 recognition checks, the DraftCoordinator executable and
+24 Win32 transport/atomic-file cases. WinUI compilation failed with C1020 because Engine.cpp's
+conditional include crossed the MSVC PCH boundary; the follow-up disables PCH only for that file.
+Window/DirectWrite/MSI checks were not executed. The unchanged Build 85 UI replay exposed real
+selection/recognition/ink failures, with some new-driver file-dialog scenarios incomplete and labelled
+as such. Exact native results and the incomplete-stage record are linked from Windows progress.
+Latest shared automation rerun: 548 tests, zero failures. No release or Mac operation was performed.
+
 
 ## Windows 11 x64 · Build 85 已发布
 

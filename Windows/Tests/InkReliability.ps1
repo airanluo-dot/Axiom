@@ -24,6 +24,7 @@ function Draw-Fraction {
     Wait-For {(Find-Control 'MathGraph').Current.Name -match '3 笔'} 'The UI did not receive three real pointer strokes'
 }
 Scenario 'DispatchOriginal' {
+    $expectedRows=(Get-Content "$Folder\Examples\Exact.axiom" -Raw -Encoding UTF8|ConvertFrom-Json).blocks.Count+1
     Open-App '--example Exact'
     Draw-Fraction
     $before="$Destination\BeforeRecognition.png"
@@ -33,6 +34,7 @@ Scenario 'DispatchOriginal' {
     $script:suspended=[InkInput]::Pause([int]$processes[0].ProcessId)
     Click (Find-Control 'RecognizeFormula')
     Keys '^2'
+    Edit-Value 'MathInput' '7+8'
     Capture-Element (Find-Control 'MathGraph') "$Destination\WhileRecognitionPending.png"
     [InkInput]::Resume($script:suspended)
     Wait-For {Find-Control 'RecognitionCorrection' -Optional} 'Recognition did not reach the real review dialog' 150
@@ -44,8 +46,11 @@ Scenario 'DispatchOriginal' {
     Record 'Review uses captured handwriting after switching to 2D' ($coverage[0]-gt .82 -and $coverage[1]-gt .82) @{coverage=$coverage;before=$before;review=$after}
     Save-WindowImage $script:app.MainWindowHandle 'DelayedRecognitionReview'
     (Find-Control 'RecognitionCorrection').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('2/4')
+    $adoptions=Operation-Count 'adopt'
     Click (Find-Control '添加到工作表' -Name)
-    Wait-For {(Find-Control 'MathReadout').Current.Name -eq '1/2'} 'The actual corrected result is not 1/2'
+    Wait-For {(Operation-Count 'adopt')-gt $adoptions} 'The reviewed correction was not adopted'
+    Wait-For {Select-String $env:AXIOM_DESKTOP_LOG -Pattern " $($script:app.Id) Presented $expectedRows rows," -Quiet} 'The adopted row did not reach the real UI'
+    Record 'Adopting recognition preserves input typed while recognition was pending' ((Text-Value 'MathInput')-ceq '7+8') (Text-Value 'MathInput')
     $document="$Destination\CorrectedInk.axiom"
     Keys '^s'
     Save-Dialog $document
@@ -53,12 +58,20 @@ Scenario 'DispatchOriginal' {
     $saved=Get-Content $document -Raw -Encoding UTF8|ConvertFrom-Json
     $block=@($saved.blocks|Where-Object {$_.source -ceq '2/4'})
     if($block.Count-ne 1){throw 'The correction did not create exactly one expression'}
+    Record 'Saving retains both the newer editor draft and the recognized row' (@($saved.blocks|Where-Object {$_.source -ceq '7+8'}).Count-eq 1 -and $block.Count-eq 1) @{
+        sources=@($saved.blocks|ForEach-Object {$_.source});editor=Text-Value 'MathInput'}
     $receipt=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($block[0].asset.data))|ConvertFrom-Json
     Record 'Saved correction retains original strokes and review receipt' ($receipt.reviewedSource -ceq '2/4' -and $receipt.sourceResult.sourceDrawing.strokes.Count-eq 3) $receipt
     $hash=(Get-FileHash $document).Hash
     Close-App
     Open-App ('"'+$document+'"')
-    Wait-For {(Find-Control 'MathReadout').Current.Name -eq '1/2'} 'The reopened corrected result is not 1/2'
+    Record 'Reopen retains the independent editor draft that was later saved' ((Text-Value 'MathInput')-ceq '7+8' -and (Find-Control 'MathReadout').Current.Name-eq '15') @{
+        editor=Text-Value 'MathInput';value=(Find-Control 'MathReadout').Current.Name}
+    Keys '^f'
+    Wait-For {Find-NamedMatch '^公式、数据或名称$' -Edit -Optional} 'The worksheet search did not open'
+    (Find-NamedMatch '^公式、数据或名称$' -Edit).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('2/4')
+    Click (Find-Control '确定' -Name)
+    Wait-For {(Find-Control 'MathReadout').Current.Name -eq '1/2' -and (Text-Value 'MathInput')-ceq '2/4'} 'The reopened corrected result is not 1/2'
     Record 'Reopen retains exact 1/2 and byte-identical evidence file' ((Text-Value 'MathInput')-ceq '2/4' -and (Get-FileHash $document).Hash-eq $hash) @{sha256=$hash;value=(Find-Control 'MathReadout').Current.Name}
     Close-App
 }

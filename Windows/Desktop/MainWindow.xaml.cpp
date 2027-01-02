@@ -231,6 +231,7 @@ void MainWindow::request(Json intent,bool replaceEditor,std::function<void(Json 
                 self->last=reply;
                 if(reply->contains("document")) self->recoveryDocument=(*reply)["document"];
                 if(op!="new" && op!="open" && op!="example" && op!="restore" &&
+                   !(replaceEditor && self->editSerial==serial) &&
                    self->drafting && !self->editing.empty() && self->selected().empty()) {
                     self->editing.clear(); ++self->editorEpoch; self->draftCommits.cancel();
                     self->initialSource.clear();

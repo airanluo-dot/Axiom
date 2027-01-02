@@ -88,22 +88,50 @@ function Wait-For([scriptblock]$Predicate,[string]$Message,[int]$Seconds=30) {
     do {if (& $Predicate) {return};Start-Sleep -Milliseconds 125} while((Get-Date)-lt $end)
     throw $Message
 }
-function Find-Control([string]$Value,[switch]$Name,[switch]$Optional) {
+function Trace-UI([string]$Action,$Details) {
+    [ordered]@{time=[DateTime]::UtcNow.ToString('o');action=$Action;details=$Details}|ConvertTo-Json -Compress -Depth 7|
+        Add-Content (Join-Path $Destination 'ui-actions.jsonl') -Encoding UTF8
+}
+function Find-Control([string]$Value,[switch]$Name,[switch]$Optional,[System.Windows.Automation.AutomationElement]$Within=$null) {
     $property=if($Name){[System.Windows.Automation.AutomationElement]::NameProperty}else{[System.Windows.Automation.AutomationElement]::AutomationIdProperty}
     $match=[System.Windows.Automation.AndCondition]::new(
         [System.Windows.Automation.PropertyCondition]::new($property,$Value),
         [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id))
-    $element=[System.Windows.Automation.AutomationElement]::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$match)
-    if (!$element -and !$Optional) {throw "Control not found: $Value"}
-    return $element
+    # Native dialogs reuse IDs: the Save button and a shell file-list item both
+    # have ID 1; the filename edit and address toolbar both have ID 1001. The
+    # first CI run exposed both collisions, so resolve the actual control role.
+    if(!$Name -and $Value-in @('1','2','6','7','1001')) {
+        $type=if($Value-eq '1001'){[System.Windows.Automation.ControlType]::Edit}else{[System.Windows.Automation.ControlType]::Button}
+        $match=[System.Windows.Automation.AndCondition]::new($match,
+            [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$type))
+    }
+    $root=if($Within){$Within}else{[System.Windows.Automation.AutomationElement]::RootElement}
+    foreach($element in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$match)) {
+        try {if(!$element.Current.IsOffscreen -and !$element.Current.BoundingRectangle.IsEmpty){return $element}}catch{}
+    }
+    if (!$Optional) {throw "Visible control not found: $Value"}
 }
-function Click($Element) {
+function Click($Element,[switch]$Right) {
     if (!$Element.Current.IsEnabled -or $Element.Current.IsOffscreen) {throw "Unavailable control: $($Element.Current.Name)"}
-    $rectangle=$Element.Current.BoundingRectangle
-    [void][InkInput]::SetCursorPos([int]($rectangle.Left+$rectangle.Width/2),[int]($rectangle.Top+$rectangle.Height/2))
-    [InkInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
-    [InkInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
-    Start-Sleep -Milliseconds 150
+    $position=@{key='';stable=0;x=0;y=0}
+    Wait-For {
+        try {
+            $point=$Element.GetClickablePoint()
+            $key=([int]$point.X).ToString()+','+([int]$point.Y).ToString()
+            if($key-eq $position.key){$position.stable++}else{$position.key=$key;$position.stable=0}
+            $position.x=[int]$point.X;$position.y=[int]$point.Y
+            $position.stable-ge 2
+        }catch{$false}
+    } "Control did not settle at a clickable point: $($Element.Current.Name)" 5
+    $current=$Element.Current
+    Trace-UI $(if($Right){'right click'}else{'click'}) @{name=$current.Name;id=$current.AutomationId;class=$current.ClassName;
+        type=$current.ControlType.ProgrammaticName;bounds=$current.BoundingRectangle.ToString();point=$position.key}
+    if(![InkInput]::SetCursorPos($position.x,$position.y)){throw 'Cannot place the pointer on the observed control'}
+    Start-Sleep -Milliseconds 60
+    [InkInput]::mouse_event($(if($Right){8}else{2}),0,0,0,[UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 60
+    [InkInput]::mouse_event($(if($Right){16}else{4}),0,0,0,[UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 200
 }
 function Keys([string]$Keys) {
     [void][AxiomScreen]::SetForegroundWindow($script:app.MainWindowHandle)
@@ -163,10 +191,31 @@ function Close-App {
     [void]$script:app.CloseMainWindow()
     if(!$script:app.WaitForExit(12000) -or $script:app.ExitCode){throw 'Window did not close cleanly'}
 }
+function Find-SaveDialog {
+    $condition=[System.Windows.Automation.AndCondition]::new(
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$script:app.Id),
+        [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ClassNameProperty,'#32770'))
+    foreach($window in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,$condition)) {
+        if(!$window.Current.IsOffscreen -and $window.Current.IsEnabled -and (Find-Control 'FileNameControlHost' -Within $window -Optional)){return $window}
+    }
+}
 function Save-Dialog([string]$Path) {
-    Wait-For {Find-Control '1001' -Optional} 'File dialog did not open'
-    (Find-Control '1001').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($Path)
-    Click (Find-Control '1')
+    Wait-For {Find-SaveDialog} 'The native save dialog did not become ready'
+    $dialog=Find-SaveDialog
+    $filename=Find-Control '1001' -Within $dialog
+    Click $filename
+    $filename.SetFocus()
+    # Real keyboard paste sends the filename edit notifications to the shell.
+    # Read back the full path before leaving the edit and again before Save.
+    [System.Windows.Forms.Clipboard]::SetText($Path)
+    [System.Windows.Forms.SendKeys]::SendWait('^a')
+    [System.Windows.Forms.SendKeys]::SendWait('^v')
+    $value=$filename.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
+    Wait-For {$value.Current.Value-ceq $Path} 'The save dialog rejected the requested full filename'
+    [System.Windows.Forms.SendKeys]::SendWait('{TAB}')
+    Wait-For {$value.Current.Value-ceq $Path} 'The save dialog changed the filename when leaving the field'
+    Trace-UI 'confirmed save filename' @{requested=$Path;observed=$value.Current.Value;dialog=$dialog.Current.Name}
+    Click (Find-Control '1' -Within $dialog)
 }
 function Capture-Element($Element,[string]$Path) {
     [void][AxiomScreen]::DwmFlush()

@@ -317,12 +317,17 @@ fire_and_forget MainWindow::review(Json observation,InkReview snapshot) {
         if (value.empty() || (partial && corrected.Text()==raw)) {
             error(L"请先核对并校正不完整的识别结果。");co_return;
         }
+        // Recognition can finish long after the user has begun another input.
+        // Confirmation applies to this captured original, not to discarding a
+        // newer editor draft or an Apply that still awaits its acknowledgement.
+        bool keepEditor=drafting || draftCommits.pending();
         request({{"op","adopt"},{"recognitionID",text(observation,"recognitionID")},{"kind",kind},
-                 {"source",value},{"reviewed",true}},true,[this,kind,ticket=snapshot.ticket](Json const&){
+                 {"source",value},{"reviewed",true}},!keepEditor,[this,kind,keepEditor,ticket=snapshot.ticket](Json const&){
             if(!inkSession.current(ticket)) return;
             if(ticket.image.empty() && inkSession.unchanged(ticket)) inkDirty=false;
             show(kind=="plot3D"?Page::Space:kind=="plot2D"?Page::Plane:Page::Calculate);
-            status(L"已保留原始识别结果。可在工具菜单查看。");
+            status(keepEditor?L"已添加识别结果并保留当前输入草稿。原始识别结果可在工具菜单查看。":
+                L"已保留原始识别结果。可在工具菜单查看。");
         });
     } catch(hresult_error const& e){if(active && inkSession.current(snapshot.ticket))error(std::wstring(e.message()));}
       catch(std::exception const& e){if(active && inkSession.current(snapshot.ticket))error(std::wstring(to_hstring(e.what())));}

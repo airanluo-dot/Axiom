@@ -27,6 +27,9 @@ function Apply-Current {
     Click (Find-Control 'ApplyFormula')
     Wait-For {(Operation-Count 'update')-gt $old} 'The actual table update was not acknowledged'
 }
+function Binary64-Hex($Value) {
+    [BitConverter]::DoubleToInt64Bits([double]$Value).ToString('X16')
+}
 Scenario 'TableDraftActions' {
     $csv="$Destination\DraftTable.csv"
     [IO.File]::WriteAllText($csv,"sample`n1`n2`n3`n",[Text.UTF8Encoding]::new($false))
@@ -147,9 +150,7 @@ function Selection-Fixture([string]$Path,[bool]$Plot) {
 }
 function Style-Other([string]$Title,[string]$ExpectedEditor) {
     $row=Find-NamedMatch ('^'+[regex]::Escape($Title)+'(?:\s|$)')
-    $r=$row.Current.BoundingRectangle
-    [void][InkInput]::SetCursorPos([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2))
-    [InkInput]::mouse_event(8,0,0,0,[UIntPtr]::Zero);[InkInput]::mouse_event(16,0,0,0,[UIntPtr]::Zero)
+    Click $row -Right
     Wait-For {Find-Control '颜色和线宽…' -Name -Optional} 'The other row context menu did not appear'
     Click (Find-Control '颜色和线宽…' -Name)
     Field '线宽' '3'
@@ -239,6 +240,66 @@ Scenario 'RapidSelectionOrder' {
     try {Wait-For {(Operation-Count 'select')-ge ($selections+2) -and (Text-Value 'MathInput')-ceq 'y=3'} 'Latest B selection did not survive the pending A reply' 5;$settled=$true}catch{}
     Record 'Fast A then B selection remains B after both delayed replies' $settled @{
         editor=Text-Value 'MathInput';acknowledgedSelections=(Operation-Count 'select')-$selections}
+    Close-App
+}
+Scenario 'UntouchedPrecisionDialogs' {
+    $document="$Destination\UntouchedPrecision.axiom"
+    # These numbers must reach the engine as raw JSON. Do not construct this
+    # fixture through ConvertTo-Json: Windows PowerShell's serializer can itself
+    # shorten a double and hide the loss that this UI regression must detect.
+    $fixture=@'
+{
+  "schemaVersion":1,
+  "id":"460EE658-789D-4D94-BF75-CE532B57383D",
+  "revision":"93B3A3B2-D77D-4B03-9D2D-2B0B90E018B1",
+  "title":"Dialog precision regression",
+  "mode":"learning",
+  "variables":{},
+  "settings":{"angleMode":"radians","precision":15,"showGrid":true,
+    "xMin":1.0000000000000002,"xMax":10,"yMin":1.0000000000000004,"yMax":10,"zMin":-10,"zMax":10},
+  "blocks":[{"id":"743C1CB7-7493-4B41-9D52-1523B3765112","kind":"plot2D","title":"Precision row",
+    "source":"y=x","enabled":true,
+    "style":{"color":"#0072C5","lineWidth":1.0000000000000002,"opacity":0.9999999999999998}}]
+}
+'@
+    [IO.File]::WriteAllText($document,$fixture,[Text.UTF8Encoding]::new($false))
+    $before=Read-Document $document
+    $expected=[ordered]@{xMin='3FF0000000000001';yMin='3FF0000000000002';lineWidth='3FF0000000000001';opacity='3FEFFFFFFFFFFFFE'}
+    if((Binary64-Hex $before.settings.xMin)-cne $expected.xMin -or
+       (Binary64-Hex $before.settings.yMin)-cne $expected.yMin -or
+       (Binary64-Hex $before.blocks[0].style.lineWidth)-cne $expected.lineWidth -or
+       (Binary64-Hex $before.blocks[0].style.opacity)-cne $expected.opacity) {
+        throw 'The raw fixture did not preserve its intended binary64 values before UI interaction'
+    }
+    Open-App ('"'+$document+'"')
+    Menu '视图' '坐标范围…'
+    Wait-For {Find-NamedMatch '^x 最小值$' -Edit -Optional} 'Coordinate range dialog did not open'
+    $shownX=(Find-NamedMatch '^x 最小值$' -Edit).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+    $shownY=(Find-NamedMatch '^y 最小值$' -Edit).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+    $settings=Operation-Count 'settings'
+    # Deliberately do not set either textbox, including setting its old value.
+    Click (Find-Control '确定' -Name)
+    Wait-For {(Operation-Count 'settings')-gt $settings} 'Unchanged coordinate confirmation did not complete'
+    Save-Document $document
+    $saved=Read-Document $document
+    $xBits=Binary64-Hex $saved.settings.xMin;$yBits=Binary64-Hex $saved.settings.yMin
+    Record 'Unchanged coordinate dialog preserves both distinct binary64 minima' ($xBits-ceq $expected.xMin -and $yBits-ceq $expected.yMin -and $xBits-cne $yBits) @{
+        displayedX=$shownX;displayedY=$shownY;xMinBits=$xBits;yMinBits=$yBits;expected=$expected;path=$document}
+    $row=Find-NamedMatch '^Precision row(?:\s|$)'
+    Click $row -Right
+    Wait-For {Find-Control '颜色和线宽…' -Name -Optional} 'Precision row style menu did not open'
+    Click (Find-Control '颜色和线宽…' -Name)
+    Wait-For {Find-NamedMatch '^线宽$' -Edit -Optional} 'The existing style dialog did not open'
+    $shownWidth=(Find-NamedMatch '^线宽$' -Edit).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+    $shownOpacity=(Find-NamedMatch '^不透明度' -Edit).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+    $styles=Operation-Count 'style'
+    Click (Find-Control '确定' -Name)
+    Wait-For {(Operation-Count 'style')-gt $styles} 'Unchanged style confirmation did not complete'
+    Save-Document $document
+    $saved=Read-Document $document
+    $widthBits=Binary64-Hex $saved.blocks[0].style.lineWidth;$opacityBits=Binary64-Hex $saved.blocks[0].style.opacity
+    Record 'Unchanged style dialog preserves line width and opacity binary64 values' ($widthBits-ceq $expected.lineWidth -and $opacityBits-ceq $expected.opacity) @{
+        displayedWidth=$shownWidth;displayedOpacity=$shownOpacity;lineWidthBits=$widthBits;opacityBits=$opacityBits;expected=$expected;path=$document}
     Close-App
 }
 if($Baseline) {

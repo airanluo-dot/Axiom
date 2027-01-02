@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "a163818d780946093c75876ecc75fc6bf97ebda2",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53283739748",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/53283739748/job/165012161587",
+  "artifactID": 18460961996,
+  "artifactSHA256": "815bc18477c3d36df17e00fe52fca8c2a945067960251a7bee1ebcc157c35e87",
+  "passed": {
+    "nativeCases": 24,
+    "nativeBeforeReproductions": 3,
+    "nativeFixedChecks": 21,
+    "draftCoordinator": true,
+    "studio": true,
+    "studioRequests": 99,
+    "recognition": 88
+  },
+  "failed": [
+    {
+      "stage": "WinUI compilation",
+      "diagnostic": "Engine.cpp(11,1): error C1020: unexpected #endif",
+      "cause": "Conditional compilation crossed the MSVC precompiled-header resume boundary. Native headless compilation did not use that PCH."
+    }
+  ],
+  "notExecuted": [
+    "fixed WinUI operation-order tests",
+    "DirectWrite presentation tests",
+    "MSI installation/uninstallation",
+    "downstream Mac and Windows 11 Arm checks"
+  ],
+  "baseline": {
+    "binary": "unchanged published Build 85, administrative extraction only",
+    "observed": [
+      "Delayed selection of B writes y=7 into A",
+      "Quick A then B selection finishes on A",
+      "Review original after switching to 2D differs from dispatched handwriting",
+      "Clear then selected-image text OCR does not produce review",
+      "Document switch omits unsaved ink choice and retains old strokes"
+    ],
+    "incomplete": [
+      "New-file dialog and some row context interactions in the added automation driver need correction; those interrupted scenarios are not product reproduction evidence."
+    ]
+  }
+}

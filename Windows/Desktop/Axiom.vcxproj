@@ -96,7 +96,9 @@
     <ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
     <ClCompile Include="App.xaml.cpp"><DependentUpon>App.xaml</DependentUpon></ClCompile>
     <ClCompile Include="MainWindow.xaml.cpp"><DependentUpon>MainWindow.xaml</DependentUpon></ClCompile>
-    <ClCompile Include="Engine.cpp" />
+    <!-- Engine.cpp also builds as the standalone transport harness. Its include
+         prefix is conditional; /Yu would skip that prefix and orphan #endif. -->
+    <ClCompile Include="Engine.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="Drawing.cpp" />
     <ClCompile Include="Formula.cpp" />
     <ClCompile Include="Ink.cpp" />

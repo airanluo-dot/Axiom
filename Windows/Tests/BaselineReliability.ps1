@@ -16,7 +16,10 @@ $apps=@(Get-ChildItem $extract -Recurse -File -Filter 'Axiom.exe' | Where-Object
     $_.Name-ceq 'Axiom.exe' -and (Test-Path (Join-Path $_.DirectoryName 'Microsoft.UI.Xaml.dll'))
 })
 if($apps.Count-ne 1){throw 'Baseline WinUI desktop was not found uniquely'}
-@{sourceCommit='10c6e06f08e0a13b44e702c32a72dfeb7b549093';sha256=$expected;mode='unchanged released Build 85; expected failures recorded separately'} |
+@{sourceCommit='10c6e06f08e0a13b44e702c32a72dfeb7b549093';sha256=$expected;
+    evidenceCommit=(git rev-parse HEAD);sourceRun=$env:GITHUB_RUN_ID;
+    sourceRunURL="https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID";
+    mode='unchanged released Build 85; expected failures recorded separately; identical driver evidence may be reused'} |
     ConvertTo-Json | Set-Content "$destination\Identity.json" -Encoding UTF8
 try {
     foreach($test in @('DraftReliability','InkReliability')) {
