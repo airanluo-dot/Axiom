@@ -1,0 +1,367 @@
+{
+  "scope": "Bounded supplementary replay of the immutable Build 84 review using the exact, already-tested Build 85 MSI",
+  "status": "completed; all three cases passed; historical underlying cause unresolved",
+  "runID": 53276883681,
+  "jobID": 164990307428,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53276883681",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53276883681/job/164990307428",
+  "diagnosticCommit": "608453228d65d3f50386dec160f6f83567a9bfc9",
+  "artifact": {
+    "artifactID": 18457402142,
+    "artifactName": "Axiom-Windows-Review-Diagnostic-53276883681",
+    "artifactURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53276883681/artifacts/18457402142",
+    "bytes": 197321,
+    "sha256": "b3422d6f8684aa73129d9dc45e8b19905e58212e1ddf4734c747c4f57cd58a41"
+  },
+  "originalReview": {
+    "commit": "a00e5bd0ab1fe519a715456177d13bf3c46e41b1",
+    "fileBlob": "2c239d810af346aca0ccc6b43eeb7ff6e83f1b94",
+    "fileSHA256": "672fc65aa572cb3e95797aaaf10909df0c9bc957a67f019418eff807277746b6",
+    "astVerifiedAfterDownload": true,
+    "functionSHA256": "f438a3c61e3b54097ffb0b4341049fe2386df1babe9fedf7fbca798d6b9a4221",
+    "penSamplesSHA256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf",
+    "originalRequests": 8,
+    "sessionTimeoutSeconds": 200
+  },
+  "candidate": {
+    "commit": "10c6e06f08e0a13b44e702c32a72dfeb7b549093",
+    "tree": "6fbb1cb2efbc8173f79afe0e4de8898d651a2825",
+    "msiSHA256": "768ef21278a80015aa8ae0ad68ecbdea12eb70043b9cb55df68096da7694a140",
+    "msiBytes": 801030144,
+    "installedHelperSHA256": "0d2ba3ef3ee6c09855145ef2e12fbcb09c10a311da1b547007ab4b96d6ae7df5",
+    "verifiedFiles": 426,
+    "rebuilt": false
+  },
+  "installation": {
+    "installed": true,
+    "uninstalled": true,
+    "operations": [
+      {
+        "operation": "/i",
+        "name": "msi-install",
+        "exitCode": 0,
+        "elapsedMilliseconds": 14062.245
+      },
+      {
+        "operation": "/x",
+        "name": "msi-uninstall",
+        "exitCode": 0,
+        "elapsedMilliseconds": 3558.829
+      }
+    ],
+    "remaining": []
+  },
+  "environment": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.10",
+    "runner": "GitHub Actions 1000008362",
+    "runnerImage": "win25-vs2026",
+    "runnerImageVersion": "20261213.340.1"
+  },
+  "cases": [
+    {
+      "name": "legacy-1",
+      "requestCount": 8,
+      "validNDJSONResponses": 8,
+      "expectedRejections": 3,
+      "exitCode": 0,
+      "watchdogFired": false,
+      "stderrBytes": 0,
+      "totalMilliseconds": 6925.255,
+      "recognizeMilliseconds": 6751.209,
+      "maxWriteAndFlushMillisecondsIncludingLogging": 2.667000000000371,
+      "timings": {
+        "preprocessingMilliseconds": 541.2441,
+        "modelLoadMilliseconds": 1956.1404,
+        "encoderMilliseconds": 3523.4558,
+        "elapsedMilliseconds": 6177.014
+      },
+      "decoderMilliseconds": 155.7635,
+      "metricSamples": 8,
+      "livePipeSamples": 7,
+      "maxLivePipeBytes": 0,
+      "sampledPeakWorkingSetBytes": 1444507648,
+      "sampledPeakPrivateBytes": 2001022976,
+      "minHostAvailablePhysicalBytes": 12164096000,
+      "finalCpuMilliseconds": 15468.75,
+      "metricsErrors": [],
+      "requestsSHA256": "2a6c5560abb1bcdf4ed0cd0233da13a088a5da545d5af39a741ad55c57d091fb",
+      "responsesSHA256": "51b557aea4cf1349cf5f0afb26336c457c50ede7681e2243f57565e2d6581d4b",
+      "documentSHA256": "2cb01e0cf824b190b5197e5b6a8f7c8bfb4ec4ac3d09542b2ce75d3fc5f60bf0",
+      "originalDrawingAndReceiptMatch": true,
+      "confirmedAndReopenedExactValue": "1/2",
+      "commands": [
+        {
+          "index": 1,
+          "op": "recognize",
+          "elapsedMilliseconds": 6751.209,
+          "responseBytes": 8106
+        },
+        {
+          "index": 2,
+          "op": "adopt",
+          "elapsedMilliseconds": 2.802,
+          "responseBytes": 131
+        },
+        {
+          "index": 3,
+          "op": "adopt",
+          "elapsedMilliseconds": 2.939,
+          "responseBytes": 127
+        },
+        {
+          "index": 4,
+          "op": "state",
+          "elapsedMilliseconds": 5.991,
+          "responseBytes": 736
+        },
+        {
+          "index": 5,
+          "op": "adopt",
+          "elapsedMilliseconds": 8.702,
+          "responseBytes": 1246
+        },
+        {
+          "index": 6,
+          "op": "adopt",
+          "elapsedMilliseconds": 3.798,
+          "responseBytes": 127
+        },
+        {
+          "index": 7,
+          "op": "save",
+          "elapsedMilliseconds": 14.139,
+          "responseBytes": 1334
+        },
+        {
+          "index": 8,
+          "op": "open",
+          "elapsedMilliseconds": 11.219,
+          "responseBytes": 1335
+        }
+      ],
+      "sessionTimeoutSeconds": 200,
+      "environment": "inherited unchanged",
+      "stderrMode": "unconsumed PIPE throughout the original eight requests",
+      "passed": true
+    },
+    {
+      "name": "legacy-2",
+      "requestCount": 8,
+      "validNDJSONResponses": 8,
+      "expectedRejections": 3,
+      "exitCode": 0,
+      "watchdogFired": false,
+      "stderrBytes": 0,
+      "totalMilliseconds": 5961.016,
+      "recognizeMilliseconds": 5819.1,
+      "maxWriteAndFlushMillisecondsIncludingLogging": 2.483999999999469,
+      "timings": {
+        "preprocessingMilliseconds": 36.9089,
+        "modelLoadMilliseconds": 2082.3499,
+        "encoderMilliseconds": 3501.8496,
+        "elapsedMilliseconds": 5780.1251
+      },
+      "decoderMilliseconds": 158.618,
+      "metricSamples": 7,
+      "livePipeSamples": 6,
+      "maxLivePipeBytes": 0,
+      "sampledPeakWorkingSetBytes": 1443389440,
+      "sampledPeakPrivateBytes": 2000674816,
+      "minHostAvailablePhysicalBytes": 12339789824,
+      "finalCpuMilliseconds": 15578.125,
+      "metricsErrors": [],
+      "requestsSHA256": "0d898759c07b716a54f1deca68c11c498c65c633dc95fcc4e8ac941252334085",
+      "responsesSHA256": "f5e907bd1b2ebce8308eefbf8ba7d2cbef1cf7534e3de7379290cd10a0685689",
+      "documentSHA256": "c5272730e9d17151d7028632162caaf8988806e221f21dbe6ffbd0c86793e4df",
+      "originalDrawingAndReceiptMatch": true,
+      "confirmedAndReopenedExactValue": "1/2",
+      "commands": [
+        {
+          "index": 1,
+          "op": "recognize",
+          "elapsedMilliseconds": 5819.1,
+          "responseBytes": 8094
+        },
+        {
+          "index": 2,
+          "op": "adopt",
+          "elapsedMilliseconds": 2.722,
+          "responseBytes": 131
+        },
+        {
+          "index": 3,
+          "op": "adopt",
+          "elapsedMilliseconds": 2.91,
+          "responseBytes": 127
+        },
+        {
+          "index": 4,
+          "op": "state",
+          "elapsedMilliseconds": 6.017,
+          "responseBytes": 736
+        },
+        {
+          "index": 5,
+          "op": "adopt",
+          "elapsedMilliseconds": 8.245,
+          "responseBytes": 1246
+        },
+        {
+          "index": 6,
+          "op": "adopt",
+          "elapsedMilliseconds": 3.755,
+          "responseBytes": 127
+        },
+        {
+          "index": 7,
+          "op": "save",
+          "elapsedMilliseconds": 14.793,
+          "responseBytes": 1334
+        },
+        {
+          "index": 8,
+          "op": "open",
+          "elapsedMilliseconds": 10.736,
+          "responseBytes": 1335
+        }
+      ],
+      "sessionTimeoutSeconds": 200,
+      "environment": "inherited unchanged",
+      "stderrMode": "unconsumed PIPE throughout the original eight requests",
+      "passed": true
+    },
+    {
+      "name": "current",
+      "requestCount": 9,
+      "validNDJSONResponses": 9,
+      "expectedRejections": 3,
+      "exitCode": 0,
+      "watchdogFired": false,
+      "stderrBytes": 0,
+      "totalMilliseconds": 5856.397,
+      "recognizeMilliseconds": 5692.152,
+      "maxWriteAndFlushMillisecondsIncludingLogging": 3.043999999999869,
+      "timings": {
+        "preprocessingMilliseconds": 35.3036,
+        "modelLoadMilliseconds": 1955.9513,
+        "encoderMilliseconds": 3508.7397,
+        "elapsedMilliseconds": 5656.6317
+      },
+      "decoderMilliseconds": 156.304,
+      "metricSamples": 7,
+      "livePipeSamples": null,
+      "maxLivePipeBytes": null,
+      "sampledPeakWorkingSetBytes": 1442848768,
+      "sampledPeakPrivateBytes": 2000216064,
+      "minHostAvailablePhysicalBytes": 12495667200,
+      "finalCpuMilliseconds": 15328.125,
+      "metricsErrors": [],
+      "requestsSHA256": "8247a3f5a7de647df8c572306e17aaacc56c7581399a43182f9ff4ba6952484d",
+      "responsesSHA256": "a555c71ccf0e92e2e7c9bbbd18d7e55f831421733030ac7d44a604c8bcd28622",
+      "documentSHA256": "6092dc44c4b02afca11cfedd6e92db448144b3668ec95f9626df07577b5d0873",
+      "originalDrawingAndReceiptMatch": true,
+      "confirmedAndReopenedExactValue": "1/2",
+      "commands": [
+        {
+          "index": 1,
+          "op": "recognize",
+          "elapsedMilliseconds": 5692.152,
+          "responseBytes": 8098
+        },
+        {
+          "index": 2,
+          "op": "adopt",
+          "elapsedMilliseconds": 3.574,
+          "responseBytes": 131
+        },
+        {
+          "index": 3,
+          "op": "adopt",
+          "elapsedMilliseconds": 3.405,
+          "responseBytes": 127
+        },
+        {
+          "index": 4,
+          "op": "state",
+          "elapsedMilliseconds": 6.459,
+          "responseBytes": 736
+        },
+        {
+          "index": 5,
+          "op": "adopt",
+          "elapsedMilliseconds": 9.144,
+          "responseBytes": 1246
+        },
+        {
+          "index": 6,
+          "op": "adopt",
+          "elapsedMilliseconds": 4.067,
+          "responseBytes": 127
+        },
+        {
+          "index": 7,
+          "op": "save",
+          "elapsedMilliseconds": 18.011,
+          "responseBytes": 1334
+        },
+        {
+          "index": 8,
+          "op": "open",
+          "elapsedMilliseconds": 11.954,
+          "responseBytes": 1335
+        },
+        {
+          "index": 9,
+          "op": "tool",
+          "elapsedMilliseconds": 8.735,
+          "responseBytes": 110
+        }
+      ],
+      "sessionTimeoutSeconds": 200,
+      "environment": "installed-minimal-path",
+      "stderrMode": "file",
+      "passed": true
+    }
+  ],
+  "evidencePaths": {
+    "diagnostic": "Diagnostic.json",
+    "immutableReview": "Original-review.py",
+    "immutablePenSamples": "Original-pen-samples.json",
+    "legacy1": [
+      "legacy-1/trace.json",
+      "legacy-1/metrics.ndjson",
+      "legacy-1/stdin.ndjson",
+      "legacy-1/stdout.ndjson",
+      "legacy-1/stderr-after-session.log",
+      "legacy-1/Interop/InkEdited.axiom"
+    ],
+    "legacy2": [
+      "legacy-2/trace.json",
+      "legacy-2/metrics.ndjson",
+      "legacy-2/stdin.ndjson",
+      "legacy-2/stdout.ndjson",
+      "legacy-2/stderr-after-session.log",
+      "legacy-2/Interop/InkEdited.axiom"
+    ],
+    "current": [
+      "current/vision/review/trace.json",
+      "current/vision/review/metrics.ndjson",
+      "current/vision/review/stdin.ndjson",
+      "current/vision/review/stdout.ndjson",
+      "current/vision/review/stderr.log",
+      "current/Interop/InkEdited.axiom"
+    ]
+  },
+  "conclusionsAndLimits": [
+    "The original eight-command review and original 200-second guard passed twice with inherited PATH and stderr unconsumed for the entire session. The independent current minimal-PATH/file-stderr control also passed.",
+    "All 13 live legacy pipe samples showed zero available and zero consumed bytes; all three stderr logs were empty. This run does not support a claim that stderr backpressure caused the historical Build 84 failure.",
+    "All three model loads completed in about two seconds. The roughly 32-second model load seen in the earlier Build 85 control did not recur, and its underlying reason remains unknown.",
+    "The historical Build 84 failure had no saved request, raw response, stderr, exit code, watchdog event or process metrics. Its roughly 200-second log gap is compatible with its guard, but JSONDecodeError at character zero alone cannot identify the bytes or blocking stage.",
+    "The replay uses verified Build 85 binaries and a fresh hosted native Windows Server 2025 x64 runner, with passive stream logging. It is not the lost Build 84 process, nor the user's Razer Windows 11 hardware.",
+    "CPU time is cumulative across process threads. Memory maxima are sampled, not a promise to capture every instantaneous peak. No antivirus/security policy was changed and no memory dump was collected.",
+    "The main x64 and Mac workflows were not rerun; this supplemental experiment does not add new window screenshots or physical-device acceptance."
+  ],
+  "passed": true
+}

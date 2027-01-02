@@ -303,9 +303,74 @@
     "Model time-budget checks do not interrupt an in-progress model initialization or native inference call. The external 200-second session watchdog remains the hard process boundary; this code limitation does not locate the historical hang."
   ],
   "followup": {
-    "status": "prepared, not yet executed",
+    "status": "completed; all three cases passed; historical underlying cause unresolved",
     "workflow": ".github/workflows/windows-review-diagnostic.yml",
     "script": ".github/scripts/diagnose_windows_review.py",
-    "plan": "Reuse the exact verified Build 85 MSI. Replay the immutable Build 84 eight-command review twice in new processes with inherited PATH and stderr unconsumed throughout the session, the same 200-second guard, one-second non-consuming pipe/CPU/memory snapshots, then run the current minimal-PATH file-stderr control. Always preserve reports and uninstall."
+    "plan": "Reuse the exact verified Build 85 MSI. Replay the immutable Build 84 eight-command review twice in new processes with inherited PATH and stderr unconsumed throughout the session, the same 200-second guard, one-second non-consuming pipe/CPU/memory snapshots, then run the current minimal-PATH file-stderr control. Always preserve reports and uninstall.",
+    "previousStatus": "prepared, not yet executed",
+    "runID": 53276883681,
+    "jobID": 164990307428,
+    "diagnosticCommit": "608453228d65d3f50386dec160f6f83567a9bfc9",
+    "artifact": {
+      "artifactID": 18457402142,
+      "artifactName": "Axiom-Windows-Review-Diagnostic-53276883681",
+      "artifactURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53276883681/artifacts/18457402142",
+      "bytes": 197321,
+      "sha256": "b3422d6f8684aa73129d9dc45e8b19905e58212e1ddf4734c747c4f57cd58a41"
+    },
+    "resultFile": "ReviewFollowup.json",
+    "cases": [
+      {
+        "name": "legacy-1",
+        "requestCount": 8,
+        "passed": true,
+        "totalMilliseconds": 6925.255,
+        "recognizeMilliseconds": 6751.209,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "watchdogFired": false,
+        "livePipeSamples": 7,
+        "maxLivePipeBytes": 0,
+        "documentSHA256": "2cb01e0cf824b190b5197e5b6a8f7c8bfb4ec4ac3d09542b2ce75d3fc5f60bf0",
+        "confirmedAndReopenedExactValue": "1/2"
+      },
+      {
+        "name": "legacy-2",
+        "requestCount": 8,
+        "passed": true,
+        "totalMilliseconds": 5961.016,
+        "recognizeMilliseconds": 5819.1,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "watchdogFired": false,
+        "livePipeSamples": 6,
+        "maxLivePipeBytes": 0,
+        "documentSHA256": "c5272730e9d17151d7028632162caaf8988806e221f21dbe6ffbd0c86793e4df",
+        "confirmedAndReopenedExactValue": "1/2"
+      },
+      {
+        "name": "current",
+        "requestCount": 9,
+        "passed": true,
+        "totalMilliseconds": 5856.397,
+        "recognizeMilliseconds": 5692.152,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "watchdogFired": false,
+        "livePipeSamples": null,
+        "maxLivePipeBytes": null,
+        "documentSHA256": "6092dc44c4b02afca11cfedd6e92db448144b3668ec95f9626df07577b5d0873",
+        "confirmedAndReopenedExactValue": "1/2"
+      }
+    ],
+    "conclusionsAndLimits": [
+      "The original eight-command review and original 200-second guard passed twice with inherited PATH and stderr unconsumed for the entire session. The independent current minimal-PATH/file-stderr control also passed.",
+      "All 13 live legacy pipe samples showed zero available and zero consumed bytes; all three stderr logs were empty. This run does not support a claim that stderr backpressure caused the historical Build 84 failure.",
+      "All three model loads completed in about two seconds. The roughly 32-second model load seen in the earlier Build 85 control did not recur, and its underlying reason remains unknown.",
+      "The historical Build 84 failure had no saved request, raw response, stderr, exit code, watchdog event or process metrics. Its roughly 200-second log gap is compatible with its guard, but JSONDecodeError at character zero alone cannot identify the bytes or blocking stage.",
+      "The replay uses verified Build 85 binaries and a fresh hosted native Windows Server 2025 x64 runner, with passive stream logging. It is not the lost Build 84 process, nor the user's Razer Windows 11 hardware.",
+      "CPU time is cumulative across process threads. Memory maxima are sampled, not a promise to capture every instantaneous peak. No antivirus/security policy was changed and no memory dump was collected.",
+      "The main x64 and Mac workflows were not rerun; this supplemental experiment does not add new window screenshots or physical-device acceptance."
+    ]
   }
 }
