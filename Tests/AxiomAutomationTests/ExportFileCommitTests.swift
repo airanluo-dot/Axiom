@@ -28,6 +28,13 @@ final class ExportFileCommitTests: XCTestCase {
         return url
     }
 
+    /// Resolve directory aliases without following a destination symlink: the
+    /// conflict must identify the requested entry, not that link's target.
+    private func canonicalEntryPath(_ url: URL) -> String {
+        url.deletingLastPathComponent().standardizedFileURL.resolvingSymlinksInPath()
+            .appendingPathComponent(url.lastPathComponent, isDirectory: false).path
+    }
+
     func testFileCreatedDuringRealSerializationCannotBeOverwrittenWithoutPermission() throws {
         for explicitFalse in [false, true] {
             let folder = try directory()
@@ -41,11 +48,35 @@ final class ExportFileCommitTests: XCTestCase {
             if explicitFalse { arguments["overwrite"] = .bool(false) }
             XCTAssertThrowsError(try AutomationService(mathModules: [module]).execute(.init(operation: "export", arguments: arguments))) {
                 guard case DocumentError.exists(let path) = $0 else { return XCTFail("Expected an exclusive-write conflict, got \($0)") }
-                XCTAssertEqual(path, destination.path)
+                XCTAssertEqual(self.canonicalEntryPath(URL(fileURLWithPath: path)), self.canonicalEntryPath(destination))
             }
             XCTAssertEqual(try Data(contentsOf: destination), intervening)
             XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: folder.path), [destination.lastPathComponent])
         }
+    }
+
+    func testFileCreatedDuringSerializationThroughParentAliasRetainsItsCanonicalIdentity() throws {
+        let folder = try directory()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let physical = folder.appendingPathComponent("physical", isDirectory: true)
+        let alias = folder.appendingPathComponent("alias", isDirectory: true)
+        try FileManager.default.createDirectory(at: physical, withIntermediateDirectories: false)
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: physical)
+        let destination = alias.appendingPathComponent("课堂 笔记.tex")
+        let intervening = Data("Keep the document created through the parent directory alias.".utf8)
+        let module = CreateDestinationDuringExport(destination: destination, bytes: intervening, symbolicLinkTarget: nil)
+        XCTAssertThrowsError(try AutomationService(mathModules: [module]).execute(.init(operation: "export", arguments: [
+            "document": try .from(WorkspaceDocument()), "format": .string("latex"),
+            "destination": .string(destination.path), "overwrite": .bool(false)
+        ]))) {
+            guard case DocumentError.exists(let path) = $0 else { return XCTFail("Expected an exclusive-write conflict, got \($0)") }
+            XCTAssertEqual(self.canonicalEntryPath(URL(fileURLWithPath: path)), self.canonicalEntryPath(destination))
+        }
+        XCTAssertEqual(try Data(contentsOf: destination), intervening)
+        XCTAssertEqual(try Data(contentsOf: physical.appendingPathComponent(destination.lastPathComponent)), intervening)
+        XCTAssertEqual(try FileManager.default.destinationOfSymbolicLink(atPath: alias.path), physical.path)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: physical.path), [destination.lastPathComponent])
+        XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), ["physical", "alias"])
     }
 
     func testSymlinkCreatedDuringSerializationAndItsTargetArePreserved() throws {
@@ -60,7 +91,9 @@ final class ExportFileCommitTests: XCTestCase {
             "document": try .from(WorkspaceDocument()), "format": .string("latex"),
             "destination": .string(destination.path), "overwrite": .bool(false)
         ]))) {
-            guard case DocumentError.exists = $0 else { return XCTFail("Expected the new link to block export, got \($0)") }
+            guard case DocumentError.exists(let path) = $0 else { return XCTFail("Expected the new link to block export, got \($0)") }
+            XCTAssertEqual(self.canonicalEntryPath(URL(fileURLWithPath: path)), self.canonicalEntryPath(destination))
+            XCTAssertNotEqual(self.canonicalEntryPath(URL(fileURLWithPath: path)), self.canonicalEntryPath(linkedFile))
         }
         XCTAssertEqual(try Data(contentsOf: linkedFile), original)
         XCTAssertEqual(try FileManager.default.destinationOfSymbolicLink(atPath: destination.path), linkedFile.path)
@@ -142,7 +175,7 @@ final class ExportFileCommitTests: XCTestCase {
                     XCTFail("Expected an exclusive-write conflict, got \(error)")
                     continue
                 }
-                XCTAssertEqual(path, destination.path)
+                XCTAssertEqual(canonicalEntryPath(URL(fileURLWithPath: path)), canonicalEntryPath(destination))
             }
         }
         XCTAssertEqual(winners.count, 1)

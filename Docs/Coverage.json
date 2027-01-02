@@ -5770,6 +5770,12 @@
           "referenceResults": "Docs/Evidence/PR9Followup-20270102/Validation.json",
           "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
           "scope": "Declaration-only native form bindings and actual solve.system results 3/6 with one initial value; aliases, collisions, disabled/removed same-revision data, manual order, lexical/function-global/eager-domain guards. 14 new tests passed; full Linux 1721 XCTest and 76 Swift Testing passed. Native UI is separate."
+        },
+        {
+          "record": "Docs/PR9-Followup-2027-01-02.md",
+          "referenceResults": "Docs/Evidence/PR9Scope-20270102/Validation.json",
+          "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+          "scope": "Three new scope regressions reproduced the incorrect extra unknown and infinite family. Declaration-only reachable functions now use shared call-site/global dependency analysis. Eight new scope tests and full Linux 1732 XCTest/76 Swift Testing pass; 68 independent CLI/MCP scope cases, 12 guards and 14 imported evaluations pass. Local-only solver boundaries retain explicit initial requirements and candidate/incomplete claims; native new-HEAD checks remain separate."
         }
       ]
     },
@@ -6974,6 +6980,12 @@
           "referenceResults": "Docs/Evidence/MacReliability-20270102/Validation.json",
           "sourceFingerprint": "0b21a18ccca31f8209401ff9ced891c1618bd18efbe46749e49b1178c4a941c5",
           "scope": "Dynamic note values follow complete input; source edits reject late empty-selection/repeated-formula insertions and UTF-16 offset mismatches. Real shared evaluation and codec tests passed; NSTextView not run."
+        },
+        {
+          "record": "Docs/PR9-Followup-2027-01-02.md",
+          "referenceResults": "Docs/Evidence/PR9Scope-20270102/Validation.json",
+          "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+          "scope": "Actual Darwin 3390549 invalid UTF-16 selection test failure preserved. Explicit surrogate endpoint checks added before the original source/range/fragment guards; seven note tests pass on Linux, including valid complete Unicode and invalid endpoints. Original Darwin log lacks a failed subrange; no Linux reproduction of that exact subcase or corrected native runtime pass is claimed here."
         }
       ]
     },
@@ -9784,6 +9796,12 @@
           "referenceResults": "Docs/Evidence/PR9Followup-20270102/Validation.json",
           "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
           "scope": "Real cancellation, late file/symlink, complete overwrite, Unicode and four-writer exclusive commit tests pass on Linux; 36 file cases per protocol and 60 format roundtrips passed. Windows implementation isolates WinSDK and preserves no-replace publication; drive/UNC/Unicode conversion executed portably. Windows SDK/runtime and Darwin runtime not executed locally."
+        },
+        {
+          "record": "Docs/PR9-Followup-2027-01-02.md",
+          "referenceResults": "Docs/Evidence/PR9Scope-20270102/Validation.json",
+          "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+          "scope": "Darwin 3390549 export path assertion failure preserved (/var versus /private/var). Corrected tests strictly compare canonical parent plus original entry name, preserve all no-overwrite/bytes/link/cancellation assertions, and add real parent-symlink serialization race. Linux tests and file/format references pass. New HEAD Darwin and Windows runtime remain separate."
         }
       ]
     },
@@ -9863,6 +9881,12 @@
           "referenceResults": "Docs/Evidence/PR9Followup-20270102/Validation.json",
           "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
           "scope": "Real cancellation, late file/symlink, complete overwrite, Unicode and four-writer exclusive commit tests pass on Linux; 36 file cases per protocol and 60 format roundtrips passed. Windows implementation isolates WinSDK and preserves no-replace publication; drive/UNC/Unicode conversion executed portably. Windows SDK/runtime and Darwin runtime not executed locally."
+        },
+        {
+          "record": "Docs/PR9-Followup-2027-01-02.md",
+          "referenceResults": "Docs/Evidence/PR9Scope-20270102/Validation.json",
+          "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+          "scope": "Darwin 3390549 export path assertion failure preserved (/var versus /private/var). Corrected tests strictly compare canonical parent plus original entry name, preserve all no-overwrite/bytes/link/cancellation assertions, and add real parent-symlink serialization race. Linux tests and file/format references pass. New HEAD Darwin and Windows runtime remain separate."
         }
       ]
     },
@@ -9997,6 +10021,12 @@
           "referenceResults": "Docs/Evidence/PR9Followup-20270102/Validation.json",
           "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
           "scope": "Real cancellation, late file/symlink, complete overwrite, Unicode and four-writer exclusive commit tests pass on Linux; 36 file cases per protocol and 60 format roundtrips passed. Windows implementation isolates WinSDK and preserves no-replace publication; drive/UNC/Unicode conversion executed portably. Windows SDK/runtime and Darwin runtime not executed locally."
+        },
+        {
+          "record": "Docs/PR9-Followup-2027-01-02.md",
+          "referenceResults": "Docs/Evidence/PR9Scope-20270102/Validation.json",
+          "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+          "scope": "Darwin 3390549 export path assertion failure preserved (/var versus /private/var). Corrected tests strictly compare canonical parent plus original entry name, preserve all no-overwrite/bytes/link/cancellation assertions, and add real parent-symlink serialization race. Linux tests and file/format references pass. New HEAD Darwin and Windows runtime remain separate."
         }
       ]
     },
@@ -10055,6 +10085,12 @@
           "referenceResults": "Docs/Evidence/PR9Followup-20270102/Validation.json",
           "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
           "scope": "Real cancellation, late file/symlink, complete overwrite, Unicode and four-writer exclusive commit tests pass on Linux; 36 file cases per protocol and 60 format roundtrips passed. Windows implementation isolates WinSDK and preserves no-replace publication; drive/UNC/Unicode conversion executed portably. Windows SDK/runtime and Darwin runtime not executed locally."
+        },
+        {
+          "record": "Docs/PR9-Followup-2027-01-02.md",
+          "referenceResults": "Docs/Evidence/PR9Scope-20270102/Validation.json",
+          "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+          "scope": "Darwin 3390549 export path assertion failure preserved (/var versus /private/var). Corrected tests strictly compare canonical parent plus original entry name, preserve all no-overwrite/bytes/link/cancellation assertions, and add real parent-symlink serialization race. Linux tests and file/format references pass. New HEAD Darwin and Windows runtime remain separate."
         }
       ]
     },

@@ -17,6 +17,12 @@ extension MathEngine {
     public func regressionDependencies(_ expression: MathExpression, parameters: [String]) throws -> Set<String> {
         try regressionReferencedSymbols(expression).subtracting(parameters.map(Self.canonicalIdentifier))
     }
+    /// These calls are dispatched as syntax before native/user functions. Input
+    /// adapters use the same boundary when preparing reachable declarations.
+    package static func dependencySpecialCall(_ name: String, count: Int) -> Bool {
+        if ["builtin", "onDomain", "with", "for", "if", "derivative", "integral", "member", "point"].contains(name) { return true }
+        return ["sum", "product", "sequence"].contains(name) && (count == 4 || count == 5)
+    }
     func regressionReferencedSymbols(_ expression: MathExpression) throws -> Set<String> {
         var visitedFunctions = Set<String>(), remaining = 100_000
         func visit(_ expression: MathExpression, locals: Set<String>, globals: Set<String>) throws -> Set<String> {
@@ -55,7 +61,9 @@ extension MathEngine {
                     result.formUnion(try visit(arguments[0], locals: locals.union(bound), globals: name == "with" ? globals.union(bound) : globals))
                     return result
                 }
-                if ["sum", "product", "sequence", "integral"].contains(name), arguments.count >= 4, case .symbol(let variable) = arguments[1] {
+                let indexedCall = ["sum", "product", "sequence"].contains(name) && (arguments.count == 4 || arguments.count == 5)
+                    || name == "integral" && arguments.count == 4
+                if indexedCall, case .symbol(let variable) = arguments[1] {
                     for argument in arguments.dropFirst(2) { result.formUnion(try visit(argument, locals: locals, globals: globals)) }
                     result.formUnion(try visit(arguments[0], locals: locals.union([Self.canonicalIdentifier(variable)]), globals: globals))
                     return result
@@ -71,7 +79,7 @@ extension MathEngine {
                 else if name == "member", arguments.count >= 2 { children = [arguments[0]] + arguments.dropFirst(2) }
                 else { children = arguments }
                 for argument in children { result.formUnion(try visit(argument, locals: locals, globals: globals)) }
-                guard nativeFunctions[name] == nil else { return result }
+                guard !Self.dependencySpecialCall(name, count: arguments.count), nativeFunctions[name] == nil else { return result }
                 let function = userFunctions[name] ?? primeReference(name).flatMap { userFunctions[$0.name] }
                 if let function {
                     let key = function.name + "\u{1F}" + globals.sorted().joined(separator: "\u{1F}")

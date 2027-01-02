@@ -42,8 +42,40 @@ final class MathNoteSourceEditTests: XCTestCase {
                        NSRange(location: Int.max, length: Int.max), NSRange(location: 0, length: Int.max),
                        NSRange(location: 1, length: 0), NSRange(location: 4, length: 0)]
         for range in invalid {
-            XCTAssertNil(MathNoteSourceEdit(source: source, range: range, original: "").applying("$a$", to: source))
+            XCTAssertNil(MathNoteSourceEdit(source: source, range: range, original: "").applying("$a$", to: source),
+                         "Invalid UTF-16 range: \(range)")
         }
-        XCTAssertNil(MathNoteSourceEdit(source: source, range: NSRange(location: 2, length: 1), original: "y").applying("$a$", to: source))
+        XCTAssertNil(MathNoteSourceEdit(source: source, range: NSRange(location: 2, length: 1), original: "y").applying("$a$", to: source),
+                     "Mismatched original text at UTF-16 range: \(NSRange(location: 2, length: 1))")
+    }
+
+    func testSelectionsCannotSplitSurrogatePairsAtEitherEndpoint() {
+        let source = "😀𝑥"
+        let text = source as NSString
+        let invalid = [NSRange(location: 1, length: 0), NSRange(location: 3, length: 0),
+                       NSRange(location: 0, length: 1), NSRange(location: 1, length: 1),
+                       NSRange(location: 2, length: 1), NSRange(location: 3, length: 1),
+                       NSRange(location: 1, length: 2)]
+        for range in invalid {
+            let edit = MathNoteSourceEdit(source: source, range: range, original: text.substring(with: range))
+            XCTAssertNil(edit.applying("$a$", to: source), "A UTF-16 endpoint splits a surrogate pair: \(range)")
+        }
+    }
+
+    func testCompleteUnicodeCharacterSelectionsAndInsertionsPreserveNeighbors() {
+        let source = "😀e\u{301}𝑥"
+        let selections: [(NSRange, String, String)] = [
+            (NSRange(location: 0, length: 2), "😀", "$a$e\u{301}𝑥"),
+            (NSRange(location: 2, length: 2), "e\u{301}", "😀$a$𝑥"),
+            (NSRange(location: 4, length: 2), "𝑥", "😀e\u{301}$a$"),
+            (NSRange(location: 0, length: 0), "", "$a$😀e\u{301}𝑥"),
+            (NSRange(location: 2, length: 0), "", "😀$a$e\u{301}𝑥"),
+            (NSRange(location: 4, length: 0), "", "😀e\u{301}$a$𝑥"),
+            (NSRange(location: 6, length: 0), "", "😀e\u{301}𝑥$a$")
+        ]
+        for (range, original, expected) in selections {
+            let edit = MathNoteSourceEdit(source: source, range: range, original: original)
+            XCTAssertEqual(edit.applying("$a$", to: source), expected, "Valid complete-character range: \(range)")
+        }
     }
 }

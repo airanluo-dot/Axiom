@@ -232,4 +232,151 @@ final class EquationSystemWorkspaceBindingTests: XCTestCase {
         let engine = try WorkspaceEvaluator.makeEngine(workspace).0
         XCTAssertThrowsError(try engine.evaluateReal("sum([g(0)])", variables: ["x": 0]))
     }
+
+    func testAutomaticUnknownsRespectGlobalsBoundAtTheFunctionCallSite() throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=t+z")])
+        var draft = EquationSystemDraft(equations: ["x+with(f(1),z,2)=6"])
+        XCTAssertEqual(try draft.detectedUnknowns(in: workspace), ["x"])
+        let request = try draft.request(in: workspace)
+        XCTAssertEqual(try request.arguments["unknowns"]?.decode([String].self), ["x"])
+        let result = try AutomationService().execute(request)
+        XCTAssertEqual(result["status"], .string("unique"))
+        XCTAssertEqual(result["isComplete"], .bool(true))
+        XCTAssertEqual(result["solution"]["z"], .null, "A locally bound name must not become a spurious free direction")
+        try assertSolution(result, "x", equals: 3)
+
+        draft.initialValues = "0"
+        let initialized = try draft.request(in: workspace)
+        XCTAssertEqual(try initialized.arguments["initial"]?.decode([Double].self), [0])
+        try assertSolution(AutomationService().execute(initialized), "x", equals: 3)
+    }
+
+    func testEveryFunctionCallRetainsItsOwnLocalOrExternalScope() throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=t+z")])
+        let cases: [([String], [String], Double)] = [
+            (["x+with(f(1),z,2)+with(f(2),z,4)=12"], ["x"], 3),
+            (["x+with(f(1),z,2)+f(2)=10", "z=1"], ["x", "z"], 4),
+            (["x+f(2)+with(f(1),z,2)=10", "z=1"], ["x", "z"], 4)
+        ]
+        for (equations, unknowns, solution) in cases {
+            let draft = EquationSystemDraft(equations: equations)
+            XCTAssertEqual(try draft.detectedUnknowns(in: workspace), unknowns, equations.joined(separator: "; "))
+            let result = try AutomationService().execute(draft.request(in: workspace))
+            XCTAssertEqual(result["status"], .string("unique"))
+            XCTAssertEqual(try result["unknowns"].decode([String].self), unknowns)
+            try assertSolution(result, "x", equals: solution)
+            if unknowns.contains("z") { try assertSolution(result, "z", equals: 1) }
+        }
+    }
+
+    func testNestedFunctionsUseWithGlobalsWithoutCapturingCallerParameters() throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(z)=g(z)"), MathBlock(source: "g(u)=u+z")])
+        // f's parameter z is local to f. g sees the global z supplied by with,
+        // while its argument captures f's parameter value (1).
+        let bound = EquationSystemDraft(equations: ["x+with(f(1),z,2)=6"])
+        XCTAssertEqual(try bound.detectedUnknowns(in: workspace), ["x"])
+        let boundResult = try AutomationService().execute(bound.request(in: workspace))
+        XCTAssertEqual(boundResult["status"], .string("unique"))
+        try assertSolution(boundResult, "x", equals: 3)
+
+        // Outside with, that same transitive global remains an unknown. An
+        // ordinary caller parameter must not silently bind a callee's globals.
+        let external = EquationSystemDraft(equations: ["x+f(1)=6", "z=2"])
+        XCTAssertEqual(try external.detectedUnknowns(in: workspace), ["x", "z"])
+        let externalResult = try AutomationService().execute(external.request(in: workspace))
+        XCTAssertEqual(externalResult["status"], .string("unique"))
+        try assertSolution(externalResult, "x", equals: 3)
+        try assertSolution(externalResult, "z", equals: 2)
+    }
+
+    func testWithBindingRightHandSidesRemainSimultaneousAndManualOrderSurvives() throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=t+z")])
+        var draft = EquationSystemDraft(equations: ["x+with(f(1),z,q,q,2)=10", "q=4"])
+        XCTAssertEqual(try draft.detectedUnknowns(in: workspace), ["q", "x"],
+                       "The new local q=2 cannot capture q in the simultaneous z=q right-hand side")
+        let noInitial = try draft.request(in: workspace)
+        XCTAssertThrowsError(try AutomationService().execute(noInitial)) {
+            XCTAssertTrue($0.localizedDescription.contains("Supply one initial value"))
+        }
+        draft.initialValues = "0, 0"
+        let result = try AutomationService().execute(draft.request(in: workspace))
+        XCTAssertEqual(result["status"], .string("candidate"))
+        XCTAssertEqual(result["isComplete"], .bool(false), "Unknown-dependent with keeps the existing local-solver contract")
+        try assertSolution(result, "x", equals: 5)
+        try assertSolution(result, "q", equals: 4)
+
+        draft.automaticallyDetectUnknowns = false
+        draft.unknowns = "x, q"
+        draft.initialValues = "0, 0"
+        let manual = try draft.request(in: workspace)
+        XCTAssertEqual(try manual.arguments["unknowns"]?.decode([String].self), ["x", "q"])
+        let manualResult = try AutomationService().execute(manual)
+        XCTAssertEqual(manualResult["status"], .string("candidate"))
+        XCTAssertEqual(manualResult["isComplete"], .bool(false))
+        try assertSolution(manualResult, "x", equals: 5)
+        try assertSolution(manualResult, "q", equals: 4)
+    }
+
+    func testComprehensionAndSequenceLocalsDoNotBindFunctionGlobals() throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=t+z")])
+        let engine = try WorkspaceEvaluator.makeEngine(workspace).0
+        for source in ["sum(for(f(1),z,[2,4]))", "sum(f(1),z,1,2)", "sum(sequence(f(1),z,1,2))"] {
+            XCTAssertEqual(try engine.evaluateReal(source, variables: ["z": 2]), 6, source)
+            let unbound = EquationSystemDraft(equations: ["x+\(source)=10"])
+            XCTAssertEqual(try unbound.detectedUnknowns(in: workspace), ["x", "z"], source)
+
+            var bound = EquationSystemDraft(equations: ["x+with(\(source),z,2)=10"])
+            XCTAssertEqual(try bound.detectedUnknowns(in: workspace), ["x"], source)
+            let noInitial = try bound.request(in: workspace)
+            XCTAssertThrowsError(try AutomationService().execute(noInitial), source) {
+                XCTAssertTrue($0.localizedDescription.contains("Supply one initial value"), source)
+            }
+            bound.initialValues = "0"
+            let result = try AutomationService().execute(bound.request(in: workspace))
+            XCTAssertEqual(result["status"], .string("candidate"), source)
+            XCTAssertEqual(result["isComplete"], .bool(false), "Opaque indexed forms require checked local solving: \(source)")
+            try assertSolution(result, "x", equals: 4)
+        }
+    }
+
+    func testUnusedOrShadowedBadFunctionBodiesDoNotRunDuringDetection() throws {
+        let workspace = WorkspaceDocument(blocks: [
+            MathBlock(source: "f(t)=t+z"), MathBlock(source: "unfinished(t)=t+"),
+            MathBlock(source: "if(t)=t+"), MathBlock(source: "member(t)=t+"),
+            MathBlock(source: "spearman(t)=t+"), MathBlock(source: "a=1/0")
+        ])
+        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(workspace))
+        let draft = EquationSystemDraft(equations: [
+            "x+with(f(1),z,2)+if(true,1,0)+point(1,2).x+spearman([1,2],[2,4])=10"
+        ])
+        XCTAssertEqual(try draft.detectedUnknowns(in: workspace), ["x"])
+        XCTAssertEqual(try draft.request(in: workspace).arguments["unknowns"]?.decode([String].self), ["x"],
+                       "Preparing a form request without initials must remain declaration-only")
+    }
+
+    func testPrimeFunctionPreparationUsesLongestPrefixAndSpecialDispatch() throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=a*t"), MathBlock(source: "f'(t)=b*t"),
+            MathBlock(source: "if(t)=z*t"), MathBlock(source: "member(t)=z*t")])
+        let cases = [
+            ("with(f''(1),b,2)", 2.0),
+            ("with(if'(1),z,2)+if(true,1,0)", 3.0),
+            ("with(member'(1),z,2)+point(1,2).x", 3.0)
+        ]
+        let engine = try WorkspaceEvaluator.makeEngine(workspace).0
+        for (source, expected) in cases {
+            XCTAssertEqual(try engine.evaluateReal(source), expected, accuracy: 1e-12, source)
+            XCTAssertEqual(try EquationSystemDraft(equations: ["x+\(source)=4"]).detectedUnknowns(in: workspace), ["x"], source)
+        }
+        XCTAssertEqual(try EquationSystemDraft(equations: ["x+f''(1)=4"]).detectedUnknowns(in: workspace), ["b", "x"])
+    }
+
+    func testCancelledUnknownDetectionPreservesCancellation() async throws {
+        let workspace = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=t+z")])
+        let task = Task.detached {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try EquationSystemDraft(equations: ["x+with(f(1),z,2)=6"]).detectedUnknowns(in: workspace)
+        }
+        do { _ = try await task.value; XCTFail("Cancelled input analysis must stop") }
+        catch is CancellationError { }
+    }
 }

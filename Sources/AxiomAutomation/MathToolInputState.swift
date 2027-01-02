@@ -83,32 +83,81 @@ public struct EquationSystemDraft: Equatable, Sendable {
     /// are included, while lexical binders, constants and document parameters
     /// are excluded. Manual names always remain available for ambiguous cases.
     public func detectedUnknowns(in workspace: WorkspaceDocument) throws -> [String] {
-        let parser = MathParser(knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
-                                customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
+        try Task.checkCancellation()
+        var engine = MathEngine()
+        NumericalFunctionBridge.install(into: &engine)
         let declarations = workspace.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition)
         let functions = Dictionary(grouping: declarations.filter { $0.parameters != nil }, by: \.name)
-        var symbols = Set<String>()
-        var pendingFunctions = Set<String>()
+        let parser = MathParser(knownFunctions: engine.functionNames.union(functions.keys),
+                                customFunctions: engine.customFunctionNames.union(functions.keys))
+        var expressions: [MathExpression] = []
         for (index, row) in equations.enumerated() {
+            try Task.checkCancellation()
             let source = row.source.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !source.isEmpty else { continue }
             do {
-                let expression = try parser.parse(source)
-                symbols.formUnion(expression.symbols)
-                pendingFunctions.formUnion(expression.functionCalls)
+                expressions.append(try parser.parse(source))
+            } catch is CancellationError {
+                throw CancellationError()
             } catch {
                 throw AutomationError.invalidArgument("第 \(index + 1) 行：\(error.localizedDescription)")
             }
         }
+
+        // Prepare declarations only for reachable calls. Registering every body
+        // would make an unrelated unfinished function break the form. Native
+        // dispatch and special forms must not acquire a shadowed user's body.
+        let nativeNames = engine.nativeFunctionNames
+        func referencedFunction(_ rawName: String) -> String? {
+            let name = MathEngine.canonicalIdentifier(rawName)
+            guard !nativeNames.contains(name) else { return nil }
+            if functions[name] != nil { return name }
+            var base = name
+            while base.last == "'" {
+                base.removeLast()
+                guard !nativeNames.contains(base) else { return nil }
+                if functions[base] != nil { return base }
+                if MathEngine.builtinFunctionNames.contains(base) || MathEngine.builtinFunctionNames.contains(base.lowercased()) { return nil }
+            }
+            return nil
+        }
+        var pending = expressions
         var visited = Set<String>()
-        while let name = pendingFunctions.sorted().first {
-            pendingFunctions.remove(name)
-            guard visited.insert(name).inserted, let candidates = functions[name], candidates.count == 1,
-                  let function = candidates.first, let parameters = function.parameters else { continue }
-            guard visited.count <= 256 else { throw AutomationError.invalidArgument("自动识别涉及过多函数，请手动填写未知数。") }
-            let expression = try parser.parse(function.expression)
-            symbols.formUnion(expression.symbols.subtracting(parameters))
-            pendingFunctions.formUnion(expression.functionCalls.subtracting(visited))
+        var reachable: [UserFunctionSource] = []
+        var remaining = 100_000
+        while let expression = pending.popLast() {
+            try Task.checkCancellation()
+            remaining -= 1
+            guard remaining > 0 else { throw AutomationError.invalidArgument("自动识别涉及过多表达式，请手动填写未知数。") }
+            switch expression {
+            case .number, .real, .symbol: break
+            case .unary(_, let value): pending.append(value)
+            case .binary(_, let left, let right): pending.append(contentsOf: [left, right])
+            case .list(let values): pending.append(contentsOf: values)
+            case .piecewise(let branches, let otherwise):
+                for branch in branches { pending.append(contentsOf: [branch.condition, branch.value]) }
+                if let otherwise { pending.append(otherwise) }
+            case .call(let rawName, let arguments):
+                let name = MathEngine.canonicalIdentifier(rawName)
+                if name == "builtin" { pending.append(contentsOf: arguments.dropFirst()) }
+                else if name == "member", arguments.count >= 2 { pending.append(arguments[0]); pending.append(contentsOf: arguments.dropFirst(2)) }
+                else { pending.append(contentsOf: arguments) }
+                guard !MathEngine.dependencySpecialCall(name, count: arguments.count),
+                      let reference = referencedFunction(name), visited.insert(reference).inserted,
+                      let candidates = functions[reference], candidates.count == 1,
+                      let function = candidates.first, let parameters = function.parameters else { continue }
+                guard visited.count <= 256 else { throw AutomationError.invalidArgument("自动识别涉及过多函数，请手动填写未知数。") }
+                reachable.append(UserFunctionSource(name: function.name, parameters: parameters, expression: function.expression))
+                pending.append(try parser.parse(function.expression))
+            }
+        }
+        try engine.defineAll(reachable)
+        var symbols = Set<String>()
+        for expression in expressions {
+            try Task.checkCancellation()
+            // The shared walker keeps each call site's with globals separate
+            // from ordinary locals and from the callee's own formal parameters.
+            symbols.formUnion(try engine.regressionDependencies(expression, parameters: []))
         }
         var known = MathEngine.builtinConstantNames
         known.formUnion(try WorkspaceEvaluator.declaredValueNames(in: workspace))
