@@ -1,0 +1,47 @@
+{
+  "powershell": "5.1.26100.34029",
+  "edition": "Desktop",
+  "os": "Microsoft Windows NT 10.0.26100.0",
+  "architecture": "AMD64",
+  "oldBytes": "b2xkIGZpcnN0IGxpbmUNCm9sZCBzZWNvbmQgbGluZQ0Kb2xkIGxhc3QgbGluZQ0K",
+  "newBytes": "bmV3IHJlcGxhY2VtZW50IGZpcnN0IGxpbmUNCm5ldyByZXBsYWNlbWVudCBsYXN0IGxpbmUNCg==",
+  "getContent": {
+    "command": "Get-Content -Encoding UTF8 -ReadCount 1 | ForEach-Object (rename in the first callback)",
+    "attempt": {
+      "attempted": true,
+      "callbackTargetBytes": "b2xkIGZpcnN0IGxpbmUNCm9sZCBzZWNvbmQgbGluZQ0Kb2xkIGxhc3QgbGluZQ0K",
+      "code": 5,
+      "moved": false,
+      "callbackSourceBytes": "bmV3IHJlcGxhY2VtZW50IGZpcnN0IGxpbmUNCm5ldyByZXBsYWNlbWVudCBsYXN0IGxpbmUNCg=="
+    },
+    "observedLines": [
+      "old first line",
+      "old second line",
+      "old last line"
+    ],
+    "finalTargetBytes": "b2xkIGZpcnN0IGxpbmUNCm9sZCBzZWNvbmQgbGluZQ0Kb2xkIGxhc3QgbGluZQ0K",
+    "afterReaderCompleted": {
+      "moved": true,
+      "code": 0,
+      "pathBytes": "bmV3IHJlcGxhY2VtZW50IGZpcnN0IGxpbmUNCm5ldyByZXBsYWNlbWVudCBsYXN0IGxpbmUNCg=="
+    },
+    "judgement": "The active Get-Content callback refused this rename; the identical rename succeeded after the reader completed. This demonstrates observer interference in this control, without asserting the cause of an earlier UI failure."
+  },
+  "shareDelete": {
+    "share": "ReadWrite | Delete",
+    "moved": false,
+    "code": 5,
+    "heldReaderBytes": "b2xkIGZpcnN0IGxpbmUNCm9sZCBzZWNvbmQgbGluZQ0Kb2xkIGxhc3QgbGluZQ0K",
+    "pathBytes": "b2xkIGZpcnN0IGxpbmUNCm9sZCBzZWNvbmQgbGluZQ0Kb2xkIGxhc3QgbGluZQ0K",
+    "sourceRemains": true,
+    "sourceBytes": "bmV3IHJlcGxhY2VtZW50IGZpcnN0IGxpbmUNCm5ldyByZXBsYWNlbWVudCBsYXN0IGxpbmUNCg==",
+    "afterReaderClosed": {
+      "moved": true,
+      "code": 0,
+      "pathBytes": "bmV3IHJlcGxhY2VtZW50IGZpcnN0IGxpbmUNCm5ldyByZXBsYWNlbWVudCBsYXN0IGxpbmUNCg==",
+      "sourceRemains": false
+    },
+    "judgement": "The active reader blocked ordinary replacement even with Delete sharing; all old and candidate bytes survived, and the identical rename succeeded only after that reader closed."
+  },
+  "passed": true
+}

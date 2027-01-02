@@ -1,0 +1,557 @@
+{
+  "reviewedSource": "2/4",
+  "sourceResult": {
+    "requiresCorrection": true,
+    "formula": {
+      "elapsedMilliseconds": 5558.8273,
+      "modelName": "PP-FormulaNet_plus-L",
+      "tokenIDs": [
+        82,
+        707,
+        243,
+        113,
+        243,
+        40,
+        243,
+        115,
+        243,
+        113,
+        243,
+        41,
+        243,
+        115,
+        2
+      ],
+      "unexpectedSpecialTokenIDs": [],
+      "rawTokenStrings": [
+        "\\",
+        "frac",
+        "Ġ",
+        "{",
+        "Ġ",
+        "2",
+        "Ġ",
+        "}",
+        "Ġ",
+        "{",
+        "Ġ",
+        "3",
+        "Ġ",
+        "}",
+        "</s>"
+      ],
+      "modelRevision": "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+      "decoderStepMilliseconds": [
+        11.242,
+        9.9196,
+        10.0716,
+        9.3397,
+        10.2382,
+        10.139,
+        9.5536,
+        10.552,
+        10.34,
+        9.363,
+        11.2972,
+        12.647,
+        11.4662,
+        13.0066,
+        13.1475
+      ],
+      "rawLaTeX": "\\frac { 2 } { 3 }",
+      "imageSHA256": "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+      "regionSelectionReasons": [],
+      "rawUTF8Valid": true,
+      "withinTimeBudget": true,
+      "requiresRegionSelection": false,
+      "termination": "end-token",
+      "computeUnits": "cpuOnly",
+      "modelLoadMilliseconds": 1860.9437,
+      "encoderCallCompleted": true,
+      "isComplete": true,
+      "decoderCallsAttempted": 15,
+      "encoderMilliseconds": 3482.8509,
+      "preprocessingMilliseconds": 52.3057,
+      "preprocessing": {
+        "tensorStorageSHA256": "89df15d4cff2647fa9c9345a77faea0cf19934bb60903a6446ccd2d60dacc80a",
+        "resizeStage1": [
+          768,
+          1324
+        ],
+        "inverted": false,
+        "orientation": 1,
+        "torchvisionPixelParityVerified": false,
+        "sourceWidth": 632,
+        "cropRectangle": [
+          51,
+          51,
+          530,
+          914
+        ],
+        "sourceHeight": 1016,
+        "preparedRGBSHA256": "a77c7c74102f372297e3aabd508697197a46b07e5a5ae37e54f5d9b4e0d6db1c",
+        "resizeStage2": [
+          445,
+          768
+        ],
+        "alphaComposite": "white",
+        "rawPixelPadding": 0,
+        "interpolation": [
+          "WIC linear",
+          "WIC Fant"
+        ],
+        "paddingLeftTop": [
+          161,
+          0
+        ],
+        "borderMeanGray": 254
+      },
+      "modelLockSHA256": "fab66793fabccbdfdcc7d4ba0fe13d70aa03986c6305980d2aa0f19f4895d8c0",
+      "encoderCallAttempted": true
+    },
+    "imageByteCount": 13506,
+    "sourceDrawing": {
+      "coordinateUnit": "points",
+      "schemaVersion": 1,
+      "origin": "topLeft",
+      "strokes": [
+        {
+          "points": [
+            {
+              "time": 0,
+              "y": 97,
+              "x": 162,
+              "force": 0.5
+            },
+            {
+              "x": 167,
+              "time": 0.175407,
+              "y": 84,
+              "force": 0.5
+            },
+            {
+              "y": 79,
+              "time": 0.223207,
+              "force": 0.5,
+              "x": 177
+            },
+            {
+              "time": 0.41319,
+              "x": 188,
+              "force": 0.5,
+              "y": 79
+            },
+            {
+              "time": 0.571575,
+              "x": 198,
+              "force": 0.5,
+              "y": 84
+            },
+            {
+              "force": 0.5,
+              "x": 203,
+              "time": 0.729685,
+              "y": 92
+            },
+            {
+              "y": 102,
+              "force": 0.5,
+              "time": 0.889832,
+              "x": 203
+            },
+            {
+              "x": 198,
+              "time": 1.06092,
+              "force": 0.5,
+              "y": 112
+            },
+            {
+              "time": 1.219316,
+              "y": 123,
+              "force": 0.5,
+              "x": 190
+            },
+            {
+              "y": 136,
+              "x": 177,
+              "time": 1.376441,
+              "force": 0.5
+            },
+            {
+              "y": 149,
+              "x": 162,
+              "time": 1.534529,
+              "force": 0.5
+            },
+            {
+              "time": 1.618993,
+              "x": 206,
+              "force": 0.5,
+              "y": 149
+            }
+          ],
+          "id": "88C2224B-FFF8-4296-B46B-7610956707A6"
+        },
+        {
+          "points": [
+            {
+              "time": 0,
+              "y": 193,
+              "force": 0.5,
+              "x": 131
+            },
+            {
+              "force": 0.5,
+              "time": 0.175227,
+              "x": 261,
+              "y": 193
+            }
+          ],
+          "id": "407C5866-5FD9-4BDF-AE16-204BFD2D8881"
+        },
+        {
+          "points": [
+            {
+              "x": 157,
+              "force": 0.5,
+              "time": 0,
+              "y": 235
+            },
+            {
+              "force": 0.5,
+              "time": 0.159657,
+              "x": 172,
+              "y": 229
+            },
+            {
+              "time": 0.317259,
+              "x": 190,
+              "force": 0.5,
+              "y": 232
+            },
+            {
+              "time": 0.475632,
+              "force": 0.5,
+              "y": 242,
+              "x": 201
+            },
+            {
+              "y": 253,
+              "x": 201,
+              "force": 0.5,
+              "time": 0.648937
+            },
+            {
+              "x": 193,
+              "force": 0.5,
+              "y": 261,
+              "time": 0.807496
+            },
+            {
+              "x": 180,
+              "force": 0.5,
+              "time": 0.981729,
+              "y": 266
+            },
+            {
+              "time": 1.139602,
+              "force": 0.5,
+              "y": 268,
+              "x": 193
+            },
+            {
+              "force": 0.5,
+              "x": 203,
+              "y": 276,
+              "time": 1.297686
+            },
+            {
+              "time": 1.455991,
+              "force": 0.5,
+              "x": 203,
+              "y": 289
+            },
+            {
+              "y": 300,
+              "force": 0.5,
+              "time": 1.613657,
+              "x": 193
+            },
+            {
+              "force": 0.5,
+              "x": 175,
+              "time": 1.787525,
+              "y": 305
+            },
+            {
+              "y": 300,
+              "x": 157,
+              "time": 1.945496,
+              "force": 0.5
+            }
+          ],
+          "id": "D4756793-9845-4975-9E92-71A124E21479"
+        }
+      ]
+    },
+    "formulaDrawing": {
+      "requestedScale": 4,
+      "renderBounds": {
+        "origin": "topLeft",
+        "y": 65,
+        "unit": "points",
+        "width": 158,
+        "height": 254,
+        "x": 117
+      },
+      "nativeDrawingSHA256": "77b577e7b6f5d4d0e0b1958639b52c7a11302a8c1a3f94e0b8fc865d1962e9f2",
+      "paddingPoints": 12,
+      "nativeAPI": "Windows Direct2D and WIC from canonical Axiom strokes, no separate ink archive",
+      "strokeIDs": [
+        "88C2224B-FFF8-4296-B46B-7610956707A6",
+        "407C5866-5FD9-4BDF-AE16-204BFD2D8881",
+        "D4756793-9845-4975-9E92-71A124E21479"
+      ],
+      "background": "white",
+      "elapsedMilliseconds": 27.5641,
+      "sourceDrawingCanonicalSHA256": "77b577e7b6f5d4d0e0b1958639b52c7a11302a8c1a3f94e0b8fc865d1962e9f2",
+      "pixelWidth": 632,
+      "rgbaBytesSHA256": "ab7e799d4fa740e11811a5783c25e31c6112f153e8570a78a95e7090600149b8",
+      "sourceDrawingCanonicalByteCount": 1460,
+      "colorSpace": "sRGB",
+      "pngSHA256": "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+      "pointCount": 27,
+      "pixelHeight": 1016,
+      "drawingBounds": {
+        "x": 129.775,
+        "unit": "points",
+        "width": 132.45000000000002,
+        "height": 228.45000000000002,
+        "y": 77.775,
+        "origin": "topLeft"
+      },
+      "contextTransform": [
+        4,
+        0,
+        0,
+        4,
+        -468,
+        -260
+      ],
+      "sourceDrawingEncoding": "Axiom sorted-key UTF-8 JSON, original point samples",
+      "maximumPixelSide": 2048,
+      "darkUserInterfaceStyle": false,
+      "strokeCount": 3,
+      "pngByteCount": 13506,
+      "nativeDrawingByteCount": 1460
+    },
+    "languageHints": [],
+    "lines": [
+      {
+        "text": "\\frac { 2 } { 3 }",
+        "alternatives": []
+      }
+    ],
+    "source": "onnx-formula-drawing",
+    "engineVersion": "ONNX Runtime CPU 1.32.0",
+    "notes": [
+      "Review the original input and correct the proposal before insertion. This is local CPU inference.",
+      "The LaTeX is the unmodified byte-decoded proposal. A successful parse does not establish recognition accuracy."
+    ],
+    "layoutCandidates": [
+      {
+        "requiresCorrection": true,
+        "formulaEvidence": {
+          "raster": {
+            "nativeDrawingByteCount": 1460,
+            "contextTransform": [
+              4,
+              0,
+              0,
+              4,
+              -468,
+              -260
+            ],
+            "sourceDrawingCanonicalByteCount": 1460,
+            "nativeAPI": "Windows Direct2D and WIC from canonical Axiom strokes, no separate ink archive",
+            "colorSpace": "sRGB",
+            "pngByteCount": 13506,
+            "maximumPixelSide": 2048,
+            "pixelHeight": 1016,
+            "pointCount": 27,
+            "pixelWidth": 632,
+            "requestedScale": 4,
+            "paddingPoints": 12,
+            "rgbaBytesSHA256": "ab7e799d4fa740e11811a5783c25e31c6112f153e8570a78a95e7090600149b8",
+            "strokeCount": 3,
+            "background": "white",
+            "sourceDrawingEncoding": "Axiom sorted-key UTF-8 JSON, original point samples",
+            "drawingBounds": {
+              "height": 228.45000000000002,
+              "unit": "points",
+              "x": 129.775,
+              "y": 77.775,
+              "width": 132.45000000000002,
+              "origin": "topLeft"
+            },
+            "sourceDrawingCanonicalSHA256": "77b577e7b6f5d4d0e0b1958639b52c7a11302a8c1a3f94e0b8fc865d1962e9f2",
+            "renderBounds": {
+              "origin": "topLeft",
+              "y": 65,
+              "width": 158,
+              "unit": "points",
+              "x": 117,
+              "height": 254
+            },
+            "darkUserInterfaceStyle": false,
+            "strokeIDs": [
+              "88C2224B-FFF8-4296-B46B-7610956707A6",
+              "407C5866-5FD9-4BDF-AE16-204BFD2D8881",
+              "D4756793-9845-4975-9E92-71A124E21479"
+            ],
+            "nativeDrawingSHA256": "77b577e7b6f5d4d0e0b1958639b52c7a11302a8c1a3f94e0b8fc865d1962e9f2",
+            "pngSHA256": "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+            "elapsedMilliseconds": 27.5641
+          },
+          "formula": {
+            "rawTokenStrings": [
+              "\\",
+              "frac",
+              "Ġ",
+              "{",
+              "Ġ",
+              "2",
+              "Ġ",
+              "}",
+              "Ġ",
+              "{",
+              "Ġ",
+              "3",
+              "Ġ",
+              "}",
+              "</s>"
+            ],
+            "termination": "end-token",
+            "preprocessing": {
+              "cropRectangle": [
+                51,
+                51,
+                530,
+                914
+              ],
+              "preparedRGBSHA256": "a77c7c74102f372297e3aabd508697197a46b07e5a5ae37e54f5d9b4e0d6db1c",
+              "sourceHeight": 1016,
+              "rawPixelPadding": 0,
+              "alphaComposite": "white",
+              "sourceWidth": 632,
+              "interpolation": [
+                "WIC linear",
+                "WIC Fant"
+              ],
+              "resizeStage2": [
+                445,
+                768
+              ],
+              "inverted": false,
+              "paddingLeftTop": [
+                161,
+                0
+              ],
+              "borderMeanGray": 254,
+              "torchvisionPixelParityVerified": false,
+              "resizeStage1": [
+                768,
+                1324
+              ],
+              "tensorStorageSHA256": "89df15d4cff2647fa9c9345a77faea0cf19934bb60903a6446ccd2d60dacc80a",
+              "orientation": 1
+            },
+            "rawLaTeX": "\\frac { 2 } { 3 }",
+            "encoderCallCompleted": true,
+            "rawUTF8Valid": true,
+            "encoderCallAttempted": true,
+            "modelLoadMilliseconds": 1860.9437,
+            "preprocessingMilliseconds": 52.3057,
+            "modelName": "PP-FormulaNet_plus-L",
+            "modelRevision": "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+            "unexpectedSpecialTokenIDs": [],
+            "decoderCallsAttempted": 15,
+            "computeUnits": "cpuOnly",
+            "encoderMilliseconds": 3482.8509,
+            "requiresRegionSelection": false,
+            "elapsedMilliseconds": 5558.8273,
+            "modelLockSHA256": "fab66793fabccbdfdcc7d4ba0fe13d70aa03986c6305980d2aa0f19f4895d8c0",
+            "isComplete": true,
+            "decoderStepMilliseconds": [
+              11.242,
+              9.9196,
+              10.0716,
+              9.3397,
+              10.2382,
+              10.139,
+              9.5536,
+              10.552,
+              10.34,
+              9.363,
+              11.2972,
+              12.647,
+              11.4662,
+              13.0066,
+              13.1475
+            ],
+            "tokenIDs": [
+              82,
+              707,
+              243,
+              113,
+              243,
+              40,
+              243,
+              115,
+              243,
+              113,
+              243,
+              41,
+              243,
+              115,
+              2
+            ],
+            "imageSHA256": "f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+            "withinTimeBudget": true,
+            "regionSelectionReasons": []
+          }
+        },
+        "sourceTokenIDs": [],
+        "heuristicVersion": "onnx-formula-ast-1",
+        "bounds": {
+          "height": 1,
+          "width": 1,
+          "unit": "normalized",
+          "y": 0,
+          "x": 0,
+          "origin": "bottomLeft"
+        },
+        "expression": "\\frac { 2 } { 3 }",
+        "sourceStrokeIDs": [
+          "88C2224B-FFF8-4296-B46B-7610956707A6",
+          "407C5866-5FD9-4BDF-AE16-204BFD2D8881",
+          "D4756793-9845-4975-9E92-71A124E21479"
+        ],
+        "sourceObservationIndices": [],
+        "limitations": [
+          "Whole input only. No per-symbol location or confidence is available."
+        ],
+        "evidence": [
+          "Complete single-region model output accepted by the shared expression parser."
+        ],
+        "latex": "\\frac { 2 } { 3 }",
+        "kind": "fraction",
+        "id": "onnx-formula-drawing-f31589620ee83ce4863ccf33f547fb610e3fba4b8dbed3709cd5730e58984d87",
+        "source": "onnx-formula-drawing",
+        "engineVersion": "ONNX Runtime CPU 1.32.0"
+      }
+    ],
+    "recognitionLevel": "formula",
+    "text": "\\frac { 2 } { 3 }"
+  }
+}

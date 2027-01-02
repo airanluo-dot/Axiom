@@ -1,0 +1,379 @@
+{
+  "commit": "f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4",
+  "model": "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+  "installed": false,
+  "checks": [
+    {
+      "check": "CLI printed-text real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI printed-text termination",
+      "passed": true
+    },
+    {
+      "check": "CLI printed-text original bytes",
+      "passed": true
+    },
+    {
+      "check": "CLI printed-two-dimensional real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI printed-two-dimensional termination",
+      "passed": true
+    },
+    {
+      "check": "CLI printed-two-dimensional original bytes",
+      "passed": true
+    },
+    {
+      "check": "CLI printed-two-dimensional separate regions",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases termination",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases original bytes",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases single region",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-fraction real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-fraction termination",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-fraction original bytes",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-fraction single region",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-indexed-root real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-indexed-root termination",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-indexed-root original bytes",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-indexed-root single region",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-matrix real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-matrix termination",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-matrix original bytes",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-matrix single region",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing termination",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing strokes",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing fraction",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing editable denominator",
+      "passed": true
+    },
+    {
+      "check": "CLI limited real inference",
+      "passed": true
+    },
+    {
+      "check": "CLI limited decoder cutoff",
+      "passed": true
+    },
+    {
+      "check": "CLI plain provenance",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases structure",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases result 0",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases result 1",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-cases result 2",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-fraction structure",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-fraction result 0",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-indexed-root structure",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-indexed-root result 0",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-matrix structure",
+      "passed": true
+    },
+    {
+      "check": "CLI swiftmath-matrix result 0",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing original structure",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing original value",
+      "passed": true
+    },
+    {
+      "check": "CLI drawing corrected value",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-text real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-text termination",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-text original bytes",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-two-dimensional real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-two-dimensional termination",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-two-dimensional original bytes",
+      "passed": true
+    },
+    {
+      "check": "MCP printed-two-dimensional separate regions",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases termination",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases original bytes",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases single region",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-fraction real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-fraction termination",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-fraction original bytes",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-fraction single region",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-indexed-root real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-indexed-root termination",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-indexed-root original bytes",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-indexed-root single region",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-matrix real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-matrix termination",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-matrix original bytes",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-matrix single region",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing termination",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing strokes",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing fraction",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing editable denominator",
+      "passed": true
+    },
+    {
+      "check": "MCP limited real inference",
+      "passed": true
+    },
+    {
+      "check": "MCP limited decoder cutoff",
+      "passed": true
+    },
+    {
+      "check": "MCP plain provenance",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases structure",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases result 0",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases result 1",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-cases result 2",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-fraction structure",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-fraction result 0",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-indexed-root structure",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-indexed-root result 0",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-matrix structure",
+      "passed": true
+    },
+    {
+      "check": "MCP swiftmath-matrix result 0",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing original structure",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing original value",
+      "passed": true
+    },
+    {
+      "check": "MCP drawing corrected value",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "windowsText": {
+    "engineVersion": "Windows.Media.Ocr",
+    "imageByteCount": 24689,
+    "languageHints": [],
+    "lines": [
+      {
+        "alternatives": [],
+        "text": "Axiom 12345"
+      }
+    ],
+    "notes": [
+      "Windows OCR · en-US. Plain text only. Check the transcription before using it."
+    ],
+    "recognitionLevel": "text",
+    "requiresCorrection": true,
+    "source": "windows-ocr",
+    "text": "Axiom 12345"
+  }
+}

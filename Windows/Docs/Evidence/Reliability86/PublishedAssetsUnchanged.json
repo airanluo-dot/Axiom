@@ -1,0 +1,141 @@
+{
+  "verifiedAtUTC": "2027-01-02T12:09:05.119641+00:00",
+  "sourceCommit": "f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4",
+  "mode": "Read-only comparison of release IDs, asset identities, sizes, server-reported SHA256 digests and bodies; existing published archives were not re-downloaded.",
+  "releases": {
+    "windows": {
+      "tag": "windows-v0.1.0-beta.1",
+      "releaseID": 507451077,
+      "assetCount": 12,
+      "assetsUnchanged": true,
+      "bodyUnchanged": true,
+      "assets": [
+        {
+          "id": 988813139,
+          "name": "Axiom-0.1.0-beta.1-Windows-x64-85-MathSources.zip",
+          "size": 192543222,
+          "digest": "sha256:96f88858a415f2b4d590d4267481254180c1a229130cfb99f32776da2f2632db",
+          "updatedAt": "2027-01-02T09:38:37Z"
+        },
+        {
+          "id": 988813142,
+          "name": "Axiom-0.1.0-beta.1-Windows-x64-85.msi",
+          "size": 801030144,
+          "digest": "sha256:768ef21278a80015aa8ae0ad68ecbdea12eb70043b9cb55df68096da7694a140",
+          "updatedAt": "2027-01-02T09:39:07Z"
+        },
+        {
+          "id": 988813140,
+          "name": "Axiom-Windows-Evidence.zip",
+          "size": 6680399,
+          "digest": "sha256:425e0a5a1b8d68059b10a405d636ea4d3c4842dff6f75826f86b5cb367e118d4",
+          "updatedAt": "2027-01-02T09:38:32Z"
+        },
+        {
+          "id": 988813141,
+          "name": "Axiom-Windows-Installation.md",
+          "size": 7709,
+          "digest": "sha256:6d2f9f0cb0dca586f0a0af617ac0128980ed1980f3c36e65aa862a5f1f05266c",
+          "updatedAt": "2027-01-02T09:38:31Z"
+        },
+        {
+          "id": 988813138,
+          "name": "BuildManifest.json",
+          "size": 226676,
+          "digest": "sha256:420df9aa0eec154f9297d86340a95975fbab86074c30613af380a7a43e2c26d5",
+          "updatedAt": "2027-01-02T09:38:31Z"
+        },
+        {
+          "id": 988813213,
+          "name": "SHA256SUMS.txt",
+          "size": 1031,
+          "digest": "sha256:3f8e11c18ef417bc65df6a5152c062f8fb6d3b1d38deb1dc85eb7cc579238a5f",
+          "updatedAt": "2027-01-02T09:38:32Z"
+        },
+        {
+          "id": 988813214,
+          "name": "Windows-x64-3D.png",
+          "size": 97961,
+          "digest": "sha256:6dab0fe3a8d34e075183c47586c0950af7362bc8ecf8199bad008f9a8f37dc98",
+          "updatedAt": "2027-01-02T09:38:32Z"
+        },
+        {
+          "id": 988813248,
+          "name": "Windows-x64-Dark.png",
+          "size": 72358,
+          "digest": "sha256:4bc6ffdacefc8bee8f8e4709610bf602d4215df03976f5dc71d3644be536faca",
+          "updatedAt": "2027-01-02T09:38:33Z"
+        },
+        {
+          "id": 988813260,
+          "name": "Windows-x64-Exact.png",
+          "size": 50045,
+          "digest": "sha256:6efe544c7f2f953acd02525b9c8219c387693f6edcb6cae9bbb4225140c495b6",
+          "updatedAt": "2027-01-02T09:38:33Z"
+        },
+        {
+          "id": 988813261,
+          "name": "Windows-x64-InkEditedReopened.png",
+          "size": 38205,
+          "digest": "sha256:1f02ac34a07a996f65e3219a4b2b21e0f17ba286fdbfb77663590025d3532f52",
+          "updatedAt": "2027-01-02T09:38:33Z"
+        },
+        {
+          "id": 988813289,
+          "name": "Windows-x64-Light.png",
+          "size": 75100,
+          "digest": "sha256:51999ba96112acefbe1032b0524659f8729ea19e5b65a6b72d73e6c6e77e2bf6",
+          "updatedAt": "2027-01-02T09:38:33Z"
+        },
+        {
+          "id": 988813306,
+          "name": "Windows-x64-Narrow.png",
+          "size": 50579,
+          "digest": "sha256:d3d5ac013b612ee8aca928a08706931cde6ab2b3f412fba5f50e47b684e782f5",
+          "updatedAt": "2027-01-02T09:38:33Z"
+        }
+      ]
+    },
+    "mac": {
+      "tag": "v0.1.0-beta.1",
+      "releaseID": 505694341,
+      "assetCount": 4,
+      "assetsUnchanged": true,
+      "bodyUnchanged": true,
+      "assets": [
+        {
+          "id": 979527048,
+          "name": "Axiom-0.1.0-beta.1-macos-arm64.dmg",
+          "size": 202133621,
+          "digest": "sha256:d811c7a6f5e6c2908451c9dc95c2f3ad08cd6e89097cf8a8946dcaf8374dc604",
+          "updatedAt": "2026-12-31T18:15:41Z"
+        },
+        {
+          "id": 979527040,
+          "name": "Axiom-0.1.0-beta.1-macos-arm64.zip",
+          "size": 196091451,
+          "digest": "sha256:ccc91fa882821ac44559900ff0f6a4a3397ee82f6d8c053d1241e20e5249067d",
+          "updatedAt": "2026-12-31T18:15:54Z"
+        },
+        {
+          "id": 979527051,
+          "name": "BuildManifest.json",
+          "size": 22897,
+          "digest": "sha256:13945d2a7ff86704ce0134a29b7259833a93fd61871baeb4665a31d081be84d7",
+          "updatedAt": "2026-12-31T18:15:29Z"
+        },
+        {
+          "id": 979527050,
+          "name": "SHA256SUMS.txt",
+          "size": 202,
+          "digest": "sha256:4688dac688d3b9ed31724c600b13e7627265f1c0aa583419a21da7c769303fe4",
+          "updatedAt": "2026-12-31T18:15:29Z"
+        }
+      ]
+    }
+  },
+  "tags": {
+    "v0.1.0-beta.1": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+    "windows-v0.1.0-beta.1": "10c6e06f08e0a13b44e702c32a72dfeb7b549093"
+  }
+}

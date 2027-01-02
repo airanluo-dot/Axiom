@@ -1,0 +1,217 @@
+{
+  "sourceCommit": "f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4",
+  "sourceTree": "3721607422cb09b635af59af55729a266316f39a",
+  "productSourceLastChanged": "4ccf3851f5c46f3b5dc04c38f8d2318757a890c7",
+  "branch": "codex/windows-11-x64-20270101",
+  "version": "0.1.0-beta.2",
+  "build": 86,
+  "releaseStatus": "Unreleased development test artifact; no tag, release, merge or Mac PR operation.",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882",
+  "x64Job": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165047733725",
+  "x64Conclusion": "success",
+  "reportsArtifact": {
+    "id": 18464593259,
+    "bytes": 4901066,
+    "sha256": "3b3c0de3e6a3e7d131a6dbe4341cf353e6ae6fb3c17920f26c699e271c36c042",
+    "downloadedAndVerified": true,
+    "expiresAtUTC": "2027-01-16T12:24:58Z"
+  },
+  "installerArtifact": {
+    "id": 18465122038,
+    "bytes": 993714343,
+    "sha256": "8db8b02743dfcfb69f493aaf94f883a25fa5d2efdc0c83f264525171a69b4542",
+    "expiresAtUTC": "2027-01-16T12:24:49Z",
+    "download": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/artifacts/18465122038",
+    "localRetrieval": "Two connector download attempts returned UNKNOWN. The reported archive digest is GitHub metadata, not a locally rehashed copy. The actual MSI digest and all 426 installed payload hashes were verified in the successful x64 job."
+  },
+  "msi": {
+    "productVersion": "0.1.86",
+    "name": "Axiom-0.1.0-beta.2-Windows-x64-86.msi",
+    "fileSize": 801095680,
+    "sha256": "b8a5fefcdc044223a45b6c964d23bb3104b1cdce05e02d006b20903d2061fc5e"
+  },
+  "environment": {
+    "commit": "f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4",
+    "tree": "3721607422cb09b635af59af55729a266316f39a",
+    "platform": "Microsoft Windows Server 2025 Datacenter",
+    "version": "10.0.26100",
+    "architecture": "AMD64",
+    "vsVersion": "18.13.12503.80",
+    "windowsSDK": "10.0.26100.0\\",
+    "session": 2,
+    "interactive": true,
+    "display": "{X=0,Y=0,Width=1024,Height=768}",
+    "cores": 4,
+    "memoryGiB": 16.0,
+    "packages": {
+      "microsoft.windowsappsdk": [
+        "2.6.5",
+        "2.7.0",
+        "2.7.2"
+      ],
+      "microsoft.windows.sdk.buildtools": [
+        "10.0.28000.2705",
+        "10.0.28000.2957",
+        "10.0.28000.3231"
+      ],
+      "microsoft.windows.cppwinrt": [
+        "3.0.260715.1",
+        "3.0.260818.1",
+        "3.1.261203.4"
+      ]
+    }
+  },
+  "results": {
+    "draftUI": {
+      "count": 49,
+      "passed": 49,
+      "issues": [],
+      "complete": true
+    },
+    "inkUI": {
+      "count": 17,
+      "passed": 17,
+      "issues": [],
+      "complete": true
+    },
+    "native": {
+      "count": 24,
+      "passed": 24,
+      "issues": 0,
+      "complete": true
+    },
+    "presentation": {
+      "count": 122,
+      "passed": 122,
+      "issues": 0,
+      "complete": true
+    },
+    "sharingControlPassed": true,
+    "studio": {
+      "events": 120,
+      "passed": true
+    },
+    "installedStudio": {
+      "events": 120,
+      "passed": true
+    },
+    "recognition": {
+      "checks": 88,
+      "passed": true
+    },
+    "installedRecognition": {
+      "checks": 9,
+      "passed": true
+    },
+    "installedInteraction": {
+      "events": 45,
+      "issues": [],
+      "passed": true
+    },
+    "references": {
+      "cliCases": 377,
+      "mcpCases": 377,
+      "nativeDLLChecks": 246,
+      "failed": []
+    },
+    "installation": {
+      "installed": true,
+      "verifiedFiles": 426,
+      "launched": true,
+      "uiPassed": true,
+      "uninstalled": true,
+      "passed": true,
+      "offline": {
+        "status": "enforced",
+        "method": "per-program outbound Windows Firewall block",
+        "rules": [
+          {
+            "name": "Axiom-Offline-Test-6266d9116e0f40eeb77fc4297f848d77",
+            "program": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\Axiom.exe",
+            "active": true,
+            "direction": "Outbound",
+            "action": "Block",
+            "profile": "Any"
+          },
+          {
+            "name": "Axiom-Offline-Test-e99649f54a60484c9eb51233729962e0",
+            "program": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\bin\\axiom.exe",
+            "active": true,
+            "direction": "Outbound",
+            "action": "Block",
+            "profile": "Any"
+          },
+          {
+            "name": "Axiom-Offline-Test-239fb637ac0b4e83a8809a79b89b67ee",
+            "program": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\bin\\axiom-mcp.exe",
+            "active": true,
+            "direction": "Outbound",
+            "action": "Block",
+            "profile": "Any"
+          }
+        ],
+        "cleanup": "removed",
+        "profiles": [
+          {
+            "Name": "Domain",
+            "Enabled": 1,
+            "AllowLocalFirewallRules": 1
+          },
+          {
+            "Name": "Private",
+            "Enabled": 1,
+            "AllowLocalFirewallRules": 1
+          },
+          {
+            "Name": "Public",
+            "Enabled": 1,
+            "AllowLocalFirewallRules": 1
+          }
+        ],
+        "connections": [
+          {
+            "InterfaceAlias": "Ethernet 3",
+            "NetworkCategory": 0
+          }
+        ],
+        "service": "Running",
+        "startedAt": "2027-01-02T12:23:16.1810551Z",
+        "checksPassed": true,
+        "finishedAt": "2027-01-02T12:24:16.2494243Z"
+      },
+      "msiSignature": {
+        "status": "NotSigned",
+        "message": "The file D:\\a\\Axiom\\Axiom\\.windows\\distribution\\Axiom-0.1.0-beta.2-Windows-x64-86.msi is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+        "signerSubject": null,
+        "signerThumbprint": null,
+        "timestampSubject": null
+      },
+      "desktopSignature": {
+        "status": "NotSigned",
+        "message": "The file C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\Axiom.exe is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+        "signerSubject": null,
+        "signerThumbprint": null,
+        "timestampSubject": null
+      },
+      "documentsPreserved": true,
+      "remainingFiles": [],
+      "remainingRegistrations": []
+    }
+  },
+  "crossPlatform": {
+    "checkedAtUTC": "2027-01-02T12:30:43.669774+00:00",
+    "macBuild79Job": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165054126217",
+    "macBuild79Status": "queued: xcode-27 runner not assigned at last API check; no Build 86 Mac result claimed",
+    "armStatus": "not started: depends on the Mac job; same x64 package emulation must not be counted as native x64 or native Arm execution",
+    "previousUnchangedBaseline": "Build 85 bidirectional Mac Build 79/native x64 readback passed in run 53278214422. That old result is preserved, not substituted for the new pending run."
+  },
+  "limits": [
+    "Engine startup-failure UI injection (move the disposable executable away, fail two Apply attempts, restore and restart) was not executed.",
+    "Existing-target final identity inspection and path-based replacement are not a file-ID compare-and-swap; a narrow external rename race remains after inspection.",
+    "The tests use a hosted Windows Server 2025 x64 desktop, not the Razer Blade or physical Windows 11/pen/high-DPI testing.",
+    "Clean per-user MSI installation/uninstallation was tested; an in-place installed Build 85 to Build 86 upgrade was not exercised.",
+    "The historical Build 84 approximately 200-second review failure has not been causally identified. Current passing diagnostics do not establish its past cause.",
+    "Full draft and ink suites ran against the compiled test-directory executable. Installation then verified identical payload hashes and independently ran Interaction, shared studio and recognition checks; it did not re-run those entire added UI suites under the installed path.",
+    "PDF exports currently use lossless raster pages, not selectable mathematical text."
+  ]
+}

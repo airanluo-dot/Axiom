@@ -1,0 +1,205 @@
+{
+  "system": "Microsoft Windows Server 2025 Datacenter",
+  "architecture": "AMD64",
+  "events": [
+    {
+      "action": "open",
+      "result": "Student 课件.axiom — Axiom"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (4, 6)"
+    },
+    {
+      "action": "editor MathInput",
+      "result": "y=x^2-4"
+    },
+    {
+      "action": "invoke ApplyFormula",
+      "result": "应用"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (3, 5)"
+    },
+    {
+      "action": "invoke SaveFile",
+      "result": "保存"
+    },
+    {
+      "action": "saved",
+      "result": {
+        "revision": "F2ABAD0C-A176-44FD-8B8A-CECA3EF426F1",
+        "source": "y=x^2-4",
+        "id": "5A88FA48-5A50-4C0B-88B6-913F93A27F94"
+      }
+    },
+    {
+      "action": "invoke Undo",
+      "result": "撤销"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (4, 6)"
+    },
+    {
+      "action": "invoke Redo",
+      "result": "重做"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (3, 5)"
+    },
+    {
+      "action": "invoke SaveFile",
+      "result": "保存"
+    },
+    {
+      "action": "saved",
+      "result": {
+        "revision": "6939A64B-DE55-478A-9847-AD4B46BB6564",
+        "source": "y=x^2-4",
+        "id": "5A88FA48-5A50-4C0B-88B6-913F93A27F94"
+      }
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "Student 课件.axiom — Axiom"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (3, 5)"
+    },
+    {
+      "action": "editor MathInput",
+      "result": "y=(x²−4)/2"
+    },
+    {
+      "action": "invoke ApplyFormula",
+      "result": "应用"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (4, 6)"
+    },
+    {
+      "action": "invoke SaveFile",
+      "result": "保存"
+    },
+    {
+      "action": "saved",
+      "result": {
+        "revision": "2F108A16-19ED-4177-B585-C87303BF2A1A",
+        "source": "y=(x²−4)/2",
+        "id": "5A88FA48-5A50-4C0B-88B6-913F93A27F94"
+      }
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "Student 课件.axiom — Axiom"
+    },
+    {
+      "action": "intersections",
+      "result": "(-2, 0)     (4, 6)"
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "InkEdited.axiom — Axiom"
+    },
+    {
+      "action": "reviewed handwriting reopened",
+      "result": {
+        "document": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\InkEdited.axiom",
+        "sha256": "8CA171B101CCC8E12F25C6936806E9C570EA14ECF62275E882A035DE4AB928B4",
+        "source": "\\frac { 2 } { 4 }",
+        "readout": "1/2"
+      }
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "reviewed handwriting retained",
+      "result": "8CA171B101CCC8E12F25C6936806E9C570EA14ECF62275E882A035DE4AB928B4"
+    },
+    {
+      "action": "open",
+      "result": "波纹曲面 — Axiom"
+    },
+    {
+      "action": "reading Waves",
+      "result": "1681 个顶点   ·   3200 个三角面"
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "分布与离群值 — Axiom"
+    },
+    {
+      "action": "reading Distributions",
+      "result": "直方图 5 组     点图 6 项     中位数 5"
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "精确计算 — Axiom"
+    },
+    {
+      "action": "reading Exact",
+      "result": "1/2"
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "参数与振幅 — Axiom"
+    },
+    {
+      "action": "reading Motion",
+      "result": "≈ (-5.819538, 0.8944272)     ≈ (-2.677945, -0.8944272)     ≈ (0.4636476, 0.8944272)     ≈ (3.60524, -0.8944272)     ≈ (6.746833, 0.8944272)"
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "open",
+      "result": "三角形与外接圆 — Axiom"
+    },
+    {
+      "action": "reading Geometry",
+      "result": "单击空白处添加点，拖动点改变构造"
+    },
+    {
+      "action": "exit",
+      "result": 0
+    },
+    {
+      "action": "complete",
+      "result": true
+    }
+  ],
+  "issues": [],
+  "passed": true
+}

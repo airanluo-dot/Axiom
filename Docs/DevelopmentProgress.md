@@ -2,6 +2,19 @@
 
 ## Windows Build 86 reliability checkpoint (unreleased)
 
+**Latest native x64 result:** [`f6ac730`](https://github.com/airanluo-dot/Axiom/commit/f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4)
+passed the complete [Windows x64 job](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165047733725).
+Actual added-window results are **49/49 draft** and **17/17 ink**, with no interrupted scenarios.
+Native transport/file cases **24/24**, actual glyph/numeric/PNG checks **122/122**, shared studio
+**120 events** before and after installation, recognition **88/88 before / 9/9 after**, and installed
+Interaction **45 events, zero issues** passed. MSI install/uninstall both returned 0, all **426**
+installed files matched, outbound network blocks were enforced for the app/CLI/MCP, and documents
+survived uninstall. Both MSI and desktop executable are unsigned. The host is Windows Server 2025
+x64; no Razer or physical Windows 11 result is implied. This is an **unreleased Actions artifact**,
+not a new tag or release. See [test package instructions](../Windows/Docs/Build86-TestPackage.md) and
+[source-bound evidence](../Windows/Docs/Evidence/Reliability86/FifthWindowsRun/Result.json).
+Earlier pending/failure statements in this section remain the chronology of their named checkpoints.
+
 The Windows branch resumed from `68392fb` with a clean workspace. Current work fixes native draft
 submission/selection, table tools, exact numeric editing, formula glyph grouping, recognition source
 lifetimes, cancellable engine transport, independent canonical-document recovery and atomic ink/PNG

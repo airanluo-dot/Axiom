@@ -1,6 +1,9 @@
 # Windows Build 86 reliability evidence
 
 This index separates observed results, interrupted operations and pending work.
+The latest native x64 result is **fully passing** at source [`f6ac730`](https://github.com/airanluo-dot/Axiom/commit/f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4):
+[fifth-run result](FifthWindowsRun/Result.json), [unreleased MSI and installation guide](../../Build86-TestPackage.md).
+The earlier pending/failure sections below are historical checkpoints, not the current status.
 The Windows runs used GitHub-hosted **Windows Server 2025 Datacenter, AMD64**.
 The UI suites exercised the native window in its test directory; they are not
 Razer hardware, Windows 11 physical-device or MSI-installation acceptance.
@@ -15,6 +18,7 @@ extracted from its MSI; see its [identity record](ThirdWindowsRun/Baseline85/Ide
 | [`4b6c5ec`](https://github.com/airanluo-dot/Axiom/commit/4b6c5ec3cafe65e9edaf4f242471beaa56b0dddf) | [53286771993](https://github.com/airanluo-dot/Axiom/actions/runs/53286771993) | WinUI compiled and 111 presentation checks passed. Both new UI suites stopped in their click driver before any product assertions. [Record](SecondWindowsRun/Result.json). |
 | [`0196834`](https://github.com/airanluo-dot/Axiom/commit/0196834f80a3215c36d53d46bfbdda510750cec4) | [53288710491](https://github.com/airanluo-dot/Axiom/actions/runs/53288710491) | 14 draft and 12 ink assertions passed; five draft and two ink scenarios remained interrupted. Presentation had 118 passes and one failure; the existing interaction suite also recorded a save error. This was not a passing complete Windows gate. [Record](ThirdWindowsRun/Result.json). |
 | [`4ccf385`](https://github.com/airanluo-dot/Axiom/commit/4ccf3851f5c46f3b5dc04c38f8d2318757a890c7) | [53291258102](https://github.com/airanluo-dot/Axiom/actions/runs/53291258102) | 24 native, 120 studio, 88 recognition and 41 original interaction checks/events passed; 33 draft and 14 ink assertions passed. Sharing-control and native-dialog driver failures kept the full gate red. [Record](FourthWindowsRun/Result.json). |
+| [`f6ac730`](https://github.com/airanluo-dot/Axiom/commit/f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4) | [53295013882](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882) | Complete x64 job passed: 49 draft, 17 ink, 24 native, 122 presentation, 88 pre-install / 9 installed recognition checks; studio 120 events before and after install; installed UI 45 events; 426 payload hashes, enforced outbound isolation and uninstall passed. [Record](FifthWindowsRun/Result.json). |
 
 Original artifact IDs, SHA256 values and job links are in each run record.
 The first two runs' handwriting input was later found to contain only stroke
@@ -133,3 +137,83 @@ when reading completed. Original failures remain preserved; no production protec
 Committed JSON mirrors normalize only UTF-8 BOM/line endings and trailing layout whitespace.
 All parsed values, failures and messages are unchanged; original ZIP bytes are identified by each
 run record's artifact SHA256 and remain in the referenced Actions artifacts.
+
+## Fifth-run completed x64 result
+
+The entire [native x64 job](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165047733725)
+passed at `f6ac730`. Its product sources are unchanged from `4ccf385`; this follow-up corrected the
+observed native-dialog selectors and sharing-control assumption, then executed every original data
+assertion. No assertion was removed and no failed prerequisite was bypassed for MSI packaging.
+
+- [Draft UI](FifthWindowsRun/DraftUI.json): **49/49**, no issues or omitted scenarios.
+- [Ink UI](FifthWindowsRun/InkUI.json): **17/17**, no issues or omitted scenarios.
+- [Native transport/file cases](FifthWindowsRun/NativeReliability.json): **24/24**; this includes three
+  old-behavior controls, eleven repaired transport cases and ten repaired file cases.
+- [Native presentation](FifthWindowsRun/Presentation.json): **122/122** = 38 numeric checks,
+  3 axis checks, 70 formula glyph/raster checks and 11 Surface/independent-rename checks.
+- Shared studio: **120 events before and after installation**. Recognition: **88 before / 9 after**.
+- [Installed original interaction](FifthWindowsRun/InstalledInteraction.json): **45 events**, zero issues.
+- [Reference cases](FifthWindowsRun/References.json): **377 through CLI**, **377 through MCP**,
+  and **246 native DLL checks**, zero failures.
+- [Installation](FifthWindowsRun/Installation.json): all **426 files** matched; actual installation
+  and removal returned **0**; documents survived removal; app/CLI/MCP outbound firewall isolation
+  was active during the installed checks and was removed afterwards. Both MSI and Axiom.exe are unsigned.
+
+The complete reports ZIP was downloaded and verified against GitHub's SHA256
+`3b3c0de3e6a3e7d131a6dbe4341cf353e6ae6fb3c17920f26c699e271c36c042`.
+[Mirrors.json](FifthWindowsRun/Mirrors.json) maps every retained JSON/PNG to its original artifact path
+and digest. PNGs are byte-identical originals. The MSI is an unreleased Actions test artifact;
+[download, SHA256, installation and signature details](../../Build86-TestPackage.md) are separate from
+the immutable Beta 1 release records.
+
+### Newly complete old/new comparisons
+
+The fifth run re-executed the unchanged published Build 85 with the same scenario scripts.
+Its [identity](FifthWindowsRun/Baseline85/Identity.json), [draft report](FifthWindowsRun/Baseline85/DraftUI.json)
+and [ink report](FifthWindowsRun/Baseline85/InkUI.json) retain every old failure and interruption.
+
+| Actual operation | Build 85 | Build 86 |
+| --- | --- | --- |
+| Unapplied `1,2,9` draft → statistics | Mean 2, sum 6, maximum 3 | Mean **4**, sum **12**, maximum **9** |
+| Unapplied draft → histogram → save/reopen | Chart reloaded `1,2,3`; saved/reopened third value 3 | Chart includes bin 9; editor, saved file and reopen all retain **9** |
+| Renamed/reordered columns → first-column statistics | Old labels; mean 12 / sum 24 | Draft labels; mean **13** / sum **26**; Cancel does not apply |
+| A selected, B styled → CSV and TSV | Both contain B's 91/92 and 93/94 | Both contain A's **11/12 and 13/14**; B alone receives the style |
+| Save-on-close with a later coordinate edit | Old save closes the process; file keeps xMin=-10 | Window and recovery remain; second save closes with **xMin=-8** and `8+7` |
+| Open this window's own recovery | Original recovery disappears; document closes without a save choice | Original hash survives a new checkpoint and Cancel; **Save As** writes the changed document and leaves the formal original unchanged |
+| Export ink while a target reader disallows replacement | Direct write changes the 28-byte old file to 3475 bytes and clears dirty state | Reports access denied; original **28 bytes and SHA256** survive; dirty prompt and Cancel remain available |
+
+The queued duplicate-submit comparison retains the exact counting caveat above: Apply twice plus an
+initial Save, newer typing, and a **baseline-only extra Save** yielded four old rows. The fixed first
+Save produced one `2+4`; an intentional new equal-valued row produced two distinct IDs. Do not describe
+this as two Enter presses alone creating four rows. SVG and untouched style precision now pass on the
+fixed binary; their old-binary right-click scenarios still stopped before those particular assertions.
+
+The same fifth-run ink checks preserve actual raw recognition `\\frac { 2 } { 3 }`, all 27 source points,
+reviewed source `2/4`, exact reopened `1/2`, and separately typed `7+8=15`. Build 85 already preserved
+the 27-point receipt and `1/2`; the newly repaired paths are dispatch-original selection, later typing,
+Clear/selected-image OCR, unsaved-ink switching, and failed export preservation.
+
+Cancellation stopped the suspended actual studio process in **1420 ms**, kept the confirmed row plus
+independent draft, and an explicit new process restored the confirmed snapshot in **47 ms** without
+replaying the unconfirmed write. Later `8+8` updated the same single row and saved result 16. Native
+blocked-read/write probes used a **300 ms test budget**, reporting 297/296 ms; production defaults
+remain 30 seconds for ordinary requests and 120 seconds for recognition.
+
+### Current limits
+
+The new suites execute in the compiled test directory; the installation stage verifies the same
+payload byte-for-byte and independently runs installed studio, recognition, exports and original UI
+interaction. It does not repeat the entire added 49/17 suites under the installed path. The host is
+Windows Server 2025 x64, not the user's Razer or an Arm emulator. Mac Build 79 and Windows 11 Arm
+follow-on job states are kept in [Result.json](FifthWindowsRun/Result.json), separate from this passing x64 job.
+
+The startup-failure injection sequence remains unexecuted. Existing-target final identity inspection
+followed by path replacement still has a narrow external rename race; this is not a file-ID compare-and-swap.
+Clean installation passed, but an in-place installed Build 85 → Build 86 upgrade was not exercised.
+The historical roughly 200-second Build 84 review failure remains causally unproven. No physical
+pen/high-DPI/long-document acceptance is claimed. See the test-package guide for the PDF raster limitation.
+
+Published Windows Beta 1's 12 assets and Mac Beta 1's four assets were read-only compared against the
+saved release receipts: IDs, names, sizes, server-reported digests, release bodies and tag targets are
+unchanged. [Comparison record](PublishedAssetsUnchanged.json). This comparison is not a new complete
+download of every published file. No Mac branch or PR #9 operation was performed.

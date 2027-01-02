@@ -5,7 +5,16 @@
 [Build 82](../../Docs/Evidence/MacWindow82/Integrated/README.md) 为已验证的 Mac 源码，含后续画布与检查器修复。
 Windows 仅使用现有仓库分支 `codex/windows-11-x64-20270101`，不改写 Mac 标签和安装文件。
 
-## 当前交付：Windows x64 Build 85 已公开
+## 当前开发：Build 86 原生 x64 回归与安装通过，未发布
+
+[`f6ac730`](https://github.com/airanluo-dot/Axiom/commit/f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4) 的
+[第五轮原生 x64 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165047733725)已全部通过。
+源码继续保留在 `codex/windows-11-x64-20270101`；当前仅交付
+[Actions 测试包及安装说明](Build86-TestPackage.md)，不创建发行版、标签或合并。
+完整前后对照、真实截图及未验证边界见 [Reliability86](Evidence/Reliability86/README.md)。
+Mac / Arm 后续作业的状态与 x64 主作业分别记录，不用其他架构代替 x64 实测。
+
+## 已发布基线：Windows x64 Build 85
 
 [Windows 发行页](https://github.com/airanluo-dot/Axiom/releases/tag/windows-v0.1.0-beta.1)与
 [原始发布/下载回执](Evidence/Release-Build85/README.md)已就绪。安装包 801,030,144 字节，
@@ -656,3 +665,55 @@ The follow-up native-dialog selector replay executes the production helper funct
 actual fourth-run UI trees and first-run Save As tree: **20/20 local checks passed**, including old
 lookup failures, wrong-process exclusion, Cancel preservation and filename-role collisions. This
 is a portable provider replay, not Windows input execution. PowerShell AST/BOM and YAML checks passed.
+
+### Fifth actual Windows run: complete x64 gate, installation and retained test package
+
+The [f6ac730 x64 job](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165047733725)
+passed every prerequisite, built the MSI, installed it, verified all **426 files**, exercised the installed
+program under active app/CLI/MCP outbound firewall blocks, and uninstalled with documents preserved.
+Installation and uninstallation exit codes are both **0**. MSI and desktop executable are **NotSigned**.
+The machine was Windows Server 2025 Datacenter 10.0.26100, native AMD64/X64, with an interactive
+1024×768 desktop. [Installer and run evidence](Evidence/Reliability86/FifthWindowsRun/Result.json).
+
+Actual test counts: **49/49 draft UI**, **17/17 ink UI**, **24/24 native transport/file cases**, **122/122
+native presentation/PNG checks**, shared studio **120 events before and after installation**, recognition
+**88/88 before / 9/9 after**, installed original Interaction **45 events / zero issues**, and references
+**377 per CLI/MCP plus 246 native DLL checks**. No added UI scenario was interrupted. The native-dialog
+and sharing-control corrections did not change product sources after `4ccf385` or bypass any MSI gate.
+
+The same-run immutable Build 85 replay now directly demonstrates old mean **2** versus fixed mean **4**
+for an unapplied `1,2,9` draft; old histogram/save/reopen loses 9, while fixed retains 9 throughout.
+CSV and TSV use explicit A after B styling. Both distinct coordinate minima and unchanged style fields
+retain their actual binary64 values. Native rendered formula glyphs preserve postfix/grouping; the
+800-pixel narrow axis has seven distinct labels from 1.0000005 through 1.0000035.
+
+Recovered documents now survive opening their own recovery source and the next auto-checkpoint;
+Cancel preserves the original recovery SHA256, and Save As retains document/block identities and the
+changed first row while the formal original remains byte-identical. The old binary deleted its recovery
+source and closed without a save choice. Another old sequence closed on a stale Save reply before a
+new setting was saved; fixed remains open with recovery intact, and closes only after the later save.
+Cancellation of the suspended engine took **1420 ms**; explicit restart restored the confirmed snapshot
+in **47 ms** and did not replay the unconfirmed write.
+
+The full mouse fixture produced `2/3`; review after switching to 2D used the captured original. Later
+typing `7+8` remained separate. Correction to `2/4`, raw candidate and all 27 source points survived
+save/reopen with exact **1/2**. This correction/receipt capability already passed in Build 85; the new
+fixes cover wrong originals, overwritten later typing, Clear/selected-image OCR, dirty switching and
+write-failure preservation. Occupied ink export now reports access denied and retains the original
+28 bytes and dirty prompt. Actual Surface::save retains all old bytes on failure, then produces a
+complete decodable PNG after the same occupied handle is released.
+
+The [test MSI](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/artifacts/18465122038)
+is **801,095,680 bytes**, SHA256
+`b8a5fefcdc044223a45b6c964d23bb3104b1cdce05e02d006b20903d2061fc5e`.
+It remains an **unreleased** `0.1.0-beta.2`, Build 86 Actions artifact; retention is until 2027-01-16.
+[Installation guide](Build86-TestPackage.md) documents the exact source, signatures and practical scope.
+The reports ZIP was independently downloaded and matched
+`3b3c0de3e6a3e7d131a6dbe4341cf353e6ae6fb3c17920f26c699e271c36c042`.
+Original PNG bytes and semantically identical JSON mirrors are retained in the repository.
+
+Still unverified: executable-startup failure UI injection, installed Build 85→86 upgrade, physical
+Razer/pen/high-DPI and long-document operation. Existing-target final inspection and path replacement
+still have a narrow external rename race, not file-ID conditional replacement. Historical Build 84
+200-second failure remains unproven. Downstream Mac/Arm states are separate from the passing x64 job.
+No tags, releases, merges, Mac PR #9 operations or Beta 1 asset changes were made.
