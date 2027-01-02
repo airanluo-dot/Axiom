@@ -199,10 +199,10 @@
     }
   },
   "crossPlatform": {
-    "checkedAtUTC": "2027-01-02T12:33:13.683164+00:00",
+    "checkedAtUTC": "2027-01-02T12:36:04.812524+00:00",
     "macBuild79Job": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165054126217",
     "macBuild79Status": "success: published Build 79 CLI and MCP opened/edited/saved 10 documents produced by the installed Windows Build 86; original ZIP hash and app signature verified in job",
-    "armStatus": "in progress: Windows 11 check and same-MSI installation/validation. No result yet. x64 emulation, not native x64 or native Arm execution.",
+    "armStatus": "failed at installed window: Dark keyboard command failed. Actual captured screen shows Windows first-run privacy setup in the foreground; no completed application UI acceptance.",
     "previousUnchangedBaseline": "Build 85 bidirectional Mac Build 79/native x64 readback passed in run 53278214422. That old result is preserved, not substituted for the new pending run.",
     "macBuild79Documents": 10,
     "macBuild79System": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
@@ -212,7 +212,33 @@
       "downloadedAndVerified": true
     },
     "armJob": "https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165056236282",
-    "macReturnToCurrentNativeX64": "Not rerun for Build 86. The existing native x64 Build 85 return remains separate evidence; the current same-x64-binary return check is part of the pending Arm job."
+    "macReturnToCurrentNativeX64": "Not rerun for Build 86. The existing native x64 Build 85 return remains separate evidence. The current Arm same-x64-binary return was not reached because the installed window gate failed.",
+    "armArtifact": {
+      "id": 18464579250,
+      "sha256": "7d3ea237197c512057434f4f2c939b1bb2129fce49054d09789e0057f2e12bbe",
+      "downloadedAndVerified": true
+    },
+    "armEnvironment": {
+      "system": "Microsoft Windows 11 Enterprise",
+      "version": "10.0.26200",
+      "hostArchitecture": "ARM64",
+      "payload": "same x64 MSI via Windows emulation"
+    },
+    "armCompleted": {
+      "msiInstallExitCode": 0,
+      "verifiedFiles": 426,
+      "engineChecks": 16,
+      "studioEvents": 120,
+      "installedRecognitionChecks": 9,
+      "exports": 5,
+      "msiUninstallExitCode": 0,
+      "documentsPreserved": true,
+      "offlineRulesEnforced": true,
+      "overallOfflineChecksPassed": false,
+      "windowCompleted": false,
+      "installedInteractionRun": false,
+      "macReturnRun": false
+    }
   },
   "limits": [
     "Engine startup-failure UI injection (move the disposable executable away, fail two Apply attempts, restore and restart) was not executed.",
@@ -222,5 +248,6 @@
     "The historical Build 84 approximately 200-second review failure has not been causally identified. Current passing diagnostics do not establish its past cause.",
     "Full draft and ink suites ran against the compiled test-directory executable. Installation then verified identical payload hashes and independently ran Interaction, shared studio and recognition checks; it did not re-run those entire added UI suites under the installed path.",
     "PDF exports currently use lossless raster pages, not selectable mathematical text."
-  ]
+  ],
+  "workflowConclusion": "failure in the Windows 11 Arm job only; native x64 engine/installer job and published Mac Build 79 reader job passed"
 }

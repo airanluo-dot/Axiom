@@ -725,3 +725,13 @@ The downloaded Mac artifact matched SHA256
 `807589a1761a6b6e96a883ba517504e73a8e7804f9d05d6898df992b86434c59`; all ten input and output file hashes
 were cross-checked. This is Mac-side read/write evidence. Current native x64 return was not repeated;
 the Windows 11 Arm job is separately attempting the return with the same x64 binary under emulation.
+
+The Arm follow-on subsequently completed with **failure at the installed window gate**. Actual OS was
+Windows 11 Enterprise 10.0.26200 / ARM64; payload was the same x64 MSI and SHA256. Installation, all
+426 payload hashes, 16 CLI/MCP engine checks, 120 studio events, 9 recognition checks, five exports and
+uninstallation passed. The captured pixels show the system's first-run privacy page covering the
+desktop; Axiom's background log reached Workspace ready, but no dark-theme keyboard receipt followed.
+Installed Interaction and Mac return were not reached. Original reports and the real privacy-page
+screenshot are retained in [Windows11Arm evidence](Evidence/Reliability86/FifthWindowsRun/Windows11Arm/).
+The full workflow is red because of this separate Arm gate; native x64 and the Mac reader are green.
+No assertion was bypassed, and Arm does not block delivery of the verified x64 Actions artifact.

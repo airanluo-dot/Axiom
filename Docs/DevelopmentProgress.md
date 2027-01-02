@@ -21,6 +21,13 @@ both original helpers, with source ink/correction and exact 1/2 retained. Input/
 the downloaded Mac evidence archive were independently verified. The separate Windows 11 Arm x64
 emulation job must not be conflated with native x64 or a native Arm build.
 
+That Arm job later failed at the installed window check: its actual screenshot shows the Windows
+first-run privacy page in the foreground, while Axiom reached Workspace ready in the background and
+the dark keyboard receipt was absent. Same-MSI install/426 hashes, engine/studio/recognition/exports
+and uninstall passed; full installed UI and Mac return were not reached. The overall workflow is red
+for that separate Arm job; native x64 and Mac reader passed. Exact reports and screenshot are preserved
+under the fifth-run evidence. This does not block the tested x64 artifact or authorize an Arm pass claim.
+
 The Windows branch resumed from `68392fb` with a clean workspace. Current work fixes native draft
 submission/selection, table tools, exact numeric editing, formula glyph grouping, recognition source
 lifetimes, cancellable engine transport, independent canonical-document recovery and atomic ink/PNG

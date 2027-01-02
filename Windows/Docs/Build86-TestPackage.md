@@ -75,6 +75,10 @@ MSI 与安装后的 `Axiom.exe` 均为 **NotSigned**，没有 Authenticode 发�
 - 已有目标的最后一次身份检查与路径替换之间仍有一个外部重命名竞争窗口，不能宣称是按文件 ID 条件替换。
 - PDF 当前使用无损栅格页面，不提供可选择的数学文本。
 - Windows 11 Arm 的 x64 模拟结果单独记录，不代替原生 x64，也不阻止本测试包交付。
+  [本轮 Arm 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165056236282)整体失败：
+  Windows 11 Enterprise 10.0.26200 上安装、426 文件、后台引擎、120 个 studio 事件、9 项识别、5 个导出和卸载通过，
+  但真实截图仍被 Windows 首次隐私设置页遮挡，深色快捷键检查失败，安装版交互及 Mac 返回件检查未执行。
+  因此整条 workflow 显示失败，**原生 x64 主作业和 Mac 读取作业均通过**；没有放宽 Arm 断言来改成绿色。
   雷蛇实机、物理笔、高 DPI/多显示器和长期大型文档运行不在本次云端实测范围内。
 
 ![实际草稿均值为 4](Evidence/Reliability86/FifthWindowsRun/LatestDraftMean.png)

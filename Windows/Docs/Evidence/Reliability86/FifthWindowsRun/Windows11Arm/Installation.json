@@ -1,0 +1,161 @@
+{
+  "platform": "Microsoft Windows 11 Enterprise",
+  "version": "10.0.26200",
+  "architecture": "ARM64",
+  "osArchitecture": "Arm64",
+  "processArchitecture": "Arm64",
+  "runner": "GitHub Actions 1000008395",
+  "runnerImage": "win11-vs2026-arm64",
+  "runnerImageVersion": "20261213.244.1",
+  "payload": "x64",
+  "commit": "f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4",
+  "tree": "3721607422cb09b635af59af55729a266316f39a",
+  "sha256": "b8a5fefcdc044223a45b6c964d23bb3104b1cdce05e02d006b20903d2061fc5e",
+  "installed": true,
+  "verifiedFiles": 426,
+  "launched": false,
+  "uiPassed": false,
+  "macReadback": false,
+  "macReadbackStatus": "not provided",
+  "uninstalled": true,
+  "passed": false,
+  "stage": "complete",
+  "installerOperations": [
+    {
+      "name": "msi-install",
+      "operation": "/i",
+      "exitCode": 0,
+      "milliseconds": 18407,
+      "log": "msi-install.log"
+    },
+    {
+      "name": "msi-uninstall",
+      "operation": "/x",
+      "exitCode": 0,
+      "milliseconds": 5418,
+      "log": "msi-uninstall.log"
+    }
+  ],
+  "offline": {
+    "status": "enforced",
+    "method": "per-program outbound Windows Firewall block",
+    "rules": [
+      {
+        "name": "Axiom-Offline-Test-80b5ae871d374775bc38b5c588401426",
+        "program": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\Axiom.exe",
+        "active": true,
+        "direction": "Outbound",
+        "action": "Block",
+        "profile": "Any"
+      },
+      {
+        "name": "Axiom-Offline-Test-3ec0e822a3744a63a00e7212d0e4de39",
+        "program": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\bin\\axiom.exe",
+        "active": true,
+        "direction": "Outbound",
+        "action": "Block",
+        "profile": "Any"
+      },
+      {
+        "name": "Axiom-Offline-Test-6aa4ba5d8b2a4dc4bcb7b30f170f001c",
+        "program": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\bin\\axiom-mcp.exe",
+        "active": true,
+        "direction": "Outbound",
+        "action": "Block",
+        "profile": "Any"
+      }
+    ],
+    "cleanup": "removed",
+    "profiles": [
+      {
+        "Name": "Domain",
+        "Enabled": 1,
+        "AllowLocalFirewallRules": 1
+      },
+      {
+        "Name": "Private",
+        "Enabled": 1,
+        "AllowLocalFirewallRules": 1
+      },
+      {
+        "Name": "Public",
+        "Enabled": 1,
+        "AllowLocalFirewallRules": 1
+      }
+    ],
+    "connections": [
+      {
+        "InterfaceAlias": "Ethernet 5",
+        "NetworkCategory": 0
+      }
+    ],
+    "service": "Running",
+    "startedAt": "2027-01-02T12:32:30.2008798Z",
+    "checksPassed": false,
+    "finishedAt": "2027-01-02T12:33:43.4563928Z"
+  },
+  "msiSignature": {
+    "status": "NotSigned",
+    "message": "The file D:\\a\\Axiom\\Axiom\\.windows\\distribution\\Axiom-0.1.0-beta.2-Windows-x64-86.msi is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+    "signerSubject": null,
+    "signerThumbprint": null,
+    "timestampSubject": null
+  },
+  "shortcut": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\Axiom.exe",
+  "command": "\"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\Axiom.exe\" \"%1\"",
+  "desktopSignature": {
+    "status": "NotSigned",
+    "message": "The file C:\\Users\\runneradmin\\AppData\\Local\\Programs\\Axiom\\Axiom.exe is not digitally signed. You cannot run this script on the current system. For more information about running scripts and setting execution policy, see about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+    "signerSubject": null,
+    "signerThumbprint": null,
+    "timestampSubject": null
+  },
+  "reviewDiagnosticExitCode": 0,
+  "failedStage": "installed window",
+  "error": "Exception: D:\\a\\Axiom\\Axiom\\Windows\\Tests\\Window.ps1:30\r\nLine |\r\n  30 |  … n \"$($process.Id) Theme 2\")) { throw 'Dark keyboard command failed' }\r\n     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Dark keyboard command failed\r\n\r\n",
+  "remainingFiles": [],
+  "remainingRegistrations": [],
+  "preservedDocuments": [
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\DiagnosticInterop\\InkEdited.axiom",
+      "sha256": "9CBA51B83C44D27A55759C7F67D50334F23CA8392A04EB10FB5BFB0055A65801"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\Camera.axiom",
+      "sha256": "3237C0BC1BD03111A94CB28C1F1770EAF37DDB852A2DBCF052D6FE3F75F4EA9A"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\ConfiguredStatisticalWorkflow.axiom",
+      "sha256": "AD1D6B5A5378E612867ABF9A892B8049B37AAB04307E3324DC1573F6CEB7FCA7"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\Construction.axiom",
+      "sha256": "B4305EB06430F3107D42D7A4FED10234BA6CCEF1EDDEB0E85E2BD3048582B7C7"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\Data.axiom",
+      "sha256": "3E46D13832BA39A67D984D868E7232F7B3754F2D6915212F6B6942C0E78DEFC9"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\DraggedPoint.axiom",
+      "sha256": "6459F045832FF58D0649C3CBD3C42D68681A688E1D3C2C0EA0E1168DA56E7D3A"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\IndependentWorkspace.axiom",
+      "sha256": "13F12F4B107AF63E6F4986CBEFBF7EDBEA60E0CB905700B0F3302C1896CDFD0B"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\InkEdited.axiom",
+      "sha256": "0FCF2767FB15D247AD416D5E5EB87750E01F837CE2FF452372B8CE7DC572C46A"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\StatisticalWorkflow.axiom",
+      "sha256": "3B9F5A808D117881E30E4A9484CE3B1FD64253DF659CE2D52D989B80D158EA67"
+    },
+    {
+      "path": "D:\\a\\Axiom\\Axiom\\.windows\\reports\\installed\\Interop\\StudentWorkflow.axiom",
+      "sha256": "76EB7F7F6161F7EFFDC1F5ED38FB3360847AE036A27A5F7D4E55E29FB4D65308"
+    }
+  ],
+  "documentsPreserved": true
+}

@@ -1,0 +1,55 @@
+{
+  "commit": "f6ac730cc0ed1905b5ed4cccadd1e5118930a4e4",
+  "model": "cc13d801744c827713cd8c1aa8d5b2ff5d57e1e1",
+  "installed": true,
+  "checks": [
+    {
+      "check": "studio swiftmath-fraction real inference",
+      "passed": true
+    },
+    {
+      "check": "studio swiftmath-fraction termination",
+      "passed": true
+    },
+    {
+      "check": "studio swiftmath-fraction original bytes",
+      "passed": true
+    },
+    {
+      "check": "studio swiftmath-fraction single region",
+      "passed": true
+    },
+    {
+      "check": "studio drawing real inference",
+      "passed": true
+    },
+    {
+      "check": "studio drawing termination",
+      "passed": true
+    },
+    {
+      "check": "studio drawing strokes",
+      "passed": true
+    },
+    {
+      "check": "studio drawing fraction",
+      "passed": true
+    },
+    {
+      "check": "studio review, correction and evidence",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "review": {
+    "observed": "\\frac { 2 } { 3 }",
+    "originalValue": "2/3",
+    "corrected": "\\frac { 2 } { 4 }",
+    "documentSHA256": "0fcf2767fb15d247ad416d5e5eb87750e01f837ce2ff452372b8ce7dc572c46a",
+    "value": "1/2",
+    "reopenedExact": true,
+    "originalStrokesPreserved": true,
+    "correctionPreserved": true
+  }
+}

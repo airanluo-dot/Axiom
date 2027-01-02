@@ -233,3 +233,26 @@ This proves the Mac side of this current exchange. The Build 86 Mac-edited retur
 on a native x64 runner; the separate Windows 11 Arm job attempts that return with the same x64 MSI
 under emulation. Its current outcome remains separate in Result.json. The already passing Build 85
 native x64 return is historical evidence and is not relabelled as a Build 86 run.
+
+### Windows 11 Arm: background checks passed, desktop blocked by first-run privacy setup
+
+The [Arm job](https://github.com/airanluo-dot/Axiom/actions/runs/53295013882/job/165056236282) completed
+with **failure** on Windows 11 Enterprise **10.0.26200 / ARM64** using the exact same x64 MSI.
+It downloaded the MSI artifact with its recorded digest, installed successfully, verified all **426**
+files, passed **16 engine checks**, **120 studio events**, **9 installed recognition checks** and
+**five exports**, then uninstalled successfully with documents preserved. Outbound blocks were enforced,
+but the overall offline/installed-window gate did not pass.
+
+The actual [captured screen](FifthWindowsRun/Windows11Arm/PrivacySetupForeground.png) shows Windows'
+first-run privacy setup, not Axiom. [Window.log](FifthWindowsRun/Windows11Arm/Window.log) records that
+Axiom loaded and reached Workspace ready in the background, but the dark keyboard command produced
+no expected theme receipt. [Installation.json](FifthWindowsRun/Windows11Arm/Installation.json) retains
+`failedStage=installed window`, `launched=false`, `uiPassed=false`. The full installed Interaction suite
+and Mac-edited return were not reached. The report ZIP was independently downloaded and matched
+`7d3ea237197c512057434f4f2c939b1bb2129fce49054d09789e0057f2e12bbe`.
+
+The overall workflow therefore remains red while **native x64 and Mac reader jobs are green**.
+Do not call this a passing Arm GUI test, an Arm-native build, or evidence that Axiom's visible dark
+theme failed on an unobstructed desktop. A future Arm check can reuse this exact MSI on an initialized,
+interactive cloud desktop and exercise only the unfinished window/Mac-return paths. No new x64 build
+or physical-user acceptance is required to record that separate result.
