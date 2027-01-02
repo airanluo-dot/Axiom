@@ -1,0 +1,37 @@
+name: Publish the verified Windows x64 prerelease
+on:
+  push:
+    branches: [codex/windows-11-x64-20270101]
+    paths:
+      - '.github/windows-release.json'
+      - '.github/workflows/windows-publish.yml'
+      - '.github/scripts/publish_windows.py'
+permissions: {}
+concurrency:
+  group: axiom-windows-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'airanluo-dot/Axiom' && github.ref == 'refs/heads/codex/windows-11-x64-20270101'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Verify the tested bytes, publish once and download the public assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+        run: python3 -u .github/scripts/publish_windows.py --publish
+      - name: Preserve publication and anonymous download receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-Windows-Publication-${{ github.run_id }}
+          path: artifacts/windows-publish/receipts/
+          if-no-files-found: warn
+          retention-days: 30
