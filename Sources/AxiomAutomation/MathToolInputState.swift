@@ -111,11 +111,7 @@ public struct EquationSystemDraft: Equatable, Sendable {
             pendingFunctions.formUnion(expression.functionCalls.subtracting(visited))
         }
         var known = MathEngine.builtinConstantNames
-        known.formUnion(workspace.variables.keys.map(MathEngine.canonicalIdentifier))
-        known.formUnion(declarations.filter { $0.parameters == nil }.map(\.name))
-        known.formUnion(workspace.blocks.filter { $0.enabled && $0.kind == .slider }.compactMap(\.slider).map {
-            MathEngine.canonicalIdentifier($0.variable)
-        })
+        known.formUnion(try WorkspaceEvaluator.declaredValueNames(in: workspace))
         return symbols.subtracting(known).sorted()
     }
 

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2027-01-02",
+  "timeZone": "Asia/Shanghai",
+  "pr": "https://github.com/airanluo-dot/Axiom/pull/9",
+  "branch": "codex/mac-reliability-20270102",
+  "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+  "mainAtStart": "4c5e0af50eed439592ee0cb5a8891155c7195f30",
+  "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+  "sourceIdentity": "Local checks ran on the modified worktree before the follow-up commit; raw run baseCommit identifies its parent. This fingerprint identifies all tested source and tests. New HEAD CI is recorded by GitHub after push, separately from these local results.",
+  "status": "local-passed-with-platform-limitations",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "xcodebuild": null,
+    "xcrun": null,
+    "localWindowsExecution": false,
+    "scope": "Only the current Linux environment; hosted GitHub macOS checks tracked separately."
+  },
+  "xunit": {
+    "Before": {
+      "tests": 9,
+      "failures": 7,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Focused-2": {
+      "tests": 65,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Full": {
+      "tests": 1721,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Full-swift-testing": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "newXCTestCount": 19,
+  "references": [
+    {
+      "name": "DocumentFiles",
+      "recordInArchive": "DocumentFiles.json",
+      "caseCount": 36,
+      "cliPassed": 36,
+      "mcpPassed": 36
+    },
+    {
+      "name": "FormatRoundtrip",
+      "recordInArchive": "FormatRoundtrip.json",
+      "caseCount": 60,
+      "passedCases": 60
+    },
+    {
+      "name": "ReciprocalDomain",
+      "recordInArchive": "ReciprocalDomain.json",
+      "caseCount": 255,
+      "cliPassed": 255,
+      "mcpPassed": 255
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--filter",
+        "EquationSystemWorkspaceBindingTests",
+        "--xunit-output",
+        "artifacts/mac-pr9-followup-20270102/Before.xml"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "exitCode": 1,
+      "sourceFingerprint": "de828cebb5d7c95b331478178fccb8d4a90595d2b926e6bf00c5f9bdc71376e8",
+      "sourceFingerprintAfter": "de828cebb5d7c95b331478178fccb8d4a90595d2b926e6bf00c5f9bdc71376e8",
+      "elapsedSeconds": 18.634739659000388,
+      "scope": "Regression tests added before the production fix; failures are preserved.",
+      "recordInArchive": "Before-run.json"
+    },
+    {
+      "name": "DocumentFiles",
+      "command": [
+        "python3",
+        "script/test_document_file_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-pr9-followup-20270102/DocumentFiles.json"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "startedAtUTC": "2027-01-02T09:26:56.891611+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1.9219589989997985,
+      "sourceFingerprintAfter": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "sourceUnchanged": true,
+      "recordInArchive": "DocumentFiles-run.json"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--filter",
+        "EquationSystemWorkspaceBindingTests|EquationSystemTests|MathToolInputStateTests|TableBindingTests|GeometryBindingTests|ExportFileCommitTests|ExportCancellationTests",
+        "--xunit-output",
+        "artifacts/mac-pr9-followup-20270102/Focused-2.xml"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "startedAtUTC": "2027-01-02T09:25:29.317684+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 27.734120305999568,
+      "sourceFingerprintAfter": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "finishedAtUTC": "2027-01-02T09:25:57.142612+00:00",
+      "sourceUnchanged": true,
+      "recordInArchive": "Focused-2-run.json"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--filter",
+        "EquationSystemWorkspaceBindingTests|EquationSystemTests|MathToolInputStateTests|TableBindingTests|GeometryBindingTests|ExportFileCommitTests|ExportCancellationTests",
+        "--xunit-output",
+        "artifacts/mac-pr9-followup-20270102/Focused.xml"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "exitCode": 1,
+      "sourceFingerprint": "f6387299097de063461182d2f2b1b12f7092d6c06272ef0a84306a7969f70863",
+      "sourceFingerprintAfter": "f6387299097de063461182d2f2b1b12f7092d6c06272ef0a84306a7969f70863",
+      "elapsedSeconds": 29.90432559400051,
+      "sourceUnchanged": true,
+      "recordInArchive": "Focused-run.json"
+    },
+    {
+      "name": "FormatRoundtrip",
+      "command": [
+        "python3",
+        "script/test_format_roundtrip_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-pr9-followup-20270102/FormatRoundtrip.json"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "startedAtUTC": "2027-01-02T09:26:56.890241+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 4.787453181000274,
+      "sourceFingerprintAfter": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "sourceUnchanged": true,
+      "recordInArchive": "FormatRoundtrip-run.json"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--xunit-output",
+        "artifacts/mac-pr9-followup-20270102/Full.xml"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "startedAtUTC": "2027-01-02T09:26:18.204801+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 93.69190856499972,
+      "sourceFingerprintAfter": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "finishedAtUTC": "2027-01-02T09:27:51.988313+00:00",
+      "sourceUnchanged": true,
+      "recordInArchive": "Full-run.json"
+    },
+    {
+      "name": "ReciprocalDomain",
+      "command": [
+        "python3",
+        "script/test_reciprocal_domain_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-pr9-followup-20270102/ReciprocalDomain.json"
+      ],
+      "baseCommit": "21ecb73ab9d38e75eeb85bc956812e5ebf96df71",
+      "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "startedAtUTC": "2027-01-02T09:26:59.048769+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 2.4430775769997126,
+      "sourceFingerprintAfter": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+      "sourceUnchanged": true,
+      "recordInArchive": "ReciprocalDomain-run.json"
+    }
+  ],
+  "preservedFailures": [
+    {
+      "record": "Before.log",
+      "xunit": "Before.xml",
+      "scope": "Seven of nine new regression methods failed before any production fix, including independent manual-unknown list-scalar error."
+    },
+    {
+      "record": "Focused.log",
+      "scope": "Compilation stopped at ExportFileCommitTests.swift payload construction type inference. Explicit local types fixed the expression; four payloads and assertions unchanged."
+    }
+  ],
+  "staticChecks": {
+    "scope": "Frontend parsing only; neither SDK typechecking nor platform runtime execution",
+    "checks": [
+      {
+        "name": "WindowsSyntax",
+        "command": [
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "-target",
+          "x86_64-unknown-windows-msvc",
+          "Sources/AxiomAutomation/ExportFileCommit.swift"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.06223124100051791,
+        "output": ""
+      },
+      {
+        "name": "DarwinSyntax",
+        "command": [
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "-target",
+          "arm64-apple-macosx27.0",
+          "Sources/AxiomAutomation/ExportFileCommit.swift"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.0623135200003162,
+        "output": ""
+      },
+      {
+        "name": "Diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.006806154000514653,
+        "output": ""
+      }
+    ]
+  },
+  "notExecutedLocally": [
+    "macOS SDK typecheck and native application/UI",
+    "Windows SDK typecheck and Win32 file operations",
+    "Physical device or handwriting acceptance",
+    "Signing, notarization, publication"
+  ],
+  "archive": {
+    "path": "RawLogs.zip",
+    "bytes": 495799,
+    "sha256": "67e9d59894b6276c497432a4ca38a8d71e1a7889f6a933f1a8e745450c6bb652"
+  },
+  "repositoryMetadata": {
+    "command": [
+      "python3",
+      "script/check_repository.py"
+    ],
+    "exitCode": 0,
+    "recordInArchive": "Repository.log",
+    "scope": "Repository metadata and preserved 358-entry ledger, not full feature acceptance"
+  }
+}

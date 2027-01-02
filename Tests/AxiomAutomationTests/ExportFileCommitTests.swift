@@ -101,4 +101,78 @@ final class ExportFileCommitTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: csv), Data())
         XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), ["new.axiom", "empty.csv"])
     }
+
+    func testUnicodeDestinationPublishesCompleteBytes() throws {
+        let folder = try directory()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let destination = folder.appendingPathComponent("课堂 😀 100% 笔记.axiom")
+        let document = WorkspaceDocument(title: "中文与 Unicode 路径", blocks: [MathBlock(source: "1/3+1/5")])
+        _ = try AutomationService().execute(.init(operation: "export", arguments: [
+            "document": try .from(document), "format": .string("axiom"), "destination": .string(destination.path)
+        ]))
+        XCTAssertEqual(try DocumentCodec.decode(Data(contentsOf: destination)), document)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: folder.path), [destination.lastPathComponent])
+    }
+
+    func testConcurrentNewExportsPublishExactlyOneWholePayload() async throws {
+        let folder = try directory()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let destination = folder.appendingPathComponent("concurrent.dat")
+        let payloads: [Data] = (0..<4).map { (index: Int) -> Data in
+            let size: Int = 2 * 1024 * 1024 + index
+            let byte: UInt8 = UInt8(index + 1)
+            return Data(repeating: byte, count: size)
+        }
+        let outcomes = await withTaskGroup(of: (Int, Result<Void, Error>).self) { group in
+            for (index, payload) in payloads.enumerated() {
+                group.addTask {
+                    (index, Result { try ExportFileCommit.write(payload, to: destination, overwrite: false) })
+                }
+            }
+            var outcomes: [(Int, Result<Void, Error>)] = []
+            for await outcome in group { outcomes.append(outcome) }
+            return outcomes
+        }
+        var winners: [Int] = []
+        for (index, result) in outcomes {
+            switch result {
+            case .success: winners.append(index)
+            case .failure(let error):
+                guard case DocumentError.exists(let path) = error else {
+                    XCTFail("Expected an exclusive-write conflict, got \(error)")
+                    continue
+                }
+                XCTAssertEqual(path, destination.path)
+            }
+        }
+        XCTAssertEqual(winners.count, 1)
+        let winner = try XCTUnwrap(winners.first)
+        XCTAssertEqual(try Data(contentsOf: destination), payloads[winner])
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: folder.path), [destination.lastPathComponent])
+    }
+
+    func testWindowsFileURLConversionPreservesDriveLettersAndUnicode() throws {
+        for address in ["file:///C:/Users/%E7%BD%97/My%20Notes.axiom", "file://localhost/C:/Users/%E7%BD%97/My%20Notes.axiom"] {
+            let url = try XCTUnwrap(URL(string: address))
+            XCTAssertEqual(try ExportFileCommit.windowsFileSystemPath(url), #"C:\Users\罗\My Notes.axiom"#)
+        }
+        let url = try XCTUnwrap(URL(string: "file:///D:/%F0%9F%98%80%20100%25.axiom"))
+        XCTAssertEqual(try ExportFileCommit.windowsFileSystemPath(url), #"D:\😀 100%.axiom"#)
+    }
+
+    func testWindowsFileURLConversionPreservesUNCServerAndShare() throws {
+        for address in ["file://server/share/%E8%AF%BE%E5%A0%82%20notes.axiom", "file:////server/share/%E8%AF%BE%E5%A0%82%20notes.axiom"] {
+            let url = try XCTUnwrap(URL(string: address))
+            XCTAssertEqual(try ExportFileCommit.windowsFileSystemPath(url), #"\\server\share\课堂 notes.axiom"#)
+            XCTAssertEqual(try ExportFileCommit.windowsFileSystemPath(url.deletingLastPathComponent().appendingPathComponent(".axiom-export-test")),
+                           #"\\server\share\.axiom-export-test"#)
+        }
+    }
+
+    func testWindowsFileURLConversionRejectsNetworkURLs() throws {
+        let url = try XCTUnwrap(URL(string: "https://server/share/document.axiom"))
+        XCTAssertThrowsError(try ExportFileCommit.windowsFileSystemPath(url)) { error in
+            XCTAssertEqual((error as? CocoaError)?.code, .fileWriteInvalidFileName)
+        }
+    }
 }

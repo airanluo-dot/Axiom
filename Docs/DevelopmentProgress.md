@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## 2027-01-02 · PR 9 评审修复：工作区绑定和跨平台排他导出
+
+继续 `codex/mac-reliability-20270102` / [PR 9](https://github.com/airanluo-dot/Axiom/pull/9)，
+父提交 `21ecb73`，保留首轮修改。自动未知数增加几何与有效数值表列声明，并沿用实际命名冲突规则；
+不在输入时求值文档。修复 `sum(samples)` 独立的列表系数错误，保留隐藏全局和 eager 参数定义域。
+导出按 Windows / Darwin / Glibc 隔离；Windows 完整临时写入后用不带替换标志的移动排他提交，
+保持取消与同名文件/符号链接保护，补充 Unicode/UNC 路径及并发写入验证。
+
+修复前首批 9 个新增用例有 7 项失败；修复后 65 项重点回归、完整 **1,721 XCTest + 76 Swift Testing**
+全部通过，文件操作每协议 36 例、格式往返 60 例、定义域每协议 255 例通过。
+一处新增测试类型推断超时已用显式类型解决，断言未减少，失败日志保留。
+[接续说明](PR9-Followup-2027-01-02.md)及[原始证据索引](Evidence/PR9Followup-20270102/Validation.json)
+区分 Linux 实测、纯语法解析与未运行的 Windows/macOS 本地验证。
+用户已授权通过评审与必需检查后合并；须读取新 HEAD 实际 CI 日志并以期望 HEAD 合并，
+没有新开 PR、修改 Windows 分支、发版或打标签。
+
+
 ## 2027-01-02 · Mac 输入、识别与文档状态修复
 
 独立分支 `codex/mac-reliability-20270102` 从最新 `main` 的 `4c5e0af` 开始，
