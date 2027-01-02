@@ -23,7 +23,7 @@ public static class AxiomDesktopSetup {
     [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
 }
 '@
-[ushort]$processMachine=0; [ushort]$nativeMachine=0
+[System.UInt16]$processMachine=0; [System.UInt16]$nativeMachine=0
 if (![AxiomDesktopSetup]::IsWow64Process2([AxiomDesktopSetup]::GetCurrentProcess(),[ref]$processMachine,[ref]$nativeMachine) -or $nativeMachine -ne 0xaa64) {
     throw 'This initialization is authorized only for an ARM64 Windows host'
 }

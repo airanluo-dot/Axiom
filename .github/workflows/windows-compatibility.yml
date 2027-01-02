@@ -1,13 +1,7 @@
 name: Axiom Build 85 remaining compatibility
+# Native x64 Mac-return passed in run 53278214422. Keep both jobs available
+# for explicit manual audits; remaining Arm follow-up uses its own workflow.
 on:
-  push:
-    branches: [codex/windows-11-x64-20270101]
-    paths:
-      - '.github/workflows/windows-compatibility.yml'
-      - '.github/scripts/prepare_windows_compatibility.py'
-      - '.github/scripts/run_windows_compatibility.ps1'
-      - '.github/scripts/InitializeHostedArmDesktop.ps1'
-      - '.github/scripts/VerifiedWindowCapture.ps1'
   workflow_dispatch:
 permissions:
   contents: read

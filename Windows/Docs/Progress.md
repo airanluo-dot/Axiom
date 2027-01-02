@@ -358,3 +358,25 @@ SHA256 `b3422d6f8684aa73129d9dc45e8b19905e58212e1ddf4734c747c4f57cd58a41`。
 `InkEdited.axiom` 的全部 3 条原始笔画、原始 `2/3`、首次校正 `2/4` 和证据附件保持一致；
 两个接口分别重算原式及校正式，精确值为 `2/3` 和 `1/2`。
 该结果验证的是实际 Mac CLI/MCP，不是 Mac 窗口。Mac 回写件重返 Windows 将由独立补充作业完成。
+
+### Mac 回程已在原生 Windows x64 完成
+
+[独立回程作业 164994606810](https://github.com/airanluo-dot/Axiom/actions/runs/53278214422/job/164994606810)
+使用控制提交 `bb45f54`，复用 `10c6e06` 的原 MSI。Windows Server 2025 Datacenter 10.0.26100、
+X64 OS/进程上实际安装约 23.879 秒，426 个文件身份一致；10 份 Mac Build 79 回写原件通过真实 CLI/MCP
+打开、保存、编辑、重开，回程约 2.908 秒。卸载约 3.782 秒，两个 MSI 操作均退出 0，文档保持不变。
+`InkEdited.axiom` 的原始笔画、`2/3` 和确认的 `2/4` 校正完整保留，再次计算得到精确 `1/2`。
+回程输入 SHA256 `7636e3bf188daed10e98f880b70def48d4f67b547b713f0884d2e31feddb5bab`，
+输出 SHA256 `9effaa2929caf0430e7f397d16fb6552586a2e205072545e708ef1b5593454ff`。
+原始 artifact `18456824422`，906,233 字节，
+SHA256 `f0cd547e9c4d555acb600ed9a49c886a2983df6418477059e26185d7468e136d`。
+
+### Arm 独立补查的 PowerShell 兼容错误
+
+同轮 Arm 作业 `164994606496` 在桌面初始化前以 `Unable to find type [ushort]` 退出，耗时 5.214 秒。
+这是 Windows PowerShell 5.1 的类型别名差异；本次尚未安装、操作产品窗口或产生新的 UI 树/截图，不能写成产品验证失败。
+原始 artifact `18457842532`，769,581 字节，
+SHA256 `9a56bd8510571d78b3982cfeed150e8390c5df4a72911656300474866142ad78`，失败证据保留。
+将两处 PowerShell 类型声明改为完整的 `System.UInt16`，保留内嵌 C# 原声明。
+完整双作业工作流改为手动触发，新增仅 Arm 的补查工作流，避免重跑本节已通过的 x64 回程。
+MSI 和原 UI/文档测试不变，后续 Arm 状态与 x64 交付分开记录。

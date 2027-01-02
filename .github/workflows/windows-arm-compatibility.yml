@@ -1,0 +1,56 @@
+name: Axiom Build 85 Arm compatibility
+# Reuse the tested MSI. Native x64 return already passed in run 53278214422.
+on:
+  push:
+    branches: [codex/windows-11-x64-20270101]
+    paths:
+      - '.github/workflows/windows-arm-compatibility.yml'
+      - '.github/scripts/prepare_windows_compatibility.py'
+      - '.github/scripts/run_windows_compatibility.ps1'
+      - '.github/scripts/InitializeHostedArmDesktop.ps1'
+      - '.github/scripts/VerifiedWindowCapture.ps1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  arm_ui_return:
+    name: Windows 11 Arm desktop and Mac return
+    runs-on: windows-11-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 53272392420
+          repository: airanluo-dot/Axiom
+          name: Axiom-win-msi-10c6e06f08e0a13b44e702c32a72dfeb7b549093
+          path: .compat/from-package
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 53272392420
+          repository: airanluo-dot/Axiom
+          name: Axiom-win-mac79-10c6e06f08e0a13b44e702c32a72dfeb7b549093
+          path: .compat/from-mac
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 53272392420
+          repository: airanluo-dot/Axiom
+          name: Axiom-win-engine-10c6e06f08e0a13b44e702c32a72dfeb7b549093
+          path: .compat/from-x64
+      - name: Initialize the recognized privacy page, verify the desktop and read the Mac return
+        shell: pwsh
+        run: ./.github/scripts/run_windows_compatibility.ps1 -Mode arm-ui-return
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: Axiom-win-compatibility-arm-${{ github.sha }}
+          path: .compat/reports/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

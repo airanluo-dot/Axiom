@@ -43,7 +43,8 @@ def prepare():
                      '.github/scripts/InitializeHostedArmDesktop.ps1',
                      '.github/scripts/run_windows_compatibility.ps1',
                      '.github/scripts/prepare_windows_compatibility.py',
-                     '.github/workflows/windows-compatibility.yml'):
+                     '.github/workflows/windows-compatibility.yml',
+                     '.github/workflows/windows-arm-compatibility.yml'):
         raw = (ROOT / relative).read_bytes()
         # Git may check text out using CRLF. Save those actual executed bytes.
         committed = git('show', control+':'+relative)
