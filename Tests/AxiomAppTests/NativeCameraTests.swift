@@ -10,8 +10,8 @@ import AxiomAutomation
     let session = NativeCameraSession(document: stored, begin: { _ in
         let token = UUID(); started.append(token); return token
     }, update: { token, proposed, expected in
-        #expect(started.contains(token) && expected == stored.revision)
-        predecessors.append(expected)
+        #expect(started.contains(token) && expected == stored)
+        predecessors.append(expected.revision)
         stored = proposed
         stored.revision = UUID() // The native autosave adapter owns this revision.
         return stored
@@ -69,6 +69,27 @@ import AxiomAutomation
     original.variables = moved.variables
     original.settings.randomSeed = "7"
     #expect(NativeCameraSession.geometryInput(original) != NativeCameraSession.geometryInput(moved))
+}
+
+@Test @MainActor func nativeCameraRejectsSameRevisionOutsideEditBeforeViewReceivesIt() throws {
+    let original = WorkspaceDocument(variables: ["a": 1])
+    var stored = original
+    var ended = 0
+    let session = NativeCameraSession(document: original, begin: { _ in UUID() }, update: { _, proposed, expected in
+        guard expected == stored else { return nil }
+        stored = proposed
+        return stored
+    }, end: { _ in ended += 1 })
+    session.start()
+    // The file presenter has received new content but SceneKit has not yet
+    // received the SwiftUI update. Revision-only leases would overwrite a=2.
+    stored.variables["a"] = 2
+    let camera = try WorkspaceCameras.move(in: original, horizontalDegrees: 15).settings.camera3D!
+    #expect(stored.revision == original.revision)
+    #expect(try !session.record(camera))
+    #expect(stored.variables["a"] == 2 && session.token == nil && ended == 1)
+    #expect(session.receive(stored))
+    #expect(session.document == stored)
 }
 
 #if os(macOS)

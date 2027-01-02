@@ -100,6 +100,15 @@ struct AffineSystemCompiler {
                 let substitutions = Dictionary(uniqueKeysWithValues: zip(function.parameters, arguments))
                 return try compile(engine.substitute(function.expression, bindings: substitutions), depth: depth + 1)
             }
+            // A real scalar call can consume structured constants, e.g.
+            // sum(samples). Its list argument is not itself a coefficient.
+            // Use the existing captured-scope analysis before evaluating the
+            // whole call: plain syntax symbols miss user-function globals and
+            // eager arguments. Opaque dependencies must stay on the old path.
+            let domain = try engine.inspectRealDomain(expression.description)
+            if let symbols = domain.freeSymbols, Set(symbols).isDisjoint(with: unknowns) {
+                return try constant(engine.evaluate(expression))
+            }
             let actualArguments: [MathExpression]
             let descriptor: MathExpression?
             if name == "builtin" {

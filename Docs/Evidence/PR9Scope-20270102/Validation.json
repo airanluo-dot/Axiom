@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2027-01-02",
+  "timeZone": "Asia/Shanghai",
+  "pr": "https://github.com/airanluo-dot/Axiom/pull/9",
+  "branch": "codex/mac-reliability-20270102",
+  "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+  "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+  "status": "local-passed-new-head-ci-pending",
+  "sourceIdentity": "Runs identify the modified tested worktree by fingerprint; baseCommit is its parent. New HEAD native verification follows push and is not implied by these local results.",
+  "xunit": {
+    "Before-scope": {
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Focused": {
+      "tests": 81,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Focused-2": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Full": {
+      "tests": 1732,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Full-swift-testing": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "newXCTestThisCorrection": 11,
+  "newXCTestSince21ecb73": 30,
+  "references": [
+    {
+      "name": "ScopeBoundaries",
+      "recordInArchive": "ScopeBoundaries.json",
+      "caseCount": 68,
+      "guardCaseCount": 12,
+      "importEvaluationCount": 14,
+      "failedCases": []
+    },
+    {
+      "name": "DocumentFiles",
+      "recordInArchive": "DocumentFiles.json",
+      "caseCount": 36,
+      "cliPassed": 36,
+      "mcpPassed": 36
+    },
+    {
+      "name": "FormatRoundtrip",
+      "recordInArchive": "FormatRoundtrip.json",
+      "caseCount": 60,
+      "passedCases": 60
+    },
+    {
+      "name": "ReciprocalDomain",
+      "recordInArchive": "ReciprocalDomain.json",
+      "caseCount": 255,
+      "cliPassed": 255,
+      "mcpPassed": 255
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--filter",
+        "EquationSystemWorkspaceBindingTests.testAutomaticUnknownsRespectGlobalsBoundAtTheFunctionCallSite|EquationSystemWorkspaceBindingTests.testEveryFunctionCallRetainsItsOwnLocalOrExternalScope|EquationSystemWorkspaceBindingTests.testNestedFunctionsUseWithGlobalsWithoutCapturingCallerParameters",
+        "--xunit-output",
+        "artifacts/mac-pr9-scope-20270102/Before-scope.xml"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "68843c290db3ed6b6b8c009dda027f91dff217840a6ceca2aae82a27afa85aee",
+      "startedAtUTC": "2027-01-02T09:55:49.001341+00:00",
+      "exitCode": 1,
+      "elapsedSeconds": 19.223002303000612,
+      "sourceFingerprintAfter": "68843c290db3ed6b6b8c009dda027f91dff217840a6ceca2aae82a27afa85aee",
+      "sourceUnchanged": true,
+      "recordInArchive": "Before-scope-run.json"
+    },
+    {
+      "name": "DocumentFiles",
+      "command": [
+        "python3",
+        "script/test_document_file_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-pr9-scope-20270102/DocumentFiles.json"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "startedAtUTC": "2027-01-02T10:06:00.472836+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 3.1424971739998,
+      "sourceFingerprintAfter": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "sourceUnchanged": true,
+      "recordInArchive": "DocumentFiles-run.json"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--filter",
+        "EquationSystemWorkspaceBindingTests|EquationSystemTests|MathToolInputStateTests|TableBindingTests|GeometryBindingTests|ExportFileCommitTests|ExportCancellationTests|MathNoteSourceEditTests",
+        "--xunit-output",
+        "artifacts/mac-pr9-scope-20270102/Focused-2.xml"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "startedAtUTC": "2027-01-02T10:05:05.709484+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 21.14620663200003,
+      "sourceFingerprintAfter": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "sourceUnchanged": true,
+      "recordInArchive": "Focused-2-run.json"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--filter",
+        "EquationSystemWorkspaceBindingTests|EquationSystemTests|MathToolInputStateTests|TableBindingTests|GeometryBindingTests|ExportFileCommitTests|ExportCancellationTests|MathNoteSourceEditTests",
+        "--xunit-output",
+        "artifacts/mac-pr9-scope-20270102/Focused.xml"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "c66169117b044c6a0c5ea31945701ebe87eb05293fdf605a81f6ed45913835dd",
+      "startedAtUTC": "2027-01-02T10:03:15.828516+00:00",
+      "exitCode": 1,
+      "elapsedSeconds": 31.95461274199988,
+      "sourceFingerprintAfter": "c66169117b044c6a0c5ea31945701ebe87eb05293fdf605a81f6ed45913835dd",
+      "sourceUnchanged": true,
+      "recordInArchive": "Focused-run.json"
+    },
+    {
+      "name": "FormatRoundtrip",
+      "command": [
+        "python3",
+        "script/test_format_roundtrip_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-pr9-scope-20270102/FormatRoundtrip.json"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "startedAtUTC": "2027-01-02T10:06:00.405554+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 7.721547977999762,
+      "sourceFingerprintAfter": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "sourceUnchanged": true,
+      "recordInArchive": "FormatRoundtrip-run.json"
+    },
+    {
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--parallel",
+        "--num-workers",
+        "2",
+        "--xunit-output",
+        "artifacts/mac-pr9-scope-20270102/Full.xml"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "startedAtUTC": "2027-01-02T10:05:35.796212+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 121.99155212400001,
+      "sourceFingerprintAfter": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "sourceUnchanged": true,
+      "recordInArchive": "Full-run.json"
+    },
+    {
+      "name": "ReciprocalDomain",
+      "command": [
+        "python3",
+        "script/test_reciprocal_domain_reference.py",
+        "--binary-dir",
+        ".build/debug",
+        "--output",
+        "artifacts/mac-pr9-scope-20270102/ReciprocalDomain.json"
+      ],
+      "baseCommit": "3390549282cb9ba7783b307fdac239bd1a36414b",
+      "sourceFingerprint": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "startedAtUTC": "2027-01-02T10:06:04.000013+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 4.36977756000033,
+      "sourceFingerprintAfter": "ad123e2808a33427891d48ea61ce9503bc498df81b20f2dc8afa8a281b154c12",
+      "sourceUnchanged": true,
+      "recordInArchive": "ReciprocalDomain-run.json"
+    }
+  ],
+  "originalNativeFailure": {
+    "repository": "airanluo-dot/Axiom",
+    "pr": 9,
+    "pullRequestHead": "3390549282cb9ba7783b307fdac239bd1a36414b",
+    "workflowRun": 53278717639,
+    "jobID": 164996230409,
+    "artifactID": 18459471247,
+    "artifactSHA256": "b503728e4869d88c3c9a710643f700c70ed18c67bb83b1aece9c8c2a91125914",
+    "sourceCommit": "084f6b4ff04ca29b2c50f31ea86d0437bb7ac3e2",
+    "sourceFingerprint": "a668d0e4e282c14b0c07887c140e4ab28716942e879a9cbb56741ed7b539e8f0",
+    "testStepOutcome": "failure",
+    "errors": [],
+    "files": [
+      {
+        "path": "native-tests.xml",
+        "bytes": 285128,
+        "sha256": "c83735fdf5ec7a9011ea5de987f2bf2028ec42bc2280ef258bff13049c432aa0",
+        "testcases": 1768,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "failedMethods": [
+          {
+            "class": "AxiomDocumentTests.MathNoteSourceEditTests",
+            "name": "testInvalidOrMismatchedUTF16SelectionsFailWithoutChangingSource",
+            "messages": [
+              "failure"
+            ]
+          },
+          {
+            "class": "AxiomAutomationTests.ExportFileCommitTests",
+            "name": "testFileCreatedDuringRealSerializationCannotBeOverwrittenWithoutPermission",
+            "messages": [
+              "failure"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "native-tests-swift-testing.xml",
+        "bytes": 20088,
+        "sha256": "7a297166641d228fe8b9fb202f861eacbf45ba6f5afb5fc9f12d0c57b7614425",
+        "testcases": 138,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failedMethods": []
+      }
+    ],
+    "scope": "Original completed native mathematical test stage evidence from a still-running job. Other job stages are not implied successful. Full job log is pending."
+  },
+  "preservedFailures": [
+    {
+      "record": "Before-scope.log",
+      "scope": "Three new call-site-scope methods failed on unchanged production from 3390549: extra z, incorrect infinite family, single initial value rejected."
+    },
+    {
+      "record": "Focused.log",
+      "scope": "The core three regressions passed. Two additional exploratory tests incorrectly demanded a global solution from an existing scoped/lazy local-only path. Their no-initial requests remain tested as explicit errors; added initialized requests must verify exact expected values/residuals and candidate/isComplete=false. Core unique/isComplete=true assertions and all pre-existing tests are unchanged."
+    },
+    {
+      "record": "Native-before/native-swift-tests.log",
+      "scope": "Actual Darwin XCTest failure preserved for 3390549; raw XML/host receipts included. Export path alias difference is explicit; the invalid UTF-16 test log lacks a range-specific diagnostic, so the precise failed subcase is not claimed to have been reproduced on Linux."
+    }
+  ],
+  "notExecutedLocally": [
+    "macOS SDK and native runtime after this correction",
+    "Windows SDK and Win32 filesystem runtime",
+    "Physical device or real stylus acceptance"
+  ],
+  "archive": {
+    "path": "RawLogs.zip",
+    "bytes": 658949,
+    "sha256": "47ac8768b1c9f8a77ff8495733ea2b0eb409d9c899e3b8b83d7cfe048e943d4e"
+  },
+  "staticChecks": {
+    "scope": "Repository metadata/diff and frontend parsing only; not new macOS SDK or runtime execution",
+    "checks": [
+      {
+        "name": "Repository",
+        "command": [
+          "python3",
+          "script/check_repository.py"
+        ],
+        "exitCode": 0,
+        "output": "SwiftMath 1.8.1: verified 42 pinned source/resource files, 2 reversible local patches and original source hashes\nRepository metadata valid; 358 requirements recorded for v0.1.0-beta.1. This is not functional acceptance.\n"
+      },
+      {
+        "name": "Diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exitCode": 0,
+        "output": ""
+      },
+      {
+        "name": "DarwinSyntax",
+        "command": [
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "-target",
+          "arm64-apple-macosx27.0",
+          "Sources/AxiomAutomation/MathToolInputState.swift",
+          "Sources/AxiomMath/RegressionExpressions.swift",
+          "Sources/AxiomDocument/MathNoteSourceEdit.swift",
+          "Tests/AxiomAutomationTests/EquationSystemWorkspaceBindingTests.swift",
+          "Tests/AxiomAutomationTests/ExportFileCommitTests.swift",
+          "Tests/AxiomDocumentTests/MathNoteSourceEditTests.swift"
+        ],
+        "exitCode": 0,
+        "output": ""
+      }
+    ]
+  }
+}

@@ -1,5 +1,49 @@
 # Axiom development continuation
 
+## 2027-01-02 · PR 9 第二轮：函数调用作用域与 Mac 原始失败
+
+`3390549` 新评审指出 `with` 调用点绑定丢失。先以 3 个失败回归复现错误未知数和无穷多解，再复用现有
+scope-aware 依赖分析，仅登记可达声明；核心场景恢复唯一解 `x=3` 和单初值。原生作业真实报告 2 个 XCTest
+失败，已保存原件：笔记编辑新增显式 UTF-16 代理对边界保护；导出冲突断言严格核对规范化父目录及原入口名，
+新增父目录符号链接竞态并加强末级链接入口校验，保留所有字节/取消/完整性断言。
+
+本地 81 项重点、**1,732 XCTest + 76 Swift Testing** 全通过，源指纹前后相同；作用域 CLI/MCP 68+12+14 项、
+文件每协议 36 项、格式往返 60 项、定义域每协议 255 项通过。
+[接续说明](PR9-Followup-2027-01-02.md)和[失败及通过原件](Evidence/PR9Scope-20270102/Validation.json)
+明确区分旧 Mac 失败、Linux 新结果、额外局部求解试验及尚待运行的新 HEAD Mac 检查。
+继续原 PR，按最新 HEAD 检查结果与未解决评审决定合并；Windows 开发分支、工作流、版本和发布标签未改。
+
+
+## 2027-01-02 · PR 9 评审修复：工作区绑定和跨平台排他导出
+
+继续 `codex/mac-reliability-20270102` / [PR 9](https://github.com/airanluo-dot/Axiom/pull/9)，
+父提交 `21ecb73`，保留首轮修改。自动未知数增加几何与有效数值表列声明，并沿用实际命名冲突规则；
+不在输入时求值文档。修复 `sum(samples)` 独立的列表系数错误，保留隐藏全局和 eager 参数定义域。
+导出按 Windows / Darwin / Glibc 隔离；Windows 完整临时写入后用不带替换标志的移动排他提交，
+保持取消与同名文件/符号链接保护，补充 Unicode/UNC 路径及并发写入验证。
+
+修复前首批 9 个新增用例有 7 项失败；修复后 65 项重点回归、完整 **1,721 XCTest + 76 Swift Testing**
+全部通过，文件操作每协议 36 例、格式往返 60 例、定义域每协议 255 例通过。
+一处新增测试类型推断超时已用显式类型解决，断言未减少，失败日志保留。
+[接续说明](PR9-Followup-2027-01-02.md)及[原始证据索引](Evidence/PR9Followup-20270102/Validation.json)
+区分 Linux 实测、纯语法解析与未运行的 Windows/macOS 本地验证。
+用户已授权通过评审与必需检查后合并；须读取新 HEAD 实际 CI 日志并以期望 HEAD 合并，
+没有新开 PR、修改 Windows 分支、发版或打标签。
+
+
+## 2027-01-02 · Mac 输入、识别与文档状态修复
+
+独立分支 `codex/mac-reliability-20270102` 从最新 `main` 的 `4c5e0af` 开始，
+保留 Build 82 的小屏幕布局；版本元数据、公开发布与 Windows 文件未修改。
+完成数学工具参数隔离、原生逐行方程组、识别输入/请求失效、同 revision 的绘图刷新、
+专业精度保留，并修复动态笔记/滑块旧状态、UUID 编辑目标、笔记迟到提交、重载冲突清理和导出取消/排他写入。
+
+最终云端 Linux 实测 **1,702 XCTest、76 Swift Testing** 全部通过，
+9 套真实 CLI/MCP 参考、原生数学 ABI 独立参考及静态检查通过。
+没有执行本次改动的 macOS SDK 类型检查、原生 UI、真实手写、签名或发布；不把这些列为本次交付门槛。
+[接续说明](MacRepair-2027-01-02.md)及[源指纹与原始结果索引](Evidence/MacReliability-20270102/Validation.json)
+记录范围、局限和复跑命令。358 项覆盖记录仅追加对应的有限范围证据，未提升既有验收状态。
+
 ## Build 82 · 发布后修复已合入 main
 
 [321c309](https://github.com/airanluo-dot/Axiom/commit/321c309bc895759cabbdd3b633520c6f2760d5fe)

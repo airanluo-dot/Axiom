@@ -122,7 +122,7 @@ public struct AutomationService: Sendable {
             }
             guard a["definitions"] == nil && a["decimalBindings"] == nil else { throw AutomationError.invalidArgument("Decimal bindings and definitions require digits=1...256") }
             let value = try engine.evaluate(source, variables: a.variables())
-            let documentPrecision = try a["document"]?.decode(WorkspaceDocument.self).settings.precision ?? 15
+            let documentPrecision = try a["document"]?.decode(WorkspaceDocument.self).effectivePrecision ?? 15
             let precision = try a.integer("displayPrecision", default: min(15, documentPrecision), range: 1...15)
             let exact = value.isExact
             return .object(["value": try .from(value), "text": .string(WorkspaceEvaluator.display(value, precision: precision)), "exact": .bool(exact)])

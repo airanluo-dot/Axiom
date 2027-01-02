@@ -9,8 +9,11 @@ struct SliderBlockEditor: View {
     var blockID: UUID
     var animating: Bool
     var toggleAnimation: () -> Void
-    @State private var resolved: ResolvedSlider?
-    @State private var validationError: String?
+    @State private var resolution: WorkspaceSliderResolution?
+    private var resolutionInput: WorkspaceSliderInput { .init(document: workspace, blockID: blockID) }
+    private var resolved: ResolvedSlider? { resolution?.current(for: resolutionInput)?.slider }
+    private var presentedSlider: ResolvedSlider? { resolution?.presentation(for: resolutionInput) }
+    private var validationError: String? { resolution?.current(for: resolutionInput)?.error }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -24,14 +27,21 @@ struct SliderBlockEditor: View {
                     .disabled(!animating && resolved == nil)
                     .help("暂停保留未取整位置与当前方向；编辑或撤销会结束本次运行。单次模式到达端点后，可移动滑块或改变方向再播放。")
             }
-            if let resolved {
-                Slider(value: Binding(get: { min(resolved.maximum, max(resolved.minimum, configuration.value)) },
-                                      set: { configuration.value = $0 }),
-                       in: resolved.minimum...resolved.maximum, step: resolved.step)
+            if let presentedSlider {
+                Slider(value: Binding(get: { min(presentedSlider.maximum, max(presentedSlider.minimum, configuration.value)) },
+                                      set: { value in
+                                          guard resolution?.acceptsEdit(value, for: resolutionInput) == true else { return }
+                                          configuration.value = value
+                                      }),
+                       in: presentedSlider.minimum...presentedSlider.maximum, step: presentedSlider.step)
                     .accessibilityLabel("变量 \(configuration.variable)")
-                    .accessibilityValue("\(configuration.value)，范围 \(resolved.minimum) 至 \(resolved.maximum)，步长 \(resolved.step)")
-                Text("范围 \(resolved.minimum.formatted()) … \(resolved.maximum.formatted()) · 步长 \(resolved.step.formatted())")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityValue(resolved.map { "\(configuration.value)，范围 \($0.minimum) 至 \($0.maximum)，步长 \($0.step)" } ?? "正在重新计算范围")
+                if let resolved {
+                    Text("范围 \(resolved.minimum.formatted()) … \(resolved.maximum.formatted()) · 步长 \(resolved.step.formatted())")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("正在重新计算范围…").font(.caption).foregroundStyle(.secondary)
+                }
             }
             Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
                 GridRow {
@@ -70,7 +80,7 @@ struct SliderBlockEditor: View {
                     .font(.caption).foregroundStyle(.red).textSelection(.enabled)
             }
         }
-        .task(id: workspace.revision) { await resolve() }
+        .task(id: resolutionInput) { await resolve() }
     }
 
     private func expression(_ keyPath: WritableKeyPath<SliderConfiguration, String?>, fallback: Double) -> Binding<String> {
@@ -79,16 +89,11 @@ struct SliderBlockEditor: View {
     }
 
     private func resolve() async {
-        let snapshot = workspace, id = blockID
-        let worker = Task.detached(priority: .userInitiated) {
-            Result { try WorkspaceSliders.resolve(blockID: id, in: snapshot) }
-        }
+        let input = resolutionInput
+        let worker = Task.detached(priority: .userInitiated) { input.resolve() }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled else { return }
-        switch result {
-        case .success(let value): resolved = value; validationError = nil
-        case .failure(let error): resolved = nil; validationError = error.localizedDescription
-        }
+        guard !Task.isCancelled, result.current(for: resolutionInput) != nil else { return }
+        resolution = result
     }
 }
 #endif

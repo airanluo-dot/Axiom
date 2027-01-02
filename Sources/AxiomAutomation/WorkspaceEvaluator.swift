@@ -89,6 +89,46 @@ public enum WorkspaceEvaluator {
         return grouped.compactMapValues { values in values.count == 1 && values[0].parameters == nil ? values[0].expression : nil }
     }
 
+    /// Names available to syntax-only input tools. This shares declaration and
+    /// table namespace rules with build, without resolving scalar expressions,
+    /// geometry coordinates, dependencies, or regressions. A valid declaration
+    /// may still have an evaluation error; solving reports that context error.
+    static func declaredValueNames(in document: WorkspaceDocument) throws -> Set<String> {
+        try Task.checkCancellation()
+        var variables = (try? canonicalVariables(document.variables)) ?? [:]
+        var sliderNames = Set<String>()
+        for block in document.blocks where block.enabled && block.kind == .slider {
+            guard let slider = block.slider, let name = try? MathEngine.validatedIdentifier(slider.variable),
+                  sliderNames.insert(name).inserted else { continue }
+            variables[name] = slider.value
+        }
+        var parser = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
+        NumericalFunctionBridge.install(into: &parser)
+        var declarations = document.blocks.filter(\.enabled).compactMap(definition)
+        for block in document.blocks where block.enabled && block.kind == .geometry {
+            do { declarations += try WorkspaceGeometryBindings.definitions(block, engine: parser) }
+            catch is CancellationError { throw CancellationError() }
+            catch { continue } // Invalid geometry publishes no definitions, as in build.
+        }
+        let grouped = Dictionary(grouping: declarations, by: \.name)
+        // A geometry block is rejected as a unit when one of its symbols
+        // conflicts. Its other names must not appear to be usable parameters.
+        let rejectedGeometryBlocks = Set(declarations.filter {
+            $0.isGeometry && (variables[$0.name] != nil || (grouped[$0.name]?.count ?? 0) > 1)
+        }.map(\.blockID))
+        var names = Set(variables.keys)
+        names.formUnion(declarations.filter {
+            $0.parameters == nil && grouped[$0.name]?.count == 1 && !rejectedGeometryBlocks.contains($0.blockID)
+        }.map(\.name))
+        let definitionNames = Set(grouped.keys), variableNames = Set(variables.keys)
+        let columns = Dictionary(grouping: numericTableColumns(document), by: \.name)
+        for (name, values) in columns where numericColumnConflict(values, definitionNames: definitionNames,
+                                                                 variableNames: variableNames) == nil {
+            names.insert(name)
+        }
+        return names
+    }
+
     static func canonicalVariables(_ input: [String: Double]) throws -> [String: Double] {
         var result: [String: Double] = [:]
         for name in input.keys.sorted() {
@@ -97,6 +137,36 @@ public enum WorkspaceEvaluator {
             result[canonical] = input[name]
         }
         return result
+    }
+
+    private static func numericTableColumns(_ document: WorkspaceDocument) -> [NumericTableColumn] {
+        var columns: [NumericTableColumn] = []
+        for (blockIndex, block) in document.blocks.enumerated() where block.enabled && block.kind == .table {
+            guard let table = block.table else { continue }
+            for (index, name) in table.columns.enumerated() {
+                // Text columns remain data. Empty numeric columns follow the
+                // same numericColumn rule as nonempty columns in the evaluator.
+                guard let values = try? table.numericColumn(index),
+                      let canonical = try? MathEngine.validatedIdentifier(name) else { continue }
+                let title = block.title.isEmpty ? "table at block \(blockIndex + 1)" : "table '\(block.title)' at block \(blockIndex + 1)"
+                columns.append(.init(name: canonical, blockID: block.id,
+                                     location: "\(title), column \(index + 1)", values: values))
+            }
+        }
+        return columns
+    }
+
+    private static func numericColumnConflict(_ columns: [NumericTableColumn], definitionNames: Set<String>,
+                                              variableNames: Set<String>) -> String? {
+        guard let column = columns.first else { return nil }
+        if columns.count > 1 {
+            let locations = columns.map(\.location).joined(separator: "; ")
+            return "Duplicate numeric table column or Unicode alias '\(column.name)': \(locations). Rename the conflicting columns; none of these columns is bound."
+        }
+        if definitionNames.contains(column.name) || variableNames.contains(column.name) {
+            return "Numeric table column '\(column.name)' in \(column.location) conflicts with an explicit variable, slider or function definition. Rename the table column; it is not bound."
+        }
+        return nil
     }
 
     private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: EvaluatedMathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation], primaryResourceError: MathError?) {
@@ -137,35 +207,13 @@ public enum WorkspaceEvaluator {
             let message = "Geometry symbol '" + definition.name + "' conflicts with a variable or slider. Rename one binding."
             diagnostics.append(message); blockErrors[definition.blockID] = .init(text: "", error: message)
         }
-        var numericColumns: [NumericTableColumn] = []
-        for (blockIndex, block) in document.blocks.enumerated() where block.enabled && block.kind == .table {
-            if let table = block.table {
-                for (i, name) in table.columns.enumerated() {
-                    // Text columns remain editable data; they do not invalidate an
-                    // unrelated graph or pretend to be a numeric list.
-                    guard let numbers = try? table.numericColumn(i) else { continue }
-                    let canonical = MathEngine.canonicalIdentifier(name)
-                    guard (try? MathEngine.validatedIdentifier(canonical)) != nil else { continue }
-                    let title = block.title.isEmpty ? "table at block \(blockIndex + 1)" : "table '\(block.title)' at block \(blockIndex + 1)"
-                    numericColumns.append(.init(name: canonical, blockID: block.id, location: "\(title), column \(i + 1)", values: numbers))
-                }
-            }
-        }
         // Resolve the whole table namespace before binding any column. Otherwise
         // importing another x/y table silently changes every dependent expression.
-        let groupedColumns = Dictionary(grouping: numericColumns, by: \.name)
+        let groupedColumns = Dictionary(grouping: numericTableColumns(document), by: \.name)
+        let definitionNames = Set(groupedDefinitions.keys), variableNames = Set(variables.keys)
         for name in groupedColumns.keys.sorted() {
             guard let columns = groupedColumns[name], let column = columns.first else { continue }
-            let message: String?
-            if columns.count > 1 {
-                let locations = columns.map(\.location).joined(separator: "; ")
-                message = "Duplicate numeric table column or Unicode alias '\(name)': \(locations). Rename the conflicting columns; none of these columns is bound."
-            } else if groupedDefinitions[name] != nil || variables[name] != nil {
-                message = "Numeric table column '\(name)' in \(column.location) conflicts with an explicit variable, slider or function definition. Rename the table column; it is not bound."
-            } else {
-                message = nil
-            }
-            if let message {
+            if let message = numericColumnConflict(columns, definitionNames: definitionNames, variableNames: variableNames) {
                 diagnostics.append(message)
                 for blockID in Set(columns.map(\.blockID)) {
                     let previous = blockErrors[blockID]?.error
@@ -224,7 +272,7 @@ public enum WorkspaceEvaluator {
             guard block.kind == .expression, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             do {
                 if let value = state.definitions[block.id]?.value, let fit = value.regressionValue {
-                    results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value,
+                    results[block.id] = .init(text: display(value, precision: document.effectivePrecision), value: value,
                         notes: fit.notes + ["Fitting and parameter uncertainty use binary64 numerical algorithms; extra decimal places do not increase their precision."])
                     state.engine.setVariable(name: "ans", value: value)
                     decimalBindings.removeValue(forKey: "ans")
@@ -253,7 +301,7 @@ public enum WorkspaceEvaluator {
                 let evaluated = try state.definitions[block.id] ?? state.engine.evaluated(state.engine.parse(block.source))
                 state.engine.setEvaluatedVariable(name: "ans", result: evaluated)
                 let value = evaluated.value
-                results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value)
+                results[block.id] = .init(text: display(value, precision: document.effectivePrecision), value: value)
             } catch {
                 var range = (error as? MathError)?.sourceSpan
                 if document.mode == .professional, document.settings.precision > 15,

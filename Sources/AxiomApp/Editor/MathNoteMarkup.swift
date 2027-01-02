@@ -1,6 +1,7 @@
 #if os(macOS)
 import Foundation
 import AxiomDocument
+import AxiomAutomation
 
 typealias MathNoteTokenKind = AxiomDocument.MathNoteTokenKind
 typealias MathNoteRun = AxiomDocument.MathNoteToken
@@ -12,16 +13,11 @@ enum MathNoteMarkup {
     }
 }
 
-struct MathNoteValue: Equatable, Sendable {
-    var text: String
-    var isError = false
-    var notes: [String] = []
-}
+typealias MathNoteValue = WorkspaceNoteValue
 
 struct MathNoteEdit: Identifiable {
     let id = UUID()
-    var range: NSRange
-    var original: String
+    var sourceEdit: MathNoteSourceEdit
     var kind: MathNoteTokenKind
     var expression: String
 }

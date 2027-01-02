@@ -50,12 +50,11 @@ final class NativeWorkspaceDocument: Document {
 
     func apply(snapshot: sending WorkspaceDocument, previous: sending WorkspaceDocument?) async throws {
         endTransientChange()
-        if let previous, workspace != previous, workspace != snapshot {
-            // Never silently discard edits made while an Agent changed the file.
-            externalChange = snapshot
-        } else {
-            workspace = snapshot
-        }
+        // Compare complete contents even when an external editor kept the
+        // revision. Adopting the latest snapshot also clears obsolete conflicts.
+        let decision = WorkspaceReloadDecision(current: workspace, incoming: snapshot, previous: previous)
+        workspace = decision.workspace
+        externalChange = decision.externalChange
     }
 
     func replace(with replacement: WorkspaceDocument, name: String, undoManager: UndoManager?) {

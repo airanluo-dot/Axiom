@@ -13,6 +13,9 @@ struct ExportWorkspaceSheet: View {
     @State private var exporting = false
     @State private var message: String?
     @State private var renderScope = "workspace"
+    @State private var exportTask: Task<Void, Never>?
+    @State private var exportToken = UUID()
+    @State private var savePanel: NSSavePanel?
 
     private let formats: [(String, String)] = [
         ("axiom", "Axiom 文档 · 完整可编辑"), ("json", "JSON · 完整可编辑"),
@@ -26,12 +29,12 @@ struct ExportWorkspaceSheet: View {
             Text("导出工作区").font(.title2)
             Picker("格式", selection: $format) {
                 ForEach(formats, id: \.0) { Text($0.1).tag($0.0) }
-            }
+            }.disabled(exporting)
             if ["pdf", "png"].contains(format) {
                 Picker("导出范围", selection: $renderScope) {
                     Text("完整工作区").tag("workspace")
                     Text("当前二维图形").tag("selection")
-                }.pickerStyle(.segmented)
+                }.pickerStyle(.segmented).disabled(exporting)
             }
             Text(["svg", "pdf", "png"].contains(format)
                  ? "图形输出用于展示和打印，不保留可计算的文档结构。请同时保存 Axiom 或 JSON 文档以继续编辑。"
@@ -52,7 +55,7 @@ struct ExportWorkspaceSheet: View {
             }
             if let message { Text(message).font(.callout).textSelection(.enabled) }
             HStack {
-                Button("取消") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button("取消") { cancelExport(); dismiss() }.keyboardShortcut(.cancelAction)
                 Spacer()
                 if exporting { ProgressView().controlSize(.small) }
                 Button("选择保存位置…") { save() }
@@ -62,6 +65,7 @@ struct ExportWorkspaceSheet: View {
             }
         }
         .padding(24).frame(width: 580)
+        .onDisappear { cancelExport() }
     }
 
     private var renderExpression: String? {
@@ -92,20 +96,27 @@ struct ExportWorkspaceSheet: View {
     }
 
     private func save() {
+        guard !exporting else { return }
+        // Freeze the selected document, format and block together before the
+        // save panel opens, so its extension always describes the actual export.
+        let snapshot = workspace, selectedFormat = format, expression = needsExpression ? renderExpression : nil
+        let blockID = ["csv", "tsv"].contains(format) ? exportTable?.id : format == "svg" && chartTable != nil ? chartTable?.id : renderBlockID
+        let token = UUID()
+        exportToken = token; exporting = true; message = nil
         let fileExtension = ["markdown":"md", "latex":"tex", "mathml":"mml"][format] ?? format
         let panel = NSSavePanel()
         panel.nameFieldStringValue = (workspace.title == "Untitled" ? "Axiom" : workspace.title) + "." + fileExtension
         panel.allowedContentTypes = [UTType(filenameExtension: fileExtension) ?? .data]
         panel.canCreateDirectories = true
+        savePanel = panel
         panel.begin { response in
-            guard response == .OK, let url = panel.url else { return }
-            let snapshot = workspace, selectedFormat = format, expression = needsExpression ? renderExpression : nil
-            let blockID = ["csv", "tsv"].contains(format) ? exportTable?.id : format == "svg" && chartTable != nil ? chartTable?.id : renderBlockID
-            exporting = true
-            Task {
+            guard exportToken == token else { return }
+            savePanel = nil
+            guard response == .OK, let url = panel.url else { exporting = false; return }
+            exportTask = Task {
                 let access = url.startAccessingSecurityScopedResource()
                 defer { if access { url.stopAccessingSecurityScopedResource() } }
-                let result = await Task.detached(priority: .userInitiated) {
+                let worker = Task.detached(priority: .userInitiated) {
                     Result {
                         var arguments: [String: JSONValue] = ["format": .string(selectedFormat), "destination": .string(url.path),
                             "document": try .from(snapshot), "overwrite": .bool(true),
@@ -115,14 +126,27 @@ struct ExportWorkspaceSheet: View {
                         if let blockID { arguments["blockID"] = .string(blockID.uuidString) }
                         return try AutomationService().execute(AutomationRequest(operation: "export", arguments: arguments))
                     }
-                }.value
+                }
+                let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+                guard !Task.isCancelled, exportToken == token else { return }
+                exportTask = nil; exporting = false
                 switch result {
                 case .success: dismiss()
+                case .failure(is CancellationError): break
                 case .failure(let error): message = error.localizedDescription
                 }
-                exporting = false
             }
         }
+    }
+
+    private func cancelExport() {
+        exportToken = UUID()
+        exportTask?.cancel()
+        exportTask = nil
+        let panel = savePanel
+        savePanel = nil
+        panel?.cancel(nil)
+        exporting = false
     }
 }
 #endif
