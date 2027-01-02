@@ -1,5 +1,12 @@
 # Axiom development continuation
 
+## Windows 11 x64 · Build 85 接续候选
+
+2027-01-02 从远端 Build 84 `a00e5bd` 恢复，保留全部 23 个 Windows 提交。
+本轮首先诊断安装后识别校正的 200 秒无响应，再验证安装版、卸载和双向文档。
+详见 [Windows 接续记录](../Windows/Docs/Progress.md)。Mac 已发布标签和文件保持原样。
+候选实测结果待同源 Windows、Mac 和 Windows 11 Arm 作业，不能由旧截图推断。
+
 ## Windows 11 x64 · Build 84 候选
 
 分支 `codex/windows-11-x64-20270101`。查看 [Windows 日志与接续步骤](../Windows/Docs/Progress.md)。

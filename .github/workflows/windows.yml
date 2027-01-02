@@ -25,6 +25,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check studio transport diagnostics before building
+        shell: pwsh
+        run: python -m unittest discover -s Windows/Tests -p test_studio_channel.py -v
       - name: Inspect real x64 Windows and desktop
         shell: pwsh
         run: ./Windows/Build/Probe.ps1
@@ -149,6 +152,14 @@ jobs:
         if: always() && !cancelled() && hashFiles('.windows/engine/axiom.exe') != ''
         shell: pwsh
         run: python -u Windows/Tests/references.py 2>&1 | Tee-Object .windows/reports/adapter-references.log
+      - name: Preserve the exact redistributable native library sources
+        shell: pwsh
+        run: |
+          python -u Windows/Build/sources.py 2>&1 | Tee-Object .windows/reports/sources.log
+          if ($LASTEXITCODE) { throw 'Corresponding native library sources could not be assembled' }
+          Get-ChildItem .windows/distribution -File | Where-Object Name -ne 'SHA256SUMS.txt' | Sort-Object Name | ForEach-Object {
+            ((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant() + '  ' + $_.Name)
+          } | Set-Content .windows/distribution/SHA256SUMS.txt -Encoding utf8NoBOM
       - name: Retain the tested x64 cabinet and hashes for Windows 11
         if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -160,7 +171,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           compression-level: 0
-          retention-days: 2
+          retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

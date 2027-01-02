@@ -1,0 +1,39 @@
+{
+  "environment": "Linux source/transport controls; no Windows binary executed",
+  "base": "a00e5bd0ab1fe519a715456177d13bf3c46e41b1",
+  "build": 85,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "script/check_repository.py"
+      ],
+      "exitCode": 0,
+      "output": "SwiftMath 1.8.1: verified 42 pinned source/resource files, 2 reversible local patches and original source hashes\nRepository metadata valid; 358 requirements recorded for v0.1.0-beta.1. This is not functional acceptance.\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "script/test_release_history.py"
+      ],
+      "exitCode": 0,
+      "output": "test_actual_git_tag_read_uses_its_old_canonical_version (__main__.ReleaseHistoryTests.test_actual_git_tag_read_uses_its_old_canonical_version) ... ok\ntest_build_number_exceeds_all_published_builds (__main__.ReleaseHistoryTests.test_build_number_exceeds_all_published_builds) ... ok\ntest_double_digit_beta_is_numeric_and_publication_ties_are_numeric (__main__.ReleaseHistoryTests.test_double_digit_beta_is_numeric_and_publication_ties_are_numeric) ... ok\ntest_first_beta_is_one_and_has_an_initial_baseline (__main__.ReleaseHistoryTests.test_first_beta_is_one_and_has_an_initial_baseline) ... ok\ntest_invalid_core_build_beta_and_tags_are_rejected (__main__.ReleaseHistoryTests.test_invalid_core_build_beta_and_tags_are_rejected) ... ok\ntest_new_version_resets_beta_number_and_keeps_previous_beta_baseline (__main__.ReleaseHistoryTests.test_new_version_resets_beta_number_and_keeps_previous_beta_baseline) ... ok\ntest_noncontiguous_old_beta_sequence_is_not_silently_skipped (__main__.ReleaseHistoryTests.test_noncontiguous_old_beta_sequence_is_not_silently_skipped) ... ok\ntest_notes_declare_only_the_actual_same_channel_base (__main__.ReleaseHistoryTests.test_notes_declare_only_the_actual_same_channel_base) ... ok\ntest_paginated_response_requires_one_or_more_complete_arrays (__main__.ReleaseHistoryTests.test_paginated_response_requires_one_or_more_complete_arrays) ... ok\ntest_pagination_flags_publication_dates_and_duplicates_are_checked (__main__.ReleaseHistoryTests.test_pagination_flags_publication_dates_and_duplicates_are_checked) ... ok\ntest_published_channel_must_match_tag (__main__.ReleaseHistoryTests.test_published_channel_must_match_tag) ... ok\ntest_published_tag_requires_actual_matching_source (__main__.ReleaseHistoryTests.test_published_tag_requires_actual_matching_source) ... ok\ntest_reject_ambiguous_platform_names (__main__.ReleaseHistoryTests.test_reject_ambiguous_platform_names) ... ok\ntest_same_version_beta_advances_exactly_once (__main__.ReleaseHistoryTests.test_same_version_beta_advances_exactly_once) ... ok\ntest_source_validation_is_not_removed_by_python_optimization (__main__.ReleaseHistoryTests.test_source_validation_is_not_removed_by_python_optimization) ... ok\ntest_stable_compares_to_previous_stable_and_beta_cannot_follow_it (__main__.ReleaseHistoryTests.test_stable_compares_to_previous_stable_and_beta_cannot_follow_it) ... ok\ntest_target_tag_and_release_cannot_be_reused_even_when_draft (__main__.ReleaseHistoryTests.test_target_tag_and_release_cannot_be_reused_even_when_draft) ... ok\ntest_windows_and_mac_keep_distinct_tags_and_same_platform_baselines (__main__.ReleaseHistoryTests.test_windows_and_mac_keep_distinct_tags_and_same_platform_baselines) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.202s\n\nOK\n{\"kind\": \"synthetic-release-history-controls\", \"testsRun\": 18, \"failures\": 0, \"errors\": 0, \"passed\": true, \"publishedAnyRelease\": false, \"fullReleaseGatePassed\": false}\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Windows/Tests",
+        "-p",
+        "test_studio_channel.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "output": "test_file_stderr_preserves_every_byte_and_does_not_block_response (test_studio_channel.StudioTransportTests.test_file_stderr_preserves_every_byte_and_does_not_block_response) ... studio review 1 recognize response 19.408 ms exit=None\nstudio review 2 adopt response 5.749 ms exit=None\nok\ntest_input_backpressure_is_distinct_from_response_timeout (test_studio_channel.StudioTransportTests.test_input_backpressure_is_distinct_from_response_timeout) ... studio review 1 recognize timeout.writing-request 404.234 ms exit=-9\nok\ntest_invalid_json_is_distinct_from_timeout_and_exit (test_studio_channel.StudioTransportTests.test_invalid_json_is_distinct_from_timeout_and_exit) ... studio review 1 recognize invalid-json 13.91 ms exit=None\nok\ntest_legacy_unread_stderr_can_turn_a_live_child_into_json_decode_error (test_studio_channel.StudioTransportTests.test_legacy_unread_stderr_can_turn_a_live_child_into_json_decode_error) ... ok\ntest_process_exit_retains_code_and_native_stderr (test_studio_channel.StudioTransportTests.test_process_exit_retains_code_and_native_stderr) ... studio review 1 recognize process-exit 16.582 ms exit=23\nok\ntest_releasing_stderr_resumes_the_same_live_child (test_studio_channel.StudioTransportTests.test_releasing_stderr_resumes_the_same_live_child) ... studio review 1 recognize response 406.821 ms exit=None\nok\ntest_response_timeout_is_recorded_before_kill (test_studio_channel.StudioTransportTests.test_response_timeout_is_recorded_before_kill) ... studio review 1 recognize timeout.waiting-for-response 400.893 ms exit=-9\nok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.718s\n\nOK\n"
+    }
+  ],
+  "passed": true
+}

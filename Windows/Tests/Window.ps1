@@ -4,12 +4,13 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot)
 if (!$Folder) { $Folder = "$root\.windows\desktop\Release" }
 if (!$Destination) { $Destination = "$root\.windows\reports" }
+New-Item -ItemType Directory -Force -Path $Destination | Out-Null
 $env:AXIOM_DESKTOP_LOG = "$Destination\window.log"
 . "$PSScriptRoot\WindowCapture.ps1"
 
 $started = Get-Date
 try {
-    $process = Start-Process -FilePath "$Folder\Axiom.exe" -PassThru -WorkingDirectory $env:TEMP
+    $process = Start-AxiomWindow "$Folder\Axiom.exe"
     $ready = $false
     for($n=0;$n -lt 90;$n++) {
         Start-Sleep -Milliseconds 500

@@ -49,7 +49,7 @@ function Edit-TextValue([string]$Id,[string]$Text) {
     Start-Sleep -Milliseconds 350
 }
 function Open-Window([string]$Arguments) {
-    $script:app=Start-Process -FilePath "$Folder\Axiom.exe" -ArgumentList $Arguments -WorkingDirectory $env:TEMP -PassThru
+    $script:app=Start-AxiomWindow "$Folder\Axiom.exe" $Arguments
     Wait-Until {
         $script:app.Refresh()
         if ($script:app.HasExited) {throw "Early exit $($script:app.ExitCode)"}

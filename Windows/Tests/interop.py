@@ -1,16 +1,21 @@
 """Verify actual peer-produced documents through both installed interfaces."""
 import argparse
+import base64
 from pathlib import Path
 import hashlib
 import json
 import os
 import platform
 import subprocess
+import sys
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'script'))
+from test_formula_context_reference import check_evaluation
+
 REQUIRED={'ConfiguredStatisticalWorkflow','StatisticalWorkflow','StudentWorkflow','IndependentWorkspace',
-          'DraggedPoint','Camera','Construction','Data','UI'}
+          'DraggedPoint','Camera','Construction','Data','UI','InkEdited'}
 
 
 def digest(data):
@@ -31,13 +36,30 @@ def invoke(folder, root, operation, arguments, mcp):
         command+=['serve']
         inputs=[dict(operation=operation,arguments=arguments)]
     data=b''.join((json.dumps(x,ensure_ascii=False)+'\n').encode() for x in inputs)
-    run=subprocess.run(command,cwd=root,input=data,capture_output=True,timeout=120,check=True)
-    reply=json.loads(run.stdout.splitlines()[-1])
+    env=dict(os.environ)
+    if os.name=='nt':
+        system=Path(os.environ['SYSTEMROOT'])
+        env['PATH']=os.pathsep.join((str(system/'System32'),str(system)))
+    run=subprocess.run(command,cwd=root,input=data,capture_output=True,env=env,timeout=120)
+    if run.returncode:
+        raise RuntimeError(f'{exe} {operation} exit {run.returncode:#x}: '+run.stderr.decode(errors='replace')[:2000])
+    replies=[json.loads(line) for line in run.stdout.splitlines()]
     if mcp:
+        # Calls may finish before initialize is written. Match the JSON-RPC
+        # IDs instead of treating the last stdout line as the tool response.
+        by_id={row.get('id'):row for row in replies}
+        if len(by_id)!=len(replies) or set(by_id)!={0,1} or any(row.get('jsonrpc')!='2.0' for row in replies):
+            raise ValueError('Missing, duplicate or invalid MCP response IDs')
+        if by_id[0].get('result',{}).get('protocolVersion')!='2025-11-25':
+            raise ValueError('Unexpected MCP protocol negotiation')
+        reply=by_id[1]
         result=reply.get('result',{})
         if result.get('isError') is not False or json.loads(result['content'][0]['text'])!=result['structuredContent']:
             raise ValueError('MCP exchange failed: '+str(reply)[:400])
         return result['structuredContent']
+    if len(replies)!=1:
+        raise ValueError('Expected exactly one CLI response')
+    reply=replies[0]
     if not reply.get('ok'):
         raise ValueError('CLI exchange failed: '+str(reply)[:400])
     return reply['result']
@@ -51,7 +73,9 @@ def verify(binary, incoming, target, build):
     version=json.loads(subprocess.check_output([binary/('axiom.exe' if os.name=='nt' else 'axiom'),'--version'],timeout=10))
     if build and version['build']!=str(build):
         raise ValueError('Unexpected running program build')
-    receipt=dict(system=platform.platform(),architecture=platform.machine(),version=version,documents=[],passed=False)
+    receipt=dict(system=platform.platform(),architecture=platform.machine(),version=version,
+                 binaries={name:digest((binary/(name+('.exe' if os.name=='nt' else ''))).read_bytes())
+                           for name in ('axiom','axiom-mcp')},documents=[],passed=False)
     def record():
         (target/'Readback.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     record()
@@ -68,6 +92,26 @@ def verify(binary, incoming, target, build):
                 if actual!=doc or original.read_bytes()!=raw:
                     raise ValueError('Read changed document data: '+stem)
                 info['mcp' if mcp else 'cli']=True
+            if stem=='InkEdited':
+                if len(doc['blocks'])!=1 or doc['blocks'][0]['kind']!='expression':
+                    raise ValueError('The reviewed drawing is not the original expression document')
+                block=doc['blocks'][0]
+                evidence=json.loads(base64.b64decode(block['asset']['data'],validate=True))
+                observed=evidence['sourceResult']
+                strokes=json.loads((ROOT/'Docs/ValidationCases/HandwritingFraction.strokes.json').read_bytes())
+                latex=observed['text']
+                at=latex.rfind('3')
+                if observed.get('sourceDrawing')!=strokes or at<0 or \
+                   evidence['reviewedSource']!=latex[:at]+'4'+latex[at+1:] or block['source']!=evidence['reviewedSource']:
+                    raise ValueError('The peer lost or changed the original pen input or explicit correction')
+                for mcp in (False,True):
+                    for expression,wanted in ((latex,'2/3'),(block['source'],'1/2')):
+                        evaluated=invoke(binary,work,'evaluate',dict(expression=expression),mcp)
+                        if check_evaluation(evaluated,{'exact':wanted}) or evaluated.get('text')!=wanted:
+                            raise ValueError('The peer changed an exact original or corrected fraction')
+                info['recognition']={'observed':latex,'corrected':block['source'],'value':'1/2',
+                                     'evidenceSHA256':digest(base64.b64decode(block['asset']['data'],validate=True)),
+                                     'originalDrawingPreserved':True}
             if stem in ('UI','StudentWorkflow'):
                 for mcp in (False,True):
                     analysis=invoke(binary,work,'analyze',dict(path=str(original),blockID=doc['blocks'][0]['id']),mcp)

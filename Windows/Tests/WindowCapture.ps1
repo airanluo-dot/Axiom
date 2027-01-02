@@ -15,6 +15,17 @@ public static class AxiomScreen {
 }
 '@
 [void][AxiomScreen]::SetThreadDpiAwarenessContext([IntPtr](-4))
+function Start-AxiomWindow([string]$Executable,[string]$Arguments='') {
+    # Inherit a normal OS-only PATH. The installed window and its child engine
+    # must locate their runtime in their own payload, not the build toolchain.
+    $previousPath=$env:PATH
+    try {
+        $env:PATH="$env:SystemRoot\System32;$env:SystemRoot"
+        $parameters=@{FilePath=$Executable; WorkingDirectory=$env:TEMP; PassThru=$true}
+        if ($Arguments) { $parameters.ArgumentList=$Arguments }
+        return Start-Process @parameters
+    } finally { $env:PATH=$previousPath }
+}
 function Save-WindowImage([IntPtr]$Handle,[string]$Name) {
     [void][AxiomScreen]::SetForegroundWindow($Handle)
     [void][AxiomScreen]::DwmFlush()

@@ -1,7 +1,6 @@
 """Use actual, unlabelled input pixels and pen samples with the installed binaries."""
 import argparse
 import base64
-import threading
 import hashlib
 import json
 import os
@@ -14,6 +13,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'script'))
 from test_formula_context_reference import check_evaluation
+from studio_channel import StudioChannel, installed_environment
 
 
 def sha(data):
@@ -35,10 +35,7 @@ def invoke(directory, folder, protocol, requests):
     else:
         args+=['serve']
         stream=[dict(operation=key,arguments=a)for key,a in requests]
-    env=dict(os.environ)
-    if os.name=='nt':
-        system=Path(os.environ['SYSTEMROOT'])
-        env['PATH']=os.pathsep.join((str(system/'System32'),str(system)))
+    env=installed_environment()
     data=b''.join((json.dumps(x,ensure_ascii=False)+'\n').encode() for x in stream)
     run=subprocess.run(args,cwd=folder,input=data,capture_output=True,env=env,timeout=480)
     if run.returncode:
@@ -68,50 +65,44 @@ def invoke(directory, folder, protocol, requests):
     return replies
 
 
-def review(binary,folder,original,report):
+def review(binary,folder,original,report,*,diagnostic=False,pause_stderr_seconds=20):
     """Only a confirmed edit may create a block. Check its persisted provenance."""
-    with subprocess.Popen([binary,'--root',folder,'studio'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE,cwd=folder) as app:
-        guard=threading.Timer(200,app.kill)
-        guard.start()
-        try:
-            def command(op,ok=True,**arguments):
-                app.stdin.write((json.dumps(dict(op=op,**arguments))+'\n').encode())
-                app.stdin.flush()
-                response=json.loads(app.stdout.readline())
-                if response.get('ok') is not ok:
-                    raise ValueError((op,response.get('error','Unexpected success')))
-                return response
-            observed=command('recognize',arguments=dict(drawing=original,imageMode='formula'))['result']
-            uid=observed.pop('recognitionID')
-            latex=observed['text']
-            at=latex.rfind('3')
-            if at<0:raise ValueError('The original denominator is unavailable for correction')
-            edit=latex[:at]+'4'+latex[at+1:]
-            command('adopt',False,recognitionID=uid,reviewed=False,kind='expression',source=latex)
-            command('adopt',False,recognitionID='outdated',reviewed=True,kind='expression',source=edit)
-            if command('state')['workspace']['rows']:
-                raise ValueError('Unconfirmed input entered the live document')
-            inserted=command('adopt',recognitionID=uid,reviewed=True,kind='expression',source=edit)['workspace']
-            if inserted['rows'][0]['value']!='1/2' or not inserted['rows'][0]['exact']:
-                raise ValueError('Incorrect result after explicit denominator correction')
-            command('adopt',False,recognitionID=uid,reviewed=True,kind='expression',source=edit)
-            path=folder/'InkEdited.axiom'
-            command('save',path=str(path))
-            reopened=command('open',path=str(path))['workspace']
-            block=json.loads(path.read_bytes())['blocks'][0]
-            evidence=json.loads(base64.b64decode(block['asset']['data'],validate=True))
-            if evidence['sourceResult']!=observed or observed['sourceDrawing']!=original or \
-               evidence['reviewedSource']!=edit or block['source']!=edit or reopened['rows'][0]['value']!='1/2':
-                raise ValueError('Saved recognition receipt, strokes or correction changed')
-            target=report.parent/'Interop'
-            target.mkdir(exist_ok=True,parents=True)
-            (target/path.name).write_bytes(path.read_bytes())
-            return dict(observed=latex,corrected=edit,documentSHA256=sha(path.read_bytes()),value='1/2')
-        finally:
-            guard.cancel()
-            app.stdin.close()
-            app.wait(timeout=10)
+    destination=report/('review-probe' if diagnostic else 'review')
+    with StudioChannel([binary,'--root',folder,'studio'],folder,destination,
+                       inherited_environment=diagnostic,
+                       pause_stderr_seconds=pause_stderr_seconds if diagnostic else None) as app:
+        command=app.command
+        observed=command('recognize',arguments=dict(drawing=original,imageMode='formula'))['result']
+        uid=observed.pop('recognitionID')
+        latex=observed['text']
+        at=latex.rfind('3')
+        if at<0:raise ValueError('The original denominator is unavailable for correction')
+        edit=latex[:at]+'4'+latex[at+1:]
+        command('adopt',False,recognitionID=uid,reviewed=False,kind='expression',source=latex)
+        command('adopt',False,recognitionID='outdated',reviewed=True,kind='expression',source=edit)
+        if command('state')['workspace']['rows']:
+            raise ValueError('Unconfirmed input entered the live document')
+        inserted=command('adopt',recognitionID=uid,reviewed=True,kind='expression',source=edit)['workspace']
+        if inserted['rows'][0]['value']!='1/2' or not inserted['rows'][0]['exact']:
+            raise ValueError('Incorrect result after explicit denominator correction')
+        command('adopt',False,recognitionID=uid,reviewed=True,kind='expression',source=edit)
+        path=folder/'InkEdited.axiom'
+        command('save',path=str(path))
+        reopened=command('open',path=str(path))['workspace']
+        block=json.loads(path.read_bytes())['blocks'][0]
+        evidence=json.loads(base64.b64decode(block['asset']['data'],validate=True))
+        if evidence['sourceResult']!=observed or observed['sourceDrawing']!=original or \
+           evidence['reviewedSource']!=edit or block['source']!=edit or reopened['rows'][0]['value']!='1/2' or \
+           not reopened['rows'][0]['exact']:
+            raise ValueError('Saved recognition receipt, strokes or correction changed')
+        original_value=command('tool',name='evaluate',source=latex)['result']
+        if check_evaluation(original_value,{'exact':'2/3'}):
+            raise ValueError('The unmodified handwriting proposal is not the exact original 2/3')
+        target=report.parent/('DiagnosticInterop' if diagnostic else 'Interop')
+        target.mkdir(exist_ok=True,parents=True)
+        (target/path.name).write_bytes(path.read_bytes())
+        return dict(observed=latex,originalValue='2/3',corrected=edit,documentSHA256=sha(path.read_bytes()),
+                    value='1/2',reopenedExact=True,originalStrokesPreserved=True,correctionPreserved=True)
 
 
 def main():
@@ -119,6 +110,8 @@ def main():
     parser.add_argument('--bin',type=Path,default=ROOT/'.windows/desktop/Release/bin')
     parser.add_argument('--out',type=Path,default=ROOT/'.windows/reports/vision')
     parser.add_argument('--installed',action='store_true')
+    parser.add_argument('--diagnose-review',action='store_true',
+                        help='Replay review with inherited PATH and a delayed stderr reader; writes separate diagnostic evidence')
     args=parser.parse_args()
     directory=args.bin.resolve()
     report=args.out.resolve()
@@ -142,6 +135,20 @@ def main():
             results['failures'].append(dict(check=name,detail=str(detail)[:400]))
             print('FAILED',name,str(detail)[:240],flush=True)
         save()
+    if args.diagnose_review:
+        probe=dict(commit=results['commit'],binary=str(directory/'axiom.exe'),
+                   binarySHA256=sha((directory/'axiom.exe').read_bytes()),passed=False)
+        with tempfile.TemporaryDirectory(prefix='Axiom Review Probe ') as tmp:
+            try:
+                probe['review']=review(directory/'axiom.exe',Path(tmp),json.loads(strokes),report,diagnostic=True)
+                probe['passed']=True
+            except Exception as error:
+                probe['failure']=repr(error)
+        (report/'ReviewProbe.json').write_text(json.dumps(probe,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('Review diagnostic', 'completed' if probe['passed'] else 'FAILED', probe.get('failure',''),flush=True)
+        if not probe['passed']:
+            raise SystemExit(1)
+        return
     with tempfile.TemporaryDirectory(prefix='Axiom Vision ') as tmp:
         folder=Path(tmp)
         inputs={}

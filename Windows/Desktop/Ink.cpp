@@ -254,7 +254,13 @@ fire_and_forget MainWindow::review(Json observation) {
         for(auto title:{L"算式",L"二维图形",L"三维曲面",L"笔记"})target.Items().Append(box_value(hstring(title)));
         target.SelectedIndex(math?0:3);target.HorizontalAlignment(ux::HorizontalAlignment::Stretch);
         Auto::SetName(target,L"将结果添加为"); form.Children().Append(target);
-        box.Content(form);
+        // Keep the correction field and target reachable in a compact window
+        // and with text scaling. ContentDialog owns its fixed action buttons.
+        ui::ScrollViewer scroller;
+        scroller.MaxHeight(std::max(140.,Root().ActualHeight()*.56));
+        scroller.VerticalScrollBarVisibility(ui::ScrollBarVisibility::Auto);
+        scroller.HorizontalScrollBarVisibility(ui::ScrollBarVisibility::Disabled);
+        scroller.Content(form); box.Content(scroller);
         if(co_await box.ShowAsync()!=ui::ContentDialogResult::Primary || !active) co_return;
         auto value=to_string(corrected.Text());
         std::array<std::string,4> choices={"expression","plot2D","plot3D","note"};
