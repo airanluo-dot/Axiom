@@ -1,14 +1,14 @@
 # Axiom · 公理
 
-**[Axiom 0.1.0 Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)** · Apple Silicon · macOS 27 · Build 79
+**Axiom · Apple Silicon · macOS 27** · [所有版本与下载](https://github.com/airanluo-dot/Axiom/releases)
 
-[下载 DMG](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/Axiom-0.1.0-beta.1-macos-arm64.dmg) · [下载 ZIP](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/Axiom-0.1.0-beta.1-macos-arm64.zip) · [SHA256](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [构建清单](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.1/BuildManifest.json) · [发行说明](Docs/ReleaseNotes/v0.1.0-beta.1.md)
+[Mac Beta 2 更新说明](Docs/ReleaseNotes/v0.1.0-beta.2.md) · [Mac Beta 1 下载](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)
 
 公理是原生的离线数学工作区。输入或校正公式，绘制二维、三维图形，保存可编辑的数学文档，
 也可通过随附的 CLI 和 MCP 使用同一计算引擎。
 
 A native macOS 27 workspace for offline mathematics, plotting, documents and automation.
-The first public beta is available for Apple Silicon. [Release checks and hashes](Docs/Evidence/Release-0.1.0-beta.1/README.md).
+[Mac release history](https://github.com/airanluo-dot/Axiom/releases) · [Windows x64 Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/windows-v0.1.0-beta.1)
 
 ## 开始试用
 
@@ -23,7 +23,7 @@ macOS 可能会阻止首次启动。请核对文件摘要并参考 [Apple 的安
 [示例文档](Examples/ParabolaAndLine.axiom)和[入门手册](Docs/OfflineGuide.md)都随应用安装。
 
 [发布后源码修复与原生截图](Docs/Evidence/MacWindow82/Integrated/README.md)记录了 Build 82 的检查器和画布改进。
-以上 Build 79 的公开下载保持原样。
+[Beta 1 的原始安装包和校验信息](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)保持原样。
 
 下图来自 [Build 79 的原生界面测试](https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/job/164139939035)。
 学生示例保存重开和 Finder 双击都已通过。在测试机的 1024 × 768 屏幕上，
@@ -115,9 +115,7 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Open document schema](Schema/workspace.schema.json)
 - [Contributor/Agent instructions](AGENTS.md)
 
-The 358 reference entries track the full product goals, implemented portions,
-automated checks and actual acceptance separately. Individual sign-off and
-physical Mac testing are optional for this trial. Generic OCR is not claimed to recognize arbitrary 2D handwritten
+Development notes are independent of publishing. Generic OCR is not claimed to recognize arbitrary 2D handwritten
 math. Numerical candidates are not advertised as global symbolic proofs.
 
 ## Versions

@@ -28,6 +28,14 @@ def parse_tag(tag):
     return tuple(int(match[i]) for i in (1, 2, 3)), (int(match[4]) if match[4] else None)
 
 
+def platform_tag(tag):
+    """Windows publishes windows-v… alongside the original macOS v… tags."""
+    windows = isinstance(tag, str) and tag.startswith("windows-")
+    version_tag = tag.removeprefix("windows-") if windows else tag
+    core, beta = parse_tag(version_tag)
+    return ("windows" if windows else "macos"), version_tag, core, beta
+
+
 def canonical_tag(value):
     try:
         validated_source(value)
@@ -106,25 +114,28 @@ def validate_history(candidate, tags, pages, source_versions):
         if release["draft"]:
             continue
         tag = release.get("tag_name")
-        core, beta = parse_tag(tag)
+        platform, version_tag, core, beta = platform_tag(tag)
         require(tag not in seen, "Duplicate published tag in release snapshot: " + tag)
         seen.add(tag)
         require(release["prerelease"] == (beta is not None), "Release channel disagrees with its tag: " + tag)
         require(tag in tags, "Published release has no corresponding Git tag: " + tag)
         require(tag in source_versions, "Missing canonical Version.json at published tag: " + tag)
         old_version = source_versions[tag]
-        require(canonical_tag(old_version) == tag, "Published tag disagrees with its source version: " + tag)
-        published.append({"tag": tag, "core": core, "beta": beta,
+        require(canonical_tag(old_version) == version_tag, "Published tag disagrees with its source version: " + tag)
+        published.append({"platform": platform, "tag": tag, "core": core, "beta": beta,
                           "build": old_version["build"], "published": published_time(release.get("published_at"))})
     maximum_build = max((r["build"] for r in published), default=0)
     require(candidate["build"] > maximum_build, "Build number must exceed every previously published build")
-    same_core = [r for r in published if r["core"] == target_core]
+    # Builds increase across both products. Beta numbering and release notes
+    # follow only releases for the same platform.
+    mac = [r for r in published if r["platform"] == "macos"]
+    same_core = [r for r in mac if r["core"] == target_core]
     if target_beta is not None:
         require(not any(r["beta"] is None for r in same_core), "A Beta cannot follow its version's Stable release")
         numbers = sorted(r["beta"] for r in same_core if r["beta"] is not None)
         require(numbers == list(range(1, len(numbers) + 1)), "Existing same-version Beta history is not contiguous")
         require(target_beta == len(numbers) + 1, "Beta sequence must advance by one; a new version starts at Beta 1")
-    same_channel = [r for r in published if (r["beta"] is not None) == (target_beta is not None)]
+    same_channel = [r for r in mac if (r["beta"] is not None) == (target_beta is not None)]
     previous = max(same_channel, key=lambda r: (r["published"], r["core"], r["beta"] or 0))["tag"] if same_channel else None
     return {
         "schemaVersion": 1, "target": target, "build": candidate["build"],
@@ -164,7 +175,7 @@ def inspect_repository_history(releases_path, *, root=ROOT, candidate=None):
         if item["draft"]:
             continue
         tag = item.get("tag_name")
-        parse_tag(tag)
+        platform_tag(tag)
         if tag not in tags:
             continue
         data = git_output(root, "show", "refs/tags/" + tag + ":Sources/AxiomVersion/Resources/Version.json")

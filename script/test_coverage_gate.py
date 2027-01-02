@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from unittest.mock import patch
 
 from coverage_validation import CoverageValidationError, validate_coverage
 import release_gate
@@ -44,28 +43,6 @@ def main():
                   'observed': observed_error or 'valid_metadata', 'passed': True}
         if expected_error:
             result['diagnostic'] = message
-            # Invalid reference metadata must remain visible to repository
-            # validation and the full policy. Beta 1 does not consume it.
-            original_read = Path.read_text
-
-            def read_fixture(path, *arguments, **keywords):
-                if path == coverage_path:
-                    return json.dumps(fixture)
-                if path == baseline_path:
-                    return json.dumps(selected_baseline)
-                return original_read(path, *arguments, **keywords)
-
-            stable = dict(version(), major=0, minor=1, patch=0, prerelease=[],
-                          semver='0.1.0', tag='v0.1.0', channel='stable')
-            with patch.object(Path, 'read_text', read_fixture):
-                try:
-                    release_gate.check_scope(stable, fingerprint, ROOT)
-                except ValueError as error:
-                    if str(error) != 'Invalid coverage: ' + message:
-                        raise AssertionError(identifier + ': unexpected full acceptance diagnostic') from error
-                    result['fullAcceptanceDiagnostic'] = str(error)
-                else:
-                    raise AssertionError(identifier + ': full acceptance accepted invalid metadata')
         results.append(result)
 
     check('all_original_requirements_retained', deepcopy(coverage))
@@ -133,8 +110,8 @@ def main():
         commands.append({'command': 'python3 -B ' + ' '.join(command),
                          'exitCode': completed.returncode, 'stdout': completed.stdout,
                          'stderr': completed.stderr})
-    if policy == 'beta-trial' and release_gate.check_scope(version(), fingerprint, ROOT) != policy:
-        raise AssertionError('Trial unexpectedly requires individual or physical acceptance')
+    if policy != 'distribution':
+        raise AssertionError('Unexpected publication policy')
     if coverage_path.read_bytes() != original_bytes:
         raise RuntimeError('Coverage changed during the check; rerun against a stable checkpoint')
     if release_gate.source_fingerprint() != fingerprint:

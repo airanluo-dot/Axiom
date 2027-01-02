@@ -32,6 +32,22 @@ class ReleaseHistoryTests(unittest.TestCase):
         records = [published(tag,value,when) for tag,value,when in entries]
         return validate_history(candidate, tags, [records], versions)
 
+    def test_windows_shares_build_numbers_but_not_mac_beta_indices_or_notes(self):
+        history = [("v0.1.0-beta.1", source(build=79), "2026-12-31T18:15:55Z"),
+                   ("windows-v0.1.0-beta.1", source(build=85), "2027-01-02T09:39:07Z")]
+        result = self.check(source(beta=2, build=87), history)
+        self.assertEqual(result["maximumPublishedBuild"], 85)
+        self.assertEqual(result["notesComparisonBase"], "v0.1.0-beta.1")
+        self.assertEqual(self.check(source(beta=None, build=87), history)["notesComparisonBase"], "initial")
+        self.assertEqual(self.check(source(build=87), history[1:])["notesComparisonBase"], "initial")
+        with self.assertRaisesRegex(ReleaseHistoryError, "Build number"):
+            self.check(source(beta=2, build=85), history)
+        with self.assertRaisesRegex(ReleaseHistoryError, "disagrees"):
+            self.check(source(beta=2, build=87), [history[0], (history[1][0], source(beta=2, build=85), history[1][2])])
+        for tag in ("windows-invalid", "windows-windows-v0.1.0", "other-v0.1.0"):
+            with self.subTest(tag=tag), self.assertRaises(ReleaseHistoryError):
+                self.check(source(beta=2, build=87), [history[0], (tag, source(build=85), history[1][2])])
+
     def test_first_beta_is_one_and_has_an_initial_baseline(self):
         result = self.check(source(build=1))
         self.assertEqual(result["notesComparisonBase"], "initial")

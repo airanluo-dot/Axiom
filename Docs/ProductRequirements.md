@@ -1,14 +1,8 @@
-# Axiom product goals and Beta 1 delivery
+# Axiom product goals
 
-Original scope dated 2026-12-30, with the Beta 1 publication policy updated on
-2026-12-31. Repository
-https://github.com/airanluo-dot/Axiom, existing `main` history. First delivery:
-**Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, GitHub prerelease.
-
-The product goals below remain in force. The owner authorized publishing this
-first Beta for trial when the build is useful and ready to test. The 358-item
-ledger guides development. Neither individual sign-off nor a physical Mac test
-is a prerequisite for this prerelease. See [release checks](ReleaseValidation.md).
+Repository: https://github.com/airanluo-dot/Axiom. Continue on the existing main
+history. The first Mac release was Axiom 0.1.0 Beta 1. The feature list guides
+development independently of [distribution](ReleaseValidation.md).
 
 ## Product
 

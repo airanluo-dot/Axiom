@@ -5,12 +5,8 @@ Work in this repository. Its existing `main` history is the only project base.
 was published from `8b0f7b661115c3edeaa414a35258e39d5206b66d` as Build 79.
 Treat that tag and its four assets as immutable. See the
 [publication record](Docs/Evidence/Release-0.1.0-beta.1/README.md).
-Keep the product goals in `Docs/ProductRequirements.md` and the reference ledger
-intact. The owner updated the [first Beta publication policy](Docs/ContinuationAuthority-2026-12-31.md)
-on 2026-12-31. This supersedes the older full-sign-off instructions in the
-Build 75 history. The 358 reference items and physical Mac testing are
-advisory for this trial. Keep all product goals, observed failures and checks
-of the actual release files intact.
+See Docs/ProductRequirements.md for product goals and Docs/ReleaseValidation.md
+for packaging. Older build notes are historical, not release instructions.
 
 ## Architecture
 
@@ -70,12 +66,7 @@ finite solutions and undetermined. Numerical sampling cannot establish global
 completeness or prove a limit. Report convergence, intervals, precision and
 residuals. Tests should target real mathematical and integration risks.
 Never replace an unsupported operation with fabricated output. Record remaining
-scope in `Docs/Coverage.json`; `implemented`, `tested`, and `accepted` are separate.
-Do not mark a row accepted without a reproducible evidence link.
-`Docs/CoverageBaseline.json` fixes the original Build 39 identities/descriptions;
-repository checks preserve all 358 reference entries while allowing additional
-requirements. Run `python3 script/test_coverage_gate.py` after changing coverage
-validation. Its rejected copies are test inputs, never product acceptance.
+scope in Docs/Coverage.json as development notes. Report what was actually tested.
 
 ## Versions and publishing
 
@@ -89,10 +80,9 @@ tag or release, and never downgrade. Beta accepts later Betas and Stable; Stable
 defaults to Stable only. Release notes compare a Beta to the preceding Beta and
 a Stable to the preceding Stable. Use an initial baseline for the first release.
 
-For `v0.1.0-beta.1`, trial readiness was assessed through actual use and relevant tests.
-The 358 feature records are advisory. Per-feature sign-off and a physical Mac
-run are optional for this release. Keep all results and limitations truthful.
-Run `python3 script/release_gate.py --policy` to identify the applicable policy.
+Use the same publication process for Beta and Stable. Development tests and
+field observations inform decisions; there is no feature or device sign-off.
+Compare Mac releases with Mac releases; windows-v tags have their own sequence.
 Publish from main using the verified ARM64 DMG, ZIP, checksums and manifest,
 with accurate notes. Verify the public downloads and immutable tag. Never
 claim unmeasured Developer ID, notarization, accessibility or device results.

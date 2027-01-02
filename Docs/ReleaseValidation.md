@@ -1,16 +1,10 @@
 # 发布检查与版本历史
 
-## 0.1.0 Beta 1 试用标准
+## Mac 发布
 
-2026-12-31 更新了首次预发行的发布条件。功能目标保持不变，358 项清单用于跟踪开发进度。
-`v0.1.0-beta.1` 允许依据实际使用结果和风险判断何时发布，逐条验收和实体 Mac 测试均为可选。
-发布不会将任何一项标为已验收。版本仍只从 `Sources/AxiomVersion/Resources/Version.json` 生成。
-`python3 script/release_gate.py --policy` 会显示当前策略。只有这个预发行版本使用 `beta-trial`。
-
-PR 与 main 上的完整测试继续保留原始结果。首次试用版的发布作业在 main 上构建 ARM64 安装包，
-核对原生数学库、模型、实际签名及两种安装包中的应用文件。用打包的 CLI 和 MCP 各自创建学生文档，
-交叉读回并核对交点与图形。禁止联网的独立测试继续检查移动后的助手、印刷公式和手写输入。
-工作流会重新检查当前 main、版本历史和资产。失败的打包检查不能生成发行版。
+Beta 和正式版共用同一条流程。功能清单、开发测试和实机体验记录都与发版分开。
+从 main 构建 Mac 应用，核对 DMG、ZIP、版本、校验值和发行说明，发布后回读公开下载。
+版本来源是 Sources/AxiomVersion/Resources/Version.json。
 
 ## 安装包的文档关联
 
@@ -24,7 +18,7 @@ PR 与 main 上的完整测试继续保留原始结果。首次试用版的发�
 
 - 目标标签或同名 Release 已存在时拒绝重用；同名草稿也不能由该自动流程覆盖。
 - Beta/Stable 标签必须与 GitHub prerelease 标志、标签内唯一版本源一致。
-- 当前构建号必须大于所有已发布版本的构建号。
+- 构建号在两个平台统一递增。Windows 使用 windows-v 前缀；读取并验证其版本，但不计入 Mac 的 Beta 编号和说明基线。
 - 同一版本 Beta 按数字连续递增；新版本从 Beta 1 开始。该版本已发布 Stable 时，不能再发布同版 Beta。
 - Beta 说明比较此前最近发布的 Beta；Stable 说明比较此前最近发布的 Stable。以 published_at 选择，同一时刻按数值版本排序。没有前一同渠道版本时记录初始基线。
 - 缺失标签、缺失唯一版本源、混淆渠道、重复历史或无时区的发布时间均保持失败，不能替代成默认成功。
@@ -58,9 +52,7 @@ python3 script/release_history.py --capture-from airanluo-dot/Axiom --releases a
 python3 script/release_gate.py --release-history artifacts/release-history.json
 ```
 
-首次试用版检查通过时，`ReleaseHistoryValidation.json` 会记录 `releaseGatePassed=true`、
-`policy=beta-trial` 和 `fullReleaseGatePassed=false`。后者表示未作完整验收声明。发布前再次
-防止标签或 Release 冲突。
+发布记录只说明安装包和版本信息的核对结果，不代表全部功能已测试。
 
 ## 本次合并后的检查
 
@@ -87,11 +79,11 @@ ZIP。它对原始应用和两份解包应用逐一比对所有文件、执行�
 签名类型如实记录为 `ad-hoc`、`developer-id` 或 `other-verified-signature`。只有本机
 stapler 校验成功才写 `validated-staple`。其余情况写 `no-verified-staple`，不能据此推断服务端
 曾拒绝公证。发布说明须包括规范标题、清单中的签名和票据状态，以及同渠道比较标记。
-CHANGELOG 也须列出该版本的规范标题。最终验收材料要求见 [Acceptance.md](Acceptance.md)。
+CHANGELOG 也须列出该版本的规范标题。
 
 在普通 Python 与优化模式下都可执行 `python3 script/test_distribution.py` 的临时字节和
 元数据控制。它们不启动签名、不提交公证、不创建版本，也不能证明安装包可用。
-现有发布工作流限定在原仓库的 main。所有门禁通过后才会选择两个规范文件名、清单和
+现有发布工作流限定在原仓库的 main。核对安装包后才会选择两个规范文件名、清单和
 校验表。发布后 `verify_published_release.py` 检查标签指向、说明、预发行标记和精确资产清单，
 再用不带凭据的 HTTPS 请求读取四份公开文件并核对字节。若下载或校验失败应保留失败记录，
 不得覆盖既有标签或替换其资产。

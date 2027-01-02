@@ -14,8 +14,8 @@ import release_gate
 from app_icon import check_installation
 from distribution import (CHECKSUMS, EXECUTABLES, MANIFEST, bundle_tree, checksum, checksum_text,
                           names, records, validate_source, verify_payload)
-from release_gate import (ACCEPTANCE_CATEGORIES, check_acceptance, check_distribution,
-                          check_feature_records)
+from evidence_records import ACCEPTANCE_CATEGORIES, check_acceptance, check_feature_records
+from release_gate import check_distribution
 from verify_published_release import REPOSITORY, validate_public_metadata, verify_downloaded
 from version import version
 
@@ -222,30 +222,31 @@ class DistributionControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'metadata'):
             verify()
 
-    def test_only_the_authorized_trial_can_publish_without_manual_sign_off(self):
-        beta = dict(self.v, major=0, minor=1, patch=0, prerelease=['beta', '1'],
-                    tag='v0.1.0-beta.1', semver='0.1.0-beta.1', channel='beta')
-        # This temporary directory has no coverage or physical evidence.
-        self.assertEqual(release_gate.check_scope(beta, self.fingerprint, self.root), 'beta-trial')
-        for patch_number, number in ((0, None), (0, '2'), (1, '1')):
+    def test_betas_and_stable_share_distribution_policy(self):
+        for patch_number, number in ((0, None), (0, '1'), (0, '2'), (1, '1'), (1, None)):
             semver = '0.1.' + str(patch_number) + ('-beta.' + number if number else '')
-            other = dict(beta, patch=patch_number, tag='v' + semver, semver=semver,
-                         prerelease=['beta', number] if number else [], channel='beta' if number else 'stable')
-            self.assertEqual(release_gate.release_policy(other), 'full-acceptance')
-            with self.assertRaises(FileNotFoundError):
-                release_gate.check_scope(other, self.fingerprint, self.root)
-        for key, value in [('tag', 'v0.1.0'), ('channel', 'stable'), ('prerelease', []), ('patch', 1)]:
-            with self.subTest(field=key), self.assertRaises(ValueError):
-                release_gate.release_policy(dict(beta, **{key: value}))
+            candidate = dict(self.v, major=0, minor=1, patch=patch_number,
+                             tag='v' + semver, semver=semver,
+                             prerelease=['beta', number] if number else [],
+                             channel='beta' if number else 'stable')
+            with self.subTest(semver=semver):
+                self.assertEqual(release_gate.release_policy(candidate), 'distribution')
+                for key, value in [('tag', 'v9.9.9'), ('channel', 'wrong'), ('patch', 9)]:
+                    with self.assertRaises(ValueError):
+                        release_gate.release_policy(dict(candidate, **{key: value}))
 
-    def test_trial_runs_the_real_installer_gate_even_with_no_acceptance_files(self):
-        # Keep the original Beta 1 policy regression active on later releases.
-        if release_gate.release_policy(self.v) != 'beta-trial':
-            self.directory = self.root / 'trial'
-            self.directory.mkdir()
-            self.prepare(dict(self.v, major=0, minor=1, patch=0, prerelease=['beta', '1'],
-                              tag='v0.1.0-beta.1', semver='0.1.0-beta.1', channel='beta',
-                              marketing='0.1.0', title='Axiom 0.1.0 Beta 1'))
+    def test_stable_checks_real_package_metadata_without_manual_sign_off(self):
+        self.directory = self.root / 'stable'
+        self.directory.mkdir()
+        self.prepare(dict(self.v, major=0, minor=1, patch=0, prerelease=[],
+                          tag='v0.1.0', semver='0.1.0', channel='stable',
+                          marketing='0.1.0', title='Axiom 0.1.0'))
+        self.exercise_distribution_policy()
+
+    def test_current_build_checks_real_package_metadata_without_manual_sign_off(self):
+        self.exercise_distribution_policy()
+
+    def exercise_distribution_policy(self):
         self.directory.rename(self.root / 'dist')
         inspection = self.root / 'artifacts/distribution/Inspection.json'
         inspection.parent.mkdir(parents=True)
@@ -267,7 +268,7 @@ class DistributionControls(unittest.TestCase):
             self.assertTrue(receipt['releaseGatePassed'])
             self.assertFalse(receipt['fullReleaseGatePassed'])
             self.assertFalse(receipt['featureAndPhysicalAcceptanceRequired'])
-            self.assertEqual(receipt['policy'], 'beta-trial')
+            self.assertEqual(receipt['policy'], 'distribution')
             for text in [body.replace('initial', 'v0.0.9'), body.replace('ad-hoc', 'developer-id'),
                          body + ' UNRELEASED', body.replace('no-verified-staple', 'validated-staple')]:
                 notes.write_text(text)

@@ -1,5 +1,17 @@
 # Changelog
 
+## Axiom 0.1.0 Beta 2
+
+Mac Build 87, compared with [Mac Beta 1, Build 79](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1).
+
+- Enter systems one equation per row. Detect unknowns using active workspace bindings, preserve manual order and keep advanced drafts separate for each operation.
+- Improve compact-window layout for the formula editor, plots and inspector.
+- Invalidate obsolete handwriting and math results. Refresh plots and intersections after content changes even when the document revision is unchanged.
+- Preserve professional precision through learning-mode changes. Protect note edits, reordered rows, cancelled exports and no-overwrite writes.
+- Account for the separate Windows tag namespace without changing Mac release ordering or replacing any previous downloads.
+
+[Installation, verification and trial limitations](Docs/ReleaseNotes/v0.1.0-beta.2.md)
+
 ## Axiom 0.1.0 Beta 1
 
 First public trial for Apple Silicon and macOS 27. The workspace keeps oversized
