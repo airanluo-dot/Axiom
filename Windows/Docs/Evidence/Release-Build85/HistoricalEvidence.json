@@ -1,0 +1,94 @@
+{
+  "repositoryReports": [
+    {
+      "repositoryPath": "Windows/Docs/Evidence/Build85/ReviewComparison.json",
+      "publicationControlCommit": "597685137f7df0b6db584b4cf961e635d350fb30",
+      "sourceURL": "https://github.com/airanluo-dot/Axiom/blob/597685137f7df0b6db584b4cf961e635d350fb30/Windows/Docs/Evidence/Build85/ReviewComparison.json",
+      "archivedPath": "Repository/Windows/Docs/Evidence/Build85/ReviewComparison.json",
+      "bytes": 14630,
+      "sha256": "f463a8ae05736b16786b06f13e157d81b8e0517a3eff46e9d9f357db9b8ca6a1",
+      "gitContentSHA256": "f463a8ae05736b16786b06f13e157d81b8e0517a3eff46e9d9f357db9b8ca6a1",
+      "checkoutLineEndingsDiffer": false
+    },
+    {
+      "repositoryPath": "Windows/Docs/Evidence/Build85/ReviewFollowup.json",
+      "publicationControlCommit": "597685137f7df0b6db584b4cf961e635d350fb30",
+      "sourceURL": "https://github.com/airanluo-dot/Axiom/blob/597685137f7df0b6db584b4cf961e635d350fb30/Windows/Docs/Evidence/Build85/ReviewFollowup.json",
+      "archivedPath": "Repository/Windows/Docs/Evidence/Build85/ReviewFollowup.json",
+      "bytes": 12699,
+      "sha256": "0202d05aff8a6616153ea80b68899088f75871fdcc260e45545d3ef42ab5f13c",
+      "gitContentSHA256": "0202d05aff8a6616153ea80b68899088f75871fdcc260e45545d3ef42ab5f13c",
+      "checkoutLineEndingsDiffer": false
+    },
+    {
+      "repositoryPath": "Windows/Docs/Evidence/Build85/LocalControls.json",
+      "publicationControlCommit": "597685137f7df0b6db584b4cf961e635d350fb30",
+      "sourceURL": "https://github.com/airanluo-dot/Axiom/blob/597685137f7df0b6db584b4cf961e635d350fb30/Windows/Docs/Evidence/Build85/LocalControls.json",
+      "archivedPath": "Repository/Windows/Docs/Evidence/Build85/LocalControls.json",
+      "bytes": 5617,
+      "sha256": "bad43260c4404f707cc29acfeb63745c7bd4b5ce66d15cb41205a64825ffd4cc",
+      "gitContentSHA256": "bad43260c4404f707cc29acfeb63745c7bd4b5ce66d15cb41205a64825ffd4cc",
+      "checkoutLineEndingsDiffer": false
+    },
+    {
+      "repositoryPath": "Windows/Docs/Evidence/Build85/WindowsTransportFirst.json",
+      "publicationControlCommit": "597685137f7df0b6db584b4cf961e635d350fb30",
+      "sourceURL": "https://github.com/airanluo-dot/Axiom/blob/597685137f7df0b6db584b4cf961e635d350fb30/Windows/Docs/Evidence/Build85/WindowsTransportFirst.json",
+      "archivedPath": "Repository/Windows/Docs/Evidence/Build85/WindowsTransportFirst.json",
+      "bytes": 3639,
+      "sha256": "bea87734cbaef4be5fc5221d6abbc375c7d2b21ebfb11019a8a29c7d88e486e5",
+      "gitContentSHA256": "bea87734cbaef4be5fc5221d6abbc375c7d2b21ebfb11019a8a29c7d88e486e5",
+      "checkoutLineEndingsDiffer": false
+    }
+  ],
+  "workflowFailures": {
+    "Build84-InstalledReview": {
+      "runID": 53067073946,
+      "jobID": 164325577818,
+      "commit": "a00e5bd0ab1fe519a715456177d13bf3c46e41b1",
+      "identityVerified": true,
+      "logAvailable": true,
+      "sourceURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53067073946/job/164325577818",
+      "observedAt": "2027-01-02T09:38:20.019152+00:00",
+      "runConclusion": "failure",
+      "jobConclusion": "failure",
+      "archivedPath": "Build84-InstalledReview/job.log",
+      "bytes": 233285,
+      "sha256": "a62126c168cc766bae3667053bda77e79fc0150827244900fed5afbca7141a36",
+      "metadata": {
+        "Job.json": {
+          "sha256": "0445029d95ccc45659cf0df0644bd759340b8a6a48108fc49ea4cd61411633a0",
+          "bytes": 9262
+        },
+        "WorkflowRun.json": {
+          "sha256": "6332420529768925b8945da63555b7fc6fc52d0481d5188be1b12561a3966c13",
+          "bytes": 13648
+        }
+      }
+    },
+    "Build85-FirstTransportControls": {
+      "runID": 53271734826,
+      "jobID": 164973709192,
+      "commit": "e590258c1d62683ca818882531143bf70fd15595",
+      "identityVerified": true,
+      "logAvailable": true,
+      "sourceURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53271734826/job/164973709192",
+      "observedAt": "2027-01-02T09:38:21.253467+00:00",
+      "runConclusion": "failure",
+      "jobConclusion": "failure",
+      "archivedPath": "Build85-FirstTransportControls/job.log",
+      "bytes": 26198,
+      "sha256": "a660687394c720a3b16e0e952dffa2e9517fc7b8bfd607ee056813e0610d0484",
+      "metadata": {
+        "Job.json": {
+          "sha256": "7983a256d5ec272ecb481704e84e9ec6e6ab3c9470776e0a4e6e5b9152521234",
+          "bytes": 9506
+        },
+        "WorkflowRun.json": {
+          "sha256": "316133486f358e55054f8c306a4a8afff484822bef548d4eb01f9aabf5994857",
+          "bytes": 13647
+        }
+      }
+    }
+  }
+}

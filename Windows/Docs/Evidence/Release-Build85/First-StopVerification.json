@@ -1,0 +1,46 @@
+{
+  "publicationFields": {
+    "tagCreationAttempted": {
+      "present": false,
+      "value": null
+    },
+    "tagCreated": {
+      "present": false,
+      "value": null
+    },
+    "publicationAttempted": {
+      "present": false,
+      "value": null
+    },
+    "published": {
+      "present": true,
+      "value": false
+    },
+    "publicDownloadsVerified": {
+      "present": true,
+      "value": false
+    }
+  },
+  "phase": "download the exact run artifacts and original job logs",
+  "mutatingGitHubCommands": [],
+  "remote": {
+    "tag": {
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/git/ref/tags/windows-v0.1.0-beta.1",
+      "status": 404,
+      "body": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+        "status": "404"
+      }
+    },
+    "release": {
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/releases/tags/windows-v0.1.0-beta.1",
+      "status": 404,
+      "body": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/releases/releases#get-a-release-by-tag-name",
+        "status": "404"
+      }
+    }
+  }
+}

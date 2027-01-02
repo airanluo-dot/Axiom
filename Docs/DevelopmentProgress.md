@@ -1,6 +1,6 @@
 # Axiom development continuation
 
-## Windows 11 x64 · Build 85 接续候选
+## Windows 11 x64 · Build 85 已发布
 
 2027-01-02 从远端 Build 84 `a00e5bd` 恢复，保留全部 23 个 Windows 提交。
 本轮首先诊断安装后识别校正的 200 秒无响应，再验证安装版、卸载和双向文档。
@@ -16,7 +16,10 @@ Windows 11 Arm 后台引擎、识别和导出曾通过，窗口验证被首次�
 独立补查修正了旧 PowerShell 的类型别名错误；[后一次补查](https://github.com/airanluo-dot/Axiom/actions/runs/53278659139)
 取得真实 OOBE 代理画面，但 UIA 不暴露可操作控件，截图摘要命令也不可用，仍未进入产品窗口验证。
 保持 MSI、原窗口脚本及已通过的检查不变，按用户要求不让 Arm 单独阻止 x64 交付。
-发行控制与证据已经准备；公开下载校验完成后另记实际发行链接，不把准备状态写成已发布。
+[Windows 预发行 windows-v0.1.0-beta.1](https://github.com/airanluo-dot/Axiom/releases/tag/windows-v0.1.0-beta.1)
+已公开；[发布运行 53279396562](https://github.com/airanluo-dot/Axiom/actions/runs/53279396562)成功。
+12 个附件均完成匿名完整下载与 SHA256 核验，MSI 为 801,030,144 字节，标签仍指向实际测试的 `10c6e06`。
+详见[原始发行回执](../Windows/Docs/Evidence/Release-Build85/README.md)。Mac 标签与四个已发布附件前后完全一致。
 误发的 PR #9 指令已由用户撤销；本聊天仅创建了干净的 Mac 隔离工作树，未改 Mac 文件或推送、合并。
 
 ## Windows 11 x64 · Build 84 候选

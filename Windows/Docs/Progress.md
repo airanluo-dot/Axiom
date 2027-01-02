@@ -5,6 +5,15 @@
 [Build 82](../../Docs/Evidence/MacWindow82/Integrated/README.md) 为已验证的 Mac 源码，含后续画布与检查器修复。
 Windows 仅使用现有仓库分支 `codex/windows-11-x64-20270101`，不改写 Mac 标签和安装文件。
 
+## 当前交付：Windows x64 Build 85 已公开
+
+[Windows 发行页](https://github.com/airanluo-dot/Axiom/releases/tag/windows-v0.1.0-beta.1)与
+[原始发布/下载回执](Evidence/Release-Build85/README.md)已就绪。安装包 801,030,144 字节，
+SHA256 `768ef21278a80015aa8ae0ad68ecbdea12eb70043b9cb55df68096da7694a140`。
+2027-01-02 17:39（北京时间）完成全部 12 个附件的匿名完整下载核验。
+x64 安装、窗口、数学/识别/导出、卸载和 Mac 十文档往返通过；Arm 窗口与历史 Build 84 挂起仍按下文边界保留。
+该 MSI 与安装版主程序均未签名，未声称雷蛇实机测试。
+
 ## 原生技术决策
 
 - 共享 Swift 的 AxiomMath、AxiomNumerics、AxiomPlot、AxiomGeometry、AxiomDocument、AxiomAutomation 及 CLI 和 MCP。
@@ -408,3 +417,16 @@ x64 发行以已完成的主运行 `53272392420`、原版 review 补实验 `5327
 `--allow-escape-sequences`。此时未进入标签创建或发布，MSI 没有变化，Windows 标签和发行均不存在。
 仅在两处写入专用文件的 job-log 命令中加入该选项；原始字节不会输出到交互终端，其他 API 读取不受影响。
 失败原件保留，下一次仍使用相同四个测试/诊断来源，不重建程序或重跑已通过的测试。
+
+### Windows 预发行已公开并核验
+
+[第二次发行控制运行 53279396562](https://github.com/airanluo-dot/Axiom/actions/runs/53279396562)
+使用控制提交 `5976851`，成功创建独立 Windows 预发行 `507451077`，标签精确指向测试提交 `10c6e06`。
+12 个附件公开后逐个无令牌下载完整文件，合计 1,000,873,429 字节，全部大小与 SHA256 一致；
+其中原 MSI 为 801,030,144 字节，没有重编或改包。原始成功 artifact `18459010316`，141,764 字节，
+SHA256 `84de84889a52ce75f6e26324fa4a87cd376f03fd6be685744ec0500f1081db77`。
+回执已在[Release-Build85](Evidence/Release-Build85/README.md)归档，首次发布前失败也保留。
+Mac 标签及四个资产的 ID、摘要、大小与更新时间前后均相同。
+
+后续不要再次执行同一发布候选；发布器会拒绝覆盖已有标签/发行。下一版需使用递增版本与构建号。
+保留当前 MSI 作为可下载的 x64 离线试用版，Arm 图形界面环境初始化和历史未复现挂起分别继续记录。

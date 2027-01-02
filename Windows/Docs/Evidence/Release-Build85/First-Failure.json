@@ -1,0 +1,30 @@
+{
+  "error": "Command failed (1): ['gh', 'api', '--method', 'GET', 'repos/airanluo-dot/Axiom/actions/jobs/164975916124/logs']\nthe response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway\n",
+  "at": "2027-01-02T09:35:39.662458+00:00",
+  "publication": {
+    "startedAt": "2027-01-02T09:34:57.334790+00:00",
+    "repository": "airanluo-dot/Axiom",
+    "candidatePath": ".github/windows-release.json",
+    "published": false,
+    "publicDownloadsVerified": false,
+    "phase": "download the exact run artifacts and original job logs",
+    "candidate": {
+      "schemaVersion": 1,
+      "runId": 53272392420,
+      "commit": "10c6e06f08e0a13b44e702c32a72dfeb7b549093",
+      "build": 85,
+      "tag": "windows-v0.1.0-beta.1",
+      "name": "Axiom 0.1.0 Beta 1 for Windows (Build 85)",
+      "msiSha256": "768ef21278a80015aa8ae0ad68ecbdea12eb70043b9cb55df68096da7694a140",
+      "expectedJobs": {
+        "engine": "success",
+        "mac-reader": "success",
+        "windows11": "failure"
+      },
+      "diagnosticRunId": 53276883681,
+      "compatibilityRunId": 53278214422,
+      "armCompatibilityRunId": 53278659139
+    }
+  },
+  "action": "Stopped. Never retry by deleting, replacing, editing or force-moving an existing release/tag."
+}
