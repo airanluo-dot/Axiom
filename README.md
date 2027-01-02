@@ -1,6 +1,8 @@
 # Axiom · 公理
 
-**Axiom · Apple Silicon · macOS 27** · [所有版本与下载](https://github.com/airanluo-dot/Axiom/releases)
+**[Axiom 0.1.0 Beta 2](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.2)** · Apple Silicon · macOS 27 · Build 87
+
+[下载 DMG](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.2/Axiom-0.1.0-beta.2-macos-arm64.dmg) · [下载 ZIP](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.2/Axiom-0.1.0-beta.2-macos-arm64.zip) · [SHA256](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.2/SHA256SUMS.txt) · [构建清单](https://github.com/airanluo-dot/Axiom/releases/download/v0.1.0-beta.2/BuildManifest.json)
 
 [Mac Beta 2 更新说明](Docs/ReleaseNotes/v0.1.0-beta.2.md) · [Mac Beta 1 下载](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)
 
